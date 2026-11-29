@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 8.2 · First Fundamental Theorem of Calculus · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 8</a>
+    <span class="topic" lang="en">长课版 8.2 · First Fundamental Theorem of Calculus</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=YcxNcwSN9ec" href="https://www.youtube.com/watch?v=YcxNcwSN9ec" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/8.2/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/82-first-fundamental-theorem-of-calculus.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 8.2 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="8.2-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 8.2 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/8.2/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "8.2",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "速度、加速度与位置",
+      "box": [
+        127,
+        52,
+        463,
+        131
+      ],
+      "time": 10,
+      "items": [
+        {
+          "label": "加速度",
+          "loc": [
+            135,
+            133,
+            242,
+            30
+          ],
+          "answer": "对速度的三项分别求导，得到 \\(a(t)=2t-6\\)。",
+          "ink": "a(t)=v^{\\prime}(t)=2t-6"
+        },
+        {
+          "label": "位置函数族",
+          "loc": [
+            133,
+            73,
+            408,
+            32
+          ],
+          "answer": "把每一项的指数加一，再除以新指数，得到 \\(s(t)=t^3/3-3t^2+2t+C\\)。求导可验证 \\(s^{\\prime}(t)=v(t)\\)。不同初始位置对应不同的常数 \\(C\\)。",
+          "ink": "s(t)=\\tfrac13t^3-3t^2+2t+C"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "Find the antiderivative · 三个原函数",
+      "box": [
+        127,
+        184,
+        463,
+        129
+      ],
+      "time": 158,
+      "items": [
+        {
+          "label": "左列 · 三项式",
+          "loc": [
+            130,
+            229,
+            156,
+            73
+          ],
+          "answer": "\\(2x^3\\) 的一个原函数是 \\(2x^4/4\\)，\\(-5x\\) 的一个原函数是 \\(-5x^2/2\\)，常数项给出 \\(7x\\)。相加得 \\(f(x)=x^4/2-5x^2/2+7x+C\\)。",
+          "ink": [
+            {
+              "box": [
+                132,
+                230,
+                154,
+                30
+              ],
+              "tex": "f(x)=\\tfrac24x^4-\\tfrac52x^2+7x+C"
+            },
+            {
+              "box": [
+                132,
+                268,
+                154,
+                30
+              ],
+              "tex": "=\\tfrac12x^4-\\tfrac52x^2+7x+C"
+            }
+          ]
+        },
+        {
+          "label": "中列 · 五项式",
+          "loc": [
+            295,
+            228,
+            163,
+            73
+          ],
+          "answer": "前三项积分为 \\(x^5/5-3x^4/4+5x^3/3\\)。再加上后两项的原函数 \\(-x^2/2+5x\\) 以及常数 \\(C\\)。",
+          "ink": [
+            {
+              "box": [
+                296,
+                230,
+                162,
+                30
+              ],
+              "tex": "f(x)=\\tfrac15x^5-\\tfrac34x^4+\\tfrac53x^3"
+            },
+            {
+              "box": [
+                297,
+                267,
+                160,
+                30
+              ],
+              "tex": "\\hphantom{f(x)=}{}-\\tfrac12x^2+5x+C"
+            }
+          ]
+        },
+        {
+          "label": "右列 · 根式",
+          "loc": [
+            466,
+            229,
+            122,
+            73
+          ],
+          "answer": "指数由 \\(1/2\\) 增为 \\(3/2\\)。除以 \\(3/2\\) 等于乘 \\(2/3\\)，所以 \\(f(x)=2x^{3/2}/3-4x+C\\)。",
+          "ink": [
+            {
+              "box": [
+                468,
+                230,
+                117,
+                30
+              ],
+              "tex": "\\sqrt{x}=x^{1/2}"
+            },
+            {
+              "box": [
+                468,
+                268,
+                117,
+                30
+              ],
+              "tex": "f(x)=\\tfrac23x^{3/2}-4x+C"
+            }
+          ]
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "Basic Rule for Integration · 幂法则",
+      "box": [
+        127,
+        313,
+        463,
+        61
+      ],
+      "time": 310,
+      "items": [
+        {
+          "label": "幂法则与适用条件",
+          "loc": [
+            392,
+            331,
+            192,
+            40
+          ],
+          "answer": "对 \\(x^{n+1}/(n+1)\\) 求导得到 \\(x^n\\)。当 \\(n=-1\\) 时分母为零，应使用 \\(\\int x^{-1}\\,dx=\\ln|x|+C\\)，其中 \\(x\\ne0\\)。",
+          "ink": "=\\frac{x^{n+1}}{n+1}+C\\quad(n\\ne-1)"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "Indefinite Integral · 不定积分记号",
+      "box": [
+        127,
+        374,
+        463,
+        59
+      ],
+      "time": 341,
+      "items": [
+        {
+          "label": "补全原函数族",
+          "loc": [
+            389,
+            395,
+            188,
+            35
+          ],
+          "answer": "选定一个满足 \\(F^{\\prime}=f\\) 的函数 \\(F\\) 后，全部原函数可写成 \\(F(x)+C\\)，其中 \\(C\\in\\mathbb R\\)。",
+          "ink": "=F(x)+C,\\quad F^{\\prime}(x)=f(x)"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "Evaluate the indefinite integral · 三个不定积分",
+      "box": [
+        127,
+        432,
+        465,
+        127
+      ],
+      "time": 381,
+      "items": [
+        {
+          "label": "左列 · 常数与平方",
+          "loc": [
+            131,
+            488,
+            156,
+            58
+          ],
+          "answer": "常数 \\(9\\) 的原函数为 \\(9x\\)，\\(-x^2\\) 的原函数为 \\(-x^3/3\\)。",
+          "ink": "9x-\\tfrac13x^3+C"
+        },
+        {
+          "label": "中列 · 负指数",
+          "loc": [
+            294,
+            486,
+            150,
+            67
+          ],
+          "answer": "把 \\(6/x^2\\) 写作 \\(6x^{-2}\\)。积分得到 \\(-6x^{-1}+x^{-2}/2+C\\)，即 \\(-6/x+1/(2x^2)+C\\)。",
+          "ink": [
+            {
+              "box": [
+                296,
+                487,
+                147,
+                26
+              ],
+              "tex": "\\int(6x^{-2}-x^{-3})\\,dx"
+            },
+            {
+              "box": [
+                296,
+                518,
+                147,
+                31
+              ],
+              "tex": "=-\\frac6x+\\frac{1}{2x^2}+C"
+            }
+          ]
+        },
+        {
+          "label": "右列 · 先除以分母",
+          "loc": [
+            450,
+            486,
+            139,
+            67
+          ],
+          "answer": "\\(x\\ne0\\) 时，分子各项分别除以 \\(x\\) 后得到 \\(2x^2-4x+7\\)。再积分得 \\(2x^3/3-2x^2+7x+C\\)。",
+          "ink": [
+            {
+              "box": [
+                451,
+                487,
+                137,
+                26
+              ],
+              "tex": "\\int(2x^2-4x+7)\\,dx"
+            },
+            {
+              "box": [
+                451,
+                519,
+                137,
+                28
+              ],
+              "tex": "=\\tfrac23x^3-2x^2+7x+C"
+            }
+          ]
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "微积分基本定理 · 用端点计算定积分",
+      "box": [
+        127,
+        558,
+        463,
+        102
+      ],
+      "time": 525,
+      "items": [
+        {
+          "label": "端点代入记号",
+          "loc": [
+            427,
+            615,
+            159,
+            41
+          ],
+          "answer": "讲义中的 \\(F(b)-F(a)\\) 也写成 \\([F(x)]_a^b\\)。任取同一个原函数代入两个端点，积分常数会相消。",
+          "ink": "=\\bigl[F(x)\\bigr]_a^b"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 1,
+      "label": "定积分 · 多项式",
+      "box": [
+        127,
+        662,
+        463,
+        85
+      ],
+      "time": 588,
+      "items": [
+        {
+          "label": "求原函数",
+          "loc": [
+            239,
+            681,
+            340,
+            27
+          ],
+          "answer": "逐项积分可取 \\(F(x)=x^3+x^2/2-2x+C\\)。于是 \\(F(6)=216+18-12+C=222+C\\)，\\(F(2)=8+2-4+C=6+C\\)。",
+          "ink": "F(x)=x^3+\\tfrac12x^2-2x+C"
+        },
+        {
+          "label": "上限值减下限值",
+          "loc": [
+            231,
+            712,
+            352,
+            30
+          ],
+          "answer": "两个端点带着相同的 \\(C\\)，相减后结果为 \\(222-6=216\\)。",
+          "ink": "F(6)-F(2)=(222+C)-(6+C)=216"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "定积分 · 下限是负数",
+      "box": [
+        125,
+        14,
+        465,
+        141
+      ],
+      "time": 792,
+      "items": [
+        {
+          "label": "端点的原函数值",
+          "loc": [
+            136,
+            86,
+            440,
+            29
+          ],
+          "answer": "\\(F(5)=20-75=-55\\)，\\(F(-2)=-8-12=-20\\)。",
+          "ink": "F(x)=4x-3x^2,\\quad F(5)=-55,\\quad F(-2)=-20"
+        },
+        {
+          "label": "有向面积",
+          "loc": [
+            137,
+            117,
+            439,
+            30
+          ],
+          "answer": "定积分等于 \\(-35\\)。该区间里，横轴下方的面积比横轴上方的面积大 \\(35\\) 个平方单位。",
+          "ink": "F(5)-F(-2)=-55-(-20)=-35"
+        }
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "绝对值 · 顶点两侧分别积分",
+      "box": [
+        126,
+        156,
+        443,
+        170
+      ],
+      "time": 870,
+      "items": [
+        {
+          "label": "作图 · 两段直线与面积",
+          "loc": [
+            406,
+            177,
+            159,
+            145
+          ],
+          "answer": "当 \\(x\\le2\\) 时，\\(y=2-x\\)。当 \\(x\\ge2\\) 时，\\(y=x-2\\)。两段直线在 \\((2,0)\\) 相遇，并分别经过 \\((0,2)\\) 和 \\((3,1)\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M486.80,249.80 L486.80,223.04 L516.26,249.80 Z",
+              "fill": "#2d93a8",
+              "stroke": "none",
+              "stroke-width": 1,
+              "fill-opacity": 0.22
+            },
+            {
+              "type": "path",
+              "d": "M516.26,249.80 L530.99,236.42 L530.99,249.80 Z",
+              "fill": "#e29c43",
+              "stroke": "none",
+              "stroke-width": 1,
+              "fill-opacity": 0.4
+            },
+            {
+              "type": "path",
+              "d": "M438.49,179.15 L516.26,249.80 L563.99,206.45",
+              "fill": "none",
+              "stroke": "#245f93",
+              "stroke-width": 1.7
+            },
+            {
+              "type": "path",
+              "d": "M530.99,249.80 L530.99,236.42",
+              "fill": "none",
+              "stroke": "#82551a",
+              "stroke-width": 0.9,
+              "stroke-dasharray": "2 1.5"
+            }
+          ]
+        },
+        {
+          "label": "在顶点分段",
+          "loc": [
+            130,
+            222,
+            273,
+            31
+          ],
+          "answer": "\\(x-2\\) 在 \\(x=2\\) 处变号。左侧积分用 \\(2-x\\)，右侧积分用 \\(x-2\\)。",
+          "ink": "\\int_0^2(2-x)\\,dx+\\int_2^3(x-2)\\,dx"
+        },
+        {
+          "label": "求两块三角形的面积",
+          "loc": [
+            135,
+            262,
+            261,
+            36
+          ],
+          "answer": "左侧三角形底、高都是 \\(2\\)，面积为 \\(2\\)。右侧三角形底、高都是 \\(1\\)，面积为 \\(1/2\\)，共得 \\(5/2\\)。",
+          "ink": "\\tfrac12(2)(2)+\\tfrac12(1)(1)=\\tfrac52"
+        }
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "在分段图像下求面积",
+      "box": [
+        126,
+        333,
+        464,
+        167
+      ],
+      "time": 994,
+      "items": [
+        {
+          "label": "按图列式",
+          "loc": [
+            377,
+            353,
+            208,
+            43
+          ],
+          "answer": "\\([0,1]\\) 上使用抛物线 \\(y=x^2\\)，\\([1,2]\\) 上使用直线 \\(y=2-x\\)。",
+          "ink": "A=\\int_0^1x^2\\,dx+\\int_1^2(2-x)\\,dx"
+        },
+        {
+          "label": "分别代入端点",
+          "loc": [
+            379,
+            398,
+            205,
+            49
+          ],
+          "answer": "第一段为 \\((1^3-0^3)/3=1/3\\)。第二段为 \\((4-2)-(2-1/2)=1/2\\)，也可用三角形面积验证。",
+          "ink": [
+            {
+              "box": [
+                382,
+                396,
+                201,
+                26
+              ],
+              "tex": "\\bigl[x^3/3\\bigr]_0^1=1/3"
+            },
+            {
+              "box": [
+                381,
+                425,
+                202,
+                27
+              ],
+              "tex": "\\bigl[2x-x^2/2\\bigr]_1^2=1/2"
+            }
+          ]
+        },
+        {
+          "label": "合计面积",
+          "loc": [
+            378,
+            456,
+            207,
+            35
+          ],
+          "answer": "将两个区域相加，得到 \\(5/6\\) 平方单位。",
+          "ink": "A=\\tfrac13+\\tfrac12=\\tfrac56"
+        }
+      ],
+      "slide": 10
+    },
+    {
+      "page": 2,
+      "label": "阴影跨过横轴 · 只列面积积分",
+      "box": [
+        126,
+        509,
+        464,
+        140
+      ],
+      "time": 1206,
+      "items": [
+        {
+          "label": "横轴上方的区域",
+          "loc": [
+            344,
+            531,
+            242,
+            34
+          ],
+          "answer": "在 \\([0,2]\\) 上，曲线 \\(y=1-(x-1)^2\\) 位于横轴上方，直接积分可得第一块面积。",
+          "ink": "A_1=\\int_0^2\\bigl[1-(x-1)^2\\bigr]\\,dx"
+        },
+        {
+          "label": "横轴下方的区域",
+          "loc": [
+            345,
+            570,
+            239,
+            35
+          ],
+          "answer": "在 \\([2,3]\\) 上，曲线 \\(y=(x-3)^2-1\\) 位于横轴下方。将该段有向积分取相反数，得到几何面积。",
+          "ink": "A_2=-\\int_2^3\\bigl[(x-3)^2-1\\bigr]\\,dx"
+        },
+        {
+          "label": "总面积 · 保留积分式",
+          "loc": [
+            347,
+            611,
+            236,
+            30
+          ],
+          "answer": "把上述两项相加。第二项也可写成 \\(\\int_2^3|(x-3)^2-1|\\,dx\\)。",
+          "ink": "A=A_1+A_2"
+        }
+      ],
+      "slide": 11
+    },
+    {
+      "page": 2,
+      "label": "Summary · 写下本节的三条关系",
+      "box": [
+        16,
+        654,
+        574,
+        122
+      ],
+      "time": 1280,
+      "items": [
+        {
+          "label": "不定积分",
+          "loc": [
+            137,
+            669,
+            434,
+            29
+          ],
+          "answer": "在同一区间内，同一个函数的所有原函数只差一个常数。",
+          "ink": "F^{\\prime}=f\\quad\\Longrightarrow\\quad\\int f(x)\\,dx=F(x)+C"
+        },
+        {
+          "label": "定积分",
+          "loc": [
+            137,
+            702,
+            434,
+            29
+          ],
+          "answer": "对闭区间上连续的 \\(f\\)，由原函数在上、下限的函数值之差得到定积分。",
+          "ink": "\\int_a^b f(x)\\,dx=F(b)-F(a)"
+        },
+        {
+          "label": "几何面积",
+          "loc": [
+            137,
+            735,
+            434,
+            29
+          ],
+          "answer": "累计曲线与横轴之间的几何面积时，可以在过零变号处拆分，把横轴下方的部分以正面积计入。",
+          "ink": "A=\\int_a^b |f(x)|\\,dx\\quad(a\u003cb)"
+        }
+      ],
+      "slide": 12
+    }
+  ]
+}</script>
+</body></html>
