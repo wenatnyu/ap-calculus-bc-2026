@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 1.4 · Continuity · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 1</a>
+    <span class="topic" lang="en">长课版 1.4 · Continuity</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=aDZAQGEVJNg" href="https://www.youtube.com/watch?v=aDZAQGEVJNg" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/1.4/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/14-continuity.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 1.4 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="1.4-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 1.4 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/1.4/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "1.4",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "两张图 · 连续意味着什么？",
+      "box": [
+        119,
+        99,
+        438,
+        110
+      ],
+      "time": 8,
+      "items": [
+        {
+          "label": "左图 · 多项式",
+          "loc": [
+            151,
+            182,
+            161,
+            28
+          ],
+          "answer": "多项式在每个实数处都有定义，也在每一点连续。",
+          "ink": "\\text{continuous on }\\mathbb R"
+        },
+        {
+          "label": "右图 · 分支",
+          "loc": [
+            373,
+            182,
+            150,
+            28
+          ],
+          "answer": "两支之间有竖直渐近线。函数在允许的自变量处保持连续，渐近线处不属于定义域。",
+          "ink": "\\text{vertical asymptote}"
+        }
+      ],
+      "context": [
+        115,
+        82,
+        170,
+        17
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "连续的三个条件",
+      "box": [
+        112,
+        214,
+        449,
+        144
+      ],
+      "time": 46,
+      "items": [
+        {
+          "label": "条件 1 · 点值",
+          "loc": [
+            170,
+            264,
+            371,
+            27
+          ],
+          "answer": "\\(f(c)\\) 必须有定义。图像在横坐标 \\(c\\) 处有一个实心点。",
+          "ink": "f(c)\\ \\text{exists}"
+        },
+        {
+          "label": "条件 2 · 极限",
+          "loc": [
+            170,
+            291,
+            371,
+            27
+          ],
+          "answer": "左右极限必须存在并等于同一个有限数 \\(L\\)。",
+          "ink": "\\displaystyle\\lim_{x\\to c}f(x)=L\\in\\mathbb R"
+        },
+        {
+          "label": "条件 3 · 相等",
+          "loc": [
+            170,
+            318,
+            371,
+            28
+          ],
+          "answer": "将极限值与函数值比较。若 \\(c\\) 是定义域端点，连续性用定义域内的一侧极限检验。",
+          "ink": "\\displaystyle\\lim_{x\\to c}f(x)=f(c)"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "六类函数 · 全实轴或定义域",
+      "box": [
+        115,
+        364,
+        444,
+        99
+      ],
+      "time": 118,
+      "items": [
+        {
+          "label": "1 · 多项式",
+          "loc": [
+            119,
+            432,
+            70,
+            27
+          ],
+          "answer": "多项式在 \\(\\mathbb R\\) 的每一点连续。",
+          "ink": "\\text{polynomial}"
+        },
+        {
+          "label": "2 · 有理函数",
+          "loc": [
+            194,
+            432,
+            65,
+            27
+          ],
+          "answer": "有理函数在分母非零处连续。图中分母为零处有竖直渐近线。",
+          "ink": "\\text{rational}"
+        },
+        {
+          "label": "3 · 根式",
+          "loc": [
+            266,
+            432,
+            66,
+            27
+          ],
+          "answer": "平方根函数在被开方数非负的定义域上连续，左端点用右极限检验。",
+          "ink": "\\text{radical}"
+        },
+        {
+          "label": "4 · 指数函数",
+          "loc": [
+            337,
+            432,
+            74,
+            27
+          ],
+          "answer": "底数为正的指数函数在 \\(\\mathbb R\\) 上连续。",
+          "ink": "\\text{exponential}"
+        },
+        {
+          "label": "5 · 对数函数",
+          "loc": [
+            415,
+            432,
+            66,
+            27
+          ],
+          "answer": "对数函数在真数为正的定义域内连续。",
+          "ink": "\\text{logarithmic}"
+        },
+        {
+          "label": "6 · 三角函数",
+          "loc": [
+            485,
+            432,
+            72,
+            27
+          ],
+          "answer": "图中正弦型曲线在 \\(\\mathbb R\\) 上连续。其他三角函数应按自己的定义域判断。",
+          "ink": "\\text{trigonometric}"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "三种间断类型",
+      "box": [
+        112,
+        465,
+        449,
+        123
+      ],
+      "time": 250,
+      "items": [
+        {
+          "label": "1 · 可去间断",
+          "loc": [
+            167,
+            498,
+            232,
+            26
+          ],
+          "answer": "两个单侧极限等于同一个有限值，但点值缺失或与极限不同。把该点补为极限值即可连续。",
+          "ink": "\\text{removable (hole)}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M444.00 520.00 L463.00 513.00 L477.00 508.00 L504.00 498.00",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 477,
+              "cy": 508,
+              "r": 2.15,
+              "fill": "white",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            }
+          ]
+        },
+        {
+          "label": "2 · 无穷间断",
+          "loc": [
+            167,
+            526,
+            233,
+            26
+          ],
+          "answer": "至少一侧的函数值趋向正无穷或负无穷，该横坐标对应竖直渐近线。",
+          "ink": "\\text{infinite (vertical asymptote)}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M477.00 525.00 L477.00 551.00",
+              "stroke": "#637980",
+              "fill": "none",
+              "stroke-width": 0.7,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "stroke-dasharray": "2 2"
+            },
+            {
+              "type": "path",
+              "d": "M444.00 540.00 L458.00 541.00 L468.00 543.00 L473.00 550.00",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M481.00 525.00 L485.00 535.00 L490.00 537.00 L505.00 538.00",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "3 · 跳跃间断",
+          "loc": [
+            167,
+            552,
+            233,
+            28
+          ],
+          "answer": "左右极限都是有限数，但彼此不同。改变单独一个点的函数值无法消除跳跃。",
+          "ink": "\\text{jump}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M444.00 576.00 L458.00 572.00 L474.00 568.00",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 474,
+              "cy": 568,
+              "r": 2.15,
+              "fill": "white",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            },
+            {
+              "type": "path",
+              "d": "M474.00 557.00 L488.00 558.00 L505.00 562.00",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 474,
+              "cy": 557,
+              "r": 2.15,
+              "fill": "#175b83",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            }
+          ]
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "1 · 有理函数的两处间断",
+      "box": [
+        116,
+        618,
+        136,
+        126
+      ],
+      "time": 330,
+      "items": [
+        {
+          "label": "1 · 因式分解",
+          "loc": [
+            122,
+            644,
+            125,
+            35
+          ],
+          "answer": "原分母 \\((x-2)(x+5)\\) 排除 \\(x=2,-5\\)。约分后得到 \\((x-6)/(x+5)\\)。",
+          "ink": "\\frac{(x-2)(x-6)}{(x-2)(x+5)}"
+        },
+        {
+          "label": "1 · 空点",
+          "loc": [
+            122,
+            684,
+            124,
+            23
+          ],
+          "answer": "在 \\(x=2\\) 处公因子约去，极限为 \\((2-6)/(2+5)=-4/7\\)，原函数在该点没有定义。",
+          "ink": "(2,-\\tfrac47):\\ \\text{hole}"
+        },
+        {
+          "label": "1 · 竖直渐近线",
+          "loc": [
+            122,
+            715,
+            124,
+            22
+          ],
+          "answer": "约分后分母在 \\(-5\\) 处仍然为零，而分子为 \\(-11\\)，故 \\(x=-5\\) 是竖直渐近线。",
+          "ink": "x=-5:\\ \\text{V.A.}"
+        }
+      ],
+      "context": [
+        116,
+        601,
+        443,
+        17
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "2 · 根式的定义域端点",
+      "box": [
+        252,
+        618,
+        117,
+        126
+      ],
+      "time": 430,
+      "items": [
+        {
+          "label": "2 · 定义域",
+          "loc": [
+            255,
+            645,
+            111,
+            27
+          ],
+          "answer": "解 \\(2x-3\\ge0\\) 得 \\(x\\ge3/2\\)。",
+          "ink": "x\\in[\\tfrac32,\\infty)"
+        },
+        {
+          "label": "2 · 连续性与图像",
+          "loc": [
+            255,
+            674,
+            111,
+            25
+          ],
+          "answer": "在 \\(x=3/2\\)，右极限等于函数值 \\(0\\)。函数在整个定义域上连续。",
+          "ink": "\\text{continuous on domain}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M266.00 733.00 L359.00 733.00",
+              "stroke": "#637980",
+              "fill": "none",
+              "stroke-width": 0.65,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M273.00 704.00 L273.00 739.00",
+              "stroke": "#637980",
+              "fill": "none",
+              "stroke-width": 0.65,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M291.00 733.00 L291.07 732.10 L291.27 731.20 L291.61 730.30 L292.08 729.40 L292.69 728.50 L293.44 727.60 L294.32 726.70 L295.34 725.80 L296.49 724.90 L297.78 724.00 L299.20 723.10 L300.76 722.20 L302.45 721.30 L304.28 720.40 L306.25 719.50 L308.35 718.60 L310.59 717.70 L312.96 716.80 L315.47 715.90 L318.11 715.00 L320.89 714.10 L323.80 713.20 L326.85 712.30 L330.04 711.40 L333.36 710.50 L336.82 709.60 L340.41 708.70 L344.14 707.80 L348.00 706.90 L352.00 706.00",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 291,
+              "cy": 733,
+              "r": 2.15,
+              "fill": "#175b83",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            }
+          ]
+        }
+      ],
+      "context": [
+        116,
+        601,
+        443,
+        17
+      ],
+      "slide": 6
+    },
+    {
+      "page": 1,
+      "label": "3 · 分段函数的两个接点",
+      "box": [
+        370,
+        618,
+        189,
+        126
+      ],
+      "time": 510,
+      "items": [
+        {
+          "label": "3 · 左接点",
+          "loc": [
+            373,
+            666,
+            88,
+            33
+          ],
+          "answer": "\\(x\\to-1^-\\) 时 \\((x-1)^2\\to4\\)，\\(x\\to-1^+\\) 时 \\(x+2\\to1=g(-1)\\)，故此处跳跃。",
+          "ink": [
+            {
+              "box": [
+                373,
+                666,
+                87,
+                16
+              ],
+              "tex": "x=-1:\\ 4\\ne1"
+            },
+            {
+              "box": [
+                373,
+                685,
+                87,
+                14
+              ],
+              "tex": "\\text{jump}"
+            }
+          ],
+          "draw": [
+            {
+              "type": "path",
+              "d": "M470.85 676.18 L471.33 677.89 L471.80 679.57 L472.28 681.23 L472.76 682.86 L473.23 684.47 L473.71 686.05 L474.19 687.61 L474.66 689.15 L475.14 690.66 L475.62 692.14 L476.09 693.60 L476.57 695.04 L477.05 696.45 L477.52 697.84 L478.00 699.20",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 478,
+              "cy": 699.2,
+              "r": 2.15,
+              "fill": "white",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            },
+            {
+              "type": "path",
+              "d": "M478.00 726.80 L491.00 717.60",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 478,
+              "cy": 726.8,
+              "r": 2.15,
+              "fill": "#175b83",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            }
+          ]
+        },
+        {
+          "label": "3 · 右接点",
+          "loc": [
+            373,
+            704,
+            86,
+            33
+          ],
+          "answer": "左极限为 \\(2+2=4\\)，右极限为 \\(2^2=4=g(2)\\)。两段在 \\(2\\) 处连续，所以唯一间断点是 \\(-1\\)。",
+          "ink": [
+            {
+              "box": [
+                373,
+                704,
+                86,
+                15
+              ],
+              "tex": "x=2:\\ 4=4"
+            },
+            {
+              "box": [
+                373,
+                720,
+                86,
+                14
+              ],
+              "tex": "\\text{continuous}"
+            }
+          ],
+          "draw": [
+            {
+              "type": "path",
+              "d": "M491.00 717.60 L517.00 699.20",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M517.00 699.20 L517.68 697.85 L518.35 696.45 L519.03 695.00 L519.70 693.49 L520.38 691.93 L521.06 690.32 L521.73 688.64 L522.41 686.90 L523.08 685.10 L523.76 683.23 L524.44 681.29 L525.11 679.29 L525.79 677.20 L526.46 675.05 L527.14 672.81",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 517,
+              "cy": 699.2,
+              "r": 2.15,
+              "fill": "#175b83",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            }
+          ]
+        }
+      ],
+      "context": [
+        116,
+        601,
+        443,
+        17
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "定义域 · 两类限制",
+      "box": [
+        115,
+        82,
+        445,
+        122
+      ],
+      "time": 663,
+      "items": [
+        {
+          "label": "1 · 分母",
+          "loc": [
+            165,
+            125,
+            110,
+            33
+          ],
+          "answer": "\\(x+1\\) 在分母，须 \\(x+1\\ne0\\)。定义域为 \\(\\mathbb R\\setminus\\{-1\\}\\)。",
+          "ink": [
+            {
+              "box": [
+                169,
+                129,
+                105,
+                24
+              ],
+              "tex": "\\text{denominator}"
+            },
+            {
+              "box": [
+                383,
+                123,
+                166,
+                35
+              ],
+              "tex": "x\\ne-1"
+            }
+          ]
+        },
+        {
+          "label": "2 · 根式",
+          "loc": [
+            165,
+            167,
+            107,
+            28
+          ],
+          "answer": "被开方数须非负。解不等式得到 \\([-3/7,\\infty)\\)。",
+          "ink": [
+            {
+              "box": [
+                169,
+                171,
+                105,
+                24
+              ],
+              "tex": "\\text{radicand}"
+            },
+            {
+              "box": [
+                382,
+                164,
+                167,
+                34
+              ],
+              "tex": "7x+3\\ge0,\\quad x\\ge-\\tfrac37"
+            }
+          ]
+        }
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "4–5 · 合并定义域限制",
+      "box": [
+        115,
+        215,
+        443,
+        164
+      ],
+      "time": 755,
+      "items": [
+        {
+          "label": "4 · 分母中的乘积",
+          "loc": [
+            121,
+            268,
+            206,
+            89
+          ],
+          "answer": "分母 \\(x\\sqrt{x+5}\\) 既要有意义又不能为零，故 \\(x>-5\\) 且 \\(x\\ne0\\)。即使约去分子中的 \\(x\\)，该点仍被排除。",
+          "ink": [
+            {
+              "box": [
+                122,
+                268,
+                205,
+                33
+              ],
+              "tex": "x+5>0,\\quad x\\ne0"
+            },
+            {
+              "box": [
+                122,
+                314,
+                205,
+                42
+              ],
+              "tex": "(-5,0)\\cup(0,\\infty)"
+            }
+          ]
+        },
+        {
+          "label": "5 · 分母中的差",
+          "loc": [
+            342,
+            269,
+            205,
+            90
+          ],
+          "answer": "根式要求 \\(x\\ge0\\)；令 \\(2-\\sqrt{x}=0\\) 得 \\(x=4\\)，要排除。零点 \\(x=0\\) 在定义域。",
+          "ink": [
+            {
+              "box": [
+                342,
+                270,
+                205,
+                33
+              ],
+              "tex": "x\\ge0,\\quad 2-\\sqrt{x}\\ne0"
+            },
+            {
+              "box": [
+                342,
+                314,
+                205,
+                42
+              ],
+              "tex": "[0,4)\\cup(4,\\infty)"
+            }
+          ]
+        }
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "介值定理 · 在原坐标轴上作图",
+      "box": [
+        111,
+        383,
+        450,
+        153
+      ],
+      "time": 879,
+      "items": [
+        {
+          "label": "定理条件与结论",
+          "loc": [
+            282,
+            419,
+            262,
+            95
+          ],
+          "answer": "只要函数在 \\([a,b]\\) 上连续，每个严格介于两端函数值之间的 \\(k\\)，都对应至少一个 \\(c\\in(a,b)\\) 使 \\(f(c)=k\\)。",
+          "ink": [
+            {
+              "box": [
+                284,
+                421,
+                260,
+                34
+              ],
+              "tex": "f\\ \\text{continuous on }[a,b]"
+            },
+            {
+              "box": [
+                284,
+                456,
+                260,
+                23
+              ],
+              "tex": "\\min(f(a),f(b))\u003ck\u003c\\max(f(a),f(b))"
+            },
+            {
+              "box": [
+                284,
+                488,
+                260,
+                23
+              ],
+              "tex": "\\exists c\\in(a,b):\\ f(c)=k"
+            }
+          ]
+        },
+        {
+          "label": "曲线与水平线",
+          "loc": [
+            128,
+            415,
+            149,
+            115
+          ],
+          "answer": "两端函数值夹住 \\(k\\)。图中的虚线与连续曲线相交，交点投影到 \\(x\\) 轴即得 \\(c\\)。",
+          "ink": [
+            {
+              "box": [
+                164,
+                511,
+                22,
+                15
+              ],
+              "tex": "a"
+            },
+            {
+              "box": [
+                198,
+                511,
+                22,
+                15
+              ],
+              "tex": "c"
+            },
+            {
+              "box": [
+                235,
+                511,
+                22,
+                15
+              ],
+              "tex": "b"
+            },
+            {
+              "box": [
+                142,
+                451,
+                15,
+                14
+              ],
+              "tex": "k"
+            }
+          ],
+          "draw": [
+            {
+              "type": "path",
+              "d": "M175.00 432.00 L176.78 432.10 L178.55 432.39 L180.32 432.87 L182.10 433.51 L183.88 434.32 L185.65 435.28 L187.43 436.38 L189.20 437.62 L190.97 438.97 L192.75 440.44 L194.53 442.01 L196.30 443.66 L198.07 445.40 L199.85 447.21 L201.62 449.09 L203.40 451.01 L205.18 452.97 L206.95 454.96 L208.72 456.98 L210.50 459.00 L212.28 461.02 L214.05 463.04 L215.82 465.03 L217.60 466.99 L219.38 468.91 L221.15 470.79 L222.93 472.60 L224.70 474.34 L226.47 475.99 L228.25 477.56 L230.03 479.03 L231.80 480.38 L233.57 481.62 L235.35 482.72 L237.12 483.68 L238.90 484.49 L240.68 485.13 L242.45 485.61 L244.22 485.90 L246.00 486.00",
+              "stroke": "#175b83",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M175.00 432.00 L175.00 509.00",
+              "stroke": "#637980",
+              "fill": "none",
+              "stroke-width": 0.7,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "stroke-dasharray": "2 2"
+            },
+            {
+              "type": "path",
+              "d": "M246.00 486.00 L246.00 509.00",
+              "stroke": "#637980",
+              "fill": "none",
+              "stroke-width": 0.7,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "stroke-dasharray": "2 2"
+            },
+            {
+              "type": "path",
+              "d": "M160.00 459.00 L247.00 459.00",
+              "stroke": "#637980",
+              "fill": "none",
+              "stroke-width": 0.9,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "stroke-dasharray": "3 2"
+            },
+            {
+              "type": "path",
+              "d": "M210.50 459.00 L210.50 509.00",
+              "stroke": "#637980",
+              "fill": "none",
+              "stroke-width": 0.7,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "stroke-dasharray": "2 2"
+            },
+            {
+              "type": "circle",
+              "cx": 175,
+              "cy": 432,
+              "r": 2.15,
+              "fill": "#175b83",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            },
+            {
+              "type": "circle",
+              "cx": 246,
+              "cy": 486,
+              "r": 2.15,
+              "fill": "#175b83",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            },
+            {
+              "type": "circle",
+              "cx": 210.5,
+              "cy": 459,
+              "r": 2.15,
+              "fill": "#175b83",
+              "stroke": "#175b83",
+              "stroke-width": 1.1
+            }
+          ]
+        }
+      ],
+      "slide": 10
+    },
+    {
+      "page": 2,
+      "label": "6a–d · 用介值定理找零点",
+      "box": [
+        115,
+        544,
+        441,
+        141
+      ],
+      "time": 1038,
+      "items": [
+        {
+          "label": "6a",
+          "loc": [
+            213,
+            556,
+            325,
+            22
+          ],
+          "answer": "把 \\(x=1\\) 代入 \\(x^3-2x-5\\) 得 \\(-6\\)。",
+          "ink": "f(1)=1-2-5=-6"
+        },
+        {
+          "label": "6b",
+          "loc": [
+            213,
+            586,
+            325,
+            21
+          ],
+          "answer": "把 \\(x=2\\) 代入得 \\(-1\\)。",
+          "ink": "f(2)=8-4-5=-1"
+        },
+        {
+          "label": "6c",
+          "loc": [
+            213,
+            614,
+            325,
+            22
+          ],
+          "answer": "把 \\(x=3\\) 代入得 \\(16\\)。",
+          "ink": "f(3)=27-6-5=16"
+        },
+        {
+          "label": "6d",
+          "loc": [
+            157,
+            663,
+            386,
+            20
+          ],
+          "answer": "多项式在 \\([2,3]\\) 上连续，且 \\(f(2)=-1\u003c0\u003c16=f(3)\\)，由介值定理，在 \\((2,3)\\) 内至少有一个零点。",
+          "ink": "f(2)\u003c0\u003cf(3)\\quad\\Longrightarrow\\quad\\exists c\\in(2,3):f(c)=0"
+        }
+      ],
+      "slide": 11
+    },
+    {
+      "page": 2,
+      "label": "讲义末尾 · 总结",
+      "box": [
+        28,
+        685,
+        531,
+        67
+      ],
+      "time": 1158,
+      "items": [
+        {
+          "label": "连续性与介值定理",
+          "loc": [
+            119,
+            691,
+            425,
+            47
+          ],
+          "answer": "在定义域的内点，双侧极限要存在并等于点值。连续函数在区间两端异号，就会在中间至少取得一次零。",
+          "ink": [
+            {
+              "box": [
+                120,
+                695,
+                420,
+                13
+              ],
+              "tex": "\\lim_{x\\to c} f(x)=f(c)"
+            },
+            {
+              "box": [
+                120,
+                723,
+                420,
+                13
+              ],
+              "tex": "f\\in C[a,b],\\ f(a)f(b)\u003c0\\ \\Longrightarrow\\ \\exists t\\in(a,b):f(t)=0"
+            }
+          ]
+        }
+      ],
+      "slide": 12
+    }
+  ]
+}</script>
+</body></html>

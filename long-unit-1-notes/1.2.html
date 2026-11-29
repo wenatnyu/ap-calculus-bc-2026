@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 1.2 · Limits Analytically · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 1</a>
+    <span class="topic" lang="en">长课版 1.2 · Limits Analytically</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=S9JEUNTQNDE" href="https://www.youtube.com/watch?v=S9JEUNTQNDE" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/1.2/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/12-limits-analytically.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 1.2 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="1.2-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 1.2 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/1.2/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "1.2",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾 · 极限表示什么",
+      "box": [
+        111,
+        81,
+        365,
+        48
+      ],
+      "items": [
+        {
+          "label": "极限的含义",
+          "loc": [
+            119,
+            101,
+            348,
+            25
+          ],
+          "ink": "\\displaystyle\\lim_{x\\to a} f(x)=L\\quad\\Longleftrightarrow\\quad f(x)\\to L\\ \\text{as }x\\to a",
+          "answer": "当 \\(x\\) 从两侧趋近 \\(a\\)（且 \\(x\\ne a\\)）时，若 \\(f(x)\\) 趋向同一个有限值 \\(L\\)，则 \\(L\\) 是该极限。\\(f(a)\\) 可以与 \\(L\\) 不同，甚至可以没有定义。"
+        }
+      ],
+      "time": 17,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "方法 · 先代入，再决定怎样化简",
+      "box": [
+        110,
+        132,
+        450,
+        165
+      ],
+      "items": [
+        {
+          "label": "1 · 直接代入",
+          "loc": [
+            151,
+            159,
+            268,
+            23
+          ],
+          "ink": "\\text{Direct substitution}",
+          "answer": "若函数在所求点连续，直接代入即可求极限。"
+        },
+        {
+          "label": "2 · 化简后再代入",
+          "loc": [
+            151,
+            184,
+            335,
+            23
+          ],
+          "ink": "\\text{Simplify, then substitute again}",
+          "answer": "若代入出现 \\(0/0\\)，先化简，再尝试代入。"
+        },
+        {
+          "label": "2a · 因式分解",
+          "loc": [
+            188,
+            205,
+            252,
+            23
+          ],
+          "ink": "\\text{Factor and cancel a common factor}",
+          "answer": "把分子、分母因式分解，在去心邻域内约去共同的非零因子。"
+        },
+        {
+          "label": "2b · 有理化",
+          "loc": [
+            188,
+            233,
+            253,
+            23
+          ],
+          "ink": "\\text{Multiply by the conjugate}",
+          "answer": "当含根式的差造成 \\(0/0\\) 时，可在分子分母同乘共轭式。"
+        },
+        {
+          "label": "3 · 后续方法",
+          "loc": [
+            152,
+            257,
+            390,
+            26
+          ],
+          "ink": "\\text{L’Hôpital’s rule}\\quad(0/0,\\ \\infty/\\infty)",
+          "answer": "视频预告后续第 4 章会讲洛必达法则。遇到 \\(0/0\\) 或 \\(\\infty/\\infty\\) 时还须检验其可导性等假设。本节的例题可用代数方法完成。"
+        }
+      ],
+      "time": 33,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "1–2 · 直接代入",
+      "box": [
+        115,
+        303,
+        223,
+        190
+      ],
+      "items": [
+        {
+          "label": "1 · 多项式",
+          "loc": [
+            119,
+            366,
+            105,
+            100
+          ],
+          "ink": "\\begin{gathered}1-2-4\\\\=-5\\end{gathered}",
+          "answer": "把 \\(x=-1\\) 代入 \\(x^2+2x-4\\)，得到 \\(1-2-4=-5\\)。"
+        },
+        {
+          "label": "2 · 根式",
+          "loc": [
+            231,
+            366,
+            102,
+            100
+          ],
+          "ink": "\\begin{gathered}\\sqrt{3(2)-2}\\\\=\\sqrt4=2\\end{gathered}",
+          "answer": "当 \\(x=2\\) 时被开方数等于 \\(4\\)，所以极限为 \\(\\sqrt4=2\\)。"
+        }
+      ],
+      "time": 148,
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "3–4 · 因式分解与约分",
+      "box": [
+        337,
+        303,
+        222,
+        190
+      ],
+      "items": [
+        {
+          "label": "3 · 约去 x",
+          "loc": [
+            341,
+            373,
+            100,
+            83
+          ],
+          "ink": "\\begin{gathered}\\dfrac{x(4x-5)}{x}\\\\=4x-5\\to-5\\end{gathered}",
+          "answer": "对于 \\(x\\ne0\\)，原式等于 \\(4x-5\\)。令 \\(x\\to0\\) 得 \\(-5\\)。"
+        },
+        {
+          "label": "4 · 约去 x+7",
+          "loc": [
+            450,
+            373,
+            103,
+            92
+          ],
+          "ink": "\\begin{gathered}\\dfrac{(2x-1)(x+7)}{x+7}\\\\=2x-1\\to-15\\end{gathered}",
+          "answer": "\\(2x^2+13x-7=(2x-1)(x+7)\\)。在 \\(x\\ne-7\\) 时约分，得到 \\(2(-7)-1=-15\\)。"
+        }
+      ],
+      "time": 233,
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "5 · 根式有理化",
+      "box": [
+        115,
+        491,
+        224,
+        206
+      ],
+      "items": [
+        {
+          "label": "5 · 约分",
+          "loc": [
+            126,
+            560,
+            199,
+            63
+          ],
+          "ink": "\\dfrac{x-5}{(x-5)(\\sqrt{x+4}+3)}",
+          "answer": "分子分母同时乘 \\(\\sqrt{x+4}+3\\)。分子成为 \\((x+4)-9=x-5\\)。"
+        },
+        {
+          "label": "5 · 求极限",
+          "loc": [
+            126,
+            630,
+            199,
+            49
+          ],
+          "ink": "\\dfrac{1}{\\sqrt{x+4}+3}\\to\\dfrac16",
+          "answer": "在 \\(x\\ne5\\) 时约去 \\(x-5\\)，再代入 \\(5\\)，极限为 \\(1/6\\)。"
+        }
+      ],
+      "time": 386,
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "6 · 含两个变量的差商",
+      "box": [
+        337,
+        491,
+        222,
+        235
+      ],
+      "items": [
+        {
+          "label": "6 · 展开并合并",
+          "loc": [
+            345,
+            565,
+            202,
+            55
+          ],
+          "ink": "\\dfrac{2xh+h^2-3h}{h}",
+          "answer": "展开 \\((x+h)^2-3(x+h)-(x^2-3x)\\) 后，\\(x^2\\) 和 \\(-3x\\) 分别抵消。"
+        },
+        {
+          "label": "6 · 对 h 取极限",
+          "loc": [
+            345,
+            632,
+            202,
+            55
+          ],
+          "ink": "2x+h-3\\longrightarrow 2x-3",
+          "answer": "\\(h\\ne0\\) 时，分子分母约去 \\(h\\)。当 \\(h\\to0\\)，结果保留固定参数 \\(x\\)。"
+        }
+      ],
+      "time": 525,
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "7–9 · 在负五处比较左右极限",
+      "box": [
+        114,
+        99,
+        224,
+        173
+      ],
+      "items": [
+        {
+          "label": "7 · 左侧",
+          "loc": [
+            205,
+            179,
+            22,
+            32
+          ],
+          "ink": "4",
+          "answer": "\\(x\u003c-5\\) 时使用 \\(\\sqrt{11-x}\\)，所以左极限为 \\(\\sqrt{16}=4\\)。"
+        },
+        {
+          "label": "8 · 右侧",
+          "loc": [
+            313,
+            178,
+            22,
+            35
+          ],
+          "ink": "\\tfrac1{10}",
+          "answer": "从右侧使用 \\((x+3)/(5-x^2)\\)，极限是 \\((-2)/(-20)=1/10\\)。"
+        },
+        {
+          "label": "9 · 双侧",
+          "loc": [
+            202,
+            222,
+            109,
+            35
+          ],
+          "ink": "\\mathrm{DNE}",
+          "answer": "左右极限 \\(4\\) 与 \\(1/10\\) 不同，故双侧极限不存在。"
+        }
+      ],
+      "time": 696,
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "10–12 · 分段函数的两个分界点",
+      "box": [
+        337,
+        99,
+        222,
+        173
+      ],
+      "items": [
+        {
+          "label": "10 · 两侧趋于 −1",
+          "loc": [
+            428,
+            179,
+            21,
+            29
+          ],
+          "ink": "3",
+          "answer": "从左使用 \\(\\sqrt{10-x^2}\\to3\\)，从右使用 \\((26-5x^2)/7\\to21/7=3\\)。印刷的分段定义在 \\(-1\\) 没有取值，但极限存在且等于 \\(3\\)。"
+        },
+        {
+          "label": "11 · 从右趋于 e",
+          "loc": [
+            536,
+            179,
+            19,
+            29
+          ],
+          "ink": "3",
+          "answer": "\\(x>e\\) 使用 \\(\\ln(x^3)\\)。右极限是 \\(\\ln(e^3)=3\\)。"
+        },
+        {
+          "label": "12 · 两侧趋于 e",
+          "loc": [
+            424,
+            223,
+            105,
+            32
+          ],
+          "ink": "\\mathrm{DNE}",
+          "answer": "左极限为 \\((26-5e^2)/7\\)，右极限为 \\(3\\)；两者不同，双侧极限不存在。"
+        }
+      ],
+      "time": 821,
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "四个特殊三角极限",
+      "box": [
+        111,
+        276,
+        449,
+        149
+      ],
+      "items": [
+        {
+          "label": "正弦除以角",
+          "loc": [
+            250,
+            308,
+            32,
+            33
+          ],
+          "ink": "1",
+          "answer": "\\(\\lim_{x\\to0}\\sin(x)/x=1\\)，其中 \\(x\\) 以弧度计算。"
+        },
+        {
+          "label": "角除以正弦",
+          "loc": [
+            400,
+            308,
+            36,
+            33
+          ],
+          "ink": "1",
+          "answer": "\\(\\sin x/x\\to1\\ne0\\)，所以倒数 \\(x/\\sin x\\to1\\)。"
+        },
+        {
+          "label": "1 减余弦",
+          "loc": [
+            257,
+            373,
+            28,
+            31
+          ],
+          "ink": "0",
+          "answer": "同乘 \\(1+\\cos x\\)，得到 \\((\\sin x/x)\\,\\sin x/(1+\\cos x)\\to0\\)。"
+        },
+        {
+          "label": "余弦减 1",
+          "loc": [
+            434,
+            373,
+            35,
+            31
+          ],
+          "ink": "0",
+          "answer": "该极限与上一式互为相反数，故也等于 \\(0\\)。"
+        }
+      ],
+      "time": 889,
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "13–14 · 配出与角相同的分母",
+      "box": [
+        114,
+        431,
+        296,
+        141
+      ],
+      "items": [
+        {
+          "label": "13 · 角为 3x",
+          "loc": [
+            120,
+            467,
+            138,
+            82
+          ],
+          "ink": "\\begin{gathered}3\\dfrac{\\sin(3x)}{3x}\\\\\\longrightarrow3\\end{gathered}",
+          "answer": "\\(\\sin(3x)/x=3\\sin(3x)/(3x)\\)。令 \\(x\\to0\\)，极限为 \\(3\\)。"
+        },
+        {
+          "label": "14 · 正切",
+          "loc": [
+            269,
+            467,
+            136,
+            82
+          ],
+          "ink": "\\begin{gathered}\\dfrac12\\dfrac{\\sin(4x)}{4x}\\dfrac1{\\cos(4x)}\\\\\\longrightarrow\\dfrac12\\end{gathered}",
+          "answer": "\\(\\tan(4x)=\\sin(4x)/\\cos(4x)\\)，且 \\(\\cos(4x)\\to1\\)，所以极限为 \\(1/2\\)。"
+        }
+      ],
+      "time": 1003,
+      "slide": 10
+    },
+    {
+      "page": 2,
+      "label": "15 · 平方差与余弦极限",
+      "box": [
+        408,
+        431,
+        151,
+        140
+      ],
+      "items": [
+        {
+          "label": "15 · 化简与结果",
+          "loc": [
+            416,
+            466,
+            138,
+            85
+          ],
+          "ink": "\\begin{gathered}\\dfrac{(\\cos x-1)(\\cos x+1)}{x(\\cos x+1)}\\\\=\\dfrac{\\cos x-1}{x}\\longrightarrow0\\end{gathered}",
+          "answer": "\\(\\cos x+1\\) 在零附近非零，可以约去。于是原极限等于 \\(\\lim_{x\\to0}(\\cos x-1)/x=0\\)。"
+        }
+      ],
+      "time": 1217,
+      "slide": 11
+    },
+    {
+      "page": 2,
+      "label": "Notes 小结 · 选择方法",
+      "box": [
+        34,
+        651,
+        521,
+        69
+      ],
+      "items": [
+        {
+          "label": "方法 1 · 代数式",
+          "loc": [
+            122,
+            650,
+            414,
+            15
+          ],
+          "ink": "\\text{Substitute; simplify a 0/0 form and try again.}",
+          "answer": "先直接代入；遇到 \\(0/0\\) 时，可尝试因式分解或共轭有理化，再求极限。"
+        },
+        {
+          "label": "方法 2 · 分段式",
+          "loc": [
+            122,
+            665,
+            414,
+            14
+          ],
+          "ink": "\\text{At a breakpoint, compare the two one-sided limits.}",
+          "answer": "在分界点分别计算左右极限；两侧相同才有双侧极限。"
+        },
+        {
+          "label": "方法 3 · 三角式",
+          "loc": [
+            122,
+            679,
+            414,
+            15
+          ],
+          "ink": "\\text{Match the angle: }\\ \\sin(u)/u\\to1\\quad(u\\to0).",
+          "answer": "当 \\(u\\to0\\)（弧度）时，用 \\(\\sin u/u\\to1\\) 配合常数倍和三角恒等式。"
+        }
+      ],
+      "time": 1265,
+      "slide": 12
+    }
+  ]
+}</script>
+</body></html>

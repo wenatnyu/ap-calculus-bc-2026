@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 1.1 · Limits Graphically · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 1</a>
+    <span class="topic" lang="en">长课版 1.1 · Limits Graphically</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=6hXKaIlV-sM" href="https://www.youtube.com/watch?v=6hXKaIlV-sM" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/1.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/11-limits-graphically.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 1.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="1.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 1.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/1.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "1.1",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "双侧极限 · 填写定义",
+      "box": [
+        129,
+        100,
+        432,
+        81
+      ],
+      "time": 158,
+      "items": [
+        {
+          "label": "空 1 · 靠近的量",
+          "loc": [
+            207,
+            127,
+            74,
+            18
+          ],
+          "answer": "极限描述纵坐标（函数输出）趋近的值。",
+          "ink": "y\\text{-value}"
+        },
+        {
+          "label": "空 2 · 动词",
+          "loc": [
+            342,
+            127,
+            97,
+            18
+          ],
+          "answer": "观察 \\(x\\) 接近目标时的函数值。",
+          "ink": "\\text{approaches}"
+        },
+        {
+          "label": "空 3 · 给定的位置",
+          "loc": [
+            295,
+            144,
+            78,
+            18
+          ],
+          "answer": "这里给定的是横坐标 \\(x=c\\)。",
+          "ink": "x\\text{-value}"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "例 1 · 第 1 幅图",
+      "box": [
+        134,
+        210,
+        85,
+        122
+      ],
+      "time": 178,
+      "items": [
+        {
+          "label": "函数值",
+          "loc": [
+            178,
+            282,
+            37,
+            22
+          ],
+          "answer": "顶点为实心点，两侧曲线都靠近顶点。",
+          "ink": "4"
+        },
+        {
+          "label": "双侧极限",
+          "loc": [
+            187,
+            307,
+            28,
+            20
+          ],
+          "answer": "顶点为实心点，两侧曲线都靠近顶点。",
+          "ink": "4"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "例 1 · 第 2 幅图",
+      "box": [
+        219,
+        219,
+        85,
+        113
+      ],
+      "time": 222,
+      "items": [
+        {
+          "label": "函数值",
+          "loc": [
+            263,
+            282,
+            37,
+            22
+          ],
+          "answer": "顶点留空，\\(x=-3\\) 处没有函数值；两侧仍趋近 \\(4\\)。",
+          "ink": "\\text{undef.}"
+        },
+        {
+          "label": "双侧极限",
+          "loc": [
+            272,
+            307,
+            28,
+            20
+          ],
+          "answer": "顶点留空，\\(x=-3\\) 处没有函数值；两侧仍趋近 \\(4\\)。",
+          "ink": "4"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "例 1 · 第 3 幅图",
+      "box": [
+        304,
+        219,
+        85,
+        113
+      ],
+      "time": 263,
+      "items": [
+        {
+          "label": "函数值",
+          "loc": [
+            348,
+            282,
+            37,
+            22
+          ],
+          "answer": "实心点在 \\(y=1\\)，曲线两侧都靠近上方 \\(y=4\\) 的空心点。",
+          "ink": "1"
+        },
+        {
+          "label": "双侧极限",
+          "loc": [
+            357,
+            307,
+            28,
+            20
+          ],
+          "answer": "实心点在 \\(y=1\\)，曲线两侧都靠近上方 \\(y=4\\) 的空心点。",
+          "ink": "4"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "例 1 · 第 4 幅图",
+      "box": [
+        389,
+        219,
+        85,
+        113
+      ],
+      "time": 290,
+      "items": [
+        {
+          "label": "函数值",
+          "loc": [
+            433,
+            282,
+            37,
+            22
+          ],
+          "answer": "实心点在 \\(y=1\\)。",
+          "ink": "1"
+        },
+        {
+          "label": "双侧极限",
+          "loc": [
+            442,
+            307,
+            28,
+            20
+          ],
+          "answer": "实心点在 \\(y=1\\)。左侧趋近 \\(4\\)，右侧趋近 \\(1\\)。",
+          "ink": "\\mathrm{DNE}"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "例 1 · 第 5 幅图",
+      "box": [
+        473,
+        219,
+        85,
+        113
+      ],
+      "time": 334,
+      "items": [
+        {
+          "label": "函数值",
+          "loc": [
+            517,
+            282,
+            37,
+            22
+          ],
+          "answer": "实心点在 \\(y=2\\)。",
+          "ink": "2"
+        },
+        {
+          "label": "双侧极限",
+          "loc": [
+            526,
+            307,
+            28,
+            20
+          ],
+          "answer": "实心点在 \\(y=2\\)。左右曲线分别趋近 \\(4\\) 与 \\(1\\)。",
+          "ink": "\\mathrm{DNE}"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 1,
+      "label": "极限记号 · 接近同一个值",
+      "box": [
+        131,
+        357,
+        426,
+        92
+      ],
+      "time": 361,
+      "items": [
+        {
+          "label": "极限记号",
+          "loc": [
+            454,
+            408,
+            81,
+            22
+          ],
+          "answer": "\\(\\displaystyle\\lim_{x\\to c}f(x)=R\\)。靠近 \\(c\\) 时，函数值可以任意接近 \\(R\\)。",
+          "masks": [
+            [
+              454,
+              408,
+              81,
+              22
+            ]
+          ]
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 1,
+      "label": "单侧极限 · 填写定义",
+      "box": [
+        128,
+        465,
+        433,
+        83
+      ],
+      "time": 393,
+      "items": [
+        {
+          "label": "空 1 · 输出",
+          "loc": [
+            269,
+            494,
+            76,
+            17
+          ],
+          "answer": "跟踪函数的纵坐标。",
+          "ink": "y\\text{-value}"
+        },
+        {
+          "label": "空 2 · 输入",
+          "loc": [
+            233,
+            512,
+            79,
+            17
+          ],
+          "answer": "选定一个横坐标作为趋近位置。",
+          "ink": "x\\text{-value}"
+        },
+        {
+          "label": "空 3 · 左侧",
+          "loc": [
+            404,
+            512,
+            44,
+            17
+          ],
+          "answer": "从左侧接近 \\(c\\) 时，\\(x\u003cc\\)。",
+          "ink": "\\text{left}"
+        },
+        {
+          "label": "空 4 · 右侧",
+          "loc": [
+            463,
+            512,
+            43,
+            17
+          ],
+          "answer": "从右侧接近 \\(c\\) 时，\\(x>c\\)。",
+          "ink": "\\text{right}"
+        }
+      ],
+      "slide": 8
+    },
+    {
+      "page": 1,
+      "label": "例 2 · 单侧极限的记号",
+      "box": [
+        132,
+        572,
+        427,
+        126
+      ],
+      "time": 418,
+      "items": [
+        {
+          "label": "从左侧接近",
+          "loc": [
+            458,
+            597,
+            91,
+            32
+          ],
+          "answer": "\\(\\displaystyle\\lim_{x\\to3^-}f(x)=-1\\)。左支落向下方空心点。",
+          "masks": [
+            [
+              458,
+              597,
+              91,
+              32
+            ]
+          ]
+        },
+        {
+          "label": "从右侧接近",
+          "loc": [
+            458,
+            648,
+            91,
+            32
+          ],
+          "answer": "\\(\\displaystyle\\lim_{x\\to3^+}f(x)=2\\)。右支趋近上方实心点。",
+          "masks": [
+            [
+              458,
+              648,
+              91,
+              32
+            ]
+          ]
+        }
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "例 3a–c · 跳跃处的左右极限",
+      "box": [
+        134,
+        82,
+        249,
+        54
+      ],
+      "time": 495,
+      "items": [
+        {
+          "label": "a · 左极限",
+          "loc": [
+            143,
+            117,
+            69,
+            15
+          ],
+          "answer": "沿直线从左侧接近 \\(-2\\)，高度趋近 \\(1\\)。",
+          "ink": "1"
+        },
+        {
+          "label": "b · 右极限",
+          "loc": [
+            225,
+            117,
+            69,
+            15
+          ],
+          "answer": "从右侧沿曲线接近 \\(-2\\)，靠近 \\((-2,-2)\\) 处的空心点。",
+          "ink": "-2"
+        },
+        {
+          "label": "c · 双侧极限",
+          "loc": [
+            305,
+            117,
+            72,
+            15
+          ],
+          "answer": "左右极限为 \\(1\\) 和 \\(-2\\)，两者不同，因此双侧极限不存在。",
+          "ink": "\\mathrm{DNE}"
+        }
+      ],
+      "context": [
+        386,
+        98,
+        170,
+        155
+      ],
+      "slide": 10
+    },
+    {
+      "page": 2,
+      "label": "例 3d–f · 空心点、轴截距与顶点",
+      "box": [
+        134,
+        133,
+        249,
+        33
+      ],
+      "time": 550,
+      "items": [
+        {
+          "label": "d · 在 1 处",
+          "loc": [
+            140,
+            154,
+            72,
+            10
+          ],
+          "answer": "\\(x=1\\) 处空心点的高度为 \\(1\\)，左右两侧均趋近该点。",
+          "ink": "1"
+        },
+        {
+          "label": "e · 在 0 处",
+          "loc": [
+            221,
+            155,
+            73,
+            9
+          ],
+          "answer": "曲线从两侧趋近纵轴上的 \\(y=-2\\)。",
+          "ink": "-2"
+        },
+        {
+          "label": "f · 从 3 左侧",
+          "loc": [
+            305,
+            154,
+            73,
+            10
+          ],
+          "answer": "左支趋近顶点 \\((3,5)\\)。",
+          "ink": "5"
+        }
+      ],
+      "context": [
+        386,
+        98,
+        170,
+        155
+      ],
+      "slide": 11
+    },
+    {
+      "page": 2,
+      "label": "例 3g–j · 极限与函数值",
+      "box": [
+        134,
+        165,
+        249,
+        68
+      ],
+      "time": 613,
+      "items": [
+        {
+          "label": "g",
+          "loc": [
+            140,
+            185,
+            73,
+            14
+          ],
+          "answer": "\\(x=-1\\) 附近曲线连续，两侧靠近最低点 \\((-1,-3)\\)。",
+          "ink": "-3"
+        },
+        {
+          "label": "h",
+          "loc": [
+            223,
+            185,
+            73,
+            14
+          ],
+          "answer": "直线在 \\(x=-3\\) 处穿过横轴，极限为 \\(0\\)。",
+          "ink": "0"
+        },
+        {
+          "label": "i",
+          "loc": [
+            357,
+            165,
+            25,
+            17
+          ],
+          "answer": "\\(f(-2)=1\\)，读实心点 \\((-2,1)\\)。",
+          "ink": "1"
+        },
+        {
+          "label": "j",
+          "loc": [
+            181,
+            202,
+            52,
+            21
+          ],
+          "answer": "\\(f(1)=-2\\)，读实心点 \\((1,-2)\\)。",
+          "ink": "-2"
+        }
+      ],
+      "context": [
+        386,
+        98,
+        170,
+        155
+      ],
+      "slide": 12
+    },
+    {
+      "page": 2,
+      "label": "有限极限不存在 · 三种情形",
+      "box": [
+        129,
+        257,
+        431,
+        91
+      ],
+      "time": 681,
+      "items": [
+        {
+          "label": "1 · 左右不一致",
+          "loc": [
+            152,
+            287,
+            365,
+            17
+          ],
+          "answer": "两侧趋近不同的有限数值，例如跳跃间断。",
+          "ink": "L_-\\ne L_+"
+        },
+        {
+          "label": "2 · 无界",
+          "loc": [
+            152,
+            304,
+            365,
+            17
+          ],
+          "answer": "至少一侧无界，函数值不能趋近同一个有限实数。",
+          "ink": "\\text{unbounded behavior}"
+        },
+        {
+          "label": "3 · 振荡",
+          "loc": [
+            152,
+            322,
+            365,
+            17
+          ],
+          "answer": "例如 \\(\\sin(1/x)\\) 在 \\(x\\to0\\) 时持续振荡，无法稳定在某个高度附近。",
+          "ink": "\\text{oscillation without a single limit}"
+        }
+      ],
+      "slide": 13
+    },
+    {
+      "page": 2,
+      "label": "例 4 · 根据五个条件作图",
+      "box": [
+        132,
+        352,
+        403,
+        170
+      ],
+      "time": 802,
+      "items": [
+        {
+          "label": "a · 给定函数值",
+          "loc": [
+            372,
+            365,
+            161,
+            154
+          ],
+          "answer": "\\(g(3)=-1\\)。在 \\((3,-1)\\) 画实心点。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 483.95,
+              "cy": 452.75,
+              "r": 2.5,
+              "fill": "#255993",
+              "stroke": "#255993",
+              "stroke-width": 1.35
+            }
+          ]
+        },
+        {
+          "label": "b–d · 连接中段与右支",
+          "loc": [
+            372,
+            365,
+            161,
+            154
+          ],
+          "answer": "从空心点 \\((-2,1)\\) 递增到空心点 \\((3,4)\\)，右支也从 \\((3,4)\\) 出发。因此 \\(\\lim_{x\\to-2^+}g(x)=1\\) 且 \\(\\lim_{x\\to3}g(x)=4\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M430.70 431.45 L483.95 399.50 L526.55 420.80",
+              "fill": "none",
+              "stroke": "#255993",
+              "stroke-width": 1.6,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M522.29 420.48 L526.55 420.80 L524.63 417.39",
+              "fill": "none",
+              "stroke": "#255993",
+              "stroke-width": 1.6,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 430.7,
+              "cy": 431.45000000000005,
+              "r": 2.5,
+              "fill": "white",
+              "stroke": "#255993",
+              "stroke-width": 1.35
+            },
+            {
+              "type": "circle",
+              "cx": 483.95,
+              "cy": 399.5,
+              "r": 2.5,
+              "fill": "white",
+              "stroke": "#255993",
+              "stroke-width": 1.35
+            }
+          ]
+        },
+        {
+          "label": "e · 补上左支",
+          "loc": [
+            372,
+            365,
+            161,
+            154
+          ],
+          "answer": "令 \\(x\\le-2\\) 时 \\(g(x)=3\\)。左极限 \\(3\\) 大于右极限 \\(1\\)，并且同一横坐标只对应一个函数值。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M377.45 410.15 L430.70 410.15",
+              "fill": "none",
+              "stroke": "#255993",
+              "stroke-width": 1.6,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M381.18 408.13 L377.45 410.15 L381.18 412.17",
+              "fill": "none",
+              "stroke": "#255993",
+              "stroke-width": 1.6,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 430.7,
+              "cy": 410.15000000000003,
+              "r": 2.5,
+              "fill": "#255993",
+              "stroke": "#255993",
+              "stroke-width": 1.35
+            }
+          ]
+        }
+      ],
+      "slide": 14
+    },
+    {
+      "page": 2,
+      "label": "例 5a–c · 判断极限命题",
+      "box": [
+        134,
+        521,
+        258,
+        84
+      ],
+      "time": 1062,
+      "items": [
+        {
+          "label": "a",
+          "loc": [
+            143,
+            588,
+            72,
+            16
+          ],
+          "answer": "从 \\(-1\\) 右侧沿曲线接近，极限为 \\(1\\)。",
+          "ink": "\\mathrm{T}"
+        },
+        {
+          "label": "b",
+          "loc": [
+            233,
+            588,
+            68,
+            16
+          ],
+          "answer": "\\(x=2\\) 处虽然有空心点，左右都沿 \\(y=2\\) 靠近，所以极限为 \\(2\\)。",
+          "ink": "\\mathrm{T}"
+        },
+        {
+          "label": "c",
+          "loc": [
+            316,
+            588,
+            68,
+            16
+          ],
+          "answer": "从 \\(1\\) 左侧沿曲线靠近空心点 \\((1,1)\\)。",
+          "ink": "\\mathrm{T}"
+        }
+      ],
+      "context": [
+        393,
+        533,
+        165,
+        162
+      ],
+      "slide": 15
+    },
+    {
+      "page": 2,
+      "label": "例 5d–g · 从跳跃与空心点判断",
+      "box": [
+        134,
+        603,
+        258,
+        94
+      ],
+      "time": 1075,
+      "items": [
+        {
+          "label": "d",
+          "loc": [
+            142,
+            627,
+            72,
+            25
+          ],
+          "answer": "\\(\\lim_{x\\to1^+}f(x)=2\\)，从右侧看上方水平线。",
+          "ink": "\\mathrm{T}"
+        },
+        {
+          "label": "e",
+          "loc": [
+            232,
+            627,
+            150,
+            25
+          ],
+          "answer": "\\(x\\to1\\) 的左右极限分别为 \\(1\\) 与 \\(2\\)，双侧极限不存在。",
+          "ink": "\\mathrm{T}"
+        },
+        {
+          "label": "f",
+          "loc": [
+            140,
+            677,
+            110,
+            17
+          ],
+          "answer": "\\(x\\to0\\) 的左右极限都是 \\(0\\)。",
+          "ink": "\\mathrm{T}"
+        },
+        {
+          "label": "g",
+          "loc": [
+            267,
+            678,
+            119,
+            16
+          ],
+          "answer": "\\(\\lim_{x\\to2} f(x)=2\\)，点上的空洞没有改变附近的高度。",
+          "ink": "\\mathrm{F}"
+        }
+      ],
+      "context": [
+        393,
+        533,
+        165,
+        162
+      ],
+      "slide": 16
+    },
+    {
+      "page": 2,
+      "label": "原页小结 · 用一句话区分点值与极限",
+      "box": [
+        54,
+        703,
+        511,
+        63
+      ],
+      "time": 1092,
+      "items": [
+        {
+          "label": "复盘例 5g",
+          "loc": [
+            135,
+            712,
+            428,
+            28
+          ],
+          "answer": "实心点决定 \\(f(a)\\) 的值。极限则由两侧的趋近行为决定。课上最后的空心点正好把这两件事分开。",
+          "ink": "f(2)\\ \\text{undefined},\\qquad\\lim_{x\\to2^-}f(x)=\\lim_{x\\to2^+}f(x)=2"
+        }
+      ],
+      "slide": 17
+    }
+  ]
+}</script>
+</body></html>
