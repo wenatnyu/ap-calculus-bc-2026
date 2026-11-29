@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>10.15 · Representing Functions as a Power Series · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← Unit 10</a>
+    <span class="topic" lang="en">10.15 · Representing Functions as a Power Series</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=Fc0OMMtSzns" href="https://www.youtube.com/watch?v=Fc0OMMtSzns" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="../resources/unit-10/10.15/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/1015-representing-functions-as-a-power-series.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.15 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.15-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.15 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="../resources/unit-10/10.15/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.15",
+  "pages": {
+    "1": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾表 · 指数",
+      "box": [
+        107,
+        143,
+        454,
+        49
+      ],
+      "items": [
+        {
+          "label": "展开式",
+          "loc": [
+            186,
+            145,
+            168,
+            43
+          ],
+          "answer": "\\(e^x\\) 的各阶导数在原点均为 \\(1\\)。阶乘使级数对所有实数绝对收敛。 展开为 \\(1+x+\\dfrac{x^2}{2!}+\\dfrac{x^3}{3!}+\\cdots\\)。",
+          "masks": [
+            [
+              186,
+              145,
+              168,
+              43
+            ]
+          ]
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            358,
+            145,
+            127,
+            43
+          ],
+          "answer": "将幂次、符号和分母统一为通项 \\(\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{x^n}{n!}\\)。",
+          "masks": [
+            [
+              358,
+              145,
+              127,
+              43
+            ]
+          ]
+        },
+        {
+          "label": "收敛区间",
+          "loc": [
+            488,
+            145,
+            71,
+            43
+          ],
+          "answer": "\\(e^x\\) 的各阶导数在原点均为 \\(1\\)。阶乘使级数对所有实数绝对收敛。 区间为 \\(\\mathbb R\\)。",
+          "masks": [
+            [
+              488,
+              145,
+              71,
+              43
+            ]
+          ]
+        }
+      ],
+      "context": [
+        107,
+        115,
+        454,
+        29
+      ],
+      "time": 9,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "回顾表 · 正弦",
+      "box": [
+        107,
+        191,
+        454,
+        49
+      ],
+      "items": [
+        {
+          "label": "展开式",
+          "loc": [
+            186,
+            193,
+            168,
+            43
+          ],
+          "answer": "正弦在原点的奇数阶导数交替为 \\(1,-1\\)，偶数阶导数为 \\(0\\)。阶乘保证所有实数都收敛。 展开为 \\(x-\\dfrac{x^3}{3!}+\\dfrac{x^5}{5!}-\\dfrac{x^7}{7!}+\\cdots\\)。",
+          "masks": [
+            [
+              186,
+              193,
+              168,
+              43
+            ]
+          ]
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            358,
+            193,
+            127,
+            43
+          ],
+          "answer": "将幂次、符号和分母统一为通项 \\(\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}\\)。",
+          "masks": [
+            [
+              358,
+              193,
+              127,
+              43
+            ]
+          ]
+        },
+        {
+          "label": "收敛区间",
+          "loc": [
+            488,
+            193,
+            71,
+            43
+          ],
+          "answer": "正弦在原点的奇数阶导数交替为 \\(1,-1\\)，偶数阶导数为 \\(0\\)。阶乘保证所有实数都收敛。 区间为 \\(\\mathbb R\\)。",
+          "masks": [
+            [
+              488,
+              193,
+              71,
+              43
+            ]
+          ]
+        }
+      ],
+      "context": [
+        107,
+        115,
+        454,
+        29
+      ],
+      "time": 9,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "回顾表 · 余弦",
+      "box": [
+        107,
+        239,
+        454,
+        49
+      ],
+      "items": [
+        {
+          "label": "展开式",
+          "loc": [
+            186,
+            241,
+            168,
+            43
+          ],
+          "answer": "余弦在原点的偶数阶导数交替为 \\(1,-1\\)，奇数阶导数为 \\(0\\)，收敛区间是全体实数。 展开为 \\(1-\\dfrac{x^2}{2!}+\\dfrac{x^4}{4!}-\\dfrac{x^6}{6!}+\\cdots\\)。",
+          "masks": [
+            [
+              186,
+              241,
+              168,
+              43
+            ]
+          ]
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            358,
+            241,
+            127,
+            43
+          ],
+          "answer": "将幂次、符号和分母统一为通项 \\(\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n}}{(2n)!}\\)。",
+          "masks": [
+            [
+              358,
+              241,
+              127,
+              43
+            ]
+          ]
+        },
+        {
+          "label": "收敛区间",
+          "loc": [
+            488,
+            241,
+            71,
+            43
+          ],
+          "answer": "余弦在原点的偶数阶导数交替为 \\(1,-1\\)，奇数阶导数为 \\(0\\)，收敛区间是全体实数。 区间为 \\(\\mathbb R\\)。",
+          "masks": [
+            [
+              488,
+              241,
+              71,
+              43
+            ]
+          ]
+        }
+      ],
+      "context": [
+        107,
+        115,
+        454,
+        29
+      ],
+      "time": 9,
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "回顾表 · 几何级数",
+      "box": [
+        107,
+        286,
+        454,
+        49
+      ],
+      "items": [
+        {
+          "label": "展开式",
+          "loc": [
+            186,
+            288,
+            168,
+            43
+          ],
+          "answer": "取几何级数公比 \\(-x\\)，收敛条件为 \\(|-x|\u003c1\\)。两个端点处通项均不趋于零。 展开为 \\(1-x+x^2-x^3+\\cdots\\)。",
+          "masks": [
+            [
+              186,
+              288,
+              168,
+              43
+            ]
+          ]
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            358,
+            288,
+            127,
+            43
+          ],
+          "answer": "将幂次、符号和分母统一为通项 \\(\\displaystyle\\sum_{n=0}^{\\infty}(-1)^nx^n\\)。",
+          "masks": [
+            [
+              358,
+              288,
+              127,
+              43
+            ]
+          ]
+        },
+        {
+          "label": "收敛区间",
+          "loc": [
+            488,
+            288,
+            71,
+            43
+          ],
+          "answer": "取几何级数公比 \\(-x\\)，收敛条件为 \\(|-x|\u003c1\\)。两个端点处通项均不趋于零。 区间为 \\((-1,1)\\)。",
+          "masks": [
+            [
+              488,
+              288,
+              71,
+              43
+            ]
+          ]
+        }
+      ],
+      "context": [
+        107,
+        115,
+        454,
+        29
+      ],
+      "time": 9,
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "1 · 幂级数逐项求导",
+      "box": [
+        105,
+        348,
+        454,
+        168
+      ],
+      "items": [
+        {
+          "label": "1 · 导数级数",
+          "loc": [
+            264,
+            350,
+            130,
+            45
+          ],
+          "answer": "原级数第 \\(0\\) 项是常数，故导数级数从 \\(n=1\\) 开始。\\(x^{5n}\\) 求导得到 \\(5n x^{5n-1}\\)。",
+          "ink": "\\displaystyle\\sum_{n=1}^{\\infty}\\frac{5n\\,x^{5n-1}}{n!}"
+        },
+        {
+          "label": "1 · 展开与核验",
+          "loc": [
+            113,
+            406,
+            436,
+            85
+          ],
+          "answer": "原级数是 \\(e^{x^5}\\) 的展开，用链式法则得到 \\(5x^4e^{x^5}\\)，与逐项求导一致。对全部实数成立。",
+          "ink": [
+            {
+              "box": [
+                116,
+                406,
+                430,
+                36
+              ],
+              "tex": "f'(x)=5x^4+5x^9+\\dfrac52 x^{14}+\\cdots"
+            },
+            {
+              "box": [
+                116,
+                450,
+                430,
+                35
+              ],
+              "tex": "f(x)=e^{x^5}\\quad\\Longrightarrow\\quad f'(x)=5x^4 e^{x^5}"
+            }
+          ]
+        }
+      ],
+      "time": 69,
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "2 · 换元后逐项积分",
+      "box": [
+        105,
+        524,
+        453,
+        208
+      ],
+      "items": [
+        {
+          "label": "2 · 展开被积函数",
+          "loc": [
+            113,
+            554,
+            435,
+            55
+          ],
+          "answer": "由 \\(7(2n+1)\\) 得被积函数的幂次 \\(7,21,35,49\\)，分母和交错符号来自正弦级数。",
+          "ink": "\\sin(t^7)=t^7-\\dfrac{t^{21}}{3!}+\\dfrac{t^{35}}{5!}-\\dfrac{t^{49}}{7!}+\\cdots"
+        },
+        {
+          "label": "2 · 积分的四项",
+          "loc": [
+            113,
+            621,
+            435,
+            78
+          ],
+          "answer": "每项的指数加一，再除以这个新指数。下限 \\(0\\) 使各项在下限均为零，因此没有另加的常数。",
+          "ink": "\\dfrac{x^8}{8}-\\dfrac{x^{22}}{22\\cdot3!}+\\dfrac{x^{36}}{36\\cdot5!}-\\dfrac{x^{50}}{50\\cdot7!}"
+        }
+      ],
+      "time": 301,
+      "slide": 6
+    }
+  ]
+}</script>
+</body></html>

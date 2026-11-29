@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>10.14 · Finding Taylor or Maclaurin Series for a Function · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← Unit 10</a>
+    <span class="topic" lang="en">10.14 · Finding Taylor or Maclaurin Series for a Function</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=tna89JFJ7_s" href="https://www.youtube.com/watch?v=tna89JFJ7_s" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="../resources/unit-10/10.14/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/1014-finding-taylor-or-maclaurin-series-for-a-function.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.14 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.14-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.14 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="../resources/unit-10/10.14/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.14",
+  "pages": {
+    "1": 792,
+    "2": 505
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "泰勒级数与麦克劳林级数",
+      "box": [
+        103,
+        97,
+        455,
+        207
+      ],
+      "items": [
+        {
+          "label": "展开公式",
+          "loc": [
+            111,
+            152,
+            439,
+            57
+          ],
+          "answer": "对收敛到 \\(f(x)\\) 的点，有 \\(f(x)=\\sum_{n=0}^{\\infty}f^{(n)}(c)(x-c)^n/n!\\)。光有各阶导数，仍需确认余项趋于零。",
+          "ink": "\\displaystyle\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(c)}{n!}(x-c)^n=f(c)+f^{\\prime}(c)(x-c)+\\dfrac{f^{\\prime\\prime}(c)}{2!}(x-c)^2+\\cdots"
+        },
+        {
+          "label": "零中心名称",
+          "loc": [
+            186,
+            213,
+            225,
+            22
+          ],
+          "answer": "中心 \\(c=0\\) 的泰勒级数称为麦克劳林级数。",
+          "ink": "\\text{Maclaurin series}"
+        },
+        {
+          "label": "四个基本展开",
+          "loc": [
+            367,
+            244,
+            181,
+            35
+          ],
+          "answer": "前三个函数的展开对所有实数成立，最后一个是公比为 \\(-x\\) 的几何级数。",
+          "ink": "e^x,\\ \\cos x,\\ \\sin x,\\ \\dfrac1{1+x}"
+        }
+      ],
+      "time": 9,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "指数与正弦 · 由导数找系数",
+      "box": [
+        105,
+        311,
+        455,
+        195
+      ],
+      "items": [
+        {
+          "label": "指数",
+          "loc": [
+            112,
+            334,
+            214,
+            151
+          ],
+          "answer": "\\(e^x\\) 的各阶导数在原点均为 \\(1\\)。阶乘使级数对所有实数绝对收敛。",
+          "ink": [
+            {
+              "box": [
+                115,
+                338,
+                210,
+                34
+              ],
+              "tex": "f^{(n)}(0)=1"
+            },
+            {
+              "box": [
+                115,
+                389,
+                210,
+                52
+              ],
+              "tex": "1+x+\\dfrac{x^2}{2!}+\\dfrac{x^3}{3!}+\\cdots"
+            },
+            {
+              "box": [
+                115,
+                445,
+                210,
+                45
+              ],
+              "tex": "\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{x^n}{n!}"
+            }
+          ]
+        },
+        {
+          "label": "正弦",
+          "loc": [
+            339,
+            334,
+            213,
+            151
+          ],
+          "answer": "正弦在原点的奇数阶导数交替为 \\(1,-1\\)，偶数阶导数为 \\(0\\)。阶乘保证所有实数都收敛。",
+          "ink": [
+            {
+              "box": [
+                342,
+                338,
+                207,
+                34
+              ],
+              "tex": "0,\\ 1,\\ 0,\\ -1,\\ 0,\\ 1,\\ldots"
+            },
+            {
+              "box": [
+                342,
+                389,
+                207,
+                52
+              ],
+              "tex": "x-\\dfrac{x^3}{3!}+\\dfrac{x^5}{5!}-\\dfrac{x^7}{7!}+\\cdots"
+            },
+            {
+              "box": [
+                342,
+                445,
+                207,
+                45
+              ],
+              "tex": "\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}"
+            }
+          ]
+        }
+      ],
+      "time": 96,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "指数 · 基本展开表",
+      "box": [
+        107,
+        534,
+        454,
+        48
+      ],
+      "items": [
+        {
+          "label": "展开式",
+          "loc": [
+            186,
+            536,
+            167,
+            43
+          ],
+          "answer": "\\(e^x\\) 的各阶导数在原点均为 \\(1\\)。阶乘使级数对所有实数绝对收敛。",
+          "ink": "1+x+\\dfrac{x^2}{2!}+\\dfrac{x^3}{3!}+\\cdots"
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            358,
+            536,
+            126,
+            43
+          ],
+          "answer": "与左栏逐项对应，写成 \\(\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{x^n}{n!}\\)。",
+          "ink": "\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{x^n}{n!}"
+        },
+        {
+          "label": "收敛区间",
+          "loc": [
+            488,
+            536,
+            71,
+            43
+          ],
+          "answer": "\\(e^x\\) 的各阶导数在原点均为 \\(1\\)。阶乘使级数对所有实数绝对收敛。",
+          "ink": "\\mathbb R"
+        }
+      ],
+      "context": [
+        107,
+        505,
+        454,
+        30
+      ],
+      "time": 367,
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "正弦 · 基本展开表",
+      "box": [
+        107,
+        582,
+        454,
+        48
+      ],
+      "items": [
+        {
+          "label": "展开式",
+          "loc": [
+            186,
+            584,
+            167,
+            43
+          ],
+          "answer": "正弦在原点的奇数阶导数交替为 \\(1,-1\\)，偶数阶导数为 \\(0\\)。阶乘保证所有实数都收敛。",
+          "ink": "x-\\dfrac{x^3}{3!}+\\dfrac{x^5}{5!}-\\dfrac{x^7}{7!}+\\cdots"
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            358,
+            584,
+            126,
+            43
+          ],
+          "answer": "与左栏逐项对应，写成 \\(\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}\\)。",
+          "ink": "\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}"
+        },
+        {
+          "label": "收敛区间",
+          "loc": [
+            488,
+            584,
+            71,
+            43
+          ],
+          "answer": "正弦在原点的奇数阶导数交替为 \\(1,-1\\)，偶数阶导数为 \\(0\\)。阶乘保证所有实数都收敛。",
+          "ink": "\\mathbb R"
+        }
+      ],
+      "context": [
+        107,
+        505,
+        454,
+        30
+      ],
+      "time": 375,
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "余弦 · 基本展开表",
+      "box": [
+        107,
+        630,
+        454,
+        48
+      ],
+      "items": [
+        {
+          "label": "展开式",
+          "loc": [
+            186,
+            632,
+            167,
+            43
+          ],
+          "answer": "余弦在原点的偶数阶导数交替为 \\(1,-1\\)，奇数阶导数为 \\(0\\)，收敛区间是全体实数。",
+          "ink": "1-\\dfrac{x^2}{2!}+\\dfrac{x^4}{4!}-\\dfrac{x^6}{6!}+\\cdots"
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            358,
+            632,
+            126,
+            43
+          ],
+          "answer": "与左栏逐项对应，写成 \\(\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n}}{(2n)!}\\)。",
+          "ink": "\\displaystyle\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n}}{(2n)!}"
+        },
+        {
+          "label": "收敛区间",
+          "loc": [
+            488,
+            632,
+            71,
+            43
+          ],
+          "answer": "余弦在原点的偶数阶导数交替为 \\(1,-1\\)，奇数阶导数为 \\(0\\)，收敛区间是全体实数。",
+          "ink": "\\mathbb R"
+        }
+      ],
+      "context": [
+        107,
+        505,
+        454,
+        30
+      ],
+      "time": 395,
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "几何级数 · 基本展开表",
+      "box": [
+        107,
+        678,
+        454,
+        48
+      ],
+      "items": [
+        {
+          "label": "展开式",
+          "loc": [
+            186,
+            680,
+            167,
+            43
+          ],
+          "answer": "取几何级数公比 \\(-x\\)，收敛条件为 \\(|-x|\u003c1\\)。两个端点处通项均不趋于零。",
+          "ink": "1-x+x^2-x^3+\\cdots"
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            358,
+            680,
+            126,
+            43
+          ],
+          "answer": "与左栏逐项对应，写成 \\(\\displaystyle\\sum_{n=0}^{\\infty}(-1)^nx^n\\)。",
+          "ink": "\\displaystyle\\sum_{n=0}^{\\infty}(-1)^nx^n"
+        },
+        {
+          "label": "收敛区间",
+          "loc": [
+            488,
+            680,
+            71,
+            43
+          ],
+          "answer": "取几何级数公比 \\(-x\\)，收敛条件为 \\(|-x|\u003c1\\)。两个端点处通项均不趋于零。",
+          "ink": "(-1,1)"
+        }
+      ],
+      "context": [
+        107,
+        505,
+        454,
+        30
+      ],
+      "time": 419,
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "几何级数 · 起始指标与公比",
+      "box": [
+        105,
+        35,
+        451,
+        153
+      ],
+      "items": [
+        {
+          "label": "从 k 起求和",
+          "loc": [
+            193,
+            53,
+            171,
+            44
+          ],
+          "answer": "从 \\(n=k\\) 开始时首项是 \\(ar^k\\)，无穷和为首项除以 \\(1-r\\)。",
+          "ink": "\\dfrac{ar^k}{1-r},\\qquad |r|\u003c1"
+        },
+        {
+          "label": "以 x 为公比",
+          "loc": [
+            113,
+            107,
+            433,
+            62
+          ],
+          "answer": "取 \\(a=1,k=0,r=x\\)。将 \\(x\\) 换成 \\(-x\\) 就得到前页最后一行。",
+          "ink": "\\dfrac1{1-x}=1+x+x^2+\\cdots=\\sum_{n=0}^{\\infty}x^n,\\quad |x|\u003c1"
+        }
+      ],
+      "time": 454,
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "3 · 将平方代入正弦",
+      "box": [
+        107,
+        209,
+        225,
+        289
+      ],
+      "items": [
+        {
+          "label": "前四个非零项",
+          "loc": [
+            112,
+            234,
+            215,
+            128
+          ],
+          "answer": "将 \\(u=x^2\\) 代入正弦展开，\\((x^2)^{2n+1}=x^{4n+2}\\)。对于每个实数 \\(x\\) 都成立。 前四个非零项依次见原页展开式。",
+          "ink": [
+            {
+              "box": [
+                114,
+                234,
+                209,
+                43
+              ],
+              "tex": "u=x^2"
+            },
+            {
+              "box": [
+                114,
+                299,
+                209,
+                52
+              ],
+              "tex": "x^2-\\frac{x^6}{3!}+\\frac{x^{10}}{5!}-\\frac{x^{14}}{7!}+\\cdots"
+            }
+          ]
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            113,
+            381,
+            213,
+            72
+          ],
+          "answer": "将 \\(u=x^2\\) 代入正弦展开，\\((x^2)^{2n+1}=x^{4n+2}\\)。对于每个实数 \\(x\\) 都成立。 该级数为 \\(\\displaystyle\\sum_{n=0}^{\\infty}\\frac{(-1)^nx^{4n+2}}{(2n+1)!}\\)。",
+          "ink": "\\displaystyle\\sum_{n=0}^{\\infty}\\frac{(-1)^nx^{4n+2}}{(2n+1)!}"
+        }
+      ],
+      "context": [
+        107,
+        193,
+        451,
+        16
+      ],
+      "time": 561,
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "4 · 指数级数乘以平方",
+      "box": [
+        333,
+        209,
+        225,
+        289
+      ],
+      "items": [
+        {
+          "label": "前四个非零项",
+          "loc": [
+            338,
+            234,
+            215,
+            128
+          ],
+          "answer": "每项乘以 \\(x^2\\) 后幂次加 \\(2\\)，分母仍为 \\(n!\\)。对所有实数 \\(x\\) 收敛。 前四个非零项依次见原页展开式。",
+          "ink": [
+            {
+              "box": [
+                340,
+                234,
+                209,
+                43
+              ],
+              "tex": "x^2\\cdot\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}"
+            },
+            {
+              "box": [
+                340,
+                299,
+                209,
+                52
+              ],
+              "tex": "x^2+x^3+\\frac{x^4}{2!}+\\frac{x^5}{3!}+\\cdots"
+            }
+          ]
+        },
+        {
+          "label": "求和记号",
+          "loc": [
+            339,
+            381,
+            213,
+            72
+          ],
+          "answer": "每项乘以 \\(x^2\\) 后幂次加 \\(2\\)，分母仍为 \\(n!\\)。对所有实数 \\(x\\) 收敛。 该级数为 \\(\\displaystyle\\sum_{n=0}^{\\infty}\\frac{x^{n+2}}{n!}\\)。",
+          "ink": "\\displaystyle\\sum_{n=0}^{\\infty}\\frac{x^{n+2}}{n!}"
+        }
+      ],
+      "context": [
+        107,
+        193,
+        451,
+        16
+      ],
+      "time": 728,
+      "slide": 9
+    }
+  ]
+}</script>
+</body></html>

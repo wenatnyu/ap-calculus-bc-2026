@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>10.10 · Alternating Series Error Bound · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← Unit 10</a>
+    <span class="topic" lang="en">10.10 · Alternating Series Error Bound</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=frkDf69nYj8" href="https://www.youtube.com/watch?v=frkDf69nYj8" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="../resources/unit-10/10.10/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/1010-alternating-series-error-bound.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.10 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.10-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.10 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="../resources/unit-10/10.10/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.10",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "表 1 · 前八个有符号项",
+      "box": [
+        105,
+        81,
+        451,
+        146
+      ],
+      "items": [
+        {
+          "label": "n = 1",
+          "loc": [
+            154,
+            134,
+            47,
+            90
+          ],
+          "answer": "\\(a_{1}=(-1)^{1+1}/1=1\\)。小数表示为 \\(1=1\\)。",
+          "ink": [
+            {
+              "box": [
+                154,
+                134,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle 1"
+            },
+            {
+              "box": [
+                154,
+                181,
+                47,
+                42
+              ],
+              "tex": "1"
+            }
+          ]
+        },
+        {
+          "label": "n = 2",
+          "loc": [
+            204,
+            134,
+            47,
+            90
+          ],
+          "answer": "\\(a_{2}=(-1)^{2+1}/2=-\\frac{1}{2}\\)。小数表示为 \\(-\\frac{1}{2}=-0.5\\)。",
+          "ink": [
+            {
+              "box": [
+                204,
+                134,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle -\\frac{1}{2}"
+            },
+            {
+              "box": [
+                204,
+                181,
+                47,
+                42
+              ],
+              "tex": "-0.5"
+            }
+          ]
+        },
+        {
+          "label": "n = 3",
+          "loc": [
+            254,
+            134,
+            47,
+            90
+          ],
+          "answer": "\\(a_{3}=(-1)^{3+1}/3=\\frac{1}{3}\\)。小数表示为 \\(\\frac{1}{3}\\approx0.33333\\)。",
+          "ink": [
+            {
+              "box": [
+                254,
+                134,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{1}{3}"
+            },
+            {
+              "box": [
+                254,
+                181,
+                47,
+                42
+              ],
+              "tex": "0.33333"
+            }
+          ]
+        },
+        {
+          "label": "n = 4",
+          "loc": [
+            303,
+            134,
+            47,
+            90
+          ],
+          "answer": "\\(a_{4}=(-1)^{4+1}/4=-\\frac{1}{4}\\)。小数表示为 \\(-\\frac{1}{4}=-0.25\\)。",
+          "ink": [
+            {
+              "box": [
+                303,
+                134,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle -\\frac{1}{4}"
+            },
+            {
+              "box": [
+                303,
+                181,
+                47,
+                42
+              ],
+              "tex": "-0.25"
+            }
+          ]
+        },
+        {
+          "label": "n = 5",
+          "loc": [
+            353,
+            134,
+            47,
+            90
+          ],
+          "answer": "\\(a_{5}=(-1)^{5+1}/5=\\frac{1}{5}\\)。小数表示为 \\(\\frac{1}{5}=0.2\\)。",
+          "ink": [
+            {
+              "box": [
+                353,
+                134,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{1}{5}"
+            },
+            {
+              "box": [
+                353,
+                181,
+                47,
+                42
+              ],
+              "tex": "0.2"
+            }
+          ]
+        },
+        {
+          "label": "n = 6",
+          "loc": [
+            403,
+            134,
+            47,
+            90
+          ],
+          "answer": "\\(a_{6}=(-1)^{6+1}/6=-\\frac{1}{6}\\)。小数表示为 \\(-\\frac{1}{6}\\approx-0.16667\\)。",
+          "ink": [
+            {
+              "box": [
+                403,
+                134,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle -\\frac{1}{6}"
+            },
+            {
+              "box": [
+                403,
+                181,
+                47,
+                42
+              ],
+              "tex": "-0.16667"
+            }
+          ]
+        },
+        {
+          "label": "n = 7",
+          "loc": [
+            453,
+            134,
+            47,
+            90
+          ],
+          "answer": "\\(a_{7}=(-1)^{7+1}/7=\\frac{1}{7}\\)。小数表示为 \\(\\frac{1}{7}\\approx0.14286\\)。",
+          "ink": [
+            {
+              "box": [
+                453,
+                134,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{1}{7}"
+            },
+            {
+              "box": [
+                453,
+                181,
+                47,
+                42
+              ],
+              "tex": "0.14286"
+            }
+          ]
+        },
+        {
+          "label": "n = 8",
+          "loc": [
+            503,
+            134,
+            47,
+            90
+          ],
+          "answer": "\\(a_{8}=(-1)^{8+1}/8=-\\frac{1}{8}\\)。小数表示为 \\(-\\frac{1}{8}=-0.125\\)。",
+          "ink": [
+            {
+              "box": [
+                503,
+                134,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle -\\frac{1}{8}"
+            },
+            {
+              "box": [
+                503,
+                181,
+                47,
+                42
+              ],
+              "tex": "-0.125"
+            }
+          ]
+        }
+      ],
+      "time": 8,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "表 1 · 前八个部分和",
+      "box": [
+        106,
+        119,
+        449,
+        204
+      ],
+      "items": [
+        {
+          "label": "n = 1",
+          "loc": [
+            154,
+            228,
+            47,
+            90
+          ],
+          "answer": "\\(S_1=a_1=1\\)。小数表示为 \\(1=1\\)。",
+          "ink": [
+            {
+              "box": [
+                154,
+                228,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle 1"
+            },
+            {
+              "box": [
+                154,
+                275,
+                47,
+                42
+              ],
+              "tex": "1"
+            }
+          ]
+        },
+        {
+          "label": "n = 2",
+          "loc": [
+            204,
+            228,
+            47,
+            90
+          ],
+          "answer": "\\(S_{2}=S_{1}+a_{2}=1+\\left(-\\frac{1}{2}\\right)=\\frac{1}{2}\\)。小数表示为 \\(\\frac{1}{2}=0.5\\)。",
+          "ink": [
+            {
+              "box": [
+                204,
+                228,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{1}{2}"
+            },
+            {
+              "box": [
+                204,
+                275,
+                47,
+                42
+              ],
+              "tex": "0.5"
+            }
+          ]
+        },
+        {
+          "label": "n = 3",
+          "loc": [
+            254,
+            228,
+            47,
+            90
+          ],
+          "answer": "\\(S_{3}=S_{2}+a_{3}=\\frac{1}{2}+\\left(\\frac{1}{3}\\right)=\\frac{5}{6}\\)。小数表示为 \\(\\frac{5}{6}\\approx0.83333\\)。",
+          "ink": [
+            {
+              "box": [
+                254,
+                228,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{5}{6}"
+            },
+            {
+              "box": [
+                254,
+                275,
+                47,
+                42
+              ],
+              "tex": "0.83333"
+            }
+          ]
+        },
+        {
+          "label": "n = 4",
+          "loc": [
+            303,
+            228,
+            47,
+            90
+          ],
+          "answer": "\\(S_{4}=S_{3}+a_{4}=\\frac{5}{6}+\\left(-\\frac{1}{4}\\right)=\\frac{7}{12}\\)。小数表示为 \\(\\frac{7}{12}\\approx0.58333\\)。",
+          "ink": [
+            {
+              "box": [
+                303,
+                228,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{7}{12}"
+            },
+            {
+              "box": [
+                303,
+                275,
+                47,
+                42
+              ],
+              "tex": "0.58333"
+            }
+          ]
+        },
+        {
+          "label": "n = 5",
+          "loc": [
+            353,
+            228,
+            47,
+            90
+          ],
+          "answer": "\\(S_{5}=S_{4}+a_{5}=\\frac{7}{12}+\\left(\\frac{1}{5}\\right)=\\frac{47}{60}\\)。小数表示为 \\(\\frac{47}{60}\\approx0.78333\\)。",
+          "ink": [
+            {
+              "box": [
+                353,
+                228,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{47}{60}"
+            },
+            {
+              "box": [
+                353,
+                275,
+                47,
+                42
+              ],
+              "tex": "0.78333"
+            }
+          ]
+        },
+        {
+          "label": "n = 6",
+          "loc": [
+            403,
+            228,
+            47,
+            90
+          ],
+          "answer": "\\(S_{6}=S_{5}+a_{6}=\\frac{47}{60}+\\left(-\\frac{1}{6}\\right)=\\frac{37}{60}\\)。小数表示为 \\(\\frac{37}{60}\\approx0.61667\\)。",
+          "ink": [
+            {
+              "box": [
+                403,
+                228,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{37}{60}"
+            },
+            {
+              "box": [
+                403,
+                275,
+                47,
+                42
+              ],
+              "tex": "0.61667"
+            }
+          ]
+        },
+        {
+          "label": "n = 7",
+          "loc": [
+            453,
+            228,
+            47,
+            90
+          ],
+          "answer": "\\(S_{7}=S_{6}+a_{7}=\\frac{37}{60}+\\left(\\frac{1}{7}\\right)=\\frac{319}{420}\\)。小数表示为 \\(\\frac{319}{420}\\approx0.75952\\)。",
+          "ink": [
+            {
+              "box": [
+                453,
+                228,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{319}{420}"
+            },
+            {
+              "box": [
+                453,
+                275,
+                47,
+                42
+              ],
+              "tex": "0.75952"
+            }
+          ]
+        },
+        {
+          "label": "n = 8",
+          "loc": [
+            503,
+            228,
+            47,
+            90
+          ],
+          "answer": "\\(S_{8}=S_{7}+a_{8}=\\frac{319}{420}+\\left(-\\frac{1}{8}\\right)=\\frac{533}{840}\\)。小数表示为 \\(\\frac{533}{840}\\approx0.63452\\)。",
+          "ink": [
+            {
+              "box": [
+                503,
+                228,
+                47,
+                42
+              ],
+              "tex": "\\displaystyle \\frac{533}{840}"
+            },
+            {
+              "box": [
+                503,
+                275,
+                47,
+                42
+              ],
+              "tex": "0.63452"
+            }
+          ]
+        }
+      ],
+      "time": 147,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "图像 · 奇偶部分和的夹逼",
+      "box": [
+        241,
+        329,
+        213,
+        178
+      ],
+      "items": [
+        {
+          "label": "坐标刻度",
+          "loc": [
+            245,
+            345,
+            168,
+            160
+          ],
+          "answer": "横轴每格表示一项，纵轴每格表示 \\(0.1\\)。",
+          "ink": [
+            {
+              "box": [
+                252,
+                345,
+                15,
+                15
+              ],
+              "tex": "1"
+            },
+            {
+              "box": [
+                249,
+                413,
+                18,
+                16
+              ],
+              "tex": "0.5"
+            },
+            {
+              "box": [
+                254,
+                480,
+                13,
+                13
+              ],
+              "tex": "0"
+            },
+            {
+              "box": [
+                279,
+                489,
+                14,
+                15
+              ],
+              "tex": "1"
+            },
+            {
+              "box": [
+                388,
+                489,
+                17,
+                15
+              ],
+              "tex": "8"
+            }
+          ]
+        },
+        {
+          "label": "奇数项部分和",
+          "loc": [
+            269,
+            350,
+            132,
+            142
+          ],
+          "answer": "把 \\(n\\) 与相应的 \\(S_n\\) 配成点。奇数部分和从上方向总和靠近。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 285.62,
+              "cy": 352.20000000000005,
+              "r": 2.3,
+              "fill": "#185c9a",
+              "stroke": "white",
+              "stroke-width": 0.4
+            },
+            {
+              "type": "circle",
+              "cx": 317.46,
+              "cy": 375.1,
+              "r": 2.3,
+              "fill": "#185c9a",
+              "stroke": "white",
+              "stroke-width": 0.4
+            },
+            {
+              "type": "circle",
+              "cx": 349.29999999999995,
+              "cy": 381.97,
+              "r": 2.3,
+              "fill": "#185c9a",
+              "stroke": "white",
+              "stroke-width": 0.4
+            },
+            {
+              "type": "circle",
+              "cx": 381.14,
+              "cy": 385.2414285714286,
+              "r": 2.3,
+              "fill": "#185c9a",
+              "stroke": "white",
+              "stroke-width": 0.4
+            }
+          ]
+        },
+        {
+          "label": "偶数项部分和",
+          "loc": [
+            269,
+            350,
+            132,
+            142
+          ],
+          "answer": "把 \\(n\\) 与相应的 \\(S_n\\) 配成点。偶数部分和从下方向总和靠近。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 301.53999999999996,
+              "cy": 420.90000000000003,
+              "r": 2.3,
+              "fill": "#185c9a",
+              "stroke": "white",
+              "stroke-width": 0.4
+            },
+            {
+              "type": "circle",
+              "cx": 333.38,
+              "cy": 409.45000000000005,
+              "r": 2.3,
+              "fill": "#185c9a",
+              "stroke": "white",
+              "stroke-width": 0.4
+            },
+            {
+              "type": "circle",
+              "cx": 365.21999999999997,
+              "cy": 404.87,
+              "r": 2.3,
+              "fill": "#185c9a",
+              "stroke": "white",
+              "stroke-width": 0.4
+            },
+            {
+              "type": "circle",
+              "cx": 397.06,
+              "cy": 402.4164285714286,
+              "r": 2.3,
+              "fill": "#185c9a",
+              "stroke": "white",
+              "stroke-width": 0.4
+            }
+          ]
+        },
+        {
+          "label": "极限水平线",
+          "loc": [
+            269,
+            388,
+            131,
+            14
+          ],
+          "answer": "奇数部分和与偶数部分和趋向同一水平线 \\(S=\\ln 2\\approx0.69315\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M270 394.36H398",
+              "fill": "none",
+              "stroke": "#bf671a",
+              "stroke-width": 1,
+              "stroke-dasharray": "3 2"
+            }
+          ],
+          "ink": [
+            {
+              "box": [
+                403,
+                385,
+                44,
+                16
+              ],
+              "tex": "\\ln 2"
+            }
+          ]
+        }
+      ],
+      "time": 208,
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "误差表 · 总和与部分和之差",
+      "box": [
+        106,
+        506,
+        454,
+        53
+      ],
+      "items": [
+        {
+          "label": "n = 1",
+          "loc": [
+            154,
+            512,
+            48,
+            40
+          ],
+          "answer": "\\(|S-S_{1}|=\\left|\\ln2-1\\right|\\approx0.30685\\)。",
+          "ink": "0.30685"
+        },
+        {
+          "label": "n = 2",
+          "loc": [
+            205,
+            512,
+            48,
+            40
+          ],
+          "answer": "\\(|S-S_{2}|=\\left|\\ln2-\\frac{1}{2}\\right|\\approx0.19315\\)。",
+          "ink": "0.19315"
+        },
+        {
+          "label": "n = 3",
+          "loc": [
+            255,
+            512,
+            48,
+            40
+          ],
+          "answer": "\\(|S-S_{3}|=\\left|\\ln2-\\frac{5}{6}\\right|\\approx0.14019\\)。",
+          "ink": "0.14019"
+        },
+        {
+          "label": "n = 4",
+          "loc": [
+            306,
+            512,
+            48,
+            40
+          ],
+          "answer": "\\(|S-S_{4}|=\\left|\\ln2-\\frac{7}{12}\\right|\\approx0.10981\\)。",
+          "ink": "0.10981"
+        },
+        {
+          "label": "n = 5",
+          "loc": [
+            357,
+            512,
+            48,
+            40
+          ],
+          "answer": "\\(|S-S_{5}|=\\left|\\ln2-\\frac{47}{60}\\right|\\approx0.09019\\)。",
+          "ink": "0.09019"
+        },
+        {
+          "label": "n = 6",
+          "loc": [
+            407,
+            512,
+            48,
+            40
+          ],
+          "answer": "\\(|S-S_{6}|=\\left|\\ln2-\\frac{37}{60}\\right|\\approx0.07648\\)。",
+          "ink": "0.07648"
+        },
+        {
+          "label": "n = 7",
+          "loc": [
+            458,
+            512,
+            48,
+            40
+          ],
+          "answer": "\\(|S-S_{7}|=\\left|\\ln2-\\frac{319}{420}\\right|\\approx0.06638\\)。",
+          "ink": "0.06638"
+        },
+        {
+          "label": "n = 8",
+          "loc": [
+            509,
+            512,
+            48,
+            40
+          ],
+          "answer": "\\(|S-S_{8}|=\\left|\\ln2-\\frac{533}{840}\\right|\\approx0.05862\\)。",
+          "ink": "0.05862"
+        }
+      ],
+      "context": [
+        107,
+        82,
+        449,
+        54
+      ],
+      "time": 368,
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "交错级数误差界",
+      "box": [
+        101,
+        577,
+        458,
+        165
+      ],
+      "items": [
+        {
+          "label": "实际误差与余项",
+          "loc": [
+            182,
+            623,
+            219,
+            38
+          ],
+          "answer": "实际误差是余项 \\(R_n=S-S_n\\) 的绝对值。",
+          "ink": [
+            {
+              "box": [
+                192,
+                626,
+                111,
+                33
+              ],
+              "tex": "|S-S_n|"
+            },
+            {
+              "box": [
+                322,
+                626,
+                31,
+                33
+              ],
+              "tex": "|R_n|"
+            }
+          ]
+        },
+        {
+          "label": "下一项的项幅",
+          "loc": [
+            374,
+            625,
+            94,
+            34
+          ],
+          "answer": "\\(|S-S_n|=|R_n|\\le |a_{n+1}|\\)。这里的下标比最后保留项大一。",
+          "ink": "|a_{n+1}|"
+        }
+      ],
+      "time": 545,
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "1 · 反求截断项数",
+      "box": [
+        106,
+        23,
+        452,
+        169
+      ],
+      "items": [
+        {
+          "label": "误差界",
+          "loc": [
+            111,
+            69,
+            442,
+            56
+          ],
+          "answer": "保留前 \\(N\\) 项，第一个省略项的绝对值为 \\(1/(N+1)\\)。",
+          "ink": "\\displaystyle |R_N|\\le\\frac1{N+1}"
+        },
+        {
+          "label": "项数",
+          "loc": [
+            111,
+            128,
+            442,
+            56
+          ],
+          "answer": "令下一项的上界本身严格小于 \\(10^{-3}\\)，得 \\(N+1>1000\\)。用这一准则，取 \\(1000\\) 项足够。这个上界并不等于实际误差。",
+          "ink": "\\displaystyle \\frac1{N+1}\u003c10^{-3}\\quad\\Longrightarrow\\quad N\\ge1000"
+        }
+      ],
+      "time": 596,
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "2 · 十项近似的误差上界",
+      "box": [
+        106,
+        200,
+        452,
+        167
+      ],
+      "items": [
+        {
+          "label": "代入下标",
+          "loc": [
+            111,
+            257,
+            442,
+            103
+          ],
+          "answer": "项幅 \\(1/(5n+2)\\) 为正，递减至零。前十项之后的第一项是第十一项。",
+          "ink": "\\displaystyle |R_{10}|\\le |a_{11}|=\\frac1{5(11)+2}=\\frac1{57}"
+        }
+      ],
+      "time": 726,
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "3 · 用五项给总和定区间",
+      "box": [
+        106,
+        382,
+        452,
+        144
+      ],
+      "items": [
+        {
+          "label": "部分和与界",
+          "loc": [
+            111,
+            432,
+            442,
+            42
+          ],
+          "answer": "前五项的和约为 \\(3.35444\\)。第六项是 \\(-4/36\\)，故余项的绝对值至多为 \\(1/9\\)。",
+          "ink": "\\displaystyle S_5=4-1+\\frac49-\\frac14+\\frac4{25}=\\frac{3019}{900},\\quad |a_6|=\\frac19"
+        },
+        {
+          "label": "总和区间",
+          "loc": [
+            111,
+            477,
+            442,
+            42
+          ],
+          "answer": "\\(S_5-1/9\\le S\\le S_5+1/9\\)。若利用下一项为负，还可收紧为 \\(973/300\\le S\\le3019/900\\)。写区间时保留分数可避免小数向内舍入。",
+          "ink": "\\displaystyle \\frac{973}{300}\\le S\\le\\frac{3119}{900}"
+        }
+      ],
+      "time": 795,
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "4 · 用首个遗漏项证明精度",
+      "box": [
+        106,
+        538,
+        452,
+        198
+      ],
+      "items": [
+        {
+          "label": "代入与截断",
+          "loc": [
+            111,
+            592,
+            442,
+            67
+          ],
+          "answer": "代入 \\(x=1\\) 得到项幅递减到零的交错级数，近似值保留了 \\(n=0,1\\) 两项。",
+          "ink": "\\displaystyle f(1)=1-\\frac1{3!}+\\frac1{5!}-\\cdots"
+        },
+        {
+          "label": "证明误差",
+          "loc": [
+            111,
+            662,
+            442,
+            67
+          ],
+          "answer": "第一项省略项为 \\(1/5!\\)，由交错级数余项界直接得到所需的严格不等式。",
+          "ink": "\\displaystyle \\left|f(1)-\\left(1-\\frac1{3!}\\right)\\right|\\le\\frac1{5!}=\\frac1{120}\u003c0.01"
+        }
+      ],
+      "time": 1005,
+      "slide": 9
+    }
+  ]
+}</script>
+</body></html>

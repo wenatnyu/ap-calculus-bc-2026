@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>10.5 · Harmonic Series and p-series · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← Unit 10</a>
+    <span class="topic" lang="en">10.5 · Harmonic Series and p-series</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=SxRP1EREzr8" href="https://www.youtube.com/watch?v=SxRP1EREzr8" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="../resources/unit-10/10.5/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/105-harmonic-series-and-p-series.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.5 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.5-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.5 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="../resources/unit-10/10.5/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.5",
+  "pages": {
+    "1": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "p-级数 · 临界指数",
+      "box": [
+        101,
+        96,
+        460,
+        136
+      ],
+      "items": [
+        {
+          "label": "收敛范围",
+          "loc": [
+            297,
+            154,
+            136,
+            32
+          ],
+          "answer": "当 \\(p>1\\)，反常积分 \\(\\int_1^{\\infty}x^{-p}\\,dx=1/(p-1)\\) 有限，因此级数收敛。",
+          "ink": "p>1"
+        },
+        {
+          "label": "发散范围",
+          "loc": [
+            284,
+            189,
+            152,
+            32
+          ],
+          "answer": "讲义设 \\(p>0\\)。若 \\(0\u003cp\\le1\\)，对应反常积分发散。若放宽至 \\(p\\le0\\)，通项不趋零，级数同样发散。",
+          "ink": "0\u003cp\\le1"
+        }
+      ],
+      "time": 8,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "调和级数",
+      "box": [
+        101,
+        237,
+        460,
+        82
+      ],
+      "items": [
+        {
+          "label": "通项与结论",
+          "loc": [
+            132,
+            263,
+            397,
+            42
+          ],
+          "answer": "此时 \\(p=1\\)。虽然通项趋于零，但 \\(\\int_1^b dx/x=\\ln b\\to+\\infty\\)，故调和级数发散。",
+          "ink": "\\displaystyle\\sum_{n=1}^{\\infty}\\frac1n=1+\\frac12+\\frac13+\\cdots\\quad\\text{diverges}"
+        }
+      ],
+      "time": 101,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "1–2 · 由指数直接判断",
+      "box": [
+        104,
+        324,
+        455,
+        116
+      ],
+      "items": [
+        {
+          "label": "1 · 立方",
+          "loc": [
+            115,
+            386,
+            210,
+            47
+          ],
+          "answer": "分母为 \\(n^3\\)，指数超过 1，因此收敛。",
+          "ink": "p=3>1\\quad\\text{converges}"
+        },
+        {
+          "label": "2 · 平方根",
+          "loc": [
+            338,
+            386,
+            213,
+            47
+          ],
+          "answer": "\\(\\sqrt n=n^{1/2}\\)，指数为 \\(1/2\\)，因此发散。",
+          "ink": "p=\\tfrac12\\le1\\quad\\text{diverges}"
+        }
+      ],
+      "time": 155,
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "3–5 · 求参数的收敛范围",
+      "box": [
+        104,
+        438,
+        455,
+        196
+      ],
+      "items": [
+        {
+          "label": "3 · 指数差",
+          "loc": [
+            112,
+            509,
+            141,
+            94
+          ],
+          "answer": "分母指数为 \\(2k-5\\)，故 \\(2k-5>1\\)，即 \\(k>3\\)。等号处为调和级数。",
+          "ink": "\\begin{gathered}2k-5>1\\\\k>3\\end{gathered}"
+        },
+        {
+          "label": "4 · 指数和",
+          "loc": [
+            264,
+            509,
+            138,
+            94
+          ],
+          "answer": "合并分母得 \\(n^{1+2k}\\)，故收敛当且仅当 \\(k>0\\)。",
+          "ink": "\\begin{gathered}1+2k>1\\\\k>0\\end{gathered}"
+        },
+        {
+          "label": "5 · 分母含常数",
+          "loc": [
+            414,
+            509,
+            137,
+            94
+          ],
+          "answer": "若 \\(k>0\\)，通项与 \\(1/n^{4k-1}\\) 的比值趋于 \\(1\\)，故要求 \\(4k-1>1\\)。在 \\(k=1/2\\) 时行为与调和级数相同。若 \\(k\\le0\\)，通项至少为 \\(n/6\\)，也发散。",
+          "ink": "\\begin{gathered}4k-1>1\\\\k>\\tfrac12\\end{gathered}"
+        }
+      ],
+      "time": 296,
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "小结 · 级数类型与已学判别法",
+      "box": [
+        102,
+        640,
+        462,
+        105
+      ],
+      "items": [
+        {
+          "label": "三类级数",
+          "loc": [
+            124,
+            686,
+            161,
+            50
+          ],
+          "answer": "等比级数检查 \\(|r|\u003c1\\)；调和级数发散；\\(p\\)-级数在 \\(p>1\\) 时收敛。",
+          "masks": [
+            [
+              126,
+              684,
+              134,
+              52
+            ]
+          ]
+        },
+        {
+          "label": "两种判别法",
+          "loc": [
+            337,
+            684,
+            216,
+            42
+          ],
+          "answer": "第 \\(n\\) 项判别法用通项不趋零证明发散；积分判别需确认延拓函数最终正、连续且递减。",
+          "masks": [
+            [
+              347,
+              684,
+              202,
+              40
+            ]
+          ]
+        }
+      ],
+      "time": 457,
+      "slide": 5
+    }
+  ]
+}</script>
+</body></html>

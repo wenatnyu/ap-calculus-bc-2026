@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>10.3 · The nth Term Test for Divergence · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← Unit 10</a>
+    <span class="topic" lang="en">10.3 · The nth Term Test for Divergence</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=iZZHhMa_RkE" href="https://www.youtube.com/watch?v=iZZHhMa_RkE" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="../resources/unit-10/10.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/103-the-nth-term-test-for-divergence.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="../resources/unit-10/10.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.3",
+  "pages": {
+    "1": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "通项趋零 · 必要条件",
+      "box": [
+        103,
+        86,
+        454,
+        110
+      ],
+      "items": [
+        {
+          "label": "无穷和",
+          "loc": [
+            408,
+            96,
+            40,
+            25
+          ],
+          "answer": "无穷和在 \\(a_n\\) 后仍继续相加。",
+          "ink": "+\\cdots"
+        },
+        {
+          "label": "从级数收敛推出通项极限",
+          "loc": [
+            285,
+            133,
+            39,
+            29
+          ],
+          "answer": "若 \\(S_n\\to S\\)，则 \\(a_n=S_n-S_{n-1}\\to S-S=0\\)。",
+          "ink": "0"
+        },
+        {
+          "label": "通项趋零时的结论",
+          "loc": [
+            337,
+            163,
+            215,
+            29
+          ],
+          "answer": "例如 \\(\\sum 2^{-n}\\) 收敛，\\(\\sum 1/n\\) 发散，两者的通项都趋于零。",
+          "ink": "\\text{may converge or diverge}"
+        }
+      ],
+      "time": 8,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "第 n 项发散判别法",
+      "box": [
+        102,
+        199,
+        455,
+        99
+      ],
+      "items": [
+        {
+          "label": "定理 · 结论",
+          "loc": [
+            343,
+            225,
+            196,
+            53
+          ],
+          "answer": "只要 \\(a_n\\) 不趋于零，级数必发散；这也包括极限不存在的情形。",
+          "ink": "\\displaystyle\\sum_{n=1}^{\\infty}a_n\\ \\text{diverges}"
+        }
+      ],
+      "time": 80,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "1–2 · 非零极限与零极限",
+      "box": [
+        105,
+        301,
+        453,
+        179
+      ],
+      "items": [
+        {
+          "label": "1 · 有理式",
+          "loc": [
+            113,
+            370,
+            211,
+            80
+          ],
+          "answer": "分子分母同除以 \\(n^3\\) 得极限 \\(3/5\\)，因此级数发散。",
+          "ink": "\\begin{gathered}\\lim a_n=\\tfrac35\\ne0\\\\\\text{diverges}\\end{gathered}"
+        },
+        {
+          "label": "2 · 等比项",
+          "loc": [
+            337,
+            370,
+            212,
+            80
+          ],
+          "answer": "\\(3(1/2)^n\\to0\\)，故第 \\(n\\) 项判别法没有结论。另用等比判别可知 \\(|r|=1/2\u003c1\\)，此级数收敛。",
+          "ink": "\\begin{gathered}\\lim a_n=0\\\\\\text{test inconclusive}\\end{gathered}"
+        }
+      ],
+      "time": 128,
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "3–4 · 分母的增长速度",
+      "box": [
+        105,
+        483,
+        453,
+        149
+      ],
+      "items": [
+        {
+          "label": "3 · 调和级数",
+          "loc": [
+            113,
+            527,
+            211,
+            78
+          ],
+          "answer": "\\(1/n\\to0\\)，本判别法没有结论。调和级数的发散性可由积分判别证明。",
+          "ink": "\\begin{gathered}1/n\\to0\\\\\\text{test inconclusive}\\end{gathered}"
+        },
+        {
+          "label": "4 · 指数式",
+          "loc": [
+            337,
+            527,
+            212,
+            78
+          ],
+          "answer": "\\(2^{n+2}/(2^{n+3}+1)=4/(8+2^{-n})\\)，极限为 \\(1/2\\)，故发散。",
+          "ink": "\\begin{gathered}\\dfrac{4}{8+2^{-n}}\\to\\tfrac12\\\\\\text{diverges}\\end{gathered}"
+        }
+      ],
+      "time": 314,
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "5 · 指数与一次项",
+      "box": [
+        105,
+        635,
+        453,
+        104
+      ],
+      "items": [
+        {
+          "label": "5 · 判断与理由",
+          "loc": [
+            127,
+            675,
+            385,
+            53
+          ],
+          "answer": "对 \\(e^{4x}/(3x)\\) 用洛必达法则，导数之比 \\(4e^{4x}/3\\to+\\infty\\)。通项不趋零，级数发散。",
+          "ink": "\\lim_{n\\to\\infty}\\dfrac{e^{4n}}{3n}=+\\infty\\quad\\Rightarrow\\quad\\text{diverges}"
+        }
+      ],
+      "time": 430,
+      "slide": 5
+    }
+  ]
+}</script>
+</body></html>

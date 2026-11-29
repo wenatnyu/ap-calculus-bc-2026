@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>10.7 · Alternating Series Test for Convergence · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← Unit 10</a>
+    <span class="topic" lang="en">10.7 · Alternating Series Test for Convergence</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=4vThWeL4RwM" href="https://www.youtube.com/watch?v=4vThWeL4RwM" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="../resources/unit-10/10.7/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/107-alternating-series-test-for-convergence.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.7 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.7-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.7 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="../resources/unit-10/10.7/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.7",
+  "pages": {
+    "1": 792,
+    "2": 144
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "交错级数判别 · 两个条件",
+      "box": [
+        101,
+        87,
+        456,
+        141
+      ],
+      "items": [
+        {
+          "label": "1 · 极限",
+          "loc": [
+            191,
+            149,
+            228,
+            38
+          ],
+          "answer": "项幅趋近于零，使奇数和偶数部分和之间的差趋于零。",
+          "ink": "\\displaystyle \\lim_{n\\to\\infty}a_n=0"
+        },
+        {
+          "label": "2 · 单调性",
+          "loc": [
+            191,
+            189,
+            274,
+            34
+          ],
+          "answer": "正项幅最终单调不增。结合项幅极限为零，交错级数收敛。",
+          "ink": "0\u003ca_{n+1}\\le a_n"
+        }
+      ],
+      "time": 61,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "验证项幅递减",
+      "box": [
+        105,
+        229,
+        453,
+        84
+      ],
+      "items": [
+        {
+          "label": "差或比",
+          "loc": [
+            156,
+            284,
+            364,
+            23
+          ],
+          "answer": "两种不等式都推出 \\(a_{n+1}\\le a_n\\)。若 \\(a_n=f(n)\\)，也可以在相应区间上证明 \\(f^{\\prime}\\le0\\)。",
+          "ink": "a_n-a_{n+1}\\ge0\\quad\\text{or}\\quad a_{n+1}/a_n\\le1"
+        }
+      ],
+      "time": 122,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "1 · 基本交错调和级数",
+      "box": [
+        107,
+        331,
+        222,
+        181
+      ],
+      "items": [
+        {
+          "label": "项幅",
+          "loc": [
+            112,
+            370,
+            212,
+            66
+          ],
+          "answer": "\\(b_{n+1}=1/(n+1)\u003c1/n\\)，且 \\(\\lim b_n=0\\)。",
+          "ink": "\\displaystyle b_n=\\frac1n\\downarrow0"
+        },
+        {
+          "label": "结论",
+          "loc": [
+            112,
+            439,
+            212,
+            66
+          ],
+          "answer": "各项符号交替，两个条件同时满足，交错级数判别给出收敛。",
+          "ink": "\\displaystyle \\text{converges}"
+        }
+      ],
+      "time": 190,
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "2 · 有理式项幅",
+      "box": [
+        334,
+        331,
+        222,
+        221
+      ],
+      "items": [
+        {
+          "label": "极限",
+          "loc": [
+            339,
+            371,
+            212,
+            56
+          ],
+          "answer": "分母次数高于分子，且 \\(n\\ge1\\) 时项幅为正。",
+          "ink": "\\displaystyle b_n=\\frac{n+5}{(n+2)(n+3)}\\to0"
+        },
+        {
+          "label": "单调性",
+          "loc": [
+            339,
+            430,
+            212,
+            56
+          ],
+          "answer": "通分后分子为 \\((n+5)(n+4)-(n+6)(n+2)=n+8\\)。",
+          "ink": "\\displaystyle b_n-b_{n+1}=\\frac{n+8}{(n+2)(n+3)(n+4)}>0"
+        },
+        {
+          "label": "判定",
+          "loc": [
+            339,
+            489,
+            212,
+            56
+          ],
+          "answer": "项幅递减至零且符号交替，级数收敛。",
+          "ink": "\\displaystyle \\text{converges}"
+        }
+      ],
+      "time": 282,
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "3 · 检查通项极限",
+      "box": [
+        107,
+        569,
+        222,
+        164
+      ],
+      "items": [
+        {
+          "label": "项幅极限",
+          "loc": [
+            112,
+            611,
+            212,
+            56
+          ],
+          "answer": "偶、奇子列分别趋向 \\(-1\\) 与 \\(1\\)，通项不趋于零。",
+          "ink": "\\displaystyle \\frac{n+7}{n}\\to1"
+        },
+        {
+          "label": "判定",
+          "loc": [
+            112,
+            670,
+            212,
+            56
+          ],
+          "answer": "由级数收敛的必要条件，通项不趋零就能断定发散。",
+          "ink": "\\displaystyle \\text{diverges}"
+        }
+      ],
+      "time": 491,
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "4 · 余弦给出的符号",
+      "box": [
+        334,
+        569,
+        222,
+        164
+      ],
+      "items": [
+        {
+          "label": "改写",
+          "loc": [
+            339,
+            610,
+            212,
+            56
+          ],
+          "answer": "依次代入正整数得到 \\(-1,1,-1,1,\\ldots\\)。",
+          "ink": "\\displaystyle \\cos(n\\pi)=(-1)^n"
+        },
+        {
+          "label": "判定",
+          "loc": [
+            339,
+            670,
+            212,
+            56
+          ],
+          "answer": "这与第 1 题的交错调和级数完全相同。",
+          "ink": "\\displaystyle 1/n\\downarrow0\\ ;\\ \\text{converges}"
+        }
+      ],
+      "time": 557,
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "5 · 展开符号乘积",
+      "box": [
+        106,
+        31,
+        452,
+        108
+      ],
+      "items": [
+        {
+          "label": "化简与结论",
+          "loc": [
+            111,
+            91,
+            442,
+            41
+          ],
+          "answer": "两组符号相消，每项均为正。进一步与 \\(1/n\\) 作极限比较，比值 \\(n^2/(n^2+1)\\to1\\)，因此这个正项级数发散。",
+          "ink": "\\displaystyle (-1)^n\\cos(n\\pi)=1,\\qquad a_n=\\frac n{n^2+1}>0"
+        }
+      ],
+      "time": 633,
+      "slide": 7
+    }
+  ]
+}</script>
+</body></html>

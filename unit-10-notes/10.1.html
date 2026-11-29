@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>10.1 · Defining Convergent and Divergent Infinite Series · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← Unit 10</a>
+    <span class="topic" lang="en">10.1 · Defining Convergent and Divergent Infinite Series</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=cr8QcflluF0" href="https://www.youtube.com/watch?v=cr8QcflluF0" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="../resources/unit-10/10.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/101-defining-convergent-and-divergent-infinite-series.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="../resources/unit-10/10.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.1",
+  "pages": {
+    "1": 792,
+    "2": 584
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "数列 · 项与下标",
+      "box": [
+        104,
+        88,
+        450,
+        158
+      ],
+      "items": [
+        {
+          "label": "回顾 · 前五项",
+          "loc": [
+            284,
+            131,
+            98,
+            19
+          ],
+          "answer": "\\(1+(-2)^n\\) 在 \\(n=1,2,3,4,5\\) 时依次给出 \\(-1,5,-7,17,-31\\)。",
+          "masks": [
+            [
+              282,
+              129,
+              103,
+              23
+            ]
+          ]
+        },
+        {
+          "label": "下标 · 一一对应",
+          "loc": [
+            157,
+            219,
+            341,
+            23
+          ],
+          "answer": "从左往右给各项编号 \\(1,2,3,4,5\\)。例如 \\(a_3=-26/6\\)。",
+          "ink": [
+            {
+              "box": [
+                153,
+                222,
+                37,
+                20
+              ],
+              "tex": "n="
+            },
+            {
+              "box": [
+                213,
+                222,
+                20,
+                20
+              ],
+              "tex": "1"
+            },
+            {
+              "box": [
+                276,
+                222,
+                20,
+                20
+              ],
+              "tex": "2"
+            },
+            {
+              "box": [
+                339,
+                222,
+                20,
+                20
+              ],
+              "tex": "3"
+            },
+            {
+              "box": [
+                402,
+                222,
+                20,
+                20
+              ],
+              "tex": "4"
+            },
+            {
+              "box": [
+                465,
+                222,
+                20,
+                20
+              ],
+              "tex": "5"
+            }
+          ]
+        }
+      ],
+      "time": 8,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "单调性与有界性",
+      "box": [
+        103,
+        248,
+        460,
+        82
+      ],
+      "items": [
+        {
+          "label": "单调 · 两种方向",
+          "loc": [
+            110,
+            282,
+            220,
+            41
+          ],
+          "answer": "\\(a_n\\le a_{n+1}\\) 对所有 \\(n\\) 成立时单调不减；\\(a_n\\ge a_{n+1}\\) 对所有 \\(n\\) 成立时单调不增。",
+          "masks": [
+            [
+              111,
+              282.4,
+              220,
+              41
+            ]
+          ]
+        },
+        {
+          "label": "有界 · 上界与下界",
+          "loc": [
+            336,
+            282,
+            219,
+            41
+          ],
+          "answer": "若存在常数 \\(N,M\\) 使每一项都满足 \\(N\\le a_n\\le M\\)，则数列有界。",
+          "masks": [
+            [
+              336,
+              282.4,
+              218,
+              41
+            ]
+          ]
+        }
+      ],
+      "time": 105,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "无穷级数、部分和与通项",
+      "box": [
+        103,
+        345,
+        451,
+        233
+      ],
+      "items": [
+        {
+          "label": "无穷级数",
+          "loc": [
+            412,
+            375,
+            43,
+            24
+          ],
+          "answer": "原图在 \\(a_n\\) 后仍应继续相加：\\(\\sum_{k=1}^{\\infty}a_k=a_1+a_2+\\cdots+a_n+\\cdots\\)（收敛时取其和）。",
+          "ink": "+\\cdots"
+        },
+        {
+          "label": "部分和",
+          "loc": [
+            257,
+            442,
+            153,
+            22
+          ],
+          "answer": "\\(S_n=\\sum_{k=1}^{n}a_k\\) 是前 \\(n\\) 项的有限和。",
+          "masks": [
+            [
+              258,
+              444,
+              149,
+              21
+            ]
+          ]
+        },
+        {
+          "label": "通项的意义",
+          "loc": [
+            331,
+            515,
+            150,
+            23
+          ],
+          "answer": "\\(a_n\\) 表示数列的第 \\(n\\) 项。",
+          "ink": "\\text{nth term in a sequence}"
+        },
+        {
+          "label": "部分和的意义",
+          "loc": [
+            331,
+            548,
+            165,
+            23
+          ],
+          "answer": "\\(S_n\\) 把前 \\(n\\) 个项值相加。",
+          "ink": "\\text{sum of the first n terms}"
+        }
+      ],
+      "time": 175,
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "1 · 第四项与第四个部分和",
+      "box": [
+        103,
+        584,
+        451,
+        153
+      ],
+      "items": [
+        {
+          "label": "1 · 第四项",
+          "loc": [
+            118,
+            617,
+            136,
+            34
+          ],
+          "answer": "数列 \\(2,4,6,8,10\\) 的第四项是 \\(8\\)。",
+          "ink": "a_4=8"
+        },
+        {
+          "label": "1 · 第四个部分和",
+          "loc": [
+            263,
+            617,
+            275,
+            34
+          ],
+          "answer": "把前四项相加得到 \\(20\\)。",
+          "ink": "S_4=2+4+6+8=20"
+        },
+        {
+          "label": "级数与部分和的极限",
+          "loc": [
+            337,
+            690,
+            139,
+            39
+          ],
+          "answer": "若部分和趋于有限值，则 \\(\\sum_{n=1}^{\\infty}a_n=\\lim_{n\\to\\infty}S_n\\)。",
+          "ink": "\\displaystyle\\lim_{n\\to\\infty} S_n"
+        }
+      ],
+      "time": 260,
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "收敛与发散 · 定义",
+      "box": [
+        101,
+        40,
+        461,
+        135
+      ],
+      "items": [
+        {
+          "label": "收敛",
+          "loc": [
+            289,
+            103,
+            247,
+            25
+          ],
+          "answer": "若 \\(S_n\\to S\\) 且 \\(S\\) 为有限数，则级数收敛，其和为 \\(S\\)。",
+          "ink": [
+            {
+              "box": [
+                291,
+                106,
+                57,
+                19
+              ],
+              "tex": "\\text{converges}"
+            },
+            {
+              "box": [
+                473,
+                106,
+                61,
+                19
+              ],
+              "tex": "\\text{converges.}"
+            }
+          ]
+        },
+        {
+          "label": "发散",
+          "loc": [
+            191,
+            146,
+            176,
+            22
+          ],
+          "answer": "如果部分和数列没有有限极限，级数就发散。",
+          "ink": [
+            {
+              "box": [
+                190,
+                147,
+                49,
+                19
+              ],
+              "tex": "\\text{diverges,}"
+            },
+            {
+              "box": [
+                314,
+                146,
+                55,
+                20
+              ],
+              "tex": "\\text{diverges.}"
+            }
+          ]
+        }
+      ],
+      "time": 333,
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "2 · 二分之一的幂",
+      "box": [
+        103,
+        183,
+        450,
+        170
+      ],
+      "items": [
+        {
+          "label": "2 · 部分和",
+          "loc": [
+            122,
+            224,
+            380,
+            42
+          ],
+          "answer": "前几项依次是 \\(1/2,1/4,1/8\\)。将它们从第一项起逐项累加。",
+          "ink": "S_1=\\tfrac12,\\quad S_2=\\tfrac34,\\quad S_3=\\tfrac78"
+        },
+        {
+          "label": "2 · 极限",
+          "loc": [
+            122,
+            279,
+            383,
+            44
+          ],
+          "answer": "把 \\(S_n\\) 与 \\(S_n/2\\) 相减得 \\(S_n=1-2^{-n}\\)，故该级数收敛到 \\(1\\)。",
+          "ink": "S_n=1-2^{-n}\\longrightarrow 1"
+        }
+      ],
+      "time": 413,
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "3 · 计算器与部分和",
+      "box": [
+        103,
+        354,
+        450,
+        89
+      ],
+      "items": [
+        {
+          "label": "3 · 200 项",
+          "loc": [
+            116,
+            399,
+            196,
+            35
+          ],
+          "answer": "\\(S_{200}=\\sum_{n=1}^{200}10/[n(n+2)]\\approx7.4504\\)。",
+          "ink": "S_{200}\\approx7.4504"
+        },
+        {
+          "label": "3 · 1000 项",
+          "loc": [
+            325,
+            399,
+            215,
+            35
+          ],
+          "answer": "\\(S_{1000}\\approx7.4900\\)。也可用 \\(10/[n(n+2)]=5(1/n-1/(n+2))\\) 检查。",
+          "ink": "S_{1000}\\approx7.4900"
+        }
+      ],
+      "time": 747,
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "4 · 自然数之和",
+      "box": [
+        103,
+        445,
+        450,
+        132
+      ],
+      "items": [
+        {
+          "label": "4 · 判断与理由",
+          "loc": [
+            127,
+            490,
+            378,
+            55
+          ],
+          "answer": "\\(S_n=1+2+\\cdots+n=n(n+1)/2\\) 无界，所以级数发散。",
+          "ink": "S_n=\\dfrac{n(n+1)}2\\longrightarrow+\\infty"
+        }
+      ],
+      "time": 897,
+      "slide": 8
+    }
+  ]
+}</script>
+</body></html>

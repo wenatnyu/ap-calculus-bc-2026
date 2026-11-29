@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>10.13 · Radius and Interval of Convergence of Power Series · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← Unit 10</a>
+    <span class="topic" lang="en">10.13 · Radius and Interval of Convergence of Power Series</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=1PGNIIemZaw" href="https://www.youtube.com/watch?v=1PGNIIemZaw" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="../resources/unit-10/10.13/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/1013-radius-and-interval-of-convergence-of-power-series.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.13 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.13-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.13 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="../resources/unit-10/10.13/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.13",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "幂级数的展开中心",
+      "box": [
+        105,
+        107,
+        451,
+        192
+      ],
+      "items": [
+        {
+          "label": "以零为中心",
+          "loc": [
+            400,
+            140,
+            144,
+            36
+          ],
+          "answer": "第一式的幂基底为 \\(x-0\\)，取 \\(x=0\\) 后只留下常数项 \\(a_0\\)。",
+          "ink": "c=0"
+        },
+        {
+          "label": "任意中心",
+          "loc": [
+            125,
+            233,
+            403,
+            23
+          ],
+          "answer": "第二式以 \\(c\\) 为中心，所有 \\(n\\ge1\\) 的项在该点都为零。",
+          "ink": "x=c\\quad\\Longrightarrow\\quad S(c)=a_0"
+        }
+      ],
+      "time": 9,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "三种可能的收敛范围",
+      "box": [
+        103,
+        317,
+        459,
+        134
+      ],
+      "items": [
+        {
+          "label": "1 · 有限半径",
+          "loc": [
+            142,
+            345,
+            405,
+            25
+          ],
+          "answer": "中心左右距离小于半径时绝对收敛；距离大于半径时发散。",
+          "ink": "0\u003cR\u003c\\infty:\\quad |x-c|\u003cR"
+        },
+        {
+          "label": "1a · 半径和端点",
+          "loc": [
+            159,
+            369,
+            390,
+            25
+          ],
+          "answer": "半径是中心到端点的距离；两个端点是否属于区间，要分别代回原级数。",
+          "ink": "c-R,\\quad c+R\\quad\\text{(test separately)}"
+        },
+        {
+          "label": "2 · 所有实数",
+          "loc": [
+            141,
+            394,
+            402,
+            22
+          ],
+          "answer": "每个实数都给出收敛级数，端点检验无须进行。",
+          "ink": "R=\\infty:\\quad x\\in\\mathbb R"
+        },
+        {
+          "label": "3 · 仅中心",
+          "loc": [
+            141,
+            418,
+            400,
+            23
+          ],
+          "answer": "除中心外均发散，收敛集是单元素集合。",
+          "ink": "R=0:\\quad x=c"
+        }
+      ],
+      "time": 78,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "比值判别与端点复核",
+      "box": [
+        104,
+        474,
+        457,
+        240
+      ],
+      "items": [
+        {
+          "label": "极限小于一",
+          "loc": [
+            408,
+            597,
+            141,
+            29
+          ],
+          "answer": "固定一个 \\(x\\)，若 \\(L(x)=\\lim |u_{n+1}(x)/u_n(x)|\u003c1\\)，则在该点绝对收敛；解出此不等式可找区间内部。",
+          "ink": "\\text{absolutely}"
+        },
+        {
+          "label": "比值恒为零",
+          "loc": [
+            408,
+            633,
+            142,
+            28
+          ],
+          "answer": "如果每个非中心点的比值极限都是 \\(0\\)，则 \\(R=\\infty\\)。单独某一点的 \\(L=0\\) 只说明该点收敛。",
+          "ink": "\\text{for all }x"
+        },
+        {
+          "label": "比值在中心外均为无穷",
+          "loc": [
+            409,
+            668,
+            141,
+            28
+          ],
+          "answer": "若对每个 \\(x\\ne c\\) 都有 \\(L(x)=\\infty\\)，则中心外均发散。中心单独代回可知收敛。",
+          "ink": "\\text{only at }c"
+        }
+      ],
+      "time": 167,
+      "slide": 3
+    },
+    {
+      "page": 2,
+      "label": "1 · 中心 5，逐端检验",
+      "box": [
+        105,
+        53,
+        227,
+        272
+      ],
+      "items": [
+        {
+          "label": "1 · 半径",
+          "loc": [
+            114,
+            101,
+            210,
+            69
+          ],
+          "answer": "比值极限为 \\(|x-5|/3\\)，因此内部为 \\(2\u003cx\u003c8\\)。",
+          "ink": [
+            {
+              "box": [
+                116,
+                101,
+                205,
+                34
+              ],
+              "tex": "L=\\lim_{n\\to\\infty}\\frac{n+1}{n}\\frac{|x-5|}{3}"
+            },
+            {
+              "box": [
+                116,
+                138,
+                205,
+                29
+              ],
+              "tex": "|x-5|\u003c3,\\quad R=3"
+            }
+          ]
+        },
+        {
+          "label": "1 · 端点和区间",
+          "loc": [
+            114,
+            181,
+            210,
+            102
+          ],
+          "answer": "左端点的项为 \\((-1)^n n\\)，右端点的项为 \\(n\\)，均不趋于零。两个端点皆发散。",
+          "ink": [
+            {
+              "box": [
+                116,
+                182,
+                206,
+                32
+              ],
+              "tex": "x=2:\\ (-1)^n n"
+            },
+            {
+              "box": [
+                116,
+                217,
+                206,
+                27
+              ],
+              "tex": "x=8:\\ n"
+            },
+            {
+              "box": [
+                116,
+                251,
+                206,
+                28
+              ],
+              "tex": "I=(2,8)"
+            }
+          ]
+        }
+      ],
+      "context": [
+        107,
+        35,
+        451,
+        17
+      ],
+      "time": 285,
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "2 · 几何级数的区间",
+      "box": [
+        333,
+        53,
+        226,
+        271
+      ],
+      "items": [
+        {
+          "label": "2 · 半径",
+          "loc": [
+            340,
+            99,
+            208,
+            65
+          ],
+          "answer": "这是首项 \\(3\\)、公比 \\(x-2\\) 的几何级数。要收敛必须 \\(|x-2|\u003c1\\)。",
+          "ink": "|x-2|\u003c1,\\quad R=1"
+        },
+        {
+          "label": "2 · 端点和区间",
+          "loc": [
+            340,
+            180,
+            210,
+            104
+          ],
+          "answer": "在 \\(1\\) 和 \\(3\\) 处，级数的通项都不趋于零，故两个端点都排除。",
+          "ink": [
+            {
+              "box": [
+                342,
+                179,
+                207,
+                32
+              ],
+              "tex": "x=1:\\ 3(-1)^n"
+            },
+            {
+              "box": [
+                342,
+                216,
+                207,
+                25
+              ],
+              "tex": "x=3:\\ 3"
+            },
+            {
+              "box": [
+                342,
+                251,
+                207,
+                25
+              ],
+              "tex": "I=(1,3)"
+            }
+          ]
+        }
+      ],
+      "context": [
+        107,
+        35,
+        451,
+        17
+      ],
+      "time": 522,
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "3 · 两个端点均收敛",
+      "box": [
+        106,
+        328,
+        226,
+        250
+      ],
+      "items": [
+        {
+          "label": "3 · 半径",
+          "loc": [
+            114,
+            373,
+            210,
+            68
+          ],
+          "answer": "中心是 \\(-2\\)。对非中心点，项比极限为 \\(|x+2|\\)，得到内部 \\((-3,-1)\\)。",
+          "ink": [
+            {
+              "box": [
+                116,
+                374,
+                206,
+                33
+              ],
+              "tex": "L=\\lim_{n\\to\\infty}|x+2|(\\tfrac n{n+1})^3"
+            },
+            {
+              "box": [
+                116,
+                410,
+                206,
+                28
+              ],
+              "tex": "|x+2|\u003c1,\\quad R=1"
+            }
+          ]
+        },
+        {
+          "label": "3 · 端点和区间",
+          "loc": [
+            114,
+            449,
+            211,
+            97
+          ],
+          "answer": "两端点的项绝对值同为 \\(1/n^3\\)。由于 \\(p=3>1\\)，两端点都绝对收敛。",
+          "ink": [
+            {
+              "box": [
+                116,
+                449,
+                207,
+                41
+              ],
+              "tex": "x=-3,-1:\\quad\\sum |u_n|=\\sum\\dfrac1{n^3}"
+            },
+            {
+              "box": [
+                116,
+                502,
+                207,
+                30
+              ],
+              "tex": "I=[-3,-1]"
+            }
+          ]
+        }
+      ],
+      "context": [
+        107,
+        35,
+        451,
+        17
+      ],
+      "time": 654,
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "4 · 只有中心收敛",
+      "box": [
+        333,
+        328,
+        225,
+        250
+      ],
+      "items": [
+        {
+          "label": "4 · 项比",
+          "loc": [
+            341,
+            373,
+            209,
+            70
+          ],
+          "answer": "因为 \\((2n+2)!/(2n)!=(2n+2)(2n+1)\\)，再除以 \\(n+1\\) 后得到 \\(2(2n+1)\\)。",
+          "ink": "\\left|\\frac{u_{n+1}}{u_n}\\right|=2(2n+1)|x|^2"
+        },
+        {
+          "label": "4 · 半径与收敛集",
+          "loc": [
+            341,
+            454,
+            208,
+            83
+          ],
+          "answer": "\\(x\\ne0\\) 时项比趋于无穷。\\(x=0\\) 时原级数只有常数项 \\(1\\) 留下。",
+          "ink": "R=0,\\qquad I=\\{0\\}"
+        }
+      ],
+      "context": [
+        107,
+        35,
+        451,
+        17
+      ],
+      "time": 795,
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "5 · 全体实数收敛",
+      "box": [
+        105,
+        580,
+        453,
+        160
+      ],
+      "items": [
+        {
+          "label": "5 · 项比极限",
+          "loc": [
+            110,
+            626,
+            436,
+            49
+          ],
+          "answer": "对于每个固定的非零实数，分子为常数而分母趋向无穷；在中心 \\(0\\) 直接代入也收敛。",
+          "ink": "L=\\lim_{n\\to\\infty}\\dfrac{|x|^3}{n+1}=0"
+        },
+        {
+          "label": "5 · 半径与区间",
+          "loc": [
+            113,
+            685,
+            434,
+            34
+          ],
+          "answer": "所有实数都使级数绝对收敛，故收敛半径无穷大。",
+          "ink": "R=\\infty,\\qquad I=(-\\infty,\\infty)"
+        }
+      ],
+      "context": [
+        107,
+        35,
+        451,
+        17
+      ],
+      "time": 924,
+      "slide": 8
+    }
+  ]
+}</script>
+</body></html>

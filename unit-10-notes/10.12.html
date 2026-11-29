@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>10.12 · Lagrange Error Bound · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← Unit 10</a>
+    <span class="topic" lang="en">10.12 · Lagrange Error Bound</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=gg6FqaiYGD4" href="https://www.youtube.com/watch?v=gg6FqaiYGD4" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="../resources/unit-10/10.12/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/1012-lagrange-error-bound.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.12 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.12-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.12 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="../resources/unit-10/10.12/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.12",
+  "pages": {
+    "1": 792,
+    "2": 489
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "余项与绝对误差",
+      "box": [
+        104,
+        89,
+        454,
+        205
+      ],
+      "items": [
+        {
+          "label": "函数值与余项",
+          "loc": [
+            130,
+            109,
+            391,
+            59
+          ],
+          "answer": "\\(R_n(x)\\) 是真实值减近似值，可以为正或负。",
+          "ink": [
+            {
+              "box": [
+                130,
+                107,
+                390,
+                29
+              ],
+              "tex": "f(x)=p_n(x)+R_n(x)"
+            },
+            {
+              "box": [
+                130,
+                138,
+                390,
+                29
+              ],
+              "tex": "R_n(x)=f(x)-p_n(x)"
+            }
+          ]
+        },
+        {
+          "label": "绝对误差",
+          "loc": [
+            286,
+            167,
+            245,
+            30
+          ],
+          "answer": "误差的大小是余项的绝对值，衡量近似值与真实值相距多远。",
+          "ink": "|R_n(x)|=|f(x)-p_n(x)|"
+        }
+      ],
+      "time": 8,
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "拉格朗日误差界",
+      "box": [
+        103,
+        326,
+        459,
+        146
+      ],
+      "items": [
+        {
+          "label": "余项上界",
+          "loc": [
+            271,
+            380,
+            278,
+            60
+          ],
+          "answer": "若介于 \\(c\\) 和 \\(x\\) 之间的所有 \\(t\\) 都满足 \\(|f^{(n+1)}(t)|\\le M\\)，则 \\(|R_n(x)|\\le M|x-c|^{n+1}/(n+1)!\\)。必须对导数的绝对值取界。",
+          "ink": [
+            {
+              "box": [
+                271,
+                381,
+                106,
+                59
+              ],
+              "tex": "\\dfrac{M|x-c|^{n+1}}{(n+1)!}"
+            },
+            {
+              "box": [
+                378,
+                386,
+                168,
+                48
+              ],
+              "tex": "M=\\max_{t\\in I}|f^{(n+1)}(t)|"
+            }
+          ]
+        }
+      ],
+      "time": 108,
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "1 · 余弦的四阶近似",
+      "box": [
+        105,
+        484,
+        452,
+        239
+      ],
+      "items": [
+        {
+          "label": "1 · 多项式近似",
+          "loc": [
+            116,
+            530,
+            425,
+            46
+          ],
+          "answer": "将 \\(x=0.2\\) 代入给出的麦克劳林多项式。",
+          "ink": "p_4(0.2)=1-\\dfrac{(0.2)^2}{2!}+\\dfrac{(0.2)^4}{4!}\\approx0.98006667"
+        },
+        {
+          "label": "1 · 误差上界",
+          "loc": [
+            117,
+            588,
+            426,
+            99
+          ],
+          "answer": "取 \\(M=1\\) 即可。上界为 \\(1/375000\\approx2.667\\times10^{-6}\\)。若取更紧的 \\(M=\\sin(0.2)\\)，还能进一步缩小上界。",
+          "ink": [
+            {
+              "box": [
+                120,
+                590,
+                420,
+                34
+              ],
+              "tex": "f^{(5)}(t)=-\\sin t,\\quad |f^{(5)}(t)|\\le1"
+            },
+            {
+              "box": [
+                120,
+                633,
+                420,
+                48
+              ],
+              "tex": "|R_4(0.2)|\\le\\dfrac{(0.2)^5}{5!}=\\dfrac1{375000}"
+            }
+          ]
+        }
+      ],
+      "time": 263,
+      "slide": 3
+    },
+    {
+      "page": 2,
+      "label": "2 · 用三阶多项式近似 e",
+      "box": [
+        104,
+        36,
+        455,
+        171
+      ],
+      "items": [
+        {
+          "label": "2 · 近似值",
+          "loc": [
+            119,
+            70,
+            425,
+            53
+          ],
+          "answer": "\\(e^x\\) 各阶导数在 \\(0\\) 处均为 \\(1\\)，所以 \\(p_3(x)=1+x+x^2/2+x^3/6\\)。",
+          "ink": "p_3(1)=1+1+\\tfrac12+\\tfrac16=\\tfrac83"
+        },
+        {
+          "label": "2 · 误差上界",
+          "loc": [
+            119,
+            135,
+            425,
+            52
+          ],
+          "answer": "\\(f^{(4)}(t)=e^t\\) 在 \\([0,1]\\) 上递增，可以取 \\(M=e\\)。从中心到目标点距离为 \\(1\\)。",
+          "ink": "|R_3(1)|\\le\\dfrac{e}{4!}=\\dfrac{e}{24}\\approx0.11326"
+        }
+      ],
+      "time": 661,
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "3 · 确定所需最低阶数",
+      "box": [
+        104,
+        223,
+        456,
+        255
+      ],
+      "items": [
+        {
+          "label": "3 · 统一区间上界",
+          "loc": [
+            113,
+            260,
+            440,
+            66
+          ],
+          "answer": "\\(e^{x-1}\\) 各阶导数都是 \\(e^{x-1}\\)，在 \\(x=3\\) 取最大值。最远的端点也是 \\(3\\)，距中心 \\(1\\) 为 \\(2\\)。",
+          "ink": [
+            {
+              "box": [
+                116,
+                263,
+                436,
+                28
+              ],
+              "tex": "M=e^2,\\qquad \\max_{0\\le x\\le3}|x-1|=2"
+            },
+            {
+              "box": [
+                116,
+                296,
+                436,
+                32
+              ],
+              "tex": "B_n=e^2\\,\\dfrac{2^{n+1}}{(n+1)!}"
+            }
+          ]
+        },
+        {
+          "label": "3 · 最低阶数",
+          "loc": [
+            114,
+            344,
+            438,
+            87
+          ],
+          "answer": "\\(B_{n+1}/B_n=2/(n+2)\\)，从一阶以后上界递减。\\(B_4>1\\) 而 \\(B_5\u003c1\\)，最低取五阶。",
+          "ink": [
+            {
+              "box": [
+                116,
+                342,
+                435,
+                39
+              ],
+              "tex": "B_4=\\dfrac{32e^2}{5!}\\approx1.9704,\\quad B_5=\\dfrac{64e^2}{6!}\\approx0.6568"
+            },
+            {
+              "box": [
+                116,
+                389,
+                435,
+                31
+              ],
+              "tex": "n_{\\min}=5"
+            }
+          ]
+        }
+      ],
+      "time": 875,
+      "slide": 5
+    }
+  ]
+}</script>
+</body></html>
