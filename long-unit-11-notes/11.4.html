@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 111.4 · Perpendicular Cross Sections · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 11</a>
+    <span class="topic" lang="en">长课版 111.4 · Perpendicular Cross Sections</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=Z9vpV6retco" href="https://www.youtube.com/watch?v=Z9vpV6retco" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/11.4/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/114-perpendicular-cross-sections.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 11.4 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="11.4-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 11.4 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/11.4/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "11.4",
+  "pages": {
+    "1": 792,
+    "2": 301
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "截面体积 · 沿轴累加截面积",
+      "box": [
+        102,
+        104,
+        454,
+        107
+      ],
+      "time": 210,
+      "items": [
+        {
+          "label": "体积公式",
+          "loc": [
+            317,
+            125,
+            183,
+            50
+          ],
+          "answer": "若 \\(A(x)\\) 是垂直于横轴的截面积，则 \\(V=\\int_a^b A(x)\\,dx\\)。垂直于纵轴时相应地用 \\(dy\\)。",
+          "ink": "\\int_a^b A(x)\\,dx"
+        },
+        {
+          "label": "符号含义",
+          "loc": [
+            198,
+            186,
+            88,
+            18
+          ],
+          "answer": "\\(A(x)\\) 表示在横坐标 \\(x\\) 处垂直于横轴的截面积。用 \\(dx\\) 表示切片厚度，薄片体积为 \\(A(x)\\,dx\\)。",
+          "ink": [
+            {
+              "box": [
+                193,
+                185,
+                24,
+                18
+              ],
+              "tex": "A(x)"
+            },
+            {
+              "box": [
+                247,
+                185,
+                32,
+                18
+              ],
+              "tex": "\\rm area"
+            }
+          ]
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "形状公式 · 四种截面",
+      "box": [
+        119,
+        219,
+        442,
+        113
+      ],
+      "time": 289,
+      "items": [
+        {
+          "label": "正方形",
+          "loc": [
+            194,
+            244,
+            134,
+            26
+          ],
+          "answer": "边长 \\(s\\) 给出 \\(A=s^2\\)。",
+          "ink": "s^2"
+        },
+        {
+          "label": "等边三角形",
+          "loc": [
+            473,
+            244,
+            79,
+            25
+          ],
+          "answer": "高为 \\(\\sqrt3 s/2\\)，所以 \\(A=\\sqrt3 s^2/4\\)。 \\(\\tfrac{\\sqrt3}{4}s^2\\)。",
+          "ink": "\\tfrac{\\sqrt3}{4}s^2"
+        },
+        {
+          "label": "半圆",
+          "loc": [
+            204,
+            287,
+            124,
+            30
+          ],
+          "answer": "直径 \\(s=2r\\) 时，\\(A=\\pi s^2/8\\)。 \\(\\tfrac12\\pi r^2\\)。",
+          "ink": "\\tfrac12\\pi r^2"
+        },
+        {
+          "label": "等腰直角三角形",
+          "loc": [
+            375,
+            298,
+            43,
+            26
+          ],
+          "answer": "若直角边为 \\(s\\)，则 \\(A=s^2/2\\)。若以斜边 \\(h\\) 已知，则 \\(h=s\\sqrt2\\)，\\(A=h^2/4\\)。 \\(\\tfrac12s^2\\)。",
+          "ink": "\\tfrac12s^2"
+        },
+        {
+          "label": "斜边关系",
+          "loc": [
+            514,
+            299,
+            41,
+            25
+          ],
+          "answer": "由勾股定理 \\(h^2=2s^2\\)。 \\(s\\sqrt2\\)。",
+          "ink": "s\\sqrt2"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "第 1(a) 题 · 平方截面",
+      "box": [
+        103,
+        341,
+        461,
+        175
+      ],
+      "time": 33,
+      "items": [
+        {
+          "label": "底面区间与边长",
+          "loc": [
+            115,
+            426,
+            289,
+            31
+          ],
+          "answer": "两曲线相交于 \\(x=0,1\\)，竖线段长度等于上边界减下边界。 \\(0\\le x\\le1,\\qquad s=\\sqrt{x}-x^2\\)。",
+          "ink": "0\\le x\\le1,\\qquad s=\\sqrt{x}-x^2",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M468.80,440.30 L470.06,432.19 L471.32,428.83 L472.58,426.25 L473.84,424.08 L475.10,422.16 L476.36,420.43 L477.62,418.84 L478.88,417.36 L480.14,415.96 L481.40,414.65 L482.66,413.40 L483.93,412.20 L485.19,411.05 L486.45,409.95 L487.71,408.88 L488.97,407.85 L490.23,406.85 L491.49,405.88 L492.75,404.94 L494.01,404.02 L495.27,403.13 L496.53,402.25 L497.79,401.40 L499.05,400.56 L500.31,399.74 L501.57,398.94 L502.83,398.15 L504.09,397.38 L505.35,396.62 L506.61,395.87 L507.87,395.14 L509.13,394.41 L510.39,393.70 L511.65,393.00 L512.91,392.31 L514.17,391.63 L515.44,390.96 L516.70,390.30 L517.96,389.64 L519.22,389.00 L520.48,388.36 L521.74,387.73 L523.00,387.11 L524.26,386.49 L525.52,385.88 L526.78,385.28 L528.04,384.69 L529.30,384.10 L529.30,384.10 L528.04,386.42 L526.78,388.69 L525.52,390.91 L524.26,393.08 L523.00,395.20 L521.74,397.27 L520.48,399.30 L519.22,401.27 L517.96,403.20 L516.70,405.08 L515.44,406.91 L514.17,408.69 L512.91,410.42 L511.65,412.10 L510.39,413.74 L509.13,415.32 L507.87,416.86 L506.61,418.35 L505.35,419.79 L504.09,421.18 L502.83,422.52 L501.57,423.81 L500.31,425.05 L499.05,426.25 L497.79,427.40 L496.53,428.49 L495.27,429.54 L494.01,430.54 L492.75,431.49 L491.49,432.40 L490.23,433.25 L488.97,434.06 L487.71,434.81 L486.45,435.52 L485.19,436.18 L483.93,436.79 L482.66,437.35 L481.40,437.86 L480.14,438.32 L478.88,438.74 L477.62,439.10 L476.36,439.42 L475.10,439.69 L473.84,439.91 L472.58,440.08 L471.32,440.20 L470.06,440.28 L468.80,440.30Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M499.05,426.25 L499.05,400.56",
+              "stroke": "#a8541c",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "体积积分与数值",
+          "loc": [
+            113,
+            468,
+            295,
+            38
+          ],
+          "answer": "展开为 \\(x-2x^{5/2}+x^4\\)，积分得 \\(1/2-4/7+1/5=9/70\\)。 \\(V=\\int_0^1(\\sqrt{x}-x^2)^2\\,dx=\\tfrac9{70}\\)。",
+          "ink": "V=\\int_0^1(\\sqrt{x}-x^2)^2\\,dx=\\tfrac9{70}"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "第 1(b) 题 · 等边三角形",
+      "box": [
+        118,
+        524,
+        137,
+        185
+      ],
+      "time": 548,
+      "items": [
+        {
+          "label": "截面积关系",
+          "loc": [
+            120,
+            557,
+            133,
+            33
+          ],
+          "answer": "底面中量出的线段是三角形的一边。 \\(A=\\tfrac{\\sqrt3}{4}s^2\\)。",
+          "ink": [
+            {
+              "box": [
+                120,
+                558,
+                133,
+                20
+              ],
+              "tex": "s=\\sqrt{x}-x^2"
+            },
+            {
+              "box": [
+                120,
+                581,
+                133,
+                20
+              ],
+              "tex": "A=\\tfrac{\\sqrt3}{4}s^2"
+            }
+          ],
+          "draw": [
+            {
+              "type": "path",
+              "d": "M153.00,636.00 L193.00,636.00 L173.00,601.36 L153.00,636.00Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M153.00,636.00 L193.00,636.00 L173.00,601.36 L153.00,636.00",
+              "stroke": "#2c7393",
+              "fill": "none",
+              "stroke-width": 0.9,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M153.00,636.00 L193.00,636.00",
+              "stroke": "#a85b24",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "体积",
+          "loc": [
+            120,
+            658,
+            133,
+            41
+          ],
+          "answer": "利用 \\(\\int_0^1(\\sqrt{x}-x^2)^2dx=9/70\\)，乘以形状对应的系数。 \\(V=\\int_0^1 A(x)\\,dx=\\tfrac{9\\sqrt3}{280}\\)。 积分式为 \\(V=\\tfrac{\\sqrt3}4\\int_0^1(\\sqrt{x}-x^2)^2\\,dx\\)。",
+          "ink": "V=\\int_0^1 A(x)\\,dx=\\tfrac{9\\sqrt3}{280}"
+        }
+      ],
+      "context": [
+        104,
+        339,
+        352,
+        54
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "第 1(c) 题 · 半圆",
+      "box": [
+        264,
+        524,
+        137,
+        185
+      ],
+      "time": 671,
+      "items": [
+        {
+          "label": "截面积关系",
+          "loc": [
+            266,
+            557,
+            133,
+            33
+          ],
+          "answer": "底面中的线段是直径，半径是 \\(s/2\\)。 \\(A=\\tfrac{\\pi}{8}s^2\\)。",
+          "ink": [
+            {
+              "box": [
+                266,
+                558,
+                133,
+                20
+              ],
+              "tex": "s=\\sqrt{x}-x^2"
+            },
+            {
+              "box": [
+                266,
+                581,
+                133,
+                20
+              ],
+              "tex": "A=\\tfrac{\\pi}{8}s^2"
+            }
+          ],
+          "draw": [
+            {
+              "type": "path",
+              "d": "M339.00,636.00 L338.94,634.43 L338.75,632.87 L338.45,631.33 L338.02,629.82 L337.48,628.35 L336.82,626.92 L336.05,625.55 L335.18,624.24 L334.21,623.01 L333.14,621.86 L331.99,620.79 L330.76,619.82 L329.45,618.95 L328.08,618.18 L326.65,617.52 L325.18,616.98 L323.67,616.55 L322.13,616.25 L320.57,616.06 L319.00,616.00 L317.43,616.06 L315.87,616.25 L314.33,616.55 L312.82,616.98 L311.35,617.52 L309.92,618.18 L308.55,618.95 L307.24,619.82 L306.01,620.79 L304.86,621.86 L303.79,623.01 L302.82,624.24 L301.95,625.55 L301.18,626.92 L300.52,628.35 L299.98,629.82 L299.55,631.33 L299.25,632.87 L299.06,634.43 L299.00,636.00 L339.00,636.00Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M339.00,636.00 L338.94,634.43 L338.75,632.87 L338.45,631.33 L338.02,629.82 L337.48,628.35 L336.82,626.92 L336.05,625.55 L335.18,624.24 L334.21,623.01 L333.14,621.86 L331.99,620.79 L330.76,619.82 L329.45,618.95 L328.08,618.18 L326.65,617.52 L325.18,616.98 L323.67,616.55 L322.13,616.25 L320.57,616.06 L319.00,616.00 L317.43,616.06 L315.87,616.25 L314.33,616.55 L312.82,616.98 L311.35,617.52 L309.92,618.18 L308.55,618.95 L307.24,619.82 L306.01,620.79 L304.86,621.86 L303.79,623.01 L302.82,624.24 L301.95,625.55 L301.18,626.92 L300.52,628.35 L299.98,629.82 L299.55,631.33 L299.25,632.87 L299.06,634.43 L299.00,636.00 L339.00,636.00",
+              "stroke": "#2c7393",
+              "fill": "none",
+              "stroke-width": 0.9,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M299.00,636.00 L339.00,636.00",
+              "stroke": "#a85b24",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "体积",
+          "loc": [
+            266,
+            658,
+            133,
+            41
+          ],
+          "answer": "利用 \\(\\int_0^1(\\sqrt{x}-x^2)^2dx=9/70\\)，乘以形状对应的系数。 \\(V=\\int_0^1 A(x)\\,dx=\\tfrac{9\\pi}{560}\\)。 积分式为 \\(V=\\tfrac\\pi8\\int_0^1(\\sqrt{x}-x^2)^2\\,dx\\)。",
+          "ink": "V=\\int_0^1 A(x)\\,dx=\\tfrac{9\\pi}{560}"
+        }
+      ],
+      "context": [
+        104,
+        339,
+        352,
+        54
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "第 1(d) 题 · 等腰直角三角形",
+      "box": [
+        409,
+        524,
+        147,
+        185
+      ],
+      "time": 828,
+      "items": [
+        {
+          "label": "截面积关系",
+          "loc": [
+            411,
+            557,
+            143,
+            33
+          ],
+          "answer": "原题指明一条直角边位于底面上，故两条直角边都等于 \\(s\\)。 \\(A=\\tfrac12s^2\\)。",
+          "ink": [
+            {
+              "box": [
+                411,
+                558,
+                143,
+                20
+              ],
+              "tex": "s=\\sqrt{x}-x^2"
+            },
+            {
+              "box": [
+                411,
+                581,
+                143,
+                20
+              ],
+              "tex": "A=\\tfrac12s^2"
+            }
+          ],
+          "draw": [
+            {
+              "type": "path",
+              "d": "M444.00,636.00 L484.00,636.00 L444.00,596.00 L444.00,636.00Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M444.00,636.00 L484.00,636.00 L444.00,596.00 L444.00,636.00",
+              "stroke": "#2c7393",
+              "fill": "none",
+              "stroke-width": 0.9,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M444.00,636.00 L484.00,636.00",
+              "stroke": "#a85b24",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "体积",
+          "loc": [
+            411,
+            658,
+            143,
+            41
+          ],
+          "answer": "利用 \\(\\int_0^1(\\sqrt{x}-x^2)^2dx=9/70\\)，乘以形状对应的系数。 \\(V=\\int_0^1 A(x)\\,dx=\\tfrac9{140}\\)。 积分式为 \\(V=\\tfrac12\\int_0^1(\\sqrt{x}-x^2)^2\\,dx\\)。",
+          "ink": "V=\\int_0^1 A(x)\\,dx=\\tfrac9{140}"
+        }
+      ],
+      "context": [
+        104,
+        339,
+        352,
+        54
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "第 2 题 · 垂直于纵轴的正方形",
+      "box": [
+        103,
+        33,
+        476,
+        171
+      ],
+      "time": 948,
+      "items": [
+        {
+          "label": "区间与边长",
+          "loc": [
+            115,
+            87,
+            346,
+            40
+          ],
+          "answer": "右边界为 \\(x=2\\)，左边界为 \\(x=\\sqrt[3]y\\)。 \\(0\\le y\\le8,\\qquad s=2-\\sqrt[3]y\\)。",
+          "ink": "0\\le y\\le8,\\qquad s=2-\\sqrt[3]y",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M522.80,165.00 L523.46,165.00 L524.13,164.99 L524.79,164.97 L525.46,164.93 L526.12,164.87 L526.79,164.77 L527.45,164.64 L528.12,164.46 L528.78,164.24 L529.45,163.95 L530.11,163.61 L530.77,163.19 L531.44,162.70 L532.10,162.13 L532.77,161.47 L533.43,160.72 L534.10,159.86 L534.76,158.90 L535.43,157.83 L536.09,156.64 L536.76,155.32 L537.42,153.87 L538.09,152.28 L538.75,150.55 L539.41,148.67 L540.08,146.63 L540.74,144.43 L541.41,142.05 L542.07,139.51 L542.74,136.78 L543.40,133.86 L544.07,130.75 L544.73,127.44 L545.40,123.92 L546.06,120.18 L546.72,116.23 L547.39,112.05 L548.05,107.64 L548.72,102.99 L549.38,98.10 L550.05,92.96 L550.71,87.56 L551.38,81.89 L552.04,75.96 L552.71,69.75 L553.37,63.26 L554.04,56.48 L554.70,49.40 L554.70,165.00 L522.80,165.00Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M548.12,107.20 L554.70,107.20",
+              "stroke": "#a8541c",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "体积积分与数值",
+          "loc": [
+            114,
+            145,
+            348,
+            44
+          ],
+          "answer": "展开后原函数是 \\(4y-3y^{4/3}+3y^{5/3}/5\\)，在 \\(0\\) 与 \\(8\\) 之间求差。 \\(V=\\int_0^8(2-\\sqrt[3]y)^2\\,dy=\\tfrac{16}5\\)。",
+          "ink": "V=\\int_0^8(2-\\sqrt[3]y)^2\\,dy=\\tfrac{16}5"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "Notes 小结",
+      "box": [
+        38,
+        219,
+        516,
+        68
+      ],
+      "time": 1065,
+      "items": [
+        {
+          "label": "先量底边",
+          "loc": [
+            127,
+            232.2,
+            422,
+            11.6
+          ],
+          "answer": "选择垂直于指定轴的切片。 \\(s=y_{\\rm top}-y_{\\rm bottom}\\quad\\text{or}\\quad s=x_{\\rm right}-x_{\\rm left}\\)。",
+          "ink": "s=y_{\\rm top}-y_{\\rm bottom}\\quad\\text{or}\\quad s=x_{\\rm right}-x_{\\rm left}"
+        },
+        {
+          "label": "再按截面积分",
+          "loc": [
+            127,
+            261.2,
+            422,
+            11.6
+          ],
+          "answer": "确定线段是边、半径、直径或斜边，换算为截面积。 \\(V=\\int_a^b A(x)\\,dx\\quad\\text{or}\\quad V=\\int_c^d A(y)\\,dy\\)。",
+          "ink": "V=\\int_a^b A(x)\\,dx\\quad\\text{or}\\quad V=\\int_c^d A(y)\\,dy"
+        }
+      ],
+      "slide": 8
+    }
+  ]
+}</script>
+</body></html>

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 3.3 · Velocity/Rates of Change · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 3</a>
+    <span class="topic" lang="en">长课版 3.3 · Velocity/Rates of Change</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=Tk4-Ast0aCs" href="https://www.youtube.com/watch?v=Tk4-Ast0aCs" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/3.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/33-velocityrates-of-change.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 3.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="3.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 3.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/3.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "3.3",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "圆的面积 · 函数值与变化率",
+      "box": [
+        125,
+        68,
+        235,
+        238
+      ],
+      "time": 22,
+      "items": [
+        {
+          "label": "半径为 4 时的面积",
+          "loc": [
+            169,
+            129,
+            184,
+            41
+          ],
+          "ink": "16\\pi\\ \\mathrm{in}^2",
+          "answer": "\\(16\\pi\\ \\mathrm{in}^2\\)。\\(A(4)=\\pi(4)^2=16\\pi\\) 平方英寸。"
+        },
+        {
+          "label": "瞬时变化率",
+          "loc": [
+            173,
+            172,
+            180,
+            44
+          ],
+          "ink": "8\\pi\\ \\mathrm{in}^2/\\mathrm{in}",
+          "answer": "\\(8\\pi\\ \\mathrm{in}^2/\\mathrm{in}\\)。\\(A^{\\prime}(r)=2\\pi r\\)，所以 \\(A^{\\prime}(4)=8\\pi\\)。"
+        },
+        {
+          "label": "区间平均变化率",
+          "loc": [
+            132,
+            266,
+            221,
+            35
+          ],
+          "ink": "\\frac{25\\pi-9\\pi}{5-3}=8\\pi\\ \\mathrm{in}^2/\\mathrm{in}",
+          "answer": "\\(\\frac{25\\pi-9\\pi}{5-3}=8\\pi\\ \\mathrm{in}^2/\\mathrm{in}\\)。本例的平均变化率恰好与中点的瞬时变化率相等。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "炉温图 · 看切线和割线的方向",
+      "box": [
+        362,
+        69,
+        248,
+        239
+      ],
+      "time": 175,
+      "items": [
+        {
+          "label": "三条切线斜率",
+          "loc": [
+            364,
+            252,
+            244,
+            30
+          ],
+          "ink": [
+            {
+              "box": [
+                408,
+                253,
+                37,
+                21
+              ],
+              "tex": "\\text{positive}"
+            },
+            {
+              "box": [
+                493,
+                253,
+                33,
+                24
+              ],
+              "tex": "0"
+            },
+            {
+              "box": [
+                578,
+                253,
+                31,
+                21
+              ],
+              "tex": "\\text{negative}"
+            }
+          ],
+          "answer": "\\(H^{\\prime}(2)>0\\)，\\(H^{\\prime}(4)=0\\)，\\(H^{\\prime}(8)\u003c0\\)。三者依次减小。"
+        },
+        {
+          "label": "前 3 小时的平均变化率",
+          "loc": [
+            510,
+            282,
+            87,
+            25
+          ],
+          "ink": "\\frac{H(3)-H(0)}{3}",
+          "answer": "\\(\\frac{H(3)-H(0)}{3}\\)。连接 \\((0,H(0))\\) 与 \\((3,H(3))\\)。割线斜率为正，单位为摄氏度每小时。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M430.60,221.40 L457.80,108.60",
+              "stroke": "#ae7235",
+              "fill": "none",
+              "stroke-width": 1,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          ]
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "利润表 · 用相邻数据估计导数",
+      "box": [
+        127,
+        314,
+        469,
+        91
+      ],
+      "time": 285,
+      "items": [
+        {
+          "label": "差商与单位",
+          "loc": [
+            234,
+            369,
+            351,
+            34
+          ],
+          "ink": "P'(9)\\approx\\frac{13.2-11}{10-8}=1.1",
+          "answer": "\\(P'(9)\\approx\\frac{13.2-11}{10-8}=1.1\\)。即每多生产 \\(100\\) 台计算器，利润在此附近约增加 \\(1.1\\) 千美元。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "网球 · 从位置图画出速度和加速度",
+      "box": [
+        32,
+        408,
+        566,
+        342
+      ],
+      "time": 391,
+      "items": [
+        {
+          "label": "速度图",
+          "loc": [
+            222,
+            670,
+            168,
+            49
+          ],
+          "ink": "v(t)=18-9.8t\\quad(\\mathrm{m/s})",
+          "answer": "\\(v(t)=18-9.8t\\quad(\\mathrm{m/s})\\)。初始速度为 \\(18\\) 米每秒，直线斜率为 \\(-9.8\\)，在 \\(t=18/9.8\\approx1.837\\) 秒处过横轴。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M241.50,505.18 L243.74,507.65 L245.97,510.11 L248.21,512.58 L250.45,515.04 L252.69,517.51 L254.92,519.97 L257.16,522.44 L259.40,524.90 L261.64,527.37 L263.87,529.83 L266.11,532.30 L268.35,534.76 L270.59,537.23 L272.82,539.69 L275.06,542.16 L277.30,544.62 L279.54,547.09 L281.77,549.55 L284.01,552.02 L286.25,554.48 L288.49,556.95 L290.72,559.41 L292.96,561.88 L295.20,564.35 L297.44,566.81 L299.67,569.28 L301.91,571.74 L304.15,574.21 L306.39,576.67 L308.62,579.14 L310.86,581.60 L313.10,584.07 L315.34,586.53 L317.57,589.00 L319.81,591.46 L322.05,593.93 L324.29,596.39 L326.52,598.86 L328.76,601.32 L331.00,603.79 L333.24,606.25 L335.47,608.72 L337.71,611.18 L339.95,613.65 L342.19,616.12 L344.42,618.58 L346.66,621.05 L348.90,623.51 L351.14,625.98 L353.37,628.44 L355.61,630.91 L357.85,633.37 L360.09,635.84 L362.32,638.30 L364.56,640.77 L366.80,643.23 L369.04,645.70 L371.27,648.16 L373.51,650.63 L375.75,653.09",
+              "stroke": "#207594",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          ]
+        },
+        {
+          "label": "加速度图",
+          "loc": [
+            410,
+            670,
+            176,
+            49
+          ],
+          "ink": "a(t)=-9.8\\quad(\\mathrm{m/s^2})",
+          "answer": "\\(a(t)=-9.8\\quad(\\mathrm{m/s^2})\\)。加速度恒为每二次方秒 \\(-9.8\\) 米，在 \\(-9.8\\) 处画一条水平线。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M435.00,613.32 L437.31,613.32 L439.61,613.32 L441.92,613.32 L444.23,613.32 L446.53,613.32 L448.84,613.32 L451.15,613.32 L453.45,613.32 L455.76,613.32 L458.07,613.32 L460.37,613.32 L462.68,613.32 L464.99,613.32 L467.29,613.32 L469.60,613.32 L471.91,613.32 L474.21,613.32 L476.52,613.32 L478.83,613.32 L481.13,613.32 L483.44,613.32 L485.75,613.32 L488.05,613.32 L490.36,613.32 L492.67,613.32 L494.97,613.32 L497.28,613.32 L499.59,613.32 L501.89,613.32 L504.20,613.32 L506.51,613.32 L508.81,613.32 L511.12,613.32 L513.43,613.32 L515.73,613.32 L518.04,613.32 L520.35,613.32 L522.65,613.32 L524.96,613.32 L527.27,613.32 L529.57,613.32 L531.88,613.32 L534.19,613.32 L536.49,613.32 L538.80,613.32 L541.11,613.32 L543.41,613.32 L545.72,613.32 L548.03,613.32 L550.33,613.32 L552.64,613.32 L554.95,613.32 L557.25,613.32 L559.56,613.32 L561.87,613.32 L564.17,613.32 L566.48,613.32 L568.79,613.32 L571.09,613.32 L573.40,613.32",
+              "stroke": "#207594",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          ]
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "运动例 1 · 位移与平均速度",
+      "box": [
+        125,
+        23,
+        469,
+        151
+      ],
+      "time": 761,
+      "items": [
+        {
+          "label": "位移",
+          "loc": [
+            138,
+            99,
+            435,
+            26
+          ],
+          "ink": "x(2)-x(0)=-5-3=-8",
+          "answer": "\\(x(2)-x(0)=-5-3=-8\\)。位移为 \\(-8\\) 个长度单位，净运动方向向左。"
+        },
+        {
+          "label": "平均速度",
+          "loc": [
+            138,
+            148,
+            435,
+            23
+          ],
+          "ink": "\\bar v=\\frac{-8}{2-0}=-4",
+          "answer": "\\(\\bar v=\\frac{-8}{2-0}=-4\\)。平均速度为每秒 \\(-4\\) 个长度单位。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "运动例 1 · 瞬时速度、加速度与方向",
+      "box": [
+        125,
+        173,
+        470,
+        150
+      ],
+      "time": 943,
+      "items": [
+        {
+          "label": "第 4 秒的速度",
+          "loc": [
+            136,
+            190,
+            446,
+            26
+          ],
+          "ink": "v(t)=3t^2-8t,\\qquad v(4)=16",
+          "answer": "\\(v(t)=3t^2-8t,\\qquad v(4)=16\\)。瞬时速度为每秒 \\(16\\) 个长度单位，方向向右。"
+        },
+        {
+          "label": "第 4 秒的加速度",
+          "loc": [
+            136,
+            238,
+            446,
+            25
+          ],
+          "ink": "a(t)=6t-8,\\qquad a(4)=16",
+          "answer": "\\(a(t)=6t-8,\\qquad a(4)=16\\)。加速度为每二次方秒 \\(16\\) 个长度单位。"
+        },
+        {
+          "label": "运动方向",
+          "loc": [
+            136,
+            290,
+            446,
+            28
+          ],
+          "ink": "0\u003ct\u003c\\tfrac83:\\ v\u003c0;\\qquad t>\\tfrac83:\\ v>0",
+          "answer": "\\(0\u003ct\u003c\\tfrac83:\\ v\u003c0;\\qquad t>\\tfrac83:\\ v>0\\)。初始位置为 \\(3\\)、速度为零。其后向左运动，在 \\(t=8/3\\) 短暂停下并转向右运动。"
+        }
+      ],
+      "context": [
+        125,
+        24,
+        469,
+        50
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "运动例 2 · 由速度图读出方向与快慢",
+      "box": [
+        125,
+        503,
+        469,
+        45
+      ],
+      "time": 1187,
+      "items": [
+        {
+          "label": "运动方向",
+          "loc": [
+            134,
+            517,
+            216,
+            31
+          ],
+          "ink": [
+            {
+              "box": [
+                134,
+                517,
+                216,
+                15
+              ],
+              "tex": "v>0:[0,1)\\cup(14/3,7)"
+            },
+            {
+              "box": [
+                134,
+                532,
+                216,
+                15
+              ],
+              "tex": "v\u003c0:(1,14/3)"
+            }
+          ],
+          "answer": "向右为 \\([0,1)\\cup(14/3,7)\\)，向左为 \\((1,14/3)\\)。中间线段经过 \\((2,-2),(6,1)\\)，故在 \\(14/3\\) 秒过零。"
+        },
+        {
+          "label": "速率的增减",
+          "loc": [
+            356,
+            517,
+            227,
+            31
+          ],
+          "ink": [
+            {
+              "box": [
+                356,
+                517,
+                227,
+                15
+              ],
+              "tex": "|v|\\nearrow:(1,2)\\cup(14/3,6)"
+            },
+            {
+              "box": [
+                356,
+                532,
+                227,
+                15
+              ],
+              "tex": "|v|\\searrow:(0,1)\\cup(2,14/3)\\cup(6,7)"
+            }
+          ],
+          "answer": "速率增加的区间是 \\((1,2)\\cup(14/3,6)\\)。速率减少的区间是 \\((0,1)\\cup(2,14/3)\\cup(6,7)\\)。"
+        }
+      ],
+      "context": [
+        125,
+        329,
+        468,
+        175
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "运动例 2 · 加速度与最大速率",
+      "box": [
+        125,
+        548,
+        470,
+        84
+      ],
+      "time": 1288,
+      "items": [
+        {
+          "label": "加速度符号",
+          "loc": [
+            135,
+            568,
+            445,
+            23
+          ],
+          "ink": "a>0:(2,6),\\quad a\u003c0:(0,2)\\cup(6,7)",
+          "answer": "\\(a>0:(2,6),\\quad a\u003c0:(0,2)\\cup(6,7)\\)。各段均不水平，所以区间内没有加速度为零的时刻。两处折点 \\(t=2,6\\) 的加速度不存在。"
+        },
+        {
+          "label": "最大速率",
+          "loc": [
+            135,
+            613,
+            445,
+            18
+          ],
+          "ink": "\\max |v|=2,\\qquad t=0,2",
+          "answer": "\\(\\max |v|=2,\\qquad t=0,2\\)。两处速度分别为 \\(2\\) 与 \\(-2\\)，速率相同。"
+        }
+      ],
+      "context": [
+        125,
+        329,
+        468,
+        175
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "原页填空与小结 · 同号时速率增加",
+      "box": [
+        16,
+        635,
+        579,
+        141
+      ],
+      "time": 1439,
+      "items": [
+        {
+          "label": "填空",
+          "loc": [
+            480,
+            637,
+            108,
+            19
+          ],
+          "ink": "\\text{speeding up}",
+          "answer": "\\(\\text{speeding up}\\)。在 \\(v,a\\) 都为正或都为负时，\\(|v|\\) 增加。"
+        },
+        {
+          "label": "总结",
+          "loc": [
+            131,
+            706,
+            455,
+            40
+          ],
+          "ink": "v=x^{\\prime},\\quad a=v^{\\prime},\\quad va>0\\Rightarrow |v|\\nearrow",
+          "answer": "\\(v=x^{\\prime},\\quad a=v^{\\prime},\\quad va>0\\Rightarrow |v|\\nearrow\\)。速度与加速度异号（\\(va\u003c0\\)）时，速率减少。"
+        }
+      ],
+      "slide": 9
+    }
+  ]
+}</script>
+</body></html>

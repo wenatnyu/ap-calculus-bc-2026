@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 10.3 · u Sub Definite Integral · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 10</a>
+    <span class="topic" lang="en">长课版 10.3 · u Sub Definite Integral</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=deRyPDDAZ4s" href="https://www.youtube.com/watch?v=deRyPDDAZ4s" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/10.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/103-u-sub-definite-integral.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/10.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.3",
+  "pages": {
+    "1": 792,
+    "2": 376
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "引例 · 换元后的两种代入顺序",
+      "box": [
+        127,
+        64,
+        466,
+        239
+      ],
+      "time": 16,
+      "items": [
+        {
+          "label": "内函数与微分",
+          "loc": [
+            145,
+            125,
+            405,
+            29
+          ],
+          "answer": "外部正好含有内层导数的三分之一。 \\(u=t^3+1,\\qquad du=3t^2\\,dt\\)。",
+          "ink": "u=t^3+1,\\qquad du=3t^2\\,dt"
+        },
+        {
+          "label": "先换回原变量",
+          "loc": [
+            130,
+            191,
+            222,
+            58
+          ],
+          "answer": "原变量的上下限只能代入原变量的表达式。 \\(\\left[\\frac{(t^3+1)^3}{9}\\right]_0^1=\\frac79\\)。",
+          "ink": "\\left[\\frac{(t^3+1)^3}{9}\\right]_0^1=\\frac79"
+        },
+        {
+          "label": "先换积分限",
+          "loc": [
+            364,
+            194,
+            224,
+            54
+          ],
+          "answer": "分别将两个端点代入内函数。 \\(t:0\\to1,\\quad u:1\\to2\\)。",
+          "ink": "t:0\\to1,\\quad u:1\\to2"
+        },
+        {
+          "label": "用新界限求值",
+          "loc": [
+            365,
+            251,
+            223,
+            42
+          ],
+          "answer": "换限后用新变量直接求值。 \\(\\frac13\\int_1^2u^2\\,du=\\frac{2^3-1^3}{9}=\\frac79\\)。",
+          "ink": "\\frac13\\int_1^2u^2\\,du=\\frac{2^3-1^3}{9}=\\frac79"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "例 1 · 正弦根式",
+      "box": [
+        128,
+        307,
+        454,
+        231
+      ],
+      "time": 326,
+      "items": [
+        {
+          "label": "换元与界限",
+          "loc": [
+            140,
+            393,
+            420,
+            43
+          ],
+          "answer": "将两个角度分别代入正弦函数。 \\(u=\\sin x,\\quad du=\\cos x\\,dx,\\quad u:0\\to1\\)。",
+          "ink": "u=\\sin x,\\quad du=\\cos x\\,dx,\\quad u:0\\to1"
+        },
+        {
+          "label": "积分并求值",
+          "loc": [
+            140,
+            454,
+            420,
+            47
+          ],
+          "answer": "用幂次法则积分，再计算两个端点的差。 \\(\\int_0^1u^{1/2}\\,du=\\left[\\frac23u^{3/2}\\right]_0^1=\\frac23\\)。",
+          "ink": "\\int_0^1u^{1/2}\\,du=\\left[\\frac23u^{3/2}\\right]_0^1=\\frac23"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "例 2 · 分母与对数",
+      "box": [
+        128,
+        549,
+        461,
+        202
+      ],
+      "time": 462,
+      "items": [
+        {
+          "label": "换元与界限",
+          "loc": [
+            138,
+            627,
+            430,
+            41
+          ],
+          "answer": "换元后被积函数是新变量的倒数。 \\(u=x^2+4,\\quad x\\,dx=\\tfrac12du,\\quad u:4\\to e^2+4\\)。",
+          "ink": "u=x^2+4,\\quad x\\,dx=\\tfrac12du,\\quad u:4\\to e^2+4"
+        },
+        {
+          "label": "取对数差",
+          "loc": [
+            136,
+            681,
+            437,
+            42
+          ],
+          "answer": "两个端点均为正，对数可以合并成商。 \\(\\frac12[\\ln u]_4^{e^2+4}=\\frac12\\ln\\!\\left(\\frac{e^2+4}{4}\\right)\\)。",
+          "ink": "\\frac12[\\ln u]_4^{e^2+4}=\\frac12\\ln\\!\\left(\\frac{e^2+4}{4}\\right)"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 2,
+      "label": "特殊情形 · 用新变量改写分子",
+      "box": [
+        122,
+        12,
+        467,
+        233
+      ],
+      "time": 719,
+      "items": [
+        {
+          "label": "改写分子",
+          "loc": [
+            132,
+            81,
+            440,
+            39
+          ],
+          "answer": "定义域要求 \\(x>-1\\)。 \\(u=x+1,\\quad x=u-1,\\quad dx=du\\)。",
+          "ink": "u=x+1,\\quad x=u-1,\\quad dx=du"
+        },
+        {
+          "label": "拆成两项",
+          "loc": [
+            131,
+            129,
+            443,
+            37
+          ],
+          "answer": "把分子中的两项分别除以根号。 \\(\\int\\frac{u-1}{\\sqrt u}\\,du=\\int(u^{1/2}-u^{-1/2})\\,du\\)。",
+          "ink": "\\int\\frac{u-1}{\\sqrt u}\\,du=\\int(u^{1/2}-u^{-1/2})\\,du"
+        },
+        {
+          "label": "换回原变量",
+          "loc": [
+            130,
+            180,
+            445,
+            51
+          ],
+          "answer": "分别用幂次法则，再以 \\(x+1\\) 替换 \\(u\\)。 \\(\\frac23(x+1)^{3/2}-2\\sqrt{x+1}+C\\)。",
+          "ink": "\\frac23(x+1)^{3/2}-2\\sqrt{x+1}+C"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "Notes 小结",
+      "box": [
+        17,
+        257,
+        569,
+        112
+      ],
+      "time": 875,
+      "items": [
+        {
+          "label": "定积分换限",
+          "loc": [
+            127,
+            260,
+            454,
+            35
+          ],
+          "answer": "新界限由原区间的两个端点依次代入 \\(g\\) 得到。 \\(\\int_a^b f(g(x))g^{\\prime}(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du\\)。",
+          "ink": "\\int_a^b f(g(x))g^{\\prime}(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du"
+        },
+        {
+          "label": "不定积分回代",
+          "loc": [
+            127,
+            297,
+            454,
+            35
+          ],
+          "answer": "写出原变量的原函数，并保留积分常数。 \\(u=g(x),\\quad \\int f(u)\\,du=F(g(x))+C\\)。",
+          "ink": "u=g(x),\\quad \\int f(u)\\,du=F(g(x))+C"
+        }
+      ],
+      "slide": 5
+    }
+  ]
+}</script>
+</body></html>

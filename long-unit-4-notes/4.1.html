@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 4.1 · Exp and Log Derivatives · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 4</a>
+    <span class="topic" lang="en">长课版 4.1 · Exp and Log Derivatives</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=ml4g0oXx98U" href="https://www.youtube.com/watch?v=ml4g0oXx98U" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/4.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/41-exp-and-log-derivatives.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 4.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="4.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 4.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/4.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "4.1",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾 · 指数函数导数的图像",
+      "box": [
+        113,
+        95,
+        445,
+        148
+      ],
+      "time": 36,
+      "items": [
+        {
+          "label": "导数与草图",
+          "loc": [
+            453,
+            107,
+            52,
+            17
+          ],
+          "ink": "e^x",
+          "answer": "因此 \\(f^{\\prime}(x)=e^x\\)，导函数过 \\((0,1)\\)，其水平渐近线为 \\(y=0\\)。图形表达式为　\\(e^x\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M393.00 178.50 L394.82 178.45 L396.64 178.39 L398.46 178.33 L400.28 178.25 L402.10 178.17 L403.92 178.09 L405.74 177.99 L407.56 177.88 L409.38 177.76 L411.20 177.63 L413.02 177.49 L414.84 177.32 L416.66 177.15 L418.48 176.95 L420.30 176.73 L422.12 176.49 L423.94 176.22 L425.76 175.93 L427.58 175.60 L429.40 175.24 L431.22 174.84 L433.04 174.40 L434.86 173.91 L436.68 173.36 L438.50 172.76 L440.32 172.10 L442.14 171.37 L443.96 170.55 L445.78 169.66 L447.60 168.66 L449.42 167.56 L451.24 166.34 L453.06 165.00 L454.88 163.51 L456.70 161.86 L458.52 160.04 L460.34 158.02 L462.16 155.78 L463.98 153.31 L465.80 150.58 L467.62 147.56 L469.44 144.21 L471.26 140.51 L473.08 136.42 L474.90 131.89",
+              "fill": "none",
+              "stroke": "#13668a",
+              "stroke-width": 1.2
+            }
+          ]
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "公式 · 自然指数",
+      "box": [
+        110,
+        251,
+        453,
+        103
+      ],
+      "time": 92,
+      "items": [
+        {
+          "label": "自变量为 x",
+          "loc": [
+            240,
+            294,
+            82,
+            37
+          ],
+          "ink": "e^x",
+          "answer": "自然指数函数的导数为　\\(e^x\\)。"
+        },
+        {
+          "label": "复合指数",
+          "loc": [
+            455,
+            294,
+            94,
+            37
+          ],
+          "ink": "e^{u}u^{\\prime}",
+          "answer": "对 \\(e^{u(x)}\\) 使用链式法则得到　\\(e^{u}u^{\\prime}\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "第 1–2 题 · 对指数应用链式法则",
+      "box": [
+        115,
+        367,
+        444,
+        180
+      ],
+      "time": 149,
+      "items": [
+        {
+          "label": "第 1 题",
+          "loc": [
+            123,
+            426,
+            206,
+            48
+          ],
+          "ink": "f^{\\prime}(x)=(2-6x)e^{2x-3x^2}",
+          "answer": "内函数 \\(2x-3x^2\\) 的导数是 \\(2-6x\\)，故　\\(f^{\\prime}(x)=(2-6x)e^{2x-3x^2}\\)。"
+        },
+        {
+          "label": "第 2 题",
+          "loc": [
+            343,
+            426,
+            204,
+            48
+          ],
+          "ink": "f^{\\prime}(x)=e^{\\sin x}\\cos x",
+          "answer": "内函数 \\(\\sin x\\) 的导数是 \\(\\cos x\\)，故　\\(f^{\\prime}(x)=e^{\\sin x}\\cos x\\)。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "公式 · 一般底数的指数函数",
+      "box": [
+        110,
+        552,
+        450,
+        103
+      ],
+      "time": 235,
+      "items": [
+        {
+          "label": "常数底",
+          "loc": [
+            236,
+            591,
+            95,
+            42
+          ],
+          "ink": "a^x\\ln a",
+          "answer": "由 \\(a^x=e^{x\\ln a}\\) 得 \\((a^x)^{\\prime}=\\)　\\(a^x\\ln a\\)。"
+        },
+        {
+          "label": "一般指数",
+          "loc": [
+            443,
+            589,
+            106,
+            43
+          ],
+          "ink": "a^u\\ln(a)\\,u^{\\prime}",
+          "answer": "当指数为 \\(u(x)\\) 时，求导还需乘上 \\(u^{\\prime}\\)，得到　\\(a^u\\ln(a)\\,u^{\\prime}\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "第 3 题 · 指数项与常数项",
+      "box": [
+        115,
+        664,
+        441,
+        102
+      ],
+      "time": 321,
+      "items": [
+        {
+          "label": "指数项求导",
+          "loc": [
+            120,
+            696,
+            431,
+            32
+          ],
+          "ink": "y^{\\prime}=6(\\ln3)\\,3^{6x}",
+          "answer": "常数 4 的导数为零，\\(3^{6x}\\) 的导数含有内层导数 6，因此　\\(y^{\\prime}=6(\\ln3)\\,3^{6x}\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "公式 · 自然对数",
+      "box": [
+        111,
+        101,
+        450,
+        115
+      ],
+      "time": 403,
+      "items": [
+        {
+          "label": "真数为 x",
+          "loc": [
+            258,
+            143,
+            65,
+            42
+          ],
+          "ink": "\\frac1x",
+          "answer": "\\(x>0\\) 时，\\((\\ln x)^{\\prime}=\\)　\\(\\frac1x\\)。"
+        },
+        {
+          "label": "复合真数",
+          "loc": [
+            462,
+            143,
+            81,
+            42
+          ],
+          "ink": "\\frac{u^{\\prime}}u",
+          "answer": "\\(u(x)>0\\) 时，\\((\\ln u)^{\\prime}=\\)　\\(\\frac{u^{\\prime}}u\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "第 4–5 题 · 对数、三角与根式",
+      "box": [
+        116,
+        220,
+        443,
+        180
+      ],
+      "time": 506,
+      "items": [
+        {
+          "label": "第 4 题",
+          "loc": [
+            123,
+            268,
+            207,
+            44
+          ],
+          "ink": "f^{\\prime}(x)=-2x\\tan(x^2)",
+          "answer": "在 \\(\\cos(x^2)>0\\) 时，链式法则给出 \\(-2x\\sin(x^2)/\\cos(x^2)\\)，即　\\(f^{\\prime}(x)=-2x\\tan(x^2)\\)。"
+        },
+        {
+          "label": "第 5 题",
+          "loc": [
+            344,
+            268,
+            207,
+            44
+          ],
+          "ink": "f^{\\prime}(x)=\\frac1{3x}",
+          "answer": "当 \\(x>0\\) 时，\\(\\ln(x^{1/3})=\\tfrac13\\ln x\\)，所以　\\(f^{\\prime}(x)=\\frac1{3x}\\)。"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "公式 · 一般底数的对数",
+      "box": [
+        111,
+        402,
+        450,
+        104
+      ],
+      "time": 704,
+      "items": [
+        {
+          "label": "真数为 x",
+          "loc": [
+            248,
+            447,
+            84,
+            43
+          ],
+          "ink": "\\frac{1}{x\\ln a}",
+          "answer": "若 \\(a>0,\\ a\\ne1\\) 且 \\(x>0\\)，则 \\((\\log_a x)^{\\prime}=\\)　\\(\\frac{1}{x\\ln a}\\)。"
+        },
+        {
+          "label": "复合真数",
+          "loc": [
+            464,
+            447,
+            83,
+            43
+          ],
+          "ink": "\\frac{u^{\\prime}}{u\\ln a}",
+          "answer": "若 \\(u(x)>0\\)，则 \\((\\log_a u(x))^{\\prime}=\\)　\\(\\frac{u^{\\prime}}{u\\ln a}\\)。"
+        }
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "第 6–7 题 · 换底后求导",
+      "box": [
+        115,
+        518,
+        444,
+        166
+      ],
+      "time": 756,
+      "items": [
+        {
+          "label": "第 6 题",
+          "loc": [
+            122,
+            567,
+            207,
+            42
+          ],
+          "ink": "f^{\\prime}(x)=\\frac{5}{x\\ln4}",
+          "answer": "真数导数是 \\(10x^4\\)，除以 \\(2x^5\\ln 4\\)，得到　\\(f^{\\prime}(x)=\\frac{5}{x\\ln4}\\)。"
+        },
+        {
+          "label": "第 7 题",
+          "loc": [
+            343,
+            565,
+            207,
+            47
+          ],
+          "ink": "f^{\\prime}(x)=\\frac{\\tan x+x\\sec^2x}{x\\tan x\\ln6}",
+          "answer": "真数导数为 \\(3\\tan x+3x\\sec^2x\\)，再除以 \\(3x\\tan x\\ln6\\)，得到　\\(f^{\\prime}(x)=\\frac{\\tan x+x\\sec^2x}{x\\tan x\\ln6}\\)。"
+        }
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "小结 · 判断指数与对数法则",
+      "box": [
+        40,
+        703,
+        516,
+        64
+      ],
+      "time": 956,
+      "items": [
+        {
+          "label": "两条链式法则",
+          "loc": [
+            124,
+            731,
+            417,
+            13
+          ],
+          "ink": "(a^u)^{\\prime}=a^u\\ln(a)\\,u^{\\prime},\\qquad(\\log_a u)^{\\prime}=\\frac{u^{\\prime}}{u\\ln a}",
+          "answer": "常数底 \\(a>0\\) 且 \\(a\\ne1\\)。两条法则分别为　\\((a^u)^{\\prime}=a^u\\ln(a)\\,u^{\\prime},\\qquad(\\log_a u)^{\\prime}=\\frac{u^{\\prime}}{u\\ln a}\\)。"
+        }
+      ],
+      "slide": 10
+    }
+  ]
+}</script>
+</body></html>

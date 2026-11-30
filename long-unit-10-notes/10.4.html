@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 10.4 · Separation of Variables · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 10</a>
+    <span class="topic" lang="en">长课版 10.4 · Separation of Variables</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=0NGyNa7NJVk" href="https://www.youtube.com/watch?v=0NGyNa7NJVk" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/10.4/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/104-separation-of-variables.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.4 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.4-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.4 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/10.4/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.4",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "例 1 · 分离后使用幂次法则",
+      "box": [
+        126,
+        64,
+        473,
+        204
+      ],
+      "time": 14,
+      "items": [
+        {
+          "label": "分离变量",
+          "loc": [
+            140,
+            139,
+            433,
+            34
+          ],
+          "answer": "将两边同时乘以 \\(y\\,dx\\)。 \\(y\\,dy=x^2\\,dx,\\qquad y\\ne0\\)。",
+          "ink": "y\\,dy=x^2\\,dx,\\qquad y\\ne0"
+        },
+        {
+          "label": "积分与通解",
+          "loc": [
+            141,
+            188,
+            434,
+            58
+          ],
+          "answer": "两边积分后将常数合并；在根号内严格为正的区间上选定一个符号。 \\(y^2=\\tfrac23x^3+C,\\qquad y=\\pm\\sqrt{\\tfrac23x^3+C}\\)。",
+          "ink": "y^2=\\tfrac23x^3+C,\\qquad y=\\pm\\sqrt{\\tfrac23x^3+C}"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "例 2 · 检查常数解",
+      "box": [
+        128,
+        275,
+        469,
+        214
+      ],
+      "time": 180,
+      "items": [
+        {
+          "label": "非常数解的分离",
+          "loc": [
+            143,
+            337,
+            428,
+            43
+          ],
+          "answer": "先在 \\(y\\ne0\\) 的区间上积分。 \\(y^{-2}\\,dy=\\sin x\\,dx,\\quad -\\tfrac1y=-\\cos x+C_1\\)。",
+          "ink": "y^{-2}\\,dy=\\sin x\\,dx,\\quad -\\tfrac1y=-\\cos x+C_1"
+        },
+        {
+          "label": "通解与平衡解",
+          "loc": [
+            143,
+            397,
+            428,
+            49
+          ],
+          "answer": "分母保持非零。原方程还允许恒零解，单独代回即可验证。 \\(y=\\frac1{\\cos x+C}\\quad\\text{or}\\quad y\\equiv0\\)。",
+          "ink": "y=\\frac1{\\cos x+C}\\quad\\text{or}\\quad y\\equiv0"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "初值问题 · 经过 (1, 1)",
+      "box": [
+        126,
+        510,
+        474,
+        243
+      ],
+      "time": 336,
+      "items": [
+        {
+          "label": "积分关系",
+          "loc": [
+            133,
+            571,
+            248,
+            40
+          ],
+          "answer": "从 \\(y^{-2}dy=x^2dx\\) 积分。 \\(-\\frac1y=\\tfrac13x^3+C\\)。",
+          "ink": "-\\frac1y=\\tfrac13x^3+C"
+        },
+        {
+          "label": "确定积分常数",
+          "loc": [
+            134,
+            621,
+            246,
+            38
+          ],
+          "answer": "已知点在 \\(y\\ne0\\) 的分支上。 \\(-1=\\tfrac13+C,\\quad C=-\\tfrac43\\)。",
+          "ink": "-1=\\tfrac13+C,\\quad C=-\\tfrac43"
+        },
+        {
+          "label": "特解与曲线",
+          "loc": [
+            133,
+            678,
+            250,
+            43
+          ],
+          "answer": "含初始点的最大定义区间为 \\((-\\infty,\\sqrt[3]4)\\)。 \\(y=\\frac3{4-x^3},\\quad x\u003c\\sqrt[3]4\\)。",
+          "ink": "y=\\frac3{4-x^3},\\quad x\u003c\\sqrt[3]4",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M400.00,654.35 L402.59,654.30 L405.18,654.24 L407.78,654.17 L410.37,654.09 L412.96,654.01 L415.55,653.91 L418.15,653.81 L420.74,653.68 L423.33,653.55 L425.92,653.39 L428.52,653.22 L431.11,653.01 L433.70,652.78 L436.29,652.52 L438.89,652.22 L441.48,651.87 L444.07,651.47 L446.66,651.01 L449.26,650.49 L451.85,649.89 L454.44,649.21 L457.03,648.45 L459.63,647.61 L462.22,646.69 L464.81,645.71 L467.40,644.70 L470.00,643.68 L472.59,642.72 L475.18,641.84 L477.77,641.08 L480.37,640.48 L482.96,640.05 L485.55,639.77 L488.14,639.62 L490.74,639.56 L493.33,639.55 L495.92,639.54 L498.51,639.50 L501.11,639.37 L503.70,639.09 L506.29,638.62 L508.88,637.85 L511.48,636.64 L514.07,634.72 L516.66,631.56 L519.25,625.90 L521.85,613.68 L524.44,571.57",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.25,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 514.4,
+              "cy": 634.4,
+              "r": 1.8,
+              "fill": "#99491d"
+            }
+          ]
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 2,
+      "label": "原题 (a) · 方向场中的未定义行",
+      "box": [
+        124,
+        19,
+        471,
+        264
+      ],
+      "time": 518,
+      "items": [
+        {
+          "label": "点阵的方向",
+          "loc": [
+            132,
+            104,
+            233,
+            54
+          ],
+          "answer": "当 \\(x=0\\) 且 \\(y\\ne0\\) 时，线段水平；两坐标同号为正斜率。 \\(m=\\frac{2x}y\\quad(y\\ne0)\\)。",
+          "ink": "m=\\frac{2x}y\\quad(y\\ne0)",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M394.70,255.69 L404.30,238.11",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M396.90,218.63 L402.10,199.57",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M396.90,123.97 L402.10,143.03",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M394.70,86.91 L404.30,104.49",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M433.17,253.85 L448.33,239.95",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M435.95,217.89 L445.55,200.31",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M435.95,124.71 L445.55,142.29",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M433.17,88.75 L448.33,102.65",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M471.27,246.90 L492.73,246.90",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M471.27,209.10 L492.73,209.10",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M471.27,133.50 L492.73,133.50",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M471.27,95.70 L492.73,95.70",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M515.67,239.95 L530.83,253.85",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M518.45,200.31 L528.05,217.89",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M518.45,142.29 L528.05,124.71",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M515.67,102.65 L530.83,88.75",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M559.70,238.11 L569.30,255.69",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M561.90,199.57 L567.10,218.63",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M561.90,143.03 L567.10,123.97",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M559.70,104.49 L569.30,86.91",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "横轴上的点",
+          "loc": [
+            130,
+            175,
+            239,
+            52
+          ],
+          "answer": "横轴处右端没有定义。除原点外，趋近横轴可出现近乎竖直的方向；原点是 \\(0/0\\)。 \\(y=0:\\quad \\frac{2x}{y}\\ \\text{undefined}\\)。",
+          "ink": "y=0:\\quad \\frac{2x}{y}\\ \\text{undefined}"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "原题 (b) · 在 (2, 1) 处的切线",
+      "box": [
+        125,
+        284,
+        465,
+        63
+      ],
+      "time": 539,
+      "items": [
+        {
+          "label": "切线方程",
+          "loc": [
+            133,
+            312,
+            434,
+            31
+          ],
+          "answer": "代入 \\(x=2,y=1\\) 得 \\(2x/y=4\\)。 \\(m=4,\\qquad y-1=4(x-2)\\)。",
+          "ink": "m=4,\\qquad y-1=4(x-2)"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "原题 (c) · 选择过初值的分支",
+      "box": [
+        125,
+        349,
+        465,
+        73
+      ],
+      "time": 574,
+      "items": [
+        {
+          "label": "满足初值的特解",
+          "loc": [
+            131,
+            379,
+            452,
+            37
+          ],
+          "answer": "由 \\(y\\,dy=2x\\,dx\\) 得 \\(y^2=2x^2+C\\)，初值给出 \\(C=-7\\)；原方程要求 \\(y\\ne0\\)。 \\(y^2=2x^2-7,\\quad y=\\sqrt{2x^2-7},\\quad x>\\sqrt{7/2}\\)。",
+          "ink": "y^2=2x^2-7,\\quad y=\\sqrt{2x^2-7},\\quad x>\\sqrt{7/2}"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "原题 (a)–(b) · 指数型微分方程",
+      "box": [
+        125,
+        426,
+        473,
+        204
+      ],
+      "time": 805,
+      "items": [
+        {
+          "label": "(a) 描出过初始点的特解",
+          "loc": [
+            133,
+            562,
+            270,
+            19
+          ],
+          "answer": "在 \\(y=-2\\) 上方，斜率为正。过初始点向右上前进。 \\(y(0)=-1,\\quad y^{\\prime}(0)=1\\)。",
+          "ink": "y(0)=-1,\\quad y^{\\prime}(0)=1",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M421.74,577.05 L423.90,577.04 L426.05,577.03 L428.21,577.03 L430.36,577.02 L432.52,577.01 L434.67,577.00 L436.83,576.98 L438.99,576.97 L441.14,576.95 L443.30,576.93 L445.45,576.91 L447.61,576.89 L449.76,576.86 L451.92,576.83 L454.08,576.79 L456.23,576.75 L458.39,576.71 L460.54,576.66 L462.70,576.60 L464.85,576.53 L467.01,576.45 L469.17,576.36 L471.32,576.25 L473.48,576.14 L475.63,576.00 L477.79,575.84 L479.94,575.66 L482.10,575.44 L484.26,575.20 L486.41,574.90 L488.57,574.56 L490.72,574.16 L492.88,573.68 L495.03,573.10 L497.19,572.41 L499.35,571.57 L501.50,570.54 L503.66,569.26 L505.81,567.66 L507.97,565.62 L510.12,562.99 L512.28,559.54 L514.44,554.91 L516.59,548.57 L518.75,539.66 L520.90,526.79 L523.06,507.56 L525.21,477.79",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.25,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 507,
+              "cy": 566.6,
+              "r": 1.8,
+              "fill": "#99491d"
+            }
+          ]
+        },
+        {
+          "label": "(b) 分离与积分",
+          "loc": [
+            132,
+            477,
+            275,
+            34
+          ],
+          "answer": "对于 \\(y\\ne-2\\)，两边分别积分；\\(y=-2\\) 另为平衡解。 \\(\\ln|y+2|=e^x+C_1\\)。",
+          "ink": "\\ln|y+2|=e^x+C_1"
+        },
+        {
+          "label": "(b) 用初值选解",
+          "loc": [
+            132,
+            604,
+            273,
+            23
+          ],
+          "answer": "在 \\(x=0\\) 时 \\(y+2=1\\)，故 \\(C=e^{-1}\\)。 \\(y+2=Ce^{e^x},\\quad y=e^{e^x-1}-2\\)。",
+          "ink": "y+2=Ce^{e^x},\\quad y=e^{e^x-1}-2"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "Notes 小结",
+      "box": [
+        18,
+        638,
+        572,
+        128
+      ],
+      "time": 1121,
+      "items": [
+        {
+          "label": "变量分离",
+          "loc": [
+            127,
+            641,
+            458,
+            35
+          ],
+          "answer": "对 \\(h(y)\\ne0\\) 的分支分离；检查 \\(h(y)=0\\) 是否另给常数解。 \\(y^{\\prime}=g(x)h(y)\\ \\Longrightarrow\\ \\int\\frac{dy}{h(y)}=\\int g(x)\\,dx\\)。",
+          "ink": "y^{\\prime}=g(x)h(y)\\ \\Longrightarrow\\ \\int\\frac{dy}{h(y)}=\\int g(x)\\,dx"
+        },
+        {
+          "label": "施加初值",
+          "loc": [
+            127,
+            678,
+            458,
+            35
+          ],
+          "answer": "代入初值，确定积分常数和包含初始点的有效分支。 \\(y(x_0)=y_0\\)。",
+          "ink": "y(x_0)=y_0"
+        }
+      ],
+      "slide": 8
+    }
+  ]
+}</script>
+</body></html>

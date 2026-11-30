@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 6.3 · Optimization · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 6</a>
+    <span class="topic" lang="en">长课版 6.3 · Optimization</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=USSech5fXjE" href="https://www.youtube.com/watch?v=USSech5fXjE" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/6.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/63-optimization.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 6.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="6.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 6.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/6.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "6.3",
+  "pages": {
+    "1": 792,
+    "2": 181
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "例 1 · 固定和时最大的乘积",
+      "box": [
+        117,
+        78,
+        219,
+        252
+      ],
+      "time": 36,
+      "items": [
+        {
+          "label": "单变量目标函数",
+          "loc": [
+            125,
+            148,
+            192,
+            36
+          ],
+          "ink": "y=30-x,\\quad P(x)=30x-x^2",
+          "answer": "设两个数为 \\(x,y\\)，目标是最大化乘积。　\\(y=30-x,\\quad P(x)=30x-x^2\\)。"
+        },
+        {
+          "label": "临界点与最大值",
+          "loc": [
+            124,
+            207,
+            193,
+            70
+          ],
+          "ink": "\\begin{gathered}P^{\\prime}=30-2x=0\\\\x=y=15,\\qquad P_{\\max}=225\\end{gathered}",
+          "answer": "\\(P^{\\prime\\prime}=-2\u003c0\\)，抛物线在顶点取得全局最大值。　\\(\\begin{gathered}P^{\\prime}=30-2x=0\\\\x=y=15,\\qquad P_{\\max}=225\\end{gathered}\\)。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "例 2 · 曲线上离给定点最近的点",
+      "box": [
+        339,
+        78,
+        221,
+        252
+      ],
+      "time": 212,
+      "items": [
+        {
+          "label": "距离平方",
+          "loc": [
+            345,
+            172,
+            206,
+            37
+          ],
+          "ink": "D^2=(x-5)^2+x,\\qquad x\\ge0",
+          "answer": "设动点为 \\((x,\\sqrt{x})\\)，展开后得到 \\(x^2-9x+25\\)。　\\(D^2=(x-5)^2+x,\\qquad x\\ge0\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M540 140 L533.4 113.6",
+              "stroke": "#256c91",
+              "fill": "none",
+              "stroke-width": 1.5
+            },
+            {
+              "type": "circle",
+              "cx": 540,
+              "cy": 140,
+              "r": 2.15,
+              "fill": "#9d4814",
+              "stroke": "white",
+              "stroke-width": 0.45
+            },
+            {
+              "type": "circle",
+              "cx": 533.4,
+              "cy": 113.6,
+              "r": 2.15,
+              "fill": "#9d4814",
+              "stroke": "white",
+              "stroke-width": 0.45
+            }
+          ]
+        },
+        {
+          "label": "最近点",
+          "loc": [
+            344,
+            222,
+            206,
+            75
+          ],
+          "ink": "\\begin{gathered}(D^2)^{\\prime}=2x-9=0\\\\(x,y)=\\left(\\frac92,\\frac{3\\sqrt2}{2}\\right)\\end{gathered}",
+          "answer": "目标函数二阶导数为 2，顶点在定义域内，是全局最小值点。　\\(\\begin{gathered}(D^2)^{\\prime}=2x-9=0\\\\(x,y)=\\left(\\frac92,\\frac{3\\sqrt2}{2}\\right)\\end{gathered}\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "例 3 · 无盖纸盒的最大容积",
+      "box": [
+        116,
+        332,
+        220,
+        353
+      ],
+      "time": 495,
+      "items": [
+        {
+          "label": "折叠后的尺寸",
+          "loc": [
+            121,
+            480,
+            204,
+            43
+          ],
+          "ink": "V=x(14-2x)(30-2x),\\quad 0\u003cx\u003c7",
+          "answer": "设每个正方形的边长为 \\(x\\) 英寸，盒底长 \\(30-2x\\)，宽 \\(14-2x\\)。　\\(V=x(14-2x)(30-2x),\\quad 0\u003cx\u003c7\\)。"
+        },
+        {
+          "label": "选择可行的临界点",
+          "loc": [
+            121,
+            535,
+            206,
+            50
+          ],
+          "ink": "V^{\\prime}=4(3x-35)(x-3)",
+          "answer": "临界点为 \\(3\\) 和 \\(35/3\\)，只有 \\(3\\) 符合纸板的尺寸。　\\(V^{\\prime}=4(3x-35)(x-3)\\)。"
+        },
+        {
+          "label": "剪口与最大容积",
+          "loc": [
+            122,
+            605,
+            203,
+            41
+          ],
+          "ink": "x=3\\ \\mathrm{in},\\quad V_{\\max}=576\\ \\mathrm{in^3}",
+          "answer": "两端的容积均趋于零。剪去边长 3 英寸的正方形可得尺寸 \\(24\\times8\\times3\\) 英寸的盒子。　\\(x=3\\ \\mathrm{in},\\quad V_{\\max}=576\\ \\mathrm{in^3}\\)。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "例 4 · 两塔之间的最短拉线",
+      "box": [
+        340,
+        332,
+        220,
+        353
+      ],
+      "time": 920,
+      "items": [
+        {
+          "label": "两段长度相加",
+          "loc": [
+            344,
+            491,
+            209,
+            32
+          ],
+          "ink": "L=\\sqrt{x^2+144}+\\sqrt{(30-x)^2+784}",
+          "answer": "设桩离矮塔 \\(x\\) 英尺，\\(0\\le x\\le30\\)。　\\(L=\\sqrt{x^2+144}+\\sqrt{(30-x)^2+784}\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M362 474 L362 454 L411 474 L515 432 L515 474 L362 474",
+              "stroke": "#256c91",
+              "fill": "none",
+              "stroke-width": 1.5
+            }
+          ]
+        },
+        {
+          "label": "令导数等于零",
+          "loc": [
+            344,
+            532,
+            208,
+            52
+          ],
+          "ink": "\\frac{x}{\\sqrt{x^2+144}}=\\frac{30-x}{\\sqrt{(30-x)^2+784}}",
+          "answer": "两边非负，平方化简得到 \\(28x=12(30-x)\\)。两项距离的二阶导数都为正。　\\(\\frac{x}{\\sqrt{x^2+144}}=\\frac{30-x}{\\sqrt{(30-x)^2+784}}\\)。"
+        },
+        {
+          "label": "桩的位置",
+          "loc": [
+            343,
+            608,
+            209,
+            40
+          ],
+          "ink": "x=9\\ \\mathrm{ft},\\quad L_{\\min}=15+35=50\\ \\mathrm{ft}",
+          "answer": "从矮塔向高塔走 9 英尺，即离高塔 21 英尺。　\\(x=9\\ \\mathrm{ft},\\quad L_{\\min}=15+35=50\\ \\mathrm{ft}\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "策略框 · 检验全局最值",
+      "box": [
+        44,
+        41,
+        562,
+        137
+      ],
+      "time": 1424,
+      "items": [
+        {
+          "label": "以纸盒为例",
+          "loc": [
+            501,
+            68,
+            103,
+            68
+          ],
+          "ink": "\\begin{gathered}0\u003cx\u003c7\\\\V^{\\prime}(3)=0\\\\V(3)=576\\end{gathered}",
+          "answer": "把可行区间、临界点与取得的最值一起写出，并按实际问题说明单位。　\\(\\begin{gathered}0\u003cx\u003c7\\\\V^{\\prime}(3)=0\\\\V(3)=576\\end{gathered}\\)。"
+        }
+      ],
+      "slide": 5
+    }
+  ]
+}</script>
+</body></html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 4.3 · L'Hopitals Rule · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 4</a>
+    <span class="topic" lang="en">长课版 4.3 · L'Hopitals Rule</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=lkLdaQ9rjaQ" href="https://www.youtube.com/watch?v=lkLdaQ9rjaQ" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/4.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/43-lhopitals-rule.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 4.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="4.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 4.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/4.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "4.3",
+  "pages": {
+    "1": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾 · 特殊极限与直接代入",
+      "box": [
+        113,
+        68,
+        445,
+        82
+      ],
+      "time": 53,
+      "items": [
+        {
+          "label": "代入 x=3",
+          "loc": [
+            448,
+            107,
+            101,
+            35
+          ],
+          "ink": "\\frac{2(3)-5}{3}=\\frac13",
+          "answer": "弧度制下 \\(\\lim_{x\\to0}\\frac{\\sin x}{x}=1\\)，\\(\\lim_{x\\to0}\\frac{1-\\cos x}{x}=0\\)。第三个极限直接代入得到　\\(\\frac{2(3)-5}{3}=\\frac13\\)。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "例 1 · 因式分解求极限",
+      "box": [
+        113,
+        150,
+        445,
+        54
+      ],
+      "time": 104,
+      "items": [
+        {
+          "label": "化简再代入",
+          "loc": [
+            252,
+            151,
+            290,
+            47
+          ],
+          "ink": "\\lim_{x\\to2}\\frac{(x-2)(x-5)}{x-2}=-3",
+          "answer": "在 \\(x\\ne2\\) 时原式为 \\(x-5\\)，让 \\(x\\to2\\) 得　\\(\\lim_{x\\to2}\\frac{(x-2)(x-5)}{x-2}=-3\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "洛必达法则 · 适用条件",
+      "box": [
+        110,
+        206,
+        451,
+        104
+      ],
+      "time": 146,
+      "items": [
+        {
+          "label": "极限公式",
+          "loc": [
+            125,
+            266,
+            421,
+            35
+          ],
+          "ink": "\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f^{\\prime}(x)}{g^{\\prime}(x)}",
+          "answer": "在上述条件下，原极限可转化为　\\(\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f^{\\prime}(x)}{g^{\\prime}(x)}\\)。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "第 2–4 题 · 一次或两次使用法则",
+      "box": [
+        115,
+        338,
+        443,
+        167
+      ],
+      "time": 193,
+      "items": [
+        {
+          "label": "第 2 题",
+          "loc": [
+            121,
+            389,
+            138,
+            62
+          ],
+          "ink": "\\frac{1}{9(2)^2-12(2)+1}=\\frac1{13}",
+          "answer": "分母为 \\(3x^3-6x^2+x-2\\)，在 2 处为零；其导数为 \\(9x^2-12x+1\\)，所以极限为　\\(\\frac{1}{9(2)^2-12(2)+1}=\\frac1{13}\\)。"
+        },
+        {
+          "label": "第 3 题",
+          "loc": [
+            269,
+            389,
+            136,
+            62
+          ],
+          "ink": "\\lim_{x\\to0}6\\cos(6x)=6",
+          "answer": "原式是 \\(\\sin(6x)/x\\)。分子求导时需乘以内层导数 6，于是　\\(\\lim_{x\\to0}6\\cos(6x)=6\\)。"
+        },
+        {
+          "label": "第 4 题",
+          "loc": [
+            415,
+            387,
+            136,
+            65
+          ],
+          "ink": "\\lim_{x\\to0}\\frac{\\sin x}{2x}=\\frac12",
+          "answer": "\\((1-\\cos x)/x^2\\) 第一次求导得 \\(\\sin x/(2x)\\)；再次求导得 \\(\\cos x/2\\)，故　\\(\\lim_{x\\to0}\\frac{\\sin x}{2x}=\\frac12\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "第 5 题 · 用商法则求导",
+      "box": [
+        113,
+        525,
+        444,
+        158
+      ],
+      "time": 482,
+      "items": [
+        {
+          "label": "导函数",
+          "loc": [
+            118,
+            600,
+            434,
+            32
+          ],
+          "ink": "\\frac{d}{dx}\\left(\\frac{\\sin(6x)}x\\right)=\\frac{6x\\cos(6x)-\\sin(6x)}{x^2}",
+          "answer": "对于 \\(x\\ne0\\)，分母乘分子导数减去分子乘分母导数，再除以分母的平方，从而　\\(\\frac{d}{dx}\\left(\\frac{\\sin(6x)}x\\right)=\\frac{6x\\cos(6x)-\\sin(6x)}{x^2}\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "小结 · 先检查极限形式",
+      "box": [
+        38,
+        690,
+        514,
+        69
+      ],
+      "time": 565,
+      "items": [
+        {
+          "label": "两种不定式",
+          "loc": [
+            125,
+            719,
+            410,
+            13
+          ],
+          "ink": "\\frac00,\\qquad\\frac{\\pm\\infty}{\\pm\\infty}",
+          "answer": "洛必达法则适用于满足定理假设的以下两类商型极限　\\(\\frac00,\\qquad\\frac{\\pm\\infty}{\\pm\\infty}\\)。"
+        }
+      ],
+      "slide": 6
+    }
+  ]
+}</script>
+</body></html>

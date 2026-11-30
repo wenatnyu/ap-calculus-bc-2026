@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 5.3 · Second Derivative Test · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 5</a>
+    <span class="topic" lang="en">长课版 5.3 · Second Derivative Test</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=pras25WjOkI" href="https://www.youtube.com/watch?v=pras25WjOkI" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/5.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/53-second-derivative-test.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 5.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="5.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 5.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/5.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "5.3",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "图像 · 凹向与拐点",
+      "box": [
+        144,
+        62,
+        452,
+        150
+      ],
+      "time": 29,
+      "items": [
+        {
+          "label": "凹向",
+          "loc": [
+            316,
+            85,
+            270,
+            40
+          ],
+          "ink": "f^{\\prime\\prime}>0:\\ \\cup,\\qquad f^{\\prime\\prime}\u003c0:\\ \\cap",
+          "answer": "二阶导数给出一阶导数的变化方向，因而　\\(f^{\\prime\\prime}>0:\\ \\cup,\\qquad f^{\\prime\\prime}\u003c0:\\ \\cap\\)。"
+        },
+        {
+          "label": "拐点横坐标",
+          "loc": [
+            318,
+            158,
+            265,
+            37
+          ],
+          "ink": "x=3,\\ 4,\\ 5",
+          "answer": "曲线连续，凹向依次为上、下、上、下。只有凹向发生改变的位置才是拐点，本图为　\\(x=3,\\ 4,\\ 5\\)。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 206.2,
+              "cy": 158.1,
+              "r": 1.9,
+              "fill": "#13668a",
+              "stroke": "#13668a",
+              "stroke-width": 1
+            },
+            {
+              "type": "circle",
+              "cx": 223.8,
+              "cy": 135.8,
+              "r": 1.9,
+              "fill": "#13668a",
+              "stroke": "#13668a",
+              "stroke-width": 1
+            },
+            {
+              "type": "circle",
+              "cx": 241.4,
+              "cy": 113.2,
+              "r": 1.9,
+              "fill": "#13668a",
+              "stroke": "#13668a",
+              "stroke-width": 1
+            }
+          ]
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "符号表 · 凹向的四个区间",
+      "box": [
+        174,
+        214,
+        309,
+        74
+      ],
+      "time": 187,
+      "items": [
+        {
+          "label": "第一段",
+          "loc": [
+            266,
+            241,
+            49,
+            21
+          ],
+          "ink": [
+            {
+              "box": [
+                266,
+                241,
+                49,
+                21
+              ],
+              "tex": "+"
+            },
+            {
+              "box": [
+                266,
+                264,
+                49,
+                21
+              ],
+              "tex": "\\cup"
+            }
+          ],
+          "answer": "在 \\((-\\infty,3)\\) 上，\\(f^{\\prime\\prime}>0\\)，曲线凹向上。"
+        },
+        {
+          "label": "第二段",
+          "loc": [
+            319,
+            241,
+            51,
+            21
+          ],
+          "ink": [
+            {
+              "box": [
+                319,
+                241,
+                51,
+                21
+              ],
+              "tex": "-"
+            },
+            {
+              "box": [
+                319,
+                264,
+                51,
+                21
+              ],
+              "tex": "\\cap"
+            }
+          ],
+          "answer": "在 \\((3,4)\\) 上，\\(f^{\\prime\\prime}\u003c0\\)，曲线凹向下。"
+        },
+        {
+          "label": "第三段",
+          "loc": [
+            374,
+            241,
+            50,
+            21
+          ],
+          "ink": [
+            {
+              "box": [
+                374,
+                241,
+                50,
+                21
+              ],
+              "tex": "+"
+            },
+            {
+              "box": [
+                374,
+                264,
+                50,
+                21
+              ],
+              "tex": "\\cup"
+            }
+          ],
+          "answer": "在 \\((4,5)\\) 上，\\(f^{\\prime\\prime}>0\\)，曲线凹向上。"
+        },
+        {
+          "label": "第四段",
+          "loc": [
+            428,
+            241,
+            50,
+            21
+          ],
+          "ink": [
+            {
+              "box": [
+                428,
+                241,
+                50,
+                21
+              ],
+              "tex": "-"
+            },
+            {
+              "box": [
+                428,
+                264,
+                50,
+                21
+              ],
+              "tex": "\\cap"
+            }
+          ],
+          "answer": "在 \\((5,\\infty)\\) 上，\\(f^{\\prime\\prime}\u003c0\\)，曲线凹向下。"
+        }
+      ],
+      "context": [
+        145,
+        74,
+        160,
+        137
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "二阶导数判别法 · 驻点的分类",
+      "box": [
+        207,
+        293,
+        376,
+        83
+      ],
+      "time": 263,
+      "items": [
+        {
+          "label": "二阶导数为零的情形",
+          "loc": [
+            534,
+            300,
+            48,
+            67
+          ],
+          "ink": "\\begin{gathered}f^{\\prime\\prime}(c)=0\\\\[2pt]\\text{inconclusive}\\end{gathered}",
+          "answer": "如果 \\(f^{\\prime\\prime}(c)>0\\)，有局部极小；如果 \\(f^{\\prime\\prime}(c)\u003c0\\)，有局部极大。若二阶导数为零，检验无结论，即　\\(\\begin{gathered}f^{\\prime\\prime}(c)=0\\\\[2pt]\\text{inconclusive}\\end{gathered}\\)。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "四次函数 · 求相对极值并画图",
+      "box": [
+        143,
+        378,
+        453,
+        215
+      ],
+      "time": 371,
+      "items": [
+        {
+          "label": "驻点",
+          "loc": [
+            151,
+            425,
+            277,
+            39
+          ],
+          "ink": "f^{\\prime}=4x(x^2-1)=0,\\qquad x=-1,0,1",
+          "answer": "因式分解一阶导数，得到　\\(f^{\\prime}=4x(x^2-1)=0,\\qquad x=-1,0,1\\)。"
+        },
+        {
+          "label": "二阶导数检验",
+          "loc": [
+            151,
+            471,
+            277,
+            38
+          ],
+          "ink": "f^{\\prime\\prime}=12x^2-4,\\quad f^{\\prime\\prime}(\\pm1)=8,\\ f^{\\prime\\prime}(0)=-4",
+          "answer": "在两个外侧驻点处凹向上，在中间驻点处凹向下，因为　\\(f^{\\prime\\prime}=12x^2-4,\\quad f^{\\prime\\prime}(\\pm1)=8,\\ f^{\\prime\\prime}(0)=-4\\)。"
+        },
+        {
+          "label": "极值与草图",
+          "loc": [
+            151,
+            520,
+            277,
+            39
+          ],
+          "ink": "f(\\pm1)=-1\\ (\\min),\\quad f(0)=0\\ (\\max)",
+          "answer": "函数是偶函数。图像关于纵轴对称，标出两个局部最低点和一个局部最高点，分别为　\\(f(\\pm1)=-1\\ (\\min),\\quad f(0)=0\\ (\\max)\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M486.78 425.55 L488.21 443.95 L489.65 459.19 L491.08 471.58 L492.51 481.45 L493.94 489.08 L495.37 494.75 L496.81 498.73 L498.24 501.26 L499.67 502.57 L501.10 502.89 L502.53 502.41 L503.96 501.32 L505.40 499.78 L506.83 497.96 L508.26 495.99 L509.69 494.00 L511.12 492.09 L512.56 490.36 L513.99 488.88 L515.42 487.71 L516.85 486.91 L518.28 486.50 L519.72 486.50 L521.15 486.91 L522.58 487.71 L524.01 488.88 L525.44 490.36 L526.88 492.09 L528.31 494.00 L529.74 495.99 L531.17 497.96 L532.60 499.78 L534.04 501.32 L535.47 502.41 L536.90 502.89 L538.33 502.57 L539.76 501.26 L541.19 498.73 L542.63 494.75 L544.06 489.08 L545.49 481.45 L546.92 471.58 L548.35 459.19 L549.79 443.95 L551.22 425.55",
+              "fill": "none",
+              "stroke": "#13668a",
+              "stroke-width": 1.2
+            },
+            {
+              "type": "circle",
+              "cx": 500.9,
+              "cy": 502.9,
+              "r": 1.9,
+              "fill": "#13668a",
+              "stroke": "#13668a",
+              "stroke-width": 1
+            },
+            {
+              "type": "circle",
+              "cx": 519,
+              "cy": 486.45,
+              "r": 1.9,
+              "fill": "#13668a",
+              "stroke": "#13668a",
+              "stroke-width": 1
+            },
+            {
+              "type": "circle",
+              "cx": 537.1,
+              "cy": 502.9,
+              "r": 1.9,
+              "fill": "#13668a",
+              "stroke": "#13668a",
+              "stroke-width": 1
+            }
+          ]
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "四次函数 · 二阶导数符号表",
+      "box": [
+        144,
+        619,
+        447,
+        137
+      ],
+      "time": 664,
+      "items": [
+        {
+          "label": "左段",
+          "loc": [
+            253,
+            648,
+            91,
+            22
+          ],
+          "ink": [
+            {
+              "box": [
+                253,
+                648,
+                91,
+                22
+              ],
+              "tex": "(-\\infty,-\\tfrac1{\\sqrt3})"
+            },
+            {
+              "box": [
+                253,
+                672,
+                91,
+                20
+              ],
+              "tex": "-1"
+            },
+            {
+              "box": [
+                253,
+                694,
+                91,
+                21
+              ],
+              "tex": "8>0"
+            },
+            {
+              "box": [
+                253,
+                717,
+                91,
+                35
+              ],
+              "tex": "\\cup"
+            }
+          ],
+          "answer": "在 \\((-\\infty,-1/\\sqrt3)\\) 上测试 \\(x=-1\\)，\\(f^{\\prime\\prime}(-1)=8>0\\)，凹向上。"
+        },
+        {
+          "label": "中段",
+          "loc": [
+            348,
+            648,
+            91,
+            22
+          ],
+          "ink": [
+            {
+              "box": [
+                348,
+                648,
+                91,
+                22
+              ],
+              "tex": "(-\\tfrac1{\\sqrt3},\\tfrac1{\\sqrt3})"
+            },
+            {
+              "box": [
+                348,
+                672,
+                91,
+                20
+              ],
+              "tex": "0"
+            },
+            {
+              "box": [
+                348,
+                694,
+                91,
+                21
+              ],
+              "tex": "-4\u003c0"
+            },
+            {
+              "box": [
+                348,
+                717,
+                91,
+                35
+              ],
+              "tex": "\\cap"
+            }
+          ],
+          "answer": "在 \\((-1/\\sqrt3,1/\\sqrt3)\\) 上测试 \\(x=0\\)，\\(f^{\\prime\\prime}(0)=-4\u003c0\\)，凹向下。"
+        },
+        {
+          "label": "右段及拐点",
+          "loc": [
+            443,
+            648,
+            91,
+            22
+          ],
+          "ink": [
+            {
+              "box": [
+                443,
+                648,
+                91,
+                22
+              ],
+              "tex": "(\\tfrac1{\\sqrt3},\\infty)"
+            },
+            {
+              "box": [
+                443,
+                672,
+                91,
+                20
+              ],
+              "tex": "1"
+            },
+            {
+              "box": [
+                443,
+                694,
+                91,
+                21
+              ],
+              "tex": "8>0"
+            },
+            {
+              "box": [
+                443,
+                717,
+                91,
+                35
+              ],
+              "tex": "\\cup"
+            }
+          ],
+          "answer": "在 \\((1/\\sqrt3,\\infty)\\) 上，\\(f^{\\prime\\prime}(1)=8>0\\)，凹向上。两处凹向都改变，拐点为 \\((-1/\\sqrt3,-5/9)\\) 与 \\((1/\\sqrt3,-5/9)\\)。"
+        }
+      ],
+      "context": [
+        145,
+        397,
+        220,
+        20
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "粒子运动 · 速度、加速度和转向",
+      "box": [
+        141,
+        16,
+        459,
+        318
+      ],
+      "time": 876,
+      "items": [
+        {
+          "label": "速度与加速度",
+          "loc": [
+            146,
+            83,
+            449,
+            32
+          ],
+          "ink": "v(t)=t^2-8t+12=(t-2)(t-6),\\qquad a(t)=2t-8",
+          "answer": "对位置函数依次求导，得到　\\(v(t)=t^2-8t+12=(t-2)(t-6),\\qquad a(t)=2t-8\\)。"
+        },
+        {
+          "label": "方向与转向",
+          "loc": [
+            146,
+            165.66666666666669,
+            449,
+            32
+          ],
+          "ink": "v>0:\\ [0,2)\\cup(6,\\infty),\\qquad v\u003c0:\\ (2,6)",
+          "answer": "在 2 秒和 6 秒处速度为零并转向。先向右，再向左，再向右，因为　\\(v>0:\\ [0,2)\\cup(6,\\infty),\\qquad v\u003c0:\\ (2,6)\\)。"
+        },
+        {
+          "label": "转向时的位置",
+          "loc": [
+            146,
+            248.33333333333334,
+            449,
+            32
+          ],
+          "ink": "x(2)=\\tfrac{32}{3},\\qquad x(6)=0",
+          "answer": "从右转向左时位置是局部最大，从左转向右时位置是局部最小。代入两个时刻，得　\\(x(2)=\\tfrac{32}{3},\\qquad x(6)=0\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "粒子运动 · 加速、减速和拐点",
+      "box": [
+        141,
+        16,
+        459,
+        318
+      ],
+      "time": 1245,
+      "items": [
+        {
+          "label": "加速度变号",
+          "loc": [
+            146,
+            83,
+            449,
+            32
+          ],
+          "ink": "a\u003c0:\\ 0\\le t\u003c4,\\qquad a>0:\\ t>4",
+          "answer": "\\(a(t)=2(t-4)\\)。在 4 处加速度变号，位置曲线有拐点 \\((4,16/3)\\)，且　\\(a\u003c0:\\ 0\\le t\u003c4,\\qquad a>0:\\ t>4\\)。"
+        },
+        {
+          "label": "速率增加",
+          "loc": [
+            146,
+            165.66666666666669,
+            449,
+            32
+          ],
+          "ink": "(2,4)\\cup(6,\\infty)",
+          "answer": "前段速度与加速度同为负，后段同为正。速率增加的开区间是　\\((2,4)\\cup(6,\\infty)\\)。"
+        },
+        {
+          "label": "速率减小",
+          "loc": [
+            146,
+            248.33333333333334,
+            449,
+            32
+          ],
+          "ink": "(0,2)\\cup(4,6)",
+          "answer": "在其余两个开区间，速度与加速度异号。速率减小的开区间是　\\((0,2)\\cup(4,6)\\)。"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "由导函数图判凹向 · 左图",
+      "box": [
+        142,
+        370,
+        232,
+        270
+      ],
+      "time": 1524,
+      "items": [
+        {
+          "label": "区间的凹向",
+          "loc": [
+            147,
+            560,
+            222,
+            32
+          ],
+          "ink": "\\cup:\\ (-2,2),\\qquad\\cap:\\ (-\\infty,-2)\\cup(2,\\infty)",
+          "answer": "读出 \\(f^{\\prime}\\) 先减、再增、后减，原函数凹向为　\\(\\cup:\\ (-2,2),\\qquad\\cap:\\ (-\\infty,-2)\\cup(2,\\infty)\\)。"
+        },
+        {
+          "label": "拐点横坐标",
+          "loc": [
+            147,
+            598.5,
+            222,
+            32
+          ],
+          "ink": "x=-2,\\quad x=2",
+          "answer": "在两个转折处，\\(f^{\\prime}\\) 的增减性改变。\\(x=0\\) 两侧均递增，不是拐点，故　\\(x=-2,\\quad x=2\\)。"
+        }
+      ],
+      "context": [
+        142,
+        348,
+        453,
+        21
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "由导函数图判凹向 · 右图",
+      "box": [
+        377,
+        369,
+        222,
+        271
+      ],
+      "time": 1673,
+      "items": [
+        {
+          "label": "凹向上",
+          "loc": [
+            382,
+            551,
+            212,
+            32
+          ],
+          "ink": "(-1,1)\\cup(2,3)",
+          "answer": "导函数在这两段递增，所以原函数凹向上的区间为　\\((-1,1)\\cup(2,3)\\)。"
+        },
+        {
+          "label": "凹向下与拐点",
+          "loc": [
+            382,
+            594,
+            212,
+            32
+          ],
+          "ink": "\\cap:\\ (-4,-1)\\cup(1,2),\\quad x_{\\rm infl.}=-1,1,2",
+          "answer": "图从 \\(x=-4\\) 的空心点开始，右端为 3。凹向在三个转折位置改变；按原纸横轴取值，左侧区间从 \\(-4\\) 起。故　\\(\\cap:\\ (-4,-1)\\cup(1,2),\\quad x_{\\rm infl.}=-1,1,2\\)。"
+        }
+      ],
+      "context": [
+        142,
+        348,
+        452,
+        21
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "小结 · 同看一阶与二阶导数",
+      "box": [
+        20,
+        638,
+        575,
+        125
+      ],
+      "time": 1780,
+      "items": [
+        {
+          "label": "符号变化的意义",
+          "loc": [
+            150,
+            686,
+            429,
+            38
+          ],
+          "ink": "f^{\\prime}:\\ +\\leftrightarrow-\\ \\Rightarrow\\ \\text{extremum};\\qquad f^{\\prime\\prime}:\\ +\\leftrightarrow-\\ \\Rightarrow\\ \\text{inflection}",
+          "answer": "在连续且满足相应可导条件的内部点附近，可以用两侧符号来判定　\\(f^{\\prime}:\\ +\\leftrightarrow-\\ \\Rightarrow\\ \\text{extremum};\\qquad f^{\\prime\\prime}:\\ +\\leftrightarrow-\\ \\Rightarrow\\ \\text{inflection}\\)。"
+        }
+      ],
+      "slide": 10
+    }
+  ]
+}</script>
+</body></html>

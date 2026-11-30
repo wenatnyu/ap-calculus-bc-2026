@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 2.1 · Average Rate of Change · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 2</a>
+    <span class="topic" lang="en">长课版 2.1 · Average Rate of Change</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=RJs8RFMEuyk" href="https://www.youtube.com/watch?v=RJs8RFMEuyk" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/2.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/21-average-rate-of-change.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 2.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="2.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 2.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/2.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "2.1",
+  "pages": {
+    "1": 792,
+    "2": 446
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾 · 斜率与单位",
+      "box": [
+        114,
+        95,
+        427,
+        70
+      ],
+      "time": 26,
+      "items": [
+        {
+          "label": "斜率与两种记号",
+          "loc": [
+            123,
+            119,
+            420,
+            36
+          ],
+          "ink": [
+            {
+              "box": [
+                190,
+                124,
+                62,
+                26
+              ],
+              "tex": "m"
+            },
+            {
+              "box": [
+                275,
+                114,
+                64,
+                21
+              ],
+              "tex": "y_2-y_1"
+            },
+            {
+              "box": [
+                275,
+                137,
+                64,
+                21
+              ],
+              "tex": "x_2-x_1"
+            },
+            {
+              "box": [
+                367,
+                114,
+                32,
+                21
+              ],
+              "tex": "\\Delta y"
+            },
+            {
+              "box": [
+                367,
+                137,
+                32,
+                21
+              ],
+              "tex": "\\Delta x"
+            },
+            {
+              "box": [
+                419,
+                112,
+                118,
+                49
+              ],
+              "tex": "\\frac{\\text{output units}}{\\text{input unit}}"
+            }
+          ],
+          "answer": "斜率 \\(m=(y_2-y_1)/(x_2-x_1)=\\Delta y/\\Delta x\\)。单位是每单位自变量所对应的因变量单位，如英里每小时。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "定义 · 用区间端点求割线斜率",
+      "box": [
+        109,
+        172,
+        453,
+        118
+      ],
+      "time": 93,
+      "items": [
+        {
+          "label": "两个填空",
+          "loc": [
+            276,
+            253,
+            177,
+            26
+          ],
+          "ink": [
+            {
+              "box": [
+                280,
+                253,
+                56,
+                20
+              ],
+              "tex": "\\text{slope}"
+            },
+            {
+              "box": [
+                369,
+                253,
+                75,
+                20
+              ],
+              "tex": "\\text{secant}"
+            }
+          ],
+          "answer": "区间平均变化率是割线的斜率 \\(m_{\\mathrm{sec}}=(f(b)-f(a))/(b-a)\\)，其中 \\(a\\ne b\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "例 1 · 三次函数的割线",
+      "box": [
+        113,
+        300,
+        446,
+        191
+      ],
+      "time": 177,
+      "items": [
+        {
+          "label": "两端的函数值",
+          "loc": [
+            307,
+            338,
+            239,
+            37
+          ],
+          "ink": "f(\\tfrac12)=-\\tfrac78,\\quad f(\\tfrac32)=\\tfrac38",
+          "answer": "\\(f(\\tfrac12)=-\\tfrac78,\\quad f(\\tfrac32)=\\tfrac38\\)。分别把两个分数代入原函数。"
+        },
+        {
+          "label": "割线与平均变化率",
+          "loc": [
+            307,
+            389,
+            239,
+            43
+          ],
+          "ink": "m=\\frac{3/8-(-7/8)}{3/2-1/2}=\\frac54",
+          "answer": "\\(m=\\frac{3/8-(-7/8)}{3/2-1/2}=\\frac54\\)。纵坐标增加 \\(5/4\\)，横坐标增加 \\(1\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M223.50,400.02 L253.70,376.27",
+              "stroke": "#207594",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          ]
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "例 2 · 清扫时间的变化率",
+      "box": [
+        114,
+        494,
+        444,
+        184
+      ],
+      "time": 329,
+      "items": [
+        {
+          "label": "端点数据",
+          "loc": [
+            140,
+            568,
+            385,
+            29
+          ],
+          "ink": "h(1)=2,\\qquad h(4)=44",
+          "answer": "\\(h(1)=2,\\qquad h(4)=44\\)。一个孩子时为 \\(2\\) 小时，四个孩子时为 \\(44\\) 小时。"
+        },
+        {
+          "label": "变化率与单位",
+          "loc": [
+            140,
+            611,
+            385,
+            43
+          ],
+          "ink": "\\frac{44-2}{4-1}=14\\ \\mathrm{h/child}",
+          "answer": "\\(\\frac{44-2}{4-1}=14\\ \\mathrm{h/child}\\)。在这个区间内，每增加一个孩子，平均清扫时间增加 \\(14\\) 小时。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "例 3 · 带增量的平均变化率",
+      "box": [
+        114,
+        79,
+        443,
+        182
+      ],
+      "time": 507,
+      "items": [
+        {
+          "label": "列差商",
+          "loc": [
+            132,
+            115,
+            407,
+            53
+          ],
+          "ink": "\\frac{(x+h)^2-4(x+h)+1-(x^2-4x+1)}{h}",
+          "answer": "\\(\\frac{(x+h)^2-4(x+h)+1-(x^2-4x+1)}{h}\\)。括号外的减号作用于 \\(f(x)\\) 的每一项。"
+        },
+        {
+          "label": "化简",
+          "loc": [
+            129,
+            180,
+            412,
+            54
+          ],
+          "ink": "\\frac{2xh+h^2-4h}{h}=2x+h-4\\qquad(h\\ne0)",
+          "answer": "\\(\\frac{2xh+h^2-4h}{h}=2x+h-4\\qquad(h\\ne0)\\)。代数式仍含 \\(h\\)，因此描述两个不同点之间的割线斜率。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "割线公式与讲义小结",
+      "box": [
+        44,
+        266,
+        518,
+        176
+      ],
+      "time": 853,
+      "items": [
+        {
+          "label": "一般公式",
+          "loc": [
+            137,
+            387,
+            219,
+            15
+          ],
+          "ink": "m_{\\mathrm{sec}}=\\frac{f(x+h)-f(x)}h",
+          "answer": "\\(m_{\\mathrm{sec}}=\\frac{f(x+h)-f(x)}h\\)。要求 \\(h\\ne0\\)。"
+        },
+        {
+          "label": "代入验证",
+          "loc": [
+            138,
+            414,
+            382,
+            17
+          ],
+          "ink": "x=0,\\ h=5:\\quad m=2(0)+5-4=1",
+          "answer": "\\(x=0,\\ h=5:\\quad m=2(0)+5-4=1\\)。两点为 \\((0,1)\\) 与 \\((5,6)\\)，割线斜率也等于 \\((6-1)/5=1\\)。"
+        }
+      ],
+      "slide": 6
+    }
+  ]
+}</script>
+</body></html>

@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 5.1 · Extreme Values · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 5</a>
+    <span class="topic" lang="en">长课版 5.1 · Extreme Values</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=4OnDhGh4DZ8" href="https://www.youtube.com/watch?v=4OnDhGh4DZ8" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/5.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/51-extreme-values.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 5.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="5.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 5.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/5.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "5.1",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "引例 · 绝对与局部极值",
+      "box": [
+        144,
+        56,
+        452,
+        182
+      ],
+      "time": 27,
+      "items": [
+        {
+          "label": "极值的含义",
+          "loc": [
+            211,
+            54,
+            262,
+            27
+          ],
+          "ink": "\\text{maximum and minimum values}",
+          "answer": "极值是函数取到的最大值或最小值，可分别在全域或某个邻域内比较，即　\\(\\text{maximum and minimum values}\\)。"
+        },
+        {
+          "label": "三个峰顶",
+          "loc": [
+            242,
+            87,
+            115,
+            48
+          ],
+          "answer": "第一个峰是绝对最大值点；后面两个峰是局部最大值点。最右峰是尖角，导数不存在。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 256,
+              "cy": 103,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 304,
+              "cy": 116,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 344,
+              "cy": 113,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            }
+          ]
+        },
+        {
+          "label": "两个谷底",
+          "loc": [
+            272,
+            115,
+            65,
+            51
+          ],
+          "answer": "图示两个谷底都是局部最小值点，两端箭头持续向下，因此没有绝对最小值。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 286,
+              "cy": 137,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 326,
+              "cy": 154,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            }
+          ]
+        },
+        {
+          "label": "内部临界数",
+          "loc": [
+            252,
+            213,
+            330,
+            23
+          ],
+          "ink": "f^{\\prime}(c)=0\\ \\text{ or }\\ f^{\\prime}(c)\\ \\text{does not exist}",
+          "answer": "函数在内部点 \\(c\\) 有定义，且满足下列两种情形之一时，把 \\(c\\) 列为极值候选　\\(f^{\\prime}(c)=0\\ \\text{ or }\\ f^{\\prime}(c)\\ \\text{does not exist}\\)。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "读图 · 三个定义域上的抛物线",
+      "box": [
+        146,
+        242,
+        452,
+        169
+      ],
+      "time": 211,
+      "items": [
+        {
+          "label": "左图 · 实数轴",
+          "loc": [
+            154,
+            250,
+            136,
+            147
+          ],
+          "answer": "全域上 \\(f(3)=1\\) 是绝对最小值；两边无上界，没有绝对最大值。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 230,
+              "cy": 357,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            }
+          ]
+        },
+        {
+          "label": "中图 · 从 2 起",
+          "loc": [
+            307,
+            250,
+            130,
+            148
+          ],
+          "answer": "\\(f(3)=1\\) 是绝对最小值；左端点 \\(f(2)=2\\) 是单侧局部最大值。右侧继续上升，没有绝对最大值。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 358,
+              "cy": 342,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 379,
+              "cy": 357,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            }
+          ]
+        },
+        {
+          "label": "右图 · 半开区间",
+          "loc": [
+            453,
+            250,
+            136,
+            148
+          ],
+          "answer": "\\(f(3)=1\\) 是绝对最小值，\\(f(2)=2\\) 是单侧局部最大值；右端空心点不取到，故没有绝对最大值。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 509,
+              "cy": 342,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 530,
+              "cy": 358,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            }
+          ]
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "读图 · 端点改变时峰谷的分类",
+      "box": [
+        146,
+        412,
+        452,
+        157
+      ],
+      "time": 272,
+      "items": [
+        {
+          "label": "左图 · [1,6]",
+          "loc": [
+            152,
+            418,
+            142,
+            138
+          ],
+          "answer": "绝对最小值 \\(f(1)=2\\)，绝对最大值 \\(f(6)=7\\)；内部另有一个局部最大值与一个局部最小值。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 208,
+              "cy": 471,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 278,
+              "cy": 429,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 184,
+              "cy": 502,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 244,
+              "cy": 480,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            }
+          ]
+        },
+        {
+          "label": "中图 · (1,6]",
+          "loc": [
+            305,
+            418,
+            136,
+            138
+          ],
+          "answer": "左端点删去，没有绝对最小值；\\(f(6)=7\\) 仍是绝对最大值，内部的两个局部极值仍在。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 356,
+              "cy": 470,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 429,
+              "cy": 427,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 393,
+              "cy": 479,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            }
+          ]
+        },
+        {
+          "label": "右图 · (1,5]",
+          "loc": [
+            451,
+            418,
+            139,
+            138
+          ],
+          "answer": "内部左峰略高于右端，故左峰是绝对最大值；右端点 \\(x=5\\) 是单侧局部最大值，内部谷底是局部最小值。没有绝对最小值。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 507,
+              "cy": 468,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 563,
+              "cy": 469,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 547,
+              "cy": 477,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            }
+          ]
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "读图 · 竖直切线、尖点与水平切线",
+      "box": [
+        146,
+        569,
+        452,
+        165
+      ],
+      "time": 373,
+      "items": [
+        {
+          "label": "左图 · 竖直切线",
+          "loc": [
+            152,
+            576,
+            138,
+            140
+          ],
+          "answer": "\\(x=3\\) 处有竖直切线，导数不存在，但曲线在两侧都递增，所以这里没有极值。图上右端的空心点与所印区间端点有出入，此处依照视频讨论内部点。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 223,
+              "cy": 634,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#643a8e",
+              "stroke-width": 1.3
+            }
+          ]
+        },
+        {
+          "label": "中图 · 尖点",
+          "loc": [
+            304,
+            576,
+            134,
+            140
+          ],
+          "answer": "\\(x=4\\) 处的尖点给出局部最小值 \\(4\\)；绝对最大值是 \\(f(3)=5\\)，绝对最小值是 \\(f(1)=1\\)。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 373,
+              "cy": 613,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 332,
+              "cy": 680,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 393,
+              "cy": 630,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            }
+          ]
+        },
+        {
+          "label": "右图 · 水平切线",
+          "loc": [
+            453,
+            576,
+            134,
+            140
+          ],
+          "answer": "\\(x=2\\) 处为水平切线，曲线仍递增，没有局部极值。端点给出绝对最小值 \\(f(1)=1\\) 和绝对最大值 \\(f(3)=5\\)。",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 524,
+              "cy": 613,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#88501b",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 482,
+              "cy": 681,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#116a91",
+              "stroke-width": 1.3
+            },
+            {
+              "type": "circle",
+              "cx": 503,
+              "cy": 647,
+              "r": 4,
+              "fill": "none",
+              "stroke": "#643a8e",
+              "stroke-width": 1.3
+            }
+          ]
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "极值定理 · 两个假设",
+      "box": [
+        28,
+        733,
+        570,
+        48
+      ],
+      "time": 477,
+      "items": [
+        {
+          "label": "定理结论",
+          "loc": [
+            104,
+            767,
+            443,
+            13
+          ],
+          "ink": "\\exists\\,u,v\\in[a,b]:\\quad f(u)\\le f(x)\\le f(v)\\quad(x\\in[a,b])",
+          "answer": "连续函数在闭区间 \\([a,b]\\) 上一定取到绝对最小值和绝对最大值，即　\\(\\exists\\,u,v\\in[a,b]:\\quad f(u)\\le f(x)\\le f(v)\\quad(x\\in[a,b])\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "计算临界点 · 多项式与根式分母",
+      "box": [
+        143,
+        13,
+        453,
+        154
+      ],
+      "time": 534,
+      "items": [
+        {
+          "label": "三次函数",
+          "loc": [
+            148,
+            66,
+            216,
+            82
+          ],
+          "ink": "\\begin{gathered}f^{\\prime}(x)=x^2-9\\\\(-3,42),\\quad(3,6)\\end{gathered}",
+          "answer": "\\(f^{\\prime}(x)=0\\) 给出 \\(x=\\pm3\\)，两值代回原函数，得　\\(\\begin{gathered}f^{\\prime}(x)=x^2-9\\\\(-3,42),\\quad(3,6)\\end{gathered}\\)。"
+        },
+        {
+          "label": "根式函数",
+          "loc": [
+            378,
+            66,
+            210,
+            83
+          ],
+          "ink": "\\begin{gathered}g^{\\prime}(x)=x(4-x^2)^{-3/2}\\\\(0,\\tfrac12)\\end{gathered}",
+          "answer": "\\(g\\) 的定义域是 \\((-2,2)\\)，只有 \\(x=0\\) 使导数为零；\\(\\pm2\\) 在定义域外。因此　\\(\\begin{gathered}g^{\\prime}(x)=x(4-x^2)^{-3/2}\\\\(0,\\tfrac12)\\end{gathered}\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "闭区间极值 · 三次多项式",
+      "box": [
+        143,
+        198,
+        231,
+        170
+      ],
+      "time": 791,
+      "items": [
+        {
+          "label": "候选点",
+          "loc": [
+            148,
+            232,
+            221,
+            32
+          ],
+          "ink": "f^{\\prime}=3x(x-2),\\quad x=-\\tfrac12,0,2,4",
+          "answer": "内部临界数为 0 和 2，连同端点得　\\(f^{\\prime}=3x(x-2),\\quad x=-\\tfrac12,0,2,4\\)。"
+        },
+        {
+          "label": "比较四个函数值",
+          "loc": [
+            148,
+            276.3333333333333,
+            221,
+            32
+          ],
+          "ink": "\\tfrac18,\\quad1,\\quad-3,\\quad17",
+          "answer": "依次代入 \\(x=-1/2,0,2,4\\)，所得四个值分别为　\\(\\tfrac18,\\quad1,\\quad-3,\\quad17\\)。"
+        },
+        {
+          "label": "绝对极值",
+          "loc": [
+            148,
+            320.6666666666667,
+            221,
+            32
+          ],
+          "ink": "\\min f=f(2)=-3,\\quad\\max f=f(4)=17",
+          "answer": "从四个候选值中选取最小和最大，得　\\(\\min f=f(2)=-3,\\quad\\max f=f(4)=17\\)。"
+        }
+      ],
+      "context": [
+        142,
+        178,
+        448,
+        20
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "闭区间极值 · 导数不存在的候选点",
+      "box": [
+        374,
+        196,
+        221,
+        172
+      ],
+      "time": 1055,
+      "items": [
+        {
+          "label": "候选点",
+          "loc": [
+            379,
+            230,
+            211,
+            32
+          ],
+          "ink": "h^{\\prime}=2-\\frac{2}{\\sqrt[3]{x}},\\quad x=-1,0,1,3",
+          "answer": "导数在 1 处为零，在 0 处不存在。另有两个端点，得　\\(h^{\\prime}=2-\\frac{2}{\\sqrt[3]{x}},\\quad x=-1,0,1,3\\)。"
+        },
+        {
+          "label": "比较函数值",
+          "loc": [
+            379,
+            275,
+            211,
+            32
+          ],
+          "ink": "-5,\\quad0,\\quad-1,\\quad6-3\\sqrt[3]{9}",
+          "answer": "按上述顺序代入，最后一项约为 \\(-0.240\\)。各值为　\\(-5,\\quad0,\\quad-1,\\quad6-3\\sqrt[3]{9}\\)。"
+        },
+        {
+          "label": "绝对极值",
+          "loc": [
+            379,
+            320,
+            211,
+            32
+          ],
+          "ink": "\\min h=h(-1)=-5,\\quad\\max h=h(0)=0",
+          "answer": "最小值在左端点取得；最大值在导数不存在的内部点取得，所以　\\(\\min h=h(-1)=-5,\\quad\\max h=h(0)=0\\)。"
+        }
+      ],
+      "context": [
+        142,
+        178,
+        448,
+        18
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "分段图 · 左图的极值",
+      "box": [
+        144,
+        382,
+        231,
+        239
+      ],
+      "time": 1402,
+      "items": [
+        {
+          "label": "绝对极值",
+          "loc": [
+            149,
+            528,
+            221,
+            32
+          ],
+          "ink": "f(-3)=1\\ (\\min),\\qquad f(0)=5\\ (\\max)",
+          "answer": "图中实心左端点为绝对最低点，第一段峰顶为绝对最高点，即　\\(f(-3)=1\\ (\\min),\\qquad f(0)=5\\ (\\max)\\)。"
+        },
+        {
+          "label": "局部极小",
+          "loc": [
+            149,
+            573,
+            221,
+            32
+          ],
+          "ink": "f(1)=2",
+          "answer": "在 1 附近，左侧曲线趋于 4，右侧曲线从 2 开始上升，因此 1 处有局部最小值　\\(f(1)=2\\)。"
+        }
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "分段图 · 右图的端点与峰谷",
+      "box": [
+        377,
+        398,
+        220,
+        219
+      ],
+      "time": 1606,
+      "items": [
+        {
+          "label": "绝对极值点",
+          "loc": [
+            382,
+            530,
+            210,
+            32
+          ],
+          "ink": "(-1,3)\\ (\\max),\\quad(1,-3)\\ (\\min)",
+          "answer": "上方尖点是全图最高点，下降线段的下端是全图最低点，对应坐标　\\((-1,3)\\ (\\max),\\quad(1,-3)\\ (\\min)\\)。"
+        },
+        {
+          "label": "其余局部端点",
+          "loc": [
+            382,
+            572,
+            210,
+            32
+          ],
+          "ink": "(1,1)\\ (\\text{local max}),\\quad(4,-1)\\ (\\text{local min})",
+          "answer": "右段从左到右递减，依次给出该分支的单侧局部最大、最小点　\\((1,1)\\ (\\text{local max}),\\quad(4,-1)\\ (\\text{local min})\\)。"
+        }
+      ],
+      "context": [
+        142,
+        381,
+        452,
+        19
+      ],
+      "slide": 10
+    },
+    {
+      "page": 2,
+      "label": "小结 · 闭区间候选点法",
+      "box": [
+        19,
+        624,
+        576,
+        138
+      ],
+      "time": 1628,
+      "items": [
+        {
+          "label": "候选横坐标",
+          "loc": [
+            155,
+            669,
+            428,
+            45
+          ],
+          "ink": "\\{a,b\\}\\cup\\{c\\in(a,b): f^{\\prime}(c)=0\\text{ or }f^{\\prime}(c)\\text{ DNE}\\}",
+          "answer": "在连续的闭区间问题中，比较以下各点的函数值　\\(\\{a,b\\}\\cup\\{c\\in(a,b): f^{\\prime}(c)=0\\text{ or }f^{\\prime}(c)\\text{ DNE}\\}\\)。"
+        }
+      ],
+      "slide": 11
+    }
+  ]
+}</script>
+</body></html>

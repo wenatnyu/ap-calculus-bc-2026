@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 6.1 · Implicit Differentiation · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 6</a>
+    <span class="topic" lang="en">长课版 6.1 · Implicit Differentiation</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=tREavOAKrh4" href="https://www.youtube.com/watch?v=tREavOAKrh4" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/6.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/61-implicit-differentiation.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 6.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="6.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 6.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/6.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "6.1",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾 · 显式与隐式方程",
+      "box": [
+        112,
+        68,
+        448,
+        90
+      ],
+      "time": 15,
+      "items": [
+        {
+          "label": "显式形式",
+          "loc": [
+            124,
+            124,
+            204,
+            29
+          ],
+          "ink": "y=f(x)",
+          "answer": "例如抛物线 \\(y=x^2\\) 的显式形式可写作　\\(y=f(x)\\)。"
+        },
+        {
+          "label": "隐式形式",
+          "loc": [
+            346,
+            124,
+            203,
+            29
+          ],
+          "ink": "F(x,y)=0",
+          "answer": "同一条抛物线也可以写成 \\(x^2-y=0\\)，即　\\(F(x,y)=0\\)。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "引例 · 先解出 y 再求导",
+      "box": [
+        114,
+        160,
+        444,
+        88
+      ],
+      "time": 72,
+      "items": [
+        {
+          "label": "分出两支",
+          "loc": [
+            119,
+            179,
+            434,
+            32
+          ],
+          "ink": "y=\\pm\\sqrt{5x^3-3x}",
+          "answer": "移项得 \\(y^2=5x^3-3x\\)，因此　\\(y=\\pm\\sqrt{5x^3-3x}\\)。"
+        },
+        {
+          "label": "支上的导数",
+          "loc": [
+            119,
+            212,
+            434,
+            32
+          ],
+          "ink": "y^{\\prime}=\\pm\\frac{15x^2-3}{2\\sqrt{5x^3-3x}}",
+          "answer": "在根号内严格为正时，对上下两支分别求导，得到　\\(y^{\\prime}=\\pm\\frac{15x^2-3}{2\\sqrt{5x^3-3x}}\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "示范 · 直接作隐式求导",
+      "box": [
+        110,
+        255,
+        451,
+        268
+      ],
+      "time": 137,
+      "items": [
+        {
+          "label": "步骤 1 · 两边求导",
+          "loc": [
+            133,
+            353,
+            412,
+            26
+          ],
+          "ink": "2y\\frac{dy}{dx}+3=15x^2",
+          "answer": "对 \\(y^2\\) 求导得 \\(2y\\,dy/dx\\)，对 \\(3x\\) 和 \\(5x^3\\) 求导，得到　\\(2y\\frac{dy}{dx}+3=15x^2\\)。"
+        },
+        {
+          "label": "步骤 2–3 · 收集导数",
+          "loc": [
+            131,
+            398,
+            411,
+            28
+          ],
+          "ink": "2y\\frac{dy}{dx}=15x^2-3",
+          "answer": "右侧无导数项。把常数移项后仅有一个含导数的项，得　\\(2y\\frac{dy}{dx}=15x^2-3\\)。"
+        },
+        {
+          "label": "步骤 4 · 解出斜率",
+          "loc": [
+            128,
+            487,
+            413,
+            29
+          ],
+          "ink": "\\frac{dy}{dx}=\\frac{15x^2-3}{2y}\\quad(y\\ne0)",
+          "answer": "两边同除以 \\(2y\\)，两支曲线在同一关系式中给出斜率　\\(\\frac{dy}{dx}=\\frac{15x^2-3}{2y}\\quad(y\\ne0)\\)。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "第 2 题 · 收集所有含导数的项",
+      "box": [
+        116,
+        537,
+        221,
+        177
+      ],
+      "time": 251,
+      "items": [
+        {
+          "label": "对两边求导",
+          "loc": [
+            121,
+            566,
+            211,
+            32
+          ],
+          "ink": "3y^2y^{\\prime}-2=4x^3+2y^{\\prime}",
+          "answer": "对 \\(y^3\\) 和 \\(2y\\) 求导都要乘以 \\(y^{\\prime}\\)，得到　\\(3y^2y^{\\prime}-2=4x^3+2y^{\\prime}\\)。"
+        },
+        {
+          "label": "提取并求解",
+          "loc": [
+            121,
+            638.5,
+            211,
+            32
+          ],
+          "ink": "y^{\\prime}=\\frac{4x^3+2}{3y^2-2}",
+          "answer": "由 \\((3y^2-2)y^{\\prime}=4x^3+2\\)，在 \\(3y^2\\ne2\\) 处有　\\(y^{\\prime}=\\frac{4x^3+2}{3y^2-2}\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "第 3 题 · 乘积法则与隐式求导",
+      "box": [
+        339,
+        537,
+        219,
+        177
+      ],
+      "time": 516,
+      "items": [
+        {
+          "label": "乘积项",
+          "loc": [
+            344,
+            567,
+            209,
+            32
+          ],
+          "ink": "(4xy^2)^{\\prime}=4y^2+8xyy^{\\prime}",
+          "answer": "分别对 \\(x\\) 和 \\(y^2\\) 求导后相加，得到　\\((4xy^2)^{\\prime}=4y^2+8xyy^{\\prime}\\)。"
+        },
+        {
+          "label": "解出导数",
+          "loc": [
+            344,
+            639,
+            209,
+            32
+          ],
+          "ink": "y^{\\prime}=\\frac{6x+4y^2}{15y^2-8xy}",
+          "answer": "整理为 \\((15y^2-8xy)y^{\\prime}=6x+4y^2\\)，在分母非零处得　\\(y^{\\prime}=\\frac{6x+4y^2}{15y^2-8xy}\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "第 4 题 · 圆上的两条切线",
+      "box": [
+        114,
+        81,
+        444,
+        244
+      ],
+      "time": 583,
+      "items": [
+        {
+          "label": "点与斜率",
+          "loc": [
+            119,
+            126,
+            434,
+            32
+          ],
+          "ink": "y=\\pm\\sqrt3,\\qquad y^{\\prime}=-x/y",
+          "answer": "代入 \\(x=1\\) 得 \\(1+y^2=4\\)；对圆求导得 \\(2x+2yy^{\\prime}=0\\)，因此　\\(y=\\pm\\sqrt3,\\qquad y^{\\prime}=-x/y\\)。"
+        },
+        {
+          "label": "上半圆的切线",
+          "loc": [
+            119,
+            191.33333333333331,
+            434,
+            32
+          ],
+          "ink": "y-\\sqrt3=-\\frac1{\\sqrt3}(x-1)",
+          "answer": "点 \\((1,\\sqrt3)\\) 的斜率为 \\(-1/\\sqrt3\\)，点斜式为　\\(y-\\sqrt3=-\\frac1{\\sqrt3}(x-1)\\)。"
+        },
+        {
+          "label": "下半圆的切线",
+          "loc": [
+            119,
+            256.66666666666663,
+            434,
+            32
+          ],
+          "ink": "y+\\sqrt3=\\frac1{\\sqrt3}(x-1)",
+          "answer": "点 \\((1,-\\sqrt3)\\) 的斜率为 \\(1/\\sqrt3\\)，点斜式为　\\(y+\\sqrt3=\\frac1{\\sqrt3}(x-1)\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "第 5 题 · 隐函数的二阶导数",
+      "box": [
+        114,
+        336,
+        444,
+        330
+      ],
+      "time": 837,
+      "items": [
+        {
+          "label": "第一次求导",
+          "loc": [
+            119,
+            425,
+            434,
+            32
+          ],
+          "ink": "-\\sin y\\,y^{\\prime}=4x,\\qquad y^{\\prime}=-\\frac{4x}{\\sin y}",
+          "answer": "复合函数 \\(\\cos(y(x))\\) 的导数是 \\(-\\sin y\\,y^{\\prime}\\)。当 \\(\\sin y\\ne0\\) 时有　\\(-\\sin y\\,y^{\\prime}=4x,\\qquad y^{\\prime}=-\\frac{4x}{\\sin y}\\)。"
+        },
+        {
+          "label": "第二次求导",
+          "loc": [
+            119,
+            504.3333333333333,
+            434,
+            32
+          ],
+          "ink": "-\\cos y\\,(y^{\\prime})^2-\\sin y\\,y^{\\prime\\prime}=4",
+          "answer": "左边的 \\(-\\sin y\\) 与 \\(y^{\\prime}\\) 是乘积。求导一次并保留二阶导数，得到　\\(-\\cos y\\,(y^{\\prime})^2-\\sin y\\,y^{\\prime\\prime}=4\\)。"
+        },
+        {
+          "label": "消去一阶导数",
+          "loc": [
+            119,
+            583.6666666666666,
+            434,
+            32
+          ],
+          "ink": "y^{\\prime\\prime}=-\\frac{4}{\\sin y}-\\frac{16x^2\\cos y}{\\sin^3y}",
+          "answer": "用 \\(16x^2/\\sin^2 y\\) 替换 \\((y^{\\prime})^2\\)，再除以 \\(-\\sin y\\)，于是　\\(y^{\\prime\\prime}=-\\frac{4}{\\sin y}-\\frac{16x^2\\cos y}{\\sin^3y}\\)。"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "小结 · 先求导，再代入点",
+      "box": [
+        38,
+        684,
+        518,
+        66
+      ],
+      "time": 1153,
+      "items": [
+        {
+          "label": "整理成线性方程",
+          "loc": [
+            121,
+            712,
+            419,
+            13
+          ],
+          "ink": "A(x,y)y^{\\prime}=B(x,y)\\ \\Longrightarrow\\ y^{\\prime}=\\frac{B(x,y)}{A(x,y)}",
+          "answer": "在 \\(A(x,y)\\ne0\\) 时，提取 \\(y^{\\prime}\\) 后可直接求出　\\(A(x,y)y^{\\prime}=B(x,y)\\ \\Longrightarrow\\ y^{\\prime}=\\frac{B(x,y)}{A(x,y)}\\)。"
+        }
+      ],
+      "slide": 8
+    }
+  ]
+}</script>
+</body></html>

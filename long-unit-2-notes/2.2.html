@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 2.2 · Definition of the Derivative · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 2</a>
+    <span class="topic" lang="en">长课版 2.2 · Definition of the Derivative</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=dGz3xqOE6yE" href="https://www.youtube.com/watch?v=dGz3xqOE6yE" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/2.2/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/22-definition-of-the-derivative.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 2.2 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="2.2-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 2.2 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/2.2/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "2.2",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾 · 两种差商",
+      "box": [
+        114,
+        73,
+        447,
+        79
+      ],
+      "time": 25,
+      "items": [
+        {
+          "label": "端点式",
+          "loc": [
+            315,
+            74,
+            154,
+            30
+          ],
+          "ink": "\\frac{f(b)-f(a)}{b-a}",
+          "answer": "\\(\\frac{f(b)-f(a)}{b-a}\\)。割线通过 \\((a,f(a))\\) 和 \\((b,f(b))\\)。"
+        },
+        {
+          "label": "增量式",
+          "loc": [
+            307,
+            104,
+            198,
+            46
+          ],
+          "ink": [
+            {
+              "box": [
+                313,
+                110,
+                67,
+                25
+              ],
+              "tex": "x,\\ x+h"
+            },
+            {
+              "box": [
+                407,
+                100,
+                90,
+                23
+              ],
+              "tex": "f(x+h)-f(x)"
+            },
+            {
+              "box": [
+                417,
+                127,
+                69,
+                21
+              ],
+              "tex": "h"
+            }
+          ],
+          "answer": "在 \\([x,x+h]\\) 上，平均变化率为 \\((f(x+h)-f(x))/h\\)，要求 \\(h\\ne0\\)。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "定义 · 从割线到切线",
+      "box": [
+        110,
+        156,
+        451,
+        125
+      ],
+      "time": 173,
+      "items": [
+        {
+          "label": "导数定义",
+          "loc": [
+            300,
+            212,
+            231,
+            54
+          ],
+          "ink": "\\lim_{h\\to0}\\frac{f(x+h)-f(x)}h",
+          "answer": "\\(\\lim_{h\\to0}\\frac{f(x+h)-f(x)}h\\)。若此双侧极限存在且有限，它等于 \\(f^{\\prime}(x)\\)，即该点的切线斜率。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "记号 · 拉格朗日与莱布尼茨",
+      "box": [
+        114,
+        291,
+        445,
+        90
+      ],
+      "time": 261,
+      "items": [
+        {
+          "label": "Lagrange",
+          "loc": [
+            124,
+            337,
+            202,
+            31
+          ],
+          "ink": "f^{\\prime}(x),\\quad y^{\\prime}",
+          "answer": "\\(f^{\\prime}(x),\\quad y^{\\prime}\\)。撇号读作 prime。"
+        },
+        {
+          "label": "Leibniz",
+          "loc": [
+            349,
+            336,
+            197,
+            32
+          ],
+          "ink": "\\frac{dy}{dx},\\quad\\frac{d}{dx}f(x)",
+          "answer": "\\(\\frac{dy}{dx},\\quad\\frac{d}{dx}f(x)\\)。若 \\(y=f(x)\\)，这两种写法都表示对 \\(x\\) 求导。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "第 1 题 · 二次多项式",
+      "box": [
+        116,
+        409,
+        216,
+        201
+      ],
+      "time": 340,
+      "items": [
+        {
+          "label": "展开分子",
+          "loc": [
+            124,
+            445,
+            202,
+            52
+          ],
+          "ink": "f(x+h)-f(x)=4xh+2h^2-7h",
+          "answer": "\\(f(x+h)-f(x)=4xh+2h^2-7h\\)。含 \\(x^2,x\\) 与常数的原有项相消。"
+        },
+        {
+          "label": "约分后取极限",
+          "loc": [
+            123,
+            522,
+            205,
+            53
+          ],
+          "ink": "f^{\\prime}(x)=\\lim_{h\\to0}(4x+2h-7)=4x-7",
+          "answer": "\\(f^{\\prime}(x)=\\lim_{h\\to0}(4x+2h-7)=4x-7\\)。取极限前 \\(h\\ne0\\)，所以可约去公共因子。"
+        }
+      ],
+      "context": [
+        115,
+        391,
+        445,
+        18
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "第 2 题 · 倒数函数",
+      "box": [
+        337,
+        409,
+        221,
+        201
+      ],
+      "time": 596,
+      "items": [
+        {
+          "label": "通分",
+          "loc": [
+            342,
+            444,
+            211,
+            61
+          ],
+          "ink": "\\frac{1/(x+h)-1/x}{h}=\\frac{-1}{x(x+h)}",
+          "answer": "\\(\\frac{1/(x+h)-1/x}{h}=\\frac{-1}{x(x+h)}\\)。通分后的分子为 \\(x-(x+h)=-h\\)。"
+        },
+        {
+          "label": "取极限",
+          "loc": [
+            347,
+            526,
+            200,
+            40
+          ],
+          "ink": "y^{\\prime}=-\\frac1{x^2}\\qquad(x\\ne0)",
+          "answer": "\\(y^{\\prime}=-\\frac1{x^2}\\qquad(x\\ne0)\\)。在原函数定义域内令 \\(h\\to0\\)。"
+        }
+      ],
+      "context": [
+        115,
+        391,
+        445,
+        18
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "第 3 题 · 距离与瞬时速度",
+      "box": [
+        115,
+        624,
+        443,
+        137
+      ],
+      "time": 725,
+      "items": [
+        {
+          "label": "距离",
+          "loc": [
+            119,
+            701,
+            211,
+            35
+          ],
+          "ink": "8\\ \\mathrm{min}:\\ 1500\\ \\mathrm{m}",
+          "answer": "\\(8\\ \\mathrm{min}:\\ 1500\\ \\mathrm{m}\\)。到第 \\(8\\) 分钟时，累计跑了 \\(1500\\) 米。"
+        },
+        {
+          "label": "瞬时速率",
+          "loc": [
+            343,
+            701,
+            207,
+            35
+          ],
+          "ink": "3\\ \\mathrm{min}:\\ 161\\ \\mathrm{m/min}",
+          "answer": "\\(3\\ \\mathrm{min}:\\ 161\\ \\mathrm{m/min}\\)。在第 \\(3\\) 分钟那一刻，距离的瞬时变化率为每分钟 \\(161\\) 米。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "定义 · 在指定点求导",
+      "box": [
+        111,
+        85,
+        448,
+        124
+      ],
+      "time": 806,
+      "items": [
+        {
+          "label": "增量趋零",
+          "loc": [
+            188,
+            140,
+            140,
+            51
+          ],
+          "ink": "\\lim_{h\\to0}\\frac{f(c+h)-f(c)}h",
+          "answer": "\\(\\lim_{h\\to0}\\frac{f(c+h)-f(c)}h\\)。此极限等于 \\(f^{\\prime}(c)\\)。"
+        },
+        {
+          "label": "动点趋近固定点",
+          "loc": [
+            418,
+            140,
+            132,
+            51
+          ],
+          "ink": "\\lim_{x\\to c}\\frac{f(x)-f(c)}{x-c}",
+          "answer": "\\(\\lim_{x\\to c}\\frac{f(x)-f(c)}{x-c}\\)。令 \\(x=c+h\\) 即得到同一个极限。"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "第 4 题 · 由极限求点导数",
+      "box": [
+        116,
+        221,
+        220,
+        232
+      ],
+      "time": 911,
+      "items": [
+        {
+          "label": "列出极限",
+          "loc": [
+            126,
+            251,
+            201,
+            57
+          ],
+          "ink": "\\lim_{x\\to-2}\\frac{2x^2+1-9}{x+2}",
+          "answer": "\\(\\lim_{x\\to-2}\\frac{2x^2+1-9}{x+2}\\)。\\(f(-2)=9\\)，且 \\(x-(-2)=x+2\\)。"
+        },
+        {
+          "label": "因式分解",
+          "loc": [
+            126,
+            333,
+            202,
+            52
+          ],
+          "ink": "f^{\\prime}(-2)=\\lim_{x\\to-2}2(x-2)=-8",
+          "answer": "\\(f^{\\prime}(-2)=\\lim_{x\\to-2}2(x-2)=-8\\)。分子 \\(2(x-2)(x+2)\\) 与分母约去 \\(x+2\\) 后取极限。"
+        }
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "第 5 题 · 指定点的切线",
+      "box": [
+        338,
+        221,
+        220,
+        232
+      ],
+      "time": 1068,
+      "items": [
+        {
+          "label": "切点和斜率",
+          "loc": [
+            346,
+            285,
+            201,
+            48
+          ],
+          "ink": "f(2)=\\frac{13}{2},\\quad f^{\\prime}(2)=\\frac{51}{4}",
+          "answer": "\\(f(2)=\\frac{13}{2},\\quad f^{\\prime}(2)=\\frac{51}{4}\\)。代入得 \\(8-3/2=13/2\\)，斜率为 \\(12+3/4=51/4\\)。"
+        },
+        {
+          "label": "点斜式",
+          "loc": [
+            344,
+            349,
+            206,
+            48
+          ],
+          "ink": "y-\\frac{13}{2}=\\frac{51}{4}(x-2)",
+          "answer": "\\(y-\\frac{13}{2}=\\frac{51}{4}(x-2)\\)。以切点 \\((2,13/2)\\) 和此斜率写出方程。"
+        }
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "第 6–7 题 · 从极限识别函数与求导点",
+      "box": [
+        115,
+        469,
+        445,
+        216
+      ],
+      "time": 1273,
+      "items": [
+        {
+          "label": "6 · 对数",
+          "loc": [
+            125,
+            537,
+            199,
+            77
+          ],
+          "ink": "f(x)=3\\ln x,\\qquad c=2",
+          "answer": "\\(f(x)=3\\ln x,\\qquad c=2\\)。分子是 \\(3\\ln(2+h)-3\\ln2\\)。极限表示 \\(f^{\\prime}(2)\\)。"
+        },
+        {
+          "label": "7 · 根式的倒数",
+          "loc": [
+            348,
+            537,
+            202,
+            77
+          ],
+          "ink": "f(x)=\\frac1{\\sqrt{x^2-2x}},\\quad c=7",
+          "answer": "\\(f(x)=\\frac1{\\sqrt{x^2-2x}},\\quad c=7\\)。分母 \\(x-7\\) 确定 \\(c=7\\)。此处 \\(f(7)=1/\\sqrt{35}\\)。"
+        }
+      ],
+      "slide": 10
+    },
+    {
+      "page": 2,
+      "label": "讲义小结 · 瞬时变化率",
+      "box": [
+        34,
+        699,
+        519,
+        66
+      ],
+      "time": 1475,
+      "items": [
+        {
+          "label": "导数与切线",
+          "loc": [
+            125,
+            725,
+            412,
+            12
+          ],
+          "ink": "y-f(c)=f^{\\prime}(c)(x-c)",
+          "answer": "\\(y-f(c)=f^{\\prime}(c)(x-c)\\)。\\(f^{\\prime}(c)\\) 是 \\(c\\) 处的瞬时变化率。用 \\(f(c)\\) 给出直线上已知的一点。"
+        }
+      ],
+      "slide": 11
+    }
+  ]
+}</script>
+</body></html>

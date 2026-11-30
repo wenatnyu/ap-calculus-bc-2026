@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 3.2 · Product &amp; Quotient Rule · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 3</a>
+    <span class="topic" lang="en">长课版 3.2 · Product &amp; Quotient Rule</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=aad-VJUccZY" href="https://www.youtube.com/watch?v=aad-VJUccZY" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/3.2/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/32-product--quotient-rule.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 3.2 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="3.2-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 3.2 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/3.2/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "3.2",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "乘积法则 · 展开式与通式",
+      "box": [
+        126,
+        68,
+        471,
+        169
+      ],
+      "time": 12,
+      "items": [
+        {
+          "label": "例题",
+          "loc": [
+            137,
+            118,
+            250,
+            56
+          ],
+          "ink": "f'=\\frac d{dx}(2x^2+3x-20)=4x+3",
+          "answer": "\\(f'=\\frac d{dx}(2x^2+3x-20)=4x+3\\)。分配乘法后再逐项求导。"
+        },
+        {
+          "label": "乘积法则",
+          "loc": [
+            486,
+            109,
+            103,
+            52
+          ],
+          "ink": "u'v+uv'",
+          "answer": "\\(u'v+uv'\\)。\\((uv)^{\\prime}=u^{\\prime}v+uv^{\\prime}\\)。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "两栏例题 · 两个乘积的导数",
+      "box": [
+        126,
+        252,
+        471,
+        200
+      ],
+      "time": 182,
+      "items": [
+        {
+          "label": "左栏",
+          "loc": [
+            132,
+            302,
+            224,
+            98
+          ],
+          "ink": [
+            {
+              "box": [
+                132,
+                300,
+                224,
+                43
+              ],
+              "tex": "(6x+2)(x-1)+(3x^2+2x-3)"
+            },
+            {
+              "box": [
+                132,
+                360,
+                224,
+                37
+              ],
+              "tex": "f'=9x^2-2x-5"
+            }
+          ],
+          "answer": "\\(f^{\\prime}=(6x+2)(x-1)+(3x^2+2x-3)=9x^2-2x-5\\)。"
+        },
+        {
+          "label": "右栏",
+          "loc": [
+            368,
+            302,
+            222,
+            98
+          ],
+          "ink": [
+            {
+              "box": [
+                368,
+                304,
+                222,
+                34
+              ],
+              "tex": "y'=(-6x^{-4}+4)(4x+1)"
+            },
+            {
+              "box": [
+                368,
+                345,
+                222,
+                34
+              ],
+              "tex": "{}+4(2x^{-3}+4x+\\pi)"
+            }
+          ],
+          "answer": "\\(y^{\\prime}=(-6x^{-4}+4)(4x+1)+4(2x^{-3}+4x+\\pi)\\)，\\(x\\ne0\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "Evaluate · 在 4 处代值",
+      "box": [
+        126,
+        460,
+        471,
+        147
+      ],
+      "time": 306,
+      "items": [
+        {
+          "label": "乘积法则",
+          "loc": [
+            132,
+            533,
+            459,
+            33
+          ],
+          "ink": "f'(x)=\\frac{3x^2-3}{2\\sqrt{x}}+6x\\sqrt{x}",
+          "answer": "\\(f'(x)=\\frac{3x^2-3}{2\\sqrt{x}}+6x\\sqrt{x}\\)。正平方根在 \\(x>0\\) 时可导。"
+        },
+        {
+          "label": "代入",
+          "loc": [
+            132,
+            572,
+            459,
+            30
+          ],
+          "ink": "f'(4)=\\frac{45}{4}+48=\\frac{237}{4}",
+          "answer": "\\(f'(4)=\\frac{45}{4}+48=\\frac{237}{4}\\)。分两项代入并化为同分母。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "商法则 · 分式的导数",
+      "box": [
+        126,
+        625,
+        471,
+        133
+      ],
+      "time": 488,
+      "items": [
+        {
+          "label": "商的导数",
+          "loc": [
+            134,
+            684,
+            249,
+            58
+          ],
+          "ink": "f'=\\frac{(2x+1)-2(x-5)}{(2x+1)^2}=\\frac{11}{(2x+1)^2}",
+          "answer": "\\(f'=\\frac{(2x+1)-2(x-5)}{(2x+1)^2}=\\frac{11}{(2x+1)^2}\\)。要求 \\(x\\ne-1/2\\)。"
+        },
+        {
+          "label": "一般公式",
+          "loc": [
+            435,
+            667,
+            154,
+            43
+          ],
+          "ink": "\\frac d{dx}\\left(\\frac uv\\right)=\\frac{u'v-uv'}{v^2}",
+          "answer": "\\(\\frac d{dx}\\left(\\frac uv\\right)=\\frac{u'v-uv'}{v^2}\\)。分母 \\(v\\ne0\\)。分子是分子导数乘分母，再减分子乘分母导数。",
+          "draw": [
+            {
+              "type": "rect",
+              "x": 435,
+              "y": 666,
+              "width": 60,
+              "height": 43,
+              "fill": "white"
+            }
+          ]
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "两个有理函数 · 选择合适的求导法",
+      "box": [
+        126,
+        15,
+        470,
+        218
+      ],
+      "time": 648,
+      "items": [
+        {
+          "label": "左栏",
+          "loc": [
+            133,
+            80,
+            221,
+            83
+          ],
+          "ink": "f'=-\\frac3{2x^2}-\\frac1{x^3}=-\\frac{3x+2}{2x^3}",
+          "answer": "\\(f'=-\\frac3{2x^2}-\\frac1{x^3}=-\\frac{3x+2}{2x^3}\\)。\\(f=3/(2x)+1/(2x^2)\\)，要求 \\(x\\ne0\\)。"
+        },
+        {
+          "label": "右栏",
+          "loc": [
+            369,
+            78,
+            219,
+            88
+          ],
+          "ink": "y'=\\frac{4x(3x+1)-6x^2}{(3x+1)^2}=\\frac{6x^2+4x}{(3x+1)^2}",
+          "answer": "\\(y'=\\frac{4x(3x+1)-6x^2}{(3x+1)^2}=\\frac{6x^2+4x}{(3x+1)^2}\\)。求导时分母要平方，原函数要求 \\(x\\ne-1/3\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "水平切线 · 解导数为零",
+      "box": [
+        126,
+        244,
+        470,
+        150
+      ],
+      "time": 765,
+      "items": [
+        {
+          "label": "切点横坐标",
+          "loc": [
+            132,
+            302,
+            458,
+            37
+          ],
+          "ink": "2x(3x+2)=0\\quad\\Longrightarrow\\quad x=0,-\\tfrac23",
+          "answer": "\\(2x(3x+2)=0\\quad\\Longrightarrow\\quad x=0,-\\tfrac23\\)。两值均不使分母为零。"
+        },
+        {
+          "label": "两条水平切线",
+          "loc": [
+            132,
+            346,
+            458,
+            34
+          ],
+          "ink": "y=0,\\qquad y=-\\tfrac89",
+          "answer": "\\(y=0,\\qquad y=-\\tfrac89\\)。对应切点分别是 \\((0,0)\\) 与 \\((-2/3,-8/9)\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "给定函数值 · 和、差、常数倍",
+      "box": [
+        126,
+        423,
+        470,
+        142
+      ],
+      "time": 1003,
+      "items": [
+        {
+          "label": "左 · 差",
+          "loc": [
+            134,
+            519,
+            146,
+            32
+          ],
+          "ink": "-2-5=-7",
+          "answer": "\\(-2-5=-7\\)。\\(f=g-h\\)，所以 \\(f^{\\prime}(4)=-7\\)。"
+        },
+        {
+          "label": "中 · 常数项",
+          "loc": [
+            291,
+            519,
+            145,
+            32
+          ],
+          "ink": "5+0=5",
+          "answer": "\\(5+0=5\\)。\\(f=h+2\\)，所以 \\(f^{\\prime}(4)=5\\)。"
+        },
+        {
+          "label": "右 · 常数倍",
+          "loc": [
+            449,
+            519,
+            140,
+            32
+          ],
+          "ink": "-2+2(5)=8",
+          "answer": "\\(-2+2(5)=8\\)。\\(f=g+2h\\)，所以 \\(f^{\\prime}(4)=8\\)。"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "给定函数值 · 商与乘积",
+      "box": [
+        126,
+        572,
+        470,
+        78
+      ],
+      "time": 1112,
+      "items": [
+        {
+          "label": "左 · 商",
+          "loc": [
+            129,
+            614,
+            225,
+            33
+          ],
+          "ink": "\\frac{5(3)-(-1)(-2)}{3^2}=\\frac{13}9",
+          "answer": "\\(\\frac{5(3)-(-1)(-2)}{3^2}=\\frac{13}9\\)。分母的平方为 \\(9\\)。"
+        },
+        {
+          "label": "右 · 乘积",
+          "loc": [
+            367,
+            614,
+            221,
+            33
+          ],
+          "ink": "(-2)(-1)+3(5)=17",
+          "answer": "\\((-2)(-1)+3(5)=17\\)。乘积的两个导数项相加。"
+        }
+      ],
+      "context": [
+        127,
+        423,
+        468,
+        68
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "讲义小结 · 两种二元求导规则",
+      "box": [
+        15,
+        660,
+        579,
+        111
+      ],
+      "time": 1246,
+      "items": [
+        {
+          "label": "整理公式",
+          "loc": [
+            130,
+            695,
+            456,
+            52
+          ],
+          "ink": "(uv)'=u'v+uv',\\qquad (u/v)'=\\frac{u'v-uv'}{v^2}",
+          "answer": "\\((uv)'=u'v+uv',\\qquad (u/v)'=\\frac{u'v-uv'}{v^2}\\)。商法则要求 \\(v\\ne0\\)。"
+        }
+      ],
+      "slide": 9
+    }
+  ]
+}</script>
+</body></html>

@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 10.1 · Slope Fields · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 10</a>
+    <span class="topic" lang="en">长课版 10.1 · Slope Fields</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=heAN1e8l5AQ" href="https://www.youtube.com/watch?v=heAN1e8l5AQ" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/10.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/101-slope-fields.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/10.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.1",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "引例 · 同一个导数的解族",
+      "box": [
+        140,
+        62,
+        450,
+        222
+      ],
+      "time": 14,
+      "items": [
+        {
+          "label": "原函数族",
+          "loc": [
+            147,
+            147,
+            220,
+            47
+          ],
+          "answer": "积分常数决定抛物线的纵向位置。 \\(y=x^2+C\\)。",
+          "ink": "y=x^2+C",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M409.76,113.10 L412.56,122.42 L415.36,131.34 L418.17,139.87 L420.97,148.00 L423.77,155.73 L426.57,163.07 L429.37,170.00 L432.17,176.55 L434.98,182.69 L437.78,188.44 L440.58,193.79 L443.38,198.75 L446.18,203.31 L448.98,207.47 L451.79,211.24 L454.59,214.61 L457.39,217.59 L460.19,220.16 L462.99,222.34 L465.79,224.13 L468.60,225.52 L471.40,226.51 L474.20,227.10 L477.00,227.30 L479.80,227.10 L482.60,226.51 L485.40,225.52 L488.21,224.13 L491.01,222.34 L493.81,220.16 L496.61,217.59 L499.41,214.61 L502.21,211.24 L505.02,207.47 L507.82,203.31 L510.62,198.75 L513.42,193.79 L516.22,188.44 L519.02,182.69 L521.83,176.55 L524.63,170.00 L527.43,163.07 L530.23,155.73 L533.03,148.00 L535.83,139.87 L538.64,131.34 L541.44,122.42 L544.24,113.10",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.25,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M420.34,113.10 L422.70,119.72 L425.06,126.06 L427.42,132.11 L429.78,137.88 L432.14,143.37 L434.50,148.58 L436.86,153.51 L439.23,158.16 L441.59,162.52 L443.95,166.61 L446.31,170.41 L448.67,173.93 L451.03,177.16 L453.39,180.12 L455.75,182.80 L458.11,185.19 L460.47,187.30 L462.83,189.13 L465.20,190.68 L467.56,191.95 L469.92,192.93 L472.28,193.64 L474.64,194.06 L477.00,194.20 L479.36,194.06 L481.72,193.64 L484.08,192.93 L486.44,191.95 L488.80,190.68 L491.17,189.13 L493.53,187.30 L495.89,185.19 L498.25,182.80 L500.61,180.12 L502.97,177.16 L505.33,173.93 L507.69,170.41 L510.05,166.61 L512.41,162.52 L514.77,158.16 L517.14,153.51 L519.50,148.58 L521.86,143.37 L524.22,137.88 L526.58,132.11 L528.94,126.06 L531.30,119.72 L533.66,113.11",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.25,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M433.41,113.10 L435.23,117.02 L437.04,120.77 L438.86,124.35 L440.67,127.77 L442.49,131.02 L444.31,134.10 L446.12,137.02 L447.94,139.77 L449.76,142.35 L451.57,144.77 L453.39,147.02 L455.20,149.10 L457.02,151.02 L458.84,152.77 L460.65,154.35 L462.47,155.77 L464.29,157.02 L466.10,158.10 L467.92,159.02 L469.73,159.77 L471.55,160.35 L473.37,160.77 L475.18,161.02 L477.00,161.10 L478.82,161.02 L480.63,160.77 L482.45,160.35 L484.27,159.77 L486.08,159.02 L487.90,158.10 L489.71,157.02 L491.53,155.77 L493.35,154.35 L495.16,152.77 L496.98,151.02 L498.80,149.10 L500.61,147.02 L502.43,144.77 L504.24,142.35 L506.06,139.77 L507.88,137.02 L509.69,134.10 L511.51,131.02 L513.33,127.77 L515.14,124.35 L516.96,120.77 L518.77,117.02 L520.59,113.10",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.25,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "同列斜率",
+          "loc": [
+            148,
+            208,
+            218,
+            47
+          ],
+          "answer": "例如在 \\(x=0\\) 时每条解水平，在 \\(x=1\\) 时斜率都是 \\(2\\)。 \\(m(x,y)=2x\\)。",
+          "ink": "m(x,y)=2x"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "斜率场 1 · 两变量的乘积",
+      "box": [
+        140,
+        289,
+        458,
+        227
+      ],
+      "time": 134,
+      "items": [
+        {
+          "label": "逐点画出斜率",
+          "loc": [
+            147,
+            362,
+            225,
+            77
+          ],
+          "answer": "第一、三象限中斜率为正，第二、四象限中斜率为负。坐标轴上的短线水平。 \\(m=xy,\\quad m(0,y)=m(x,0)=0\\)。",
+          "ink": "m=xy,\\quad m(0,y)=m(x,0)=0",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M398.20,488.79 L403.40,469.61",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M396.01,450.04 L405.59,432.36",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M390.09,403.20 L411.51,403.20",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M396.01,356.36 L405.59,374.04",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M398.20,317.61 L403.40,336.79",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M437.21,488.04 L446.79,470.36",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M434.43,448.19 L449.57,434.21",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M431.29,403.20 L452.71,403.20",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M434.43,358.21 L449.57,372.19",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M437.21,318.36 L446.79,336.04",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M472.49,479.20 L493.91,479.20",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M472.49,441.20 L493.91,441.20",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M472.49,403.20 L493.91,403.20",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M472.49,365.20 L493.91,365.20",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M472.49,327.20 L493.91,327.20",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M519.61,470.36 L529.19,488.04",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M516.83,434.21 L531.97,448.19",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M513.69,403.20 L535.11,403.20",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M516.83,372.19 L531.97,358.21",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M519.61,336.04 L529.19,318.36",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M563.00,469.61 L568.20,488.79",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M560.81,432.36 L570.39,450.04",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M554.89,403.20 L576.31,403.20",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M560.81,374.04 L570.39,356.36",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M563.00,336.79 L568.20,317.61",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "代入给定点",
+          "loc": [
+            148,
+            485,
+            228,
+            25
+          ],
+          "answer": "计算 \\(1\\cdot(-2)=-2\\)。 \\(m(1,-2)=-2\\)。",
+          "ink": "m(1,-2)=-2",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 524.4,
+              "cy": 479.2,
+              "r": 1.8,
+              "fill": "#99491d"
+            }
+          ]
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "斜率场 2 · 点阵与切线",
+      "box": [
+        140,
+        533,
+        457,
+        231
+      ],
+      "time": 336,
+      "items": [
+        {
+          "label": "逐点画出斜率",
+          "loc": [
+            147,
+            604,
+            225,
+            42
+          ],
+          "answer": "在 \\(y=2x\\) 上画水平线段，在直线上方画正斜率，直线下方画负斜率。 \\(m=y-2x,\\quad m=0\\iff y=2x\\)。",
+          "ink": "m=y-2x,\\quad m=0\\iff y=2x",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M396.22,718.14 L405.78,700.46",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M397.62,680.67 L404.38,661.93",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M398.41,642.89 L403.59,623.71",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M398.90,604.99 L403.10,585.61",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M399.24,567.05 L402.76,547.55",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M431.41,709.30 L452.79,709.30",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M434.54,678.29 L449.66,664.31",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M437.32,642.14 L446.88,624.46",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M438.72,604.67 L445.48,585.93",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M439.51,566.89 L444.69,547.71",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M478.42,700.46 L487.98,718.14",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M475.64,664.31 L490.76,678.29",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M472.51,633.30 L493.89,633.30",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M475.64,602.29 L490.76,588.31",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M478.42,566.14 L487.98,548.46",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M521.71,699.71 L526.89,718.89",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M520.92,661.93 L527.68,680.67",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M519.52,624.46 L529.08,642.14",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M516.74,588.31 L531.86,602.29",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M513.61,557.30 L534.99,557.30",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M563.64,699.55 L567.16,719.05",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M563.30,661.61 L567.50,680.99",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M562.81,623.71 L567.99,642.89",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M562.02,585.93 L568.78,604.67",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M560.62,548.46 L570.18,566.14",
+              "stroke": "#216899",
+              "fill": "none",
+              "stroke-width": 1.35,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "切线方程",
+          "loc": [
+            144,
+            657,
+            238,
+            48
+          ],
+          "answer": "代入 \\((1,-2)\\) 得 \\(m=-2-2=-4\\)，由点斜式得到切线。 \\(m=-4,\\quad y+2=-4(x-1)\\)。",
+          "ink": "m=-4,\\quad y+2=-4(x-1)",
+          "draw": [
+            {
+              "type": "circle",
+              "cx": 524.3,
+              "cy": 709.3,
+              "r": 1.8,
+              "fill": "#99491d"
+            }
+          ]
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 2,
+      "label": "特解 · 沿场线描出两条曲线",
+      "box": [
+        136,
+        11,
+        467,
+        266
+      ],
+      "time": 475,
+      "items": [
+        {
+          "label": "A · 通过 (0, 2)",
+          "loc": [
+            381,
+            115,
+            212,
+            34
+          ],
+          "answer": "由指定点沿正斜率向右上出发，转为水平后再下降；蓝线给出局部走向。 \\(y(0)=2,\\quad y^{\\prime}(0)=1\\)。",
+          "ink": "y(0)=2,\\quad y^{\\prime}(0)=1",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M147.04,176.66 L147.81,176.73 L148.57,176.81 L149.34,176.88 L150.10,176.96 L150.87,177.03 L151.63,177.10 L152.40,177.17 L153.16,177.24 L153.93,177.31 L154.69,177.37 L155.46,177.43 L156.22,177.50 L156.99,177.55 L157.75,177.61 L158.52,177.66 L159.28,177.71 L160.05,177.76 L160.81,177.80 L161.58,177.84 L162.34,177.87 L163.11,177.90 L163.87,177.93 L164.64,177.95 L165.40,177.97 L166.17,177.98 L166.93,177.99 L167.70,177.99 L168.46,177.99 L169.23,177.98 L169.99,177.96 L170.76,177.94 L171.52,177.90 L172.29,177.87 L173.05,177.82 L173.82,177.76 L174.58,177.70 L175.35,177.63 L176.11,177.55 L176.88,177.46 L177.64,177.36 L178.41,177.25 L179.17,177.13 L179.94,177.00 L180.70,176.86 L181.47,176.71 L182.23,176.54 L183.00,176.36 L183.76,176.17 L184.53,175.97 L185.29,175.75 L186.06,175.53 L186.82,175.28 L187.59,175.02 L188.35,174.75 L189.12,174.46 L189.88,174.16 L190.65,173.84 L191.41,173.51 L192.18,173.16 L192.94,172.79 L193.71,172.41 L194.47,172.01 L195.24,171.59 L196.00,171.15 L196.77,170.70 L197.53,170.23 L198.30,169.74 L199.06,169.23 L199.83,168.70 L200.59,168.16 L201.36,167.59 L202.12,167.01 L202.89,166.41 L203.65,165.78 L204.42,165.14 L205.18,164.48 L205.95,163.80 L206.71,163.10 L207.48,162.38 L208.24,161.64 L209.01,160.88 L209.77,160.10 L210.54,159.30 L211.30,158.49 L212.07,157.65 L212.83,156.80 L213.60,155.93 L214.36,155.04 L215.13,154.13 L215.89,153.20 L216.66,152.26 L217.42,151.30 L218.19,150.32 L218.95,149.33 L219.72,148.32 L220.48,147.30 L221.25,146.26 L222.01,145.21 L222.78,144.14 L223.54,143.07 L224.31,141.98 L225.07,140.87 L225.84,139.76 L226.60,138.64 L227.37,137.51 L228.13,136.36 L228.90,135.22 L229.66,134.06 L230.43,132.90 L231.19,131.73 L231.96,130.55 L232.72,129.38 L233.49,128.20 L234.25,127.02 L235.02,125.83 L235.78,124.65 L236.55,123.47 L237.31,122.29 L238.08,121.11 L238.84,119.94 L239.61,118.77 L240.38,117.61 L241.14,116.45 L241.91,115.30 L242.67,114.16 L243.44,113.03 L244.20,111.91 L244.97,110.80 L245.73,109.71 L246.50,108.63 L247.26,107.56 L248.03,106.51 L248.79,105.47 L249.56,104.46 L250.32,103.46 L251.09,102.48 L251.85,101.52 L252.62,100.58 L253.38,99.66 L254.15,98.77 L254.91,97.90 L255.68,97.05 L256.44,96.23 L257.20,95.43 L257.97,94.66 L258.74,93.92 L259.50,93.20 L260.26,92.51 L261.03,91.85 L261.80,91.22 L262.56,90.62 L263.32,90.05 L264.09,89.51 L264.86,89.00 L265.62,88.52 L266.38,88.08 L267.15,87.66 L267.92,87.28 L268.68,86.93 L269.44,86.61 L270.21,86.32 L270.98,86.07 L271.74,85.85 L272.50,85.66 L273.27,85.50 L274.04,85.38 L274.80,85.28 L275.56,85.22 L276.33,85.19 L277.10,85.19 L277.86,85.23 L278.62,85.29 L279.39,85.38 L280.16,85.51 L280.92,85.66 L281.69,85.85 L282.45,86.06 L283.22,86.30 L283.98,86.57 L284.75,86.86 L285.51,87.18 L286.28,87.53 L287.04,87.90 L287.81,88.30 L288.57,88.72 L289.34,89.17 L290.10,89.63 L290.87,90.12 L291.63,90.63 L292.40,91.16 L293.16,91.71 L293.93,92.28 L294.69,92.87 L295.46,93.47 L296.22,94.09 L296.99,94.73 L297.75,95.38 L298.51,96.05 L299.28,96.73 L300.05,97.42 L300.81,98.12 L301.58,98.83 L302.34,99.56 L303.11,100.29 L303.87,101.03 L304.64,101.78 L305.40,102.53 L306.17,103.30 L306.93,104.06 L307.70,104.83 L308.46,105.61 L309.23,106.39 L309.99,107.17 L310.76,107.95 L311.52,108.74 L312.29,109.52 L313.05,110.31 L313.82,111.09 L314.58,111.87 L315.35,112.66 L316.11,113.43 L316.88,114.21 L317.64,114.98 L318.41,115.75 L319.17,116.51 L319.94,117.27 L320.70,118.02 L321.47,118.77 L322.23,119.51 L323.00,120.25 L323.76,120.97 L324.53,121.69 L325.29,122.40 L326.06,123.11 L326.82,123.80 L327.59,124.49 L328.35,125.17 L329.12,125.84 L329.88,126.50 L330.65,127.15 L331.41,127.79 L332.18,128.43 L332.94,129.05 L333.71,129.66 L334.47,130.26 L335.24,130.85 L336.00,131.44 L336.77,132.01 L337.53,132.57 L338.30,133.12 L339.06,133.66 L339.83,134.19 L340.59,134.71 L341.36,135.22 L342.12,135.72 L342.89,136.21 L343.65,136.68 L344.42,137.15 L345.18,137.61 L345.95,138.06 L346.71,138.50 L347.48,138.93 L348.24,139.35 L349.01,139.76 L349.77,140.16 L350.54,140.55 L351.30,140.93 L352.07,141.30 L352.83,141.66 L353.60,142.02 L354.36,142.36 L355.13,142.70 L355.89,143.03 L356.66,143.35 L357.42,143.66 L358.19,143.97 L358.95,144.26 L359.72,144.55 L360.48,144.83 L361.25,145.11 L362.01,145.38 L362.78,145.64 L363.54,145.89 L364.31,146.14 L365.07,146.38 L365.84,146.61",
+              "stroke": "#176e9b",
+              "fill": "none",
+              "stroke-width": 1.85,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 259.5,
+              "cy": 93.2,
+              "r": 1.8,
+              "fill": "#99491d"
+            }
+          ]
+        },
+        {
+          "label": "B · 通过 (1, −1)",
+          "loc": [
+            381,
+            203,
+            212,
+            41
+          ],
+          "answer": "在给定点的切线斜率为 \\(2\\)，橙线沿所在位置的方向场变化。 \\(y(1)=-1,\\quad y^{\\prime}(1)=2\\)。",
+          "ink": "y(1)=-1,\\quad y^{\\prime}(1)=2",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M254.14,267.12 L254.91,266.69 L255.67,266.21 L256.44,265.70 L257.20,265.14 L257.97,264.54 L258.73,263.90 L259.50,263.21 L260.26,262.49 L261.03,261.73 L261.79,260.93 L262.56,260.09 L263.32,259.22 L264.09,258.31 L264.85,257.36 L265.62,256.38 L266.38,255.36 L267.15,254.31 L267.91,253.23 L268.68,252.12 L269.44,250.97 L270.21,249.80 L270.97,248.60 L271.74,247.37 L272.50,246.12 L273.27,244.85 L274.03,243.55 L274.80,242.22 L275.56,240.88 L276.33,239.52 L277.09,238.14 L277.86,236.74 L278.62,235.33 L279.39,233.90 L280.15,232.46 L280.92,231.00 L281.69,229.54 L282.45,228.07 L283.21,226.58 L283.98,225.09 L284.75,223.60 L285.51,222.10 L286.27,220.60 L287.04,219.10 L287.81,217.59 L288.57,216.09 L289.33,214.59 L290.10,213.09 L290.87,211.59 L291.63,210.10 L292.39,208.62 L293.16,207.14 L293.93,205.68 L294.69,204.22 L295.45,202.77 L296.22,201.33 L296.99,199.91 L297.75,198.50 L298.51,197.10 L299.28,195.72 L300.05,194.35 L300.81,193.00 L301.57,191.67 L302.34,190.36 L303.11,189.06 L303.87,187.78 L304.63,186.53 L305.40,185.29 L306.17,184.07 L306.93,182.88 L307.69,181.70 L308.46,180.55 L309.23,179.42 L309.99,178.31 L310.75,177.23 L311.52,176.17 L312.29,175.13 L313.05,174.12 L313.81,173.13 L314.58,172.16 L315.35,171.22 L316.11,170.30 L316.88,169.40 L317.64,168.53 L318.41,167.69 L319.17,166.87 L319.94,166.07 L320.70,165.29 L321.47,164.54 L322.23,163.82 L323.00,163.11 L323.76,162.43 L324.53,161.77 L325.29,161.14 L326.06,160.52 L326.82,159.93 L327.59,159.36 L328.35,158.82 L329.12,158.29 L329.88,157.78 L330.65,157.30 L331.41,156.83 L332.18,156.39 L332.94,155.96 L333.71,155.56 L334.47,155.17 L335.24,154.80 L336.00,154.44 L336.77,154.11 L337.53,153.79 L338.30,153.49 L339.06,153.20 L339.83,152.93 L340.59,152.68 L341.36,152.44 L342.12,152.21 L342.89,152.00 L343.65,151.80 L344.42,151.62 L345.18,151.44 L345.95,151.28 L346.71,151.14 L347.48,151.00 L348.24,150.87 L349.01,150.76 L349.77,150.65 L350.54,150.56 L351.30,150.47 L352.07,150.39 L352.83,150.33 L353.60,150.27 L354.36,150.21 L355.13,150.17 L355.89,150.13 L356.66,150.10 L357.42,150.08 L358.19,150.06 L358.95,150.05 L359.72,150.05 L360.48,150.05 L361.25,150.05 L362.01,150.06 L362.78,150.08 L363.54,150.10 L364.31,150.12 L365.07,150.15 L365.84,150.18",
+              "stroke": "#ad5724",
+              "fill": "none",
+              "stroke-width": 1.85,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 297.75,
+              "cy": 198.5,
+              "r": 1.8,
+              "fill": "#99491d"
+            }
+          ]
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "识别选择题 · 从零斜率入手",
+      "box": [
+        139,
+        297,
+        457,
+        320
+      ],
+      "time": 558,
+      "items": [
+        {
+          "label": "零斜率线",
+          "loc": [
+            148,
+            537,
+            430,
+            29
+          ],
+          "answer": "原点和斜对角线 \\(y=-x\\) 上的斜率为零；在原点上方的纵轴上为正。 \\(m=0\\quad\\text{on}\\quad y=-x\\)。",
+          "ink": "m=0\\quad\\text{on}\\quad y=-x"
+        },
+        {
+          "label": "答案",
+          "loc": [
+            148,
+            572,
+            430,
+            33
+          ],
+          "answer": "候选式 \\(x+y\\) 同时符合上述两条特征。 \\(\\mathrm{(C)}\\quad \\frac{dy}{dx}=x+y\\)。",
+          "ink": "\\mathrm{(C)}\\quad \\frac{dy}{dx}=x+y"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "Notes 小结",
+      "box": [
+        12,
+        646,
+        582,
+        126
+      ],
+      "time": 757,
+      "items": [
+        {
+          "label": "点与线段",
+          "loc": [
+            127,
+            649,
+            462,
+            35
+          ],
+          "answer": "在每个点处用短线段表示局部斜率。 \\(y^{\\prime}=F(x,y),\\qquad m_0=F(x_0,y_0)\\)。",
+          "ink": "y^{\\prime}=F(x,y),\\qquad m_0=F(x_0,y_0)"
+        },
+        {
+          "label": "特解的切线",
+          "loc": [
+            127,
+            686,
+            462,
+            35
+          ],
+          "answer": "特解经过初始点并沿方向场前进。 \\(y-y_0=F(x_0,y_0)(x-x_0)\\)。",
+          "ink": "y-y_0=F(x_0,y_0)(x-x_0)"
+        }
+      ],
+      "slide": 6
+    }
+  ]
+}</script>
+</body></html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 4.2 · Inverse Derivatives · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 4</a>
+    <span class="topic" lang="en">长课版 4.2 · Inverse Derivatives</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=t4y6qlZ-YUk" href="https://www.youtube.com/watch?v=t4y6qlZ-YUk" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/4.2/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/42-inverse-derivatives.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 4.2 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="4.2-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 4.2 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/4.2/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "4.2",
+  "pages": {
+    "1": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾 · 解出反函数",
+      "box": [
+        114,
+        68,
+        445,
+        83
+      ],
+      "time": 26,
+      "items": [
+        {
+          "label": "解出反函数",
+          "loc": [
+            119,
+            104,
+            435,
+            32
+          ],
+          "ink": "f^{-1}(x)=2+\\sqrt[3]{(x+1)/5}",
+          "answer": "由 \\(x=5(y-2)^3-1\\) 解出 \\(y\\)，得到　\\(f^{-1}(x)=2+\\sqrt[3]{(x+1)/5}\\)。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "记号 · 倒数与反函数",
+      "box": [
+        115,
+        151,
+        444,
+        108
+      ],
+      "time": 82,
+      "items": [
+        {
+          "label": "数的倒数",
+          "loc": [
+            298,
+            174,
+            51,
+            27
+          ],
+          "ink": "\\frac1x",
+          "answer": "\\(x\\ne0\\) 时，\\(x^{-1}\\) 表示倒数　\\(\\frac1x\\)。"
+        },
+        {
+          "label": "反函数与反正弦",
+          "loc": [
+            474,
+            172,
+            77,
+            30
+          ],
+          "ink": "f^{-1}(f(x))=x",
+          "answer": "反函数将输出还原为输入。\\(\\sin^{-1}x=\\arcsin x\\)；在可逆的定义域上有　\\(f^{-1}(f(x))=x\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "公式表 · 六个反三角函数",
+      "box": [
+        110,
+        268,
+        450,
+        155
+      ],
+      "time": 175,
+      "items": [
+        {
+          "label": "反正弦",
+          "loc": [
+            196,
+            297,
+            127,
+            36
+          ],
+          "ink": "\\frac1{\\sqrt{1-x^2}}",
+          "answer": "\\((\\arcsin x)^{\\prime}=\\)　\\(\\frac1{\\sqrt{1-x^2}}\\)。"
+        },
+        {
+          "label": "反余弦",
+          "loc": [
+            414,
+            297,
+            127,
+            36
+          ],
+          "ink": "-\\frac1{\\sqrt{1-x^2}}",
+          "answer": "\\((\\arccos x)^{\\prime}=\\)　\\(-\\frac1{\\sqrt{1-x^2}}\\)。"
+        },
+        {
+          "label": "反正割",
+          "loc": [
+            196,
+            334,
+            127,
+            36
+          ],
+          "ink": "\\frac1{|x|\\sqrt{x^2-1}}",
+          "answer": "\\((\\operatorname{arcsec}x)^{\\prime}=\\)　\\(\\frac1{|x|\\sqrt{x^2-1}}\\)。"
+        },
+        {
+          "label": "反余割",
+          "loc": [
+            414,
+            334,
+            127,
+            36
+          ],
+          "ink": "-\\frac1{|x|\\sqrt{x^2-1}}",
+          "answer": "\\((\\operatorname{arccsc}x)^{\\prime}=\\)　\\(-\\frac1{|x|\\sqrt{x^2-1}}\\)。"
+        },
+        {
+          "label": "反正切",
+          "loc": [
+            196,
+            371,
+            127,
+            36
+          ],
+          "ink": "\\frac1{1+x^2}",
+          "answer": "\\((\\arctan x)^{\\prime}=\\)　\\(\\frac1{1+x^2}\\)。"
+        },
+        {
+          "label": "反余切",
+          "loc": [
+            414,
+            371,
+            127,
+            36
+          ],
+          "ink": "-\\frac1{1+x^2}",
+          "answer": "\\((\\operatorname{arccot}x)^{\\prime}=\\)　\\(-\\frac1{1+x^2}\\)。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "第 1–3 题 · 反三角函数与链式法则",
+      "box": [
+        116,
+        435,
+        444,
+        96
+      ],
+      "time": 359,
+      "items": [
+        {
+          "label": "第 1 题",
+          "loc": [
+            121,
+            476,
+            138,
+            45
+          ],
+          "ink": "\\frac3{\\sqrt{1-9x^2}}",
+          "answer": "取 \\(u=3x\\)，乘 \\(u^{\\prime}=3\\) 得　\\(\\frac3{\\sqrt{1-9x^2}}\\)。"
+        },
+        {
+          "label": "第 2 题",
+          "loc": [
+            267,
+            476,
+            138,
+            45
+          ],
+          "ink": "\\frac{4x}{1+4x^4}",
+          "answer": "取 \\(u=2x^2\\)，乘 \\(u^{\\prime}=4x\\) 得　\\(\\frac{4x}{1+4x^4}\\)。"
+        },
+        {
+          "label": "第 3 题",
+          "loc": [
+            414,
+            476,
+            138,
+            45
+          ],
+          "ink": "\\frac{6}{x\\sqrt{25x^{12}-1}}",
+          "answer": "用 \\(30x^5/(|5x^6|\\sqrt{25x^{12}-1})\\) 并约分。导数在 \\(5x^6>1\\) 时为　\\(\\frac{6}{x\\sqrt{25x^{12}-1}}\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "第 4 题 · 由导数认出原函数",
+      "box": [
+        115,
+        534,
+        443,
+        36
+      ],
+      "time": 667,
+      "items": [
+        {
+          "label": "反正弦原函数",
+          "loc": [
+            311,
+            537,
+            240,
+            30
+          ],
+          "ink": "\\arcsin(6x^2)+C",
+          "answer": "令 \\(u=6x^2\\)，则 \\(du=12x\\,dx\\)。在 \\(|6x^2|\u003c1\\) 上，原函数为　\\(\\arcsin(6x^2)+C\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "定理 · 反函数的导数",
+      "box": [
+        110,
+        570,
+        450,
+        80
+      ],
+      "time": 800,
+      "items": [
+        {
+          "label": "取对应点斜率的倒数",
+          "loc": [
+            352,
+            598,
+            182,
+            38
+          ],
+          "ink": "\\frac{1}{f^{\\prime}(f^{-1}(x))}",
+          "answer": "链式法则给出 \\(f^{\\prime}(f^{-1}(x))(f^{-1})^{\\prime}(x)=1\\)，因此 \\((f^{-1})^{\\prime}(x)=\\)　\\(\\frac{1}{f^{\\prime}(f^{-1}(x))}\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 1,
+      "label": "第 5–6 题 · 利用对应的点和斜率",
+      "box": [
+        115,
+        657,
+        444,
+        95
+      ],
+      "time": 956,
+      "items": [
+        {
+          "label": "第 5 题",
+          "loc": [
+            124,
+            710,
+            207,
+            33
+          ],
+          "ink": "g(4)=12,\\quad g^{\\prime}(4)=-\\frac15",
+          "answer": "因为 \\(f(12)=4\\) 且 \\(f^{\\prime}(12)=-5\\)，所以　\\(g(4)=12,\\quad g^{\\prime}(4)=-\\frac15\\)。"
+        },
+        {
+          "label": "第 6 题",
+          "loc": [
+            343,
+            710,
+            207,
+            33
+          ],
+          "ink": "g(-2)=3,\\quad g^{\\prime}(-2)=\\frac15",
+          "answer": "因为 \\(f(3)=-2\\) 且 \\(f^{\\prime}(3)=5\\)，所以　\\(g(-2)=3,\\quad g^{\\prime}(-2)=\\frac15\\)。"
+        }
+      ],
+      "slide": 7
+    }
+  ]
+}</script>
+</body></html>

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 0.3 · Calculator Skillz · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 0</a>
+    <span class="topic" lang="en">长课版 0.3 · Calculator Skillz</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=3UToWi36kSc" href="https://www.youtube.com/watch?v=3UToWi36kSc" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/0.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/03-calculator-skillz.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 0.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="0.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 0.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/0.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "0.3",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "课堂约定 · 弧度与小数精度",
+      "box": [
+        130,
+        70,
+        463,
+        182
+      ],
+      "time": 80,
+      "items": [
+        {
+          "label": "正数",
+          "loc": [
+            146,
+            218,
+            199,
+            28
+          ],
+          "ink": "43.583\\quad\\text{or}\\quad43.582",
+          "answer": "\\(43.583\\quad\\text{or}\\quad43.582\\)。前者为四舍五入，后者为直接截取。"
+        },
+        {
+          "label": "负数",
+          "loc": [
+            372,
+            218,
+            211,
+            28
+          ],
+          "ink": "-0.499",
+          "answer": "\\(-0.499\\)。第四位小数是 \\(2\\)，所以两种写法相同。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "常见输入错误 · 负数、分母、科学记数法",
+      "box": [
+        126,
+        256,
+        468,
+        118
+      ],
+      "time": 254,
+      "items": [
+        {
+          "label": "左栏 · 负数平方",
+          "loc": [
+            133,
+            333,
+            145,
+            30
+          ],
+          "ink": "(-3)^2-4=5",
+          "answer": "\\((-3)^2-4=5\\)。负数输入键与减号键功能不同。括号保证平方作用于整个 \\(-3\\)。"
+        },
+        {
+          "label": "中栏 · 整个分母",
+          "loc": [
+            293,
+            332,
+            141,
+            32
+          ],
+          "ink": "\\frac{7}{2\\pi}\\approx1.114",
+          "answer": "\\(\\frac{7}{2\\pi}\\approx1.114\\)。输入 \\(7/(2\\pi)\\)。"
+        },
+        {
+          "label": "右栏 · 科学记数法",
+          "loc": [
+            448,
+            328,
+            141,
+            37
+          ],
+          "ink": "\\approx1.11913\\times10^{15}",
+          "answer": "\\(\\approx1.11913\\times10^{15}\\)。\\(47^9-4=1{,}119{,}130{,}473{,}102{,}763\\)。退出指数输入框后再减 \\(4\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "三角函数 · 倒数与平方",
+      "box": [
+        126,
+        389,
+        469,
+        116
+      ],
+      "time": 431,
+      "items": [
+        {
+          "label": "余割",
+          "loc": [
+            135,
+            462,
+            217,
+            33
+          ],
+          "ink": "\\frac1{\\sin(\\pi/5)}\\approx1.701",
+          "answer": "\\(\\frac1{\\sin(\\pi/5)}\\approx1.701\\)。在 TI 输入 \\(1/\\sin(\\pi/5)\\)。"
+        },
+        {
+          "label": "正弦平方",
+          "loc": [
+            370,
+            462,
+            216,
+            33
+          ],
+          "ink": "\\left[\\sin\\!\\left(\\frac2{3\\pi}\\right)\\right]^2\\approx0.044",
+          "answer": "\\(\\left[\\sin\\!\\left(\\frac2{3\\pi}\\right)\\right]^2\\approx0.044\\)。先括住整个 \\(3\\pi\\) 形成分母，再关闭正弦的括号并平方。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "图窗、追踪与表格 · 在指定点求值",
+      "box": [
+        126,
+        515,
+        468,
+        125
+      ],
+      "time": 519,
+      "items": [
+        {
+          "label": "平方函数",
+          "loc": [
+            136,
+            590,
+            217,
+            39
+          ],
+          "ink": "3.2^2-4=6.24",
+          "answer": "\\(3.2^2-4=6.24\\)。取 \\(Y_1=X^2-4\\)，以 \\(X=3.2\\) 求值。"
+        },
+        {
+          "label": "反正切",
+          "loc": [
+            372,
+            589,
+            213,
+            40
+          ],
+          "ink": "\\arctan(\\pi)\\approx1.263\\ \\mathrm{rad}",
+          "answer": "\\(\\arctan(\\pi)\\approx1.263\\ \\mathrm{rad}\\)。在 Radian 模式用反正切键，取 \\(X=\\pi\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "四次函数 · 求极值和零点",
+      "box": [
+        126,
+        655,
+        470,
+        131
+      ],
+      "time": 839,
+      "items": [
+        {
+          "label": "两个局部极小点",
+          "loc": [
+            132,
+            719,
+            226,
+            28
+          ],
+          "ink": "(-0.312,2.789),\\ (2.198,-3.318)",
+          "answer": "\\((-0.312,2.789),\\ (2.198,-3.318)\\)。右侧的低点同时是绝对最小值点。"
+        },
+        {
+          "label": "局部极大点",
+          "loc": [
+            133,
+            749,
+            224,
+            25
+          ],
+          "ink": "(0.364,3.237)",
+          "answer": "\\((0.364,3.237)\\)。两端向上无界，因此没有绝对最大值。"
+        },
+        {
+          "label": "实零点",
+          "loc": [
+            370,
+            722,
+            216,
+            43
+          ],
+          "ink": "x\\approx1.402,\\ 2.714",
+          "answer": "\\(x\\approx1.402,\\ 2.714\\)。分别夹住与横轴的两处交点，用 zero 求根。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "联立方程 · 求图像交点",
+      "box": [
+        126,
+        18,
+        468,
+        119
+      ],
+      "time": 1037,
+      "items": [
+        {
+          "label": "方程与交点",
+          "loc": [
+            129,
+            99,
+            451,
+            32
+          ],
+          "ink": "x^3+x^2+3x-8=0,\\qquad (x,y)\\approx(1.320,2.258)",
+          "answer": "\\(x^3+x^2+3x-8=0,\\qquad (x,y)\\approx(1.320,2.258)\\)。两式相等后得到三次方程。代回第二式取纵坐标。该三次多项式的导数处处为正，故此实交点唯一。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "解方程 · 与水平线相交",
+      "box": [
+        126,
+        144,
+        468,
+        113
+      ],
+      "time": 1152,
+      "items": [
+        {
+          "label": "解与检验",
+          "loc": [
+            135,
+            210,
+            443,
+            34
+          ],
+          "ink": "x^3+3x-9=0,\\qquad x\\approx1.610",
+          "answer": "\\(x^3+3x-9=0,\\qquad x\\approx1.610\\)。三次函数的导数 \\(3x^2+3>0\\)，因此只有一个实根。"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "存储与调用 · 保存完整精度",
+      "box": [
+        127,
+        280,
+        468,
+        165
+      ],
+      "time": 1224,
+      "items": [
+        {
+          "label": "左栏 · 存入字母后代入",
+          "loc": [
+            133,
+            334,
+            180,
+            74
+          ],
+          "ink": "3^x-2\\sqrt{x}-4x\\approx-1.442",
+          "answer": "\\(3^x-2\\sqrt{x}-4x\\approx-1.442\\)。存入的 \\(x=\\sin(\\pi/7)\\approx0.4338837391\\)。使用完整值代入原式。"
+        },
+        {
+          "label": "右栏 · 两个交点的横坐标",
+          "loc": [
+            328,
+            402,
+            257,
+            19
+          ],
+          "ink": "A\\approx-1.785718,\\quad B\\approx1.268225",
+          "answer": "\\(A\\approx-1.785718,\\quad B\\approx1.268225\\)。解 \\(x^4+3x-4=-x^2+4\\)，分别存储左、右交点的横坐标。"
+        },
+        {
+          "label": "右栏 · 求和",
+          "loc": [
+            328,
+            423,
+            257,
+            19
+          ],
+          "ink": "A+B\\approx-0.517",
+          "answer": "\\(A+B\\approx-0.517\\)。相加后才保留三位小数，未舍入的和约为 \\(-0.51749285\\)。"
+        }
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "应用题 · 选择图窗并找最大变化率",
+      "box": [
+        32,
+        461,
+        562,
+        171
+      ],
+      "time": 1440,
+      "items": [
+        {
+          "label": "原表填写 · 一个合适的图窗",
+          "loc": [
+            493,
+            503,
+            83,
+            69
+          ],
+          "ink": [
+            {
+              "box": [
+                502,
+                505,
+                60,
+                14
+              ],
+              "tex": "0"
+            },
+            {
+              "box": [
+                502,
+                516,
+                60,
+                14
+              ],
+              "tex": "8"
+            },
+            {
+              "box": [
+                502,
+                528,
+                60,
+                14
+              ],
+              "tex": "1"
+            },
+            {
+              "box": [
+                502,
+                539,
+                60,
+                14
+              ],
+              "tex": "0"
+            },
+            {
+              "box": [
+                502,
+                550,
+                60,
+                14
+              ],
+              "tex": "5"
+            },
+            {
+              "box": [
+                502,
+                560,
+                60,
+                14
+              ],
+              "tex": "1"
+            }
+          ],
+          "answer": "可取 \\(0\\le X\\le8\\)、\\(0\\le Y\\le5\\)，横纵轴刻度均为 \\(1\\)。该窗口容纳全部函数值。"
+        },
+        {
+          "label": "最快的时刻",
+          "loc": [
+            47,
+            593,
+            525,
+            28
+          ],
+          "ink": "t=2\\ \\mathrm h,\\qquad r(2)=e\\ \\mathrm{L/h}",
+          "answer": "\\(t=2\\ \\mathrm h,\\qquad r(2)=e\\ \\mathrm{L/h}\\)。\\(\\sin(\\pi t/4)\\) 在 \\(t=2\\) 达到 \\(1\\)，产生速率最大。初始的 \\(20\\) 升不会改变该时刻，泵从第 \\(8\\) 小时才开始工作。"
+        }
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "讲义小结 · 图形计算器工作顺序",
+      "box": [
+        31,
+        636,
+        565,
+        112
+      ],
+      "time": 1877,
+      "items": [
+        {
+          "label": "图窗与求解对象",
+          "loc": [
+            137,
+            676,
+            435,
+            40
+          ],
+          "ink": "Y_1=0\\ (\\mathrm{zero}),\\quad Y_1=Y_2\\ (\\mathrm{intersect})",
+          "answer": "\\(Y_1=0\\ (\\mathrm{zero}),\\quad Y_1=Y_2\\ (\\mathrm{intersect})\\)。找零点用 zero，两曲线相交用 intersect，局部峰谷分别用 maximum 或 minimum。答案写明是横坐标、纵坐标还是坐标对，并补上原题所需单位。"
+        }
+      ],
+      "slide": 10
+    }
+  ]
+}</script>
+</body></html>

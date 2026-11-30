@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 5.2 · First Derivative Test · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 5</a>
+    <span class="topic" lang="en">长课版 5.2 · First Derivative Test</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=yuJfArguBfM" href="https://www.youtube.com/watch?v=yuJfArguBfM" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/5.2/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/52-first-derivative-test.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 5.2 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="5.2-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 5.2 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/5.2/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "5.2",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "读图 · 临界数与导数符号",
+      "box": [
+        141,
+        56,
+        458,
+        155
+      ],
+      "time": 13,
+      "items": [
+        {
+          "label": "三个临界数",
+          "loc": [
+            318,
+            85,
+            268,
+            31
+          ],
+          "ink": "x=3,\\ 5,\\ 6",
+          "answer": "在 3 和 5 附近图像有水平切线，在 6 处有尖点。内部临界数为　\\(x=3,\\ 5,\\ 6\\)。"
+        },
+        {
+          "label": "第一段",
+          "loc": [
+            382,
+            164,
+            50,
+            21
+          ],
+          "ink": [
+            {
+              "box": [
+                382,
+                164,
+                50,
+                21
+              ],
+              "tex": "+"
+            }
+          ],
+          "answer": "在 \\((-\\infty,3)\\) 上递增，\\(f^{\\prime}>0\\)。"
+        },
+        {
+          "label": "第二段",
+          "loc": [
+            436,
+            164,
+            50,
+            21
+          ],
+          "ink": [
+            {
+              "box": [
+                436,
+                164,
+                50,
+                21
+              ],
+              "tex": "-"
+            }
+          ],
+          "answer": "在 \\((3,5)\\) 上递减，\\(f^{\\prime}\u003c0\\)。"
+        },
+        {
+          "label": "第三段",
+          "loc": [
+            490,
+            164,
+            50,
+            21
+          ],
+          "ink": [
+            {
+              "box": [
+                490,
+                164,
+                50,
+                21
+              ],
+              "tex": "+"
+            }
+          ],
+          "answer": "在 \\((5,6)\\) 上递增，\\(f^{\\prime}>0\\)。"
+        },
+        {
+          "label": "第四段",
+          "loc": [
+            544,
+            164,
+            50,
+            21
+          ],
+          "ink": [
+            {
+              "box": [
+                544,
+                164,
+                50,
+                21
+              ],
+              "tex": "-"
+            }
+          ],
+          "answer": "在 \\((6,\\infty)\\) 上递减，\\(f^{\\prime}\u003c0\\)。因此 3、6 是局部最大值点，5 是局部最小值点。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "曲线草图 · 求导并定位转折",
+      "box": [
+        145,
+        220,
+        444,
+        176
+      ],
+      "time": 159,
+      "items": [
+        {
+          "label": "临界数",
+          "loc": [
+            152,
+            272,
+            249,
+            39
+          ],
+          "ink": "f^{\\prime}=3x(x-1)=0\\ \\Longrightarrow\\ x=0,1",
+          "answer": "求导并分解因式，得到　\\(f^{\\prime}=3x(x-1)=0\\ \\Longrightarrow\\ x=0,1\\)。"
+        },
+        {
+          "label": "定位并作图",
+          "loc": [
+            151,
+            321,
+            261,
+            41
+          ],
+          "ink": "f(0)=2,\\qquad f(1)=\\tfrac32",
+          "answer": "在 0 处导数由正变负，在 1 处由负变正，因此局部最高点与最低点的纵坐标为　\\(f(0)=2,\\qquad f(1)=\\tfrac32\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M483.45 353.42 L484.79 342.16 L486.13 331.89 L487.47 322.55 L488.81 314.11 L490.15 306.52 L491.49 299.76 L492.83 293.76 L494.17 288.50 L495.51 283.93 L496.85 280.02 L498.19 276.71 L499.53 273.97 L500.87 271.76 L502.21 270.04 L503.55 268.77 L504.89 267.90 L506.23 267.39 L507.57 267.20 L508.91 267.30 L510.25 267.64 L511.59 268.17 L512.93 268.87 L514.27 269.68 L515.61 270.57 L516.95 271.49 L518.29 272.40 L519.63 273.27 L520.97 274.05 L522.31 274.71 L523.65 275.19 L524.99 275.46 L526.33 275.47 L527.67 275.20 L529.01 274.58 L530.35 273.60 L531.69 272.19 L533.03 270.33 L534.37 267.97 L535.71 265.06 L537.05 261.58 L538.39 257.47 L539.73 252.70 L541.07 247.23 L542.41 241.01 L543.75 234.00",
+              "fill": "none",
+              "stroke": "#13668a",
+              "stroke-width": 1.2
+            },
+            {
+              "type": "circle",
+              "cx": 507.75,
+              "cy": 267.2,
+              "r": 1.9,
+              "fill": "#13668a",
+              "stroke": "#13668a",
+              "stroke-width": 1
+            },
+            {
+              "type": "circle",
+              "cx": 525.75,
+              "cy": 275.5,
+              "r": 1.9,
+              "fill": "#13668a",
+              "stroke": "#13668a",
+              "stroke-width": 1
+            }
+          ]
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "曲线草图 · 填写一阶导数符号表",
+      "box": [
+        154,
+        405,
+        386,
+        102
+      ],
+      "time": 224,
+      "items": [
+        {
+          "label": "左段",
+          "loc": [
+            253,
+            411,
+            91,
+            22
+          ],
+          "ink": [
+            {
+              "box": [
+                253,
+                411,
+                91,
+                22
+              ],
+              "tex": "(-\\infty,0)"
+            },
+            {
+              "box": [
+                253,
+                435,
+                91,
+                20
+              ],
+              "tex": "-1"
+            },
+            {
+              "box": [
+                253,
+                457,
+                91,
+                21
+              ],
+              "tex": "6>0"
+            },
+            {
+              "box": [
+                253,
+                480,
+                91,
+                22
+              ],
+              "tex": "\\nearrow"
+            }
+          ],
+          "answer": "取 \\(x=-1\\)，\\(f^{\\prime}(-1)=6>0\\)，所以在 \\((-\\infty,0)\\) 递增。"
+        },
+        {
+          "label": "中段",
+          "loc": [
+            348,
+            411,
+            91,
+            22
+          ],
+          "ink": [
+            {
+              "box": [
+                348,
+                411,
+                91,
+                22
+              ],
+              "tex": "(0,1)"
+            },
+            {
+              "box": [
+                348,
+                435,
+                91,
+                20
+              ],
+              "tex": "\\tfrac12"
+            },
+            {
+              "box": [
+                348,
+                457,
+                91,
+                21
+              ],
+              "tex": "-\\tfrac34\u003c0"
+            },
+            {
+              "box": [
+                348,
+                480,
+                91,
+                22
+              ],
+              "tex": "\\searrow"
+            }
+          ],
+          "answer": "取 \\(x=1/2\\)，\\(f^{\\prime}(1/2)=-3/4\u003c0\\)，所以在 \\((0,1)\\) 递减。"
+        },
+        {
+          "label": "右段",
+          "loc": [
+            443,
+            411,
+            91,
+            22
+          ],
+          "ink": [
+            {
+              "box": [
+                443,
+                411,
+                91,
+                22
+              ],
+              "tex": "(1,\\infty)"
+            },
+            {
+              "box": [
+                443,
+                435,
+                91,
+                20
+              ],
+              "tex": "2"
+            },
+            {
+              "box": [
+                443,
+                457,
+                91,
+                21
+              ],
+              "tex": "6>0"
+            },
+            {
+              "box": [
+                443,
+                480,
+                91,
+                22
+              ],
+              "tex": "\\nearrow"
+            }
+          ],
+          "answer": "取 \\(x=2\\)，\\(f^{\\prime}(2)=6>0\\)，所以在 \\((1,\\infty)\\) 递增。"
+        }
+      ],
+      "context": [
+        146,
+        223,
+        257,
+        43
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "直线运动 · 由位置判断方向",
+      "box": [
+        144,
+        515,
+        456,
+        218
+      ],
+      "time": 469,
+      "items": [
+        {
+          "label": "速度",
+          "loc": [
+            149,
+            574,
+            446,
+            32
+          ],
+          "ink": "v(t)=\\frac{8(1-t^2)}{(1+t^2)^2}",
+          "answer": "分母恒正，速度的符号由分子决定。求导为　\\(v(t)=\\frac{8(1-t^2)}{(1+t^2)^2}\\)。"
+        },
+        {
+          "label": "方向与转向",
+          "loc": [
+            149,
+            626,
+            446,
+            32
+          ],
+          "ink": "v\u003c0:\\ |t|>1,\\qquad v>0:\\ |t|\u003c1",
+          "answer": "在 \\((-\\infty,-1)\\) 向左，\\((-1,1)\\) 向右，\\((1,\\infty)\\) 向左。粒子在 \\(t=-1,1\\) 瞬时静止并转向；若只研究 \\(t\\ge0\\)，只保留 1 处的转向。符号为　\\(v\u003c0:\\ |t|>1,\\qquad v>0:\\ |t|\u003c1\\)。"
+        },
+        {
+          "label": "位置",
+          "loc": [
+            149,
+            678,
+            446,
+            32
+          ],
+          "ink": "x(-1)=-4,\\quad x(1)=4",
+          "answer": "在 \\(t=-1\\) 由向左转向右、位置最小；在 \\(t=1\\) 由向右转向左、位置最大。代入得到　\\(x(-1)=-4,\\quad x(1)=4\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "一阶导数判别法 · 零斜率和尖点",
+      "box": [
+        143,
+        16,
+        455,
+        211
+      ],
+      "time": 857,
+      "items": [
+        {
+          "label": "临界数",
+          "loc": [
+            148,
+            68,
+            445,
+            32
+          ],
+          "ink": "f^{\\prime}(x)=\\frac{4x}{3\\sqrt[3]{x^2-4}},\\quad x=-2,0,2",
+          "answer": "在 0 处导数为零，\\(\\pm2\\) 处函数有定义但导数不存在，故　\\(f^{\\prime}(x)=\\frac{4x}{3\\sqrt[3]{x^2-4}},\\quad x=-2,0,2\\)。"
+        },
+        {
+          "label": "符号图",
+          "loc": [
+            148,
+            120,
+            445,
+            32
+          ],
+          "ink": "-\\quad|\\quad+\\quad|\\quad-\\quad|\\quad+",
+          "answer": "以 \\(-2,0,2\\) 分成四段，由分子 \\(x\\) 与分母 \\(\\sqrt[3]{x^2-4}\\) 的符号知，四段导数依次是　\\(-\\quad|\\quad+\\quad|\\quad-\\quad|\\quad+\\)。"
+        },
+        {
+          "label": "相对极值",
+          "loc": [
+            148,
+            172,
+            445,
+            32
+          ],
+          "ink": "f(\\pm2)=0\\ (\\min),\\quad f(0)=\\sqrt[3]{16}\\ (\\max)",
+          "answer": "在 \\(-2,2\\) 处导数由负到正，在 0 处由正到负。相应的函数值分别为　\\(f(\\pm2)=0\\ (\\min),\\quad f(0)=\\sqrt[3]{16}\\ (\\max)\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "三角函数 · 求单调区间",
+      "box": [
+        143,
+        229,
+        454,
+        226
+      ],
+      "time": 1349,
+      "items": [
+        {
+          "label": "临界数",
+          "loc": [
+            148,
+            284,
+            444,
+            32
+          ],
+          "ink": "f^{\\prime}(x)=\\tfrac12-\\cos x=0,\\qquad x=\\tfrac\\pi3,\\tfrac{5\\pi}3",
+          "answer": "在给定区间中解方程 \\(\\cos x=1/2\\)，得到　\\(f^{\\prime}(x)=\\tfrac12-\\cos x=0,\\qquad x=\\tfrac\\pi3,\\tfrac{5\\pi}3\\)。"
+        },
+        {
+          "label": "递增",
+          "loc": [
+            148,
+            340,
+            444,
+            32
+          ],
+          "ink": "f^{\\prime}>0:\\quad(\\pi/3,5\\pi/3)",
+          "answer": "当 \\(\\cos x\u003c1/2\\) 时函数递增，开区间为　\\(f^{\\prime}>0:\\quad(\\pi/3,5\\pi/3)\\)。"
+        },
+        {
+          "label": "递减",
+          "loc": [
+            148,
+            396,
+            444,
+            32
+          ],
+          "ink": "f^{\\prime}\u003c0:\\quad(0,\\pi/3)\\cup(5\\pi/3,2\\pi)",
+          "answer": "两端的子区间内 \\(\\cos x>1/2\\)，函数递减，即　\\(f^{\\prime}\u003c0:\\quad(0,\\pi/3)\\cup(5\\pi/3,2\\pi)\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "从导函数图读相对极值 · 左图",
+      "box": [
+        142,
+        483,
+        231,
+        218
+      ],
+      "time": 1669,
+      "items": [
+        {
+          "label": "临界数与符号",
+          "loc": [
+            147,
+            628,
+            221,
+            32
+          ],
+          "ink": "x=-3,1,3:\\quad +,-,+,-",
+          "answer": "导函数横穿横轴三次。从左往右，零点和符号次序为　\\(x=-3,1,3:\\quad +,-,+,-\\)。"
+        },
+        {
+          "label": "相对极值点",
+          "loc": [
+            147,
+            663,
+            221,
+            32
+          ],
+          "ink": "\\max:\\ x=-3,3;\\quad\\min:\\ x=1",
+          "answer": "正变负在 \\(-3,3\\)，负变正在 1，故原函数有　\\(\\max:\\ x=-3,3;\\quad\\min:\\ x=1\\)。"
+        }
+      ],
+      "context": [
+        141,
+        461,
+        451,
+        22
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "从导函数图读相对极值 · 右图",
+      "box": [
+        378,
+        484,
+        216,
+        217
+      ],
+      "time": 1824,
+      "items": [
+        {
+          "label": "临界数",
+          "loc": [
+            383,
+            626,
+            206,
+            32
+          ],
+          "ink": "x=-2,0,2",
+          "answer": "图上的导数在三个位置为零，内部临界数为　\\(x=-2,0,2\\)。"
+        },
+        {
+          "label": "按符号分类",
+          "loc": [
+            383,
+            662,
+            206,
+            32
+          ],
+          "ink": "\\max:\\ x=-2;\\quad\\min:\\ x=0",
+          "answer": "在 \\(x=2\\) 两侧导数均为正，无相对极值。在 \\(-2\\) 处正变负，在 0 处负变正，所以　\\(\\max:\\ x=-2;\\quad\\min:\\ x=0\\)。"
+        }
+      ],
+      "context": [
+        142,
+        460,
+        449,
+        22
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "小结 · 导数变号的方向",
+      "box": [
+        20,
+        647,
+        575,
+        114
+      ],
+      "time": 1878,
+      "items": [
+        {
+          "label": "两种变号",
+          "loc": [
+            151,
+            692,
+            429,
+            39
+          ],
+          "ink": "+\\to-:\\ \\max,\\qquad -\\to+:\\ \\min",
+          "answer": "导数不变号时该点没有由单调性转折产生的极值。两种变号分别给出　\\(+\\to-:\\ \\max,\\qquad -\\to+:\\ \\min\\)。"
+        }
+      ],
+      "slide": 9
+    }
+  ]
+}</script>
+</body></html>

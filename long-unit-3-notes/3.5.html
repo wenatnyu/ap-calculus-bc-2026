@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 3.5 · Trig Derivatives · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 3</a>
+    <span class="topic" lang="en">长课版 3.5 · Trig Derivatives</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=bniwD6SyP78" href="https://www.youtube.com/watch?v=bniwD6SyP78" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/3.5/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/35-trig-derivatives.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 3.5 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="3.5-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 3.5 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/3.5/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "3.5",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "两幅图 · 从正弦和余弦画出导函数",
+      "box": [
+        127,
+        72,
+        469,
+        175
+      ],
+      "time": 7,
+      "items": [
+        {
+          "label": "正弦的导函数",
+          "loc": [
+            136,
+            222,
+            218,
+            23
+          ],
+          "ink": "(\\sin x)'=\\cos x",
+          "answer": "\\((\\sin x)'=\\cos x\\)。正弦在零点 \\(x=0\\) 的斜率为 \\(1\\)，在 \\(\\pi/2\\) 的斜率为零。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M166.66,176.28 L169.24,171.14 L171.82,165.73 L174.40,160.16 L176.99,154.58 L179.57,149.12 L182.15,143.90 L184.73,139.05 L187.31,134.68 L189.89,130.90 L192.48,127.79 L195.06,125.43 L197.64,123.87 L200.22,123.15 L202.80,123.29 L205.38,124.28 L207.97,126.10 L210.55,128.71 L213.13,132.04 L215.71,136.02 L218.29,140.55 L220.87,145.53 L223.46,150.84 L226.04,156.36 L228.62,161.94 L231.20,167.47 L233.78,172.82 L236.36,177.84 L238.94,182.44 L241.53,186.50 L244.11,189.92 L246.69,192.62 L249.27,194.54 L251.85,195.64 L254.43,195.88 L257.02,195.27 L259.60,193.81 L262.18,191.55 L264.76,188.53 L267.34,184.82 L269.92,180.52 L272.51,175.73 L275.09,170.55 L277.67,165.11 L280.25,159.54 L282.83,153.97 L285.41,148.52 L288.00,143.34 L290.58,138.54 L293.16,134.23 L295.74,130.52 L298.32,127.49 L300.90,125.21 L303.48,123.75 L306.07,123.12 L308.65,123.36 L311.23,124.44 L313.81,126.35 L316.39,129.04 L318.97,132.45 L321.56,136.50",
+              "stroke": "#207594",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          ]
+        },
+        {
+          "label": "余弦的导函数",
+          "loc": [
+            371,
+            222,
+            217,
+            23
+          ],
+          "ink": "(\\cos x)'=-\\sin x",
+          "answer": "\\((\\cos x)'=-\\sin x\\)。余弦在 \\(x=0\\) 有水平切线，随后递减，导函数先转为负值。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M401.84,132.73 L404.54,129.21 L407.24,126.46 L409.93,124.53 L412.63,123.49 L415.33,123.36 L418.03,124.13 L420.72,125.79 L423.42,128.31 L426.12,131.61 L428.82,135.61 L431.51,140.23 L434.21,145.34 L436.91,150.82 L439.61,156.54 L442.30,162.35 L445.00,168.11 L447.70,173.68 L450.40,178.93 L453.09,183.72 L455.79,187.94 L458.49,191.49 L461.19,194.27 L463.88,196.22 L466.58,197.29 L469.28,197.45 L471.98,196.71 L474.67,195.07 L477.37,192.59 L480.07,189.31 L482.77,185.32 L485.46,180.72 L488.16,175.63 L490.86,170.16 L493.56,164.45 L496.25,158.64 L498.95,152.87 L501.65,147.29 L504.35,142.03 L507.04,137.22 L509.74,132.98 L512.44,129.41 L515.14,126.61 L517.83,124.63 L520.53,123.53 L523.23,123.34 L525.93,124.05 L528.62,125.66 L531.32,128.12 L534.02,131.38 L536.72,135.34 L539.41,139.92 L542.11,145.01 L544.81,150.47 L547.51,156.17 L550.20,161.98 L552.90,167.75 L555.60,173.34 L558.30,178.61 L560.99,183.44 L563.69,187.70",
+              "stroke": "#207594",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          ]
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "公式表 · 六个三角函数的导数",
+      "box": [
+        126,
+        258,
+        471,
+        177
+      ],
+      "time": 118,
+      "items": [
+        {
+          "label": "正弦",
+          "loc": [
+            284,
+            285,
+            73,
+            30
+          ],
+          "ink": "\\cos x",
+          "answer": "\\(\\cos x\\)。正弦的导数是余弦。"
+        },
+        {
+          "label": "余弦",
+          "loc": [
+            284,
+            320,
+            73,
+            30
+          ],
+          "ink": "-\\sin x",
+          "answer": "\\(-\\sin x\\)。余弦的导数是负正弦。"
+        },
+        {
+          "label": "正切",
+          "loc": [
+            284,
+            355,
+            73,
+            30
+          ],
+          "ink": "\\sec^2x",
+          "answer": "\\(\\sec^2x\\)。正切的导数是正割平方。"
+        },
+        {
+          "label": "余割",
+          "loc": [
+            426,
+            285,
+            90,
+            30
+          ],
+          "ink": "-\\csc x\\cot x",
+          "answer": "\\(-\\csc x\\cot x\\)。余割的导数带负号。"
+        },
+        {
+          "label": "正割",
+          "loc": [
+            426,
+            320,
+            90,
+            30
+          ],
+          "ink": "\\sec x\\tan x",
+          "answer": "\\(\\sec x\\tan x\\)。正割的导数等于正割乘正切。"
+        },
+        {
+          "label": "余切",
+          "loc": [
+            426,
+            355,
+            90,
+            30
+          ],
+          "ink": "-\\csc^2x",
+          "answer": "\\(-\\csc^2x\\)。余切的导数是负余割平方。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "第一排 · 和式与复合角",
+      "box": [
+        126,
+        441,
+        470,
+        162
+      ],
+      "time": 217,
+      "items": [
+        {
+          "label": "左 · 和式",
+          "loc": [
+            134,
+            495,
+            220,
+            70
+          ],
+          "ink": "f'=\\cos x+\\sec^2 x",
+          "answer": "\\(f'=\\cos x+\\sec^2 x\\)。两个导数直接相加。"
+        },
+        {
+          "label": "右 · 复合角",
+          "loc": [
+            370,
+            495,
+            217,
+            70
+          ],
+          "ink": "y'=-3\\sin(3x)",
+          "answer": "\\(y'=-3\\sin(3x)\\)。\\((3x)^{\\prime}=3\\)。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "第二排 · 常数倍与三角函数平方",
+      "box": [
+        126,
+        607,
+        470,
+        171
+      ],
+      "time": 293,
+      "items": [
+        {
+          "label": "左 · 余切",
+          "loc": [
+            135,
+            654,
+            219,
+            72
+          ],
+          "ink": "y'=-3\\csc^2x",
+          "answer": "\\(y'=-3\\csc^2x\\)。保留常数系数 \\(3\\)。"
+        },
+        {
+          "label": "右 · 正弦平方",
+          "loc": [
+            370,
+            654,
+            217,
+            72
+          ],
+          "ink": "f'=2\\sin x\\cos x",
+          "answer": "\\(f'=2\\sin x\\cos x\\)。先对平方求导，再乘 \\((\\sin x)^{\\prime}\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "点导数 · 三次幂与二倍角",
+      "box": [
+        126,
+        17,
+        470,
+        154
+      ],
+      "time": 374,
+      "items": [
+        {
+          "label": "三层链式法则",
+          "loc": [
+            132,
+            73,
+            458,
+            38
+          ],
+          "ink": "f'(x)=-24\\cos^2(2x)\\sin(2x)",
+          "answer": "\\(f'(x)=-24\\cos^2(2x)\\sin(2x)\\)。系数为 \\(4\\cdot3\\cdot(-1)\\cdot2=-24\\)。"
+        },
+        {
+          "label": "代入弧度",
+          "loc": [
+            132,
+            121,
+            458,
+            36
+          ],
+          "ink": "f'(\\pi/6)=-24(1/2)^2(\\sqrt3/2)=-3\\sqrt3",
+          "answer": "\\(f'(\\pi/6)=-24(1/2)^2(\\sqrt3/2)=-3\\sqrt3\\)。原题混用了自变量记号，统一取括号内的 \\(x\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "求切线与法线",
+      "box": [
+        126,
+        183,
+        470,
+        144
+      ],
+      "time": 584,
+      "items": [
+        {
+          "label": "切线",
+          "loc": [
+            132,
+            233,
+            458,
+            34
+          ],
+          "ink": "y-\\pi=2(x-\\pi)",
+          "answer": "\\(y-\\pi=2(x-\\pi)\\)。因为 \\(2\\sec^2\\pi=2\\)。"
+        },
+        {
+          "label": "法线",
+          "loc": [
+            132,
+            278,
+            458,
+            33
+          ],
+          "ink": "y-\\pi=-\\tfrac12(x-\\pi)",
+          "answer": "\\(y-\\pi=-\\tfrac12(x-\\pi)\\)。法线经过同一个切点。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "综合 1 · 乘积与复合余割",
+      "box": [
+        126,
+        343,
+        470,
+        158
+      ],
+      "time": 718,
+      "items": [
+        {
+          "label": "求导",
+          "loc": [
+            132,
+            409,
+            458,
+            60
+          ],
+          "ink": "y'=2x\\csc(2x)-2x^2\\csc(2x)\\cot(2x)",
+          "answer": "\\(y'=2x\\csc(2x)-2x^2\\csc(2x)\\cot(2x)\\)。余割的导数带负号，而内层求导给出额外因子 \\(2\\)。"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "综合 2 · 根式中的复合余弦",
+      "box": [
+        126,
+        523,
+        470,
+        117
+      ],
+      "time": 839,
+      "items": [
+        {
+          "label": "化简",
+          "loc": [
+            132,
+            570,
+            458,
+            51
+          ],
+          "ink": "y'=\\frac{x\\sin(x^2)}{\\sqrt{4-\\cos(x^2)}}",
+          "answer": "\\(y'=\\frac{x\\sin(x^2)}{\\sqrt{4-\\cos(x^2)}}\\)。分子原为 \\(2x\\sin(x^2)\\)，分母原有因子 \\(2\\)，两者相消。"
+        }
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "讲义小结 · 复合三角函数",
+      "box": [
+        15,
+        651,
+        581,
+        117
+      ],
+      "time": 928,
+      "items": [
+        {
+          "label": "两种常用形式",
+          "loc": [
+            131,
+            691,
+            452,
+            49
+          ],
+          "ink": "(\\sin u)'=\\cos(u)u',\\qquad (\\cos u)'=-\\sin(u)u'",
+          "answer": "\\((\\sin u)'=\\cos(u)u',\\qquad (\\cos u)'=-\\sin(u)u'\\)。弧度制中直接应用公式。遇到外层的幂或乘积，再叠加相应规则。"
+        }
+      ],
+      "slide": 9
+    }
+  ]
+}</script>
+</body></html>

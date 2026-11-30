@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 2.3 · Differentiability · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 2</a>
+    <span class="topic" lang="en">长课版 2.3 · Differentiability</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=1_31o8r5TM4" href="https://www.youtube.com/watch?v=1_31o8r5TM4" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/2.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/23-differentiability.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 2.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="2.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 2.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/2.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "2.3",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "导入 · 放大图像的三次判断",
+      "box": [
+        115,
+        77,
+        444,
+        132
+      ],
+      "time": 34,
+      "items": [
+        {
+          "label": "1 · 每格暂按 1",
+          "loc": [
+            291,
+            102,
+            121,
+            18
+          ],
+          "ink": "2x+1",
+          "answer": "\\(2x+1\\)。上升两格时向右一格，纵截距为一格。"
+        },
+        {
+          "label": "2 · 每格为千分之一",
+          "loc": [
+            291,
+            129,
+            121,
+            18
+          ],
+          "ink": "2x+0.001",
+          "answer": "\\(2x+0.001\\)。相同缩放保留斜率，纵截距变为 \\(0.001\\)。"
+        },
+        {
+          "label": "3 · 实际的函数",
+          "loc": [
+            291,
+            156,
+            121,
+            18
+          ],
+          "ink": "\\sin(2x)+0.001",
+          "answer": "\\(\\sin(2x)+0.001\\)。视频展示的真实曲线为 \\(y=\\sin(2x)+0.001\\)。放大原点附近时，它十分接近自己的切线。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "可导性 · 哪些点没有有限导数？",
+      "box": [
+        110,
+        214,
+        450,
+        196
+      ],
+      "time": 180,
+      "items": [
+        {
+          "label": "局部线性",
+          "loc": [
+            159,
+            272,
+            123,
+            20
+          ],
+          "ink": "\\text{local linearity}",
+          "answer": "\\(\\text{local linearity}\\)。可导函数在该点附近可由切线作一阶近似。"
+        },
+        {
+          "label": "三种常见情形",
+          "loc": [
+            178,
+            312,
+            356,
+            94
+          ],
+          "ink": [
+            {
+              "box": [
+                178,
+                300,
+                129,
+                18
+              ],
+              "tex": "\\text{does not exist}"
+            },
+            {
+              "box": [
+                169,
+                326,
+                260,
+                20
+              ],
+              "tex": "\\text{discontinuity}"
+            },
+            {
+              "box": [
+                169,
+                353,
+                260,
+                20
+              ],
+              "tex": "\\text{corner or cusp}"
+            },
+            {
+              "box": [
+                169,
+                381,
+                260,
+                20
+              ],
+              "tex": "\\text{vertical tangent}"
+            }
+          ],
+          "answer": "导数不存在的常见位置是不连续点、折角或尖点，以及竖直切线点。前两种几何检查分别涉及函数连接情况、左右斜率。竖直切线没有有限斜率。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "判断题 · 可导与连续",
+      "box": [
+        114,
+        435,
+        444,
+        112
+      ],
+      "time": 352,
+      "items": [
+        {
+          "label": "可导推出连续",
+          "loc": [
+            129,
+            509,
+            189,
+            27
+          ],
+          "ink": "\\text{True}",
+          "answer": "\\(\\text{True}\\)。在一点可导必在该点连续。"
+        },
+        {
+          "label": "连续推出可导",
+          "loc": [
+            352,
+            509,
+            191,
+            27
+          ],
+          "ink": "\\text{False}:\\quad f(x)=|x|",
+          "answer": "\\(\\text{False}:\\quad f(x)=|x|\\)。绝对值函数在 \\(0\\) 连续，左右导数为 \\(-1,1\\)，所以在那里不可导。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "导数中值定理 · 平行的切线与割线",
+      "box": [
+        110,
+        551,
+        451,
+        123
+      ],
+      "time": 420,
+      "items": [
+        {
+          "label": "区间与内点",
+          "loc": [
+            144,
+            586,
+            163,
+            44
+          ],
+          "ink": [
+            {
+              "box": [
+                259,
+                591,
+                47,
+                19
+              ],
+              "tex": "[a,b]"
+            },
+            {
+              "box": [
+                144,
+                609,
+                20,
+                16
+              ],
+              "tex": "c"
+            }
+          ],
+          "answer": "若 \\(f\\) 在 \\([a,b]\\) 上连续、在 \\((a,b)\\) 上可导，则至少存在一点 \\(c\\in(a,b)\\)。"
+        },
+        {
+          "label": "斜率相等",
+          "loc": [
+            135,
+            641,
+            263,
+            22
+          ],
+          "ink": "f^{\\prime}(c)=\\frac{f(b)-f(a)}{b-a}",
+          "answer": "\\(f^{\\prime}(c)=\\frac{f(b)-f(a)}{b-a}\\)。在 \\(c\\) 处，切线平行于连结两个端点的割线。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M459.00,635.00 L462.38,634.91 L465.75,634.63 L469.12,634.17 L472.50,633.53 L475.88,632.70 L479.25,631.69 L482.62,630.49 L486.00,629.11 L489.38,627.55 L492.75,625.80 L496.12,623.87 L499.50,621.75 L502.88,619.45 L506.25,616.97 L509.62,614.30 L513.00,611.44 L516.38,608.41 L519.75,605.19 L523.12,601.78 L526.50,598.19 L529.88,594.42 L533.25,590.47 L536.62,586.32 L540.00,582.00",
+              "stroke": "#207594",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            },
+            {
+              "type": "path",
+              "d": "M459.00,635.00 L540.00,582.00",
+              "stroke": "#ab6530",
+              "fill": "none",
+              "stroke-width": 0.95,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            },
+            {
+              "type": "path",
+              "d": "M480.00,635.50 L519.00,610.00",
+              "stroke": "#ab6530",
+              "fill": "none",
+              "stroke-width": 1.1,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          ]
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "第 1 题 · 求中值定理中的 c",
+      "box": [
+        114,
+        80,
+        445,
+        154
+      ],
+      "time": 558,
+      "items": [
+        {
+          "label": "平均斜率",
+          "loc": [
+            137,
+            145,
+            388,
+            33
+          ],
+          "ink": "\\frac{f(6)-f(4)}{6-4}=\\frac{-2-6}2=-4",
+          "answer": "\\(\\frac{f(6)-f(4)}{6-4}=\\frac{-2-6}2=-4\\)。多项式处处连续、可导。"
+        },
+        {
+          "label": "解出内点",
+          "loc": [
+            137,
+            183,
+            388,
+            34
+          ],
+          "ink": "-4c+16=-4\\quad\\Longrightarrow\\quad c=5",
+          "answer": "\\(-4c+16=-4\\quad\\Longrightarrow\\quad c=5\\)。检验 \\(4\u003c5\u003c6\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "第 2 题 · 计算器的数值导数",
+      "box": [
+        114,
+        239,
+        445,
+        120
+      ],
+      "time": 805,
+      "items": [
+        {
+          "label": "数值导数",
+          "loc": [
+            133,
+            309,
+            395,
+            37
+          ],
+          "ink": "f^{\\prime}(0.57)\\approx-2.762",
+          "answer": "\\(f^{\\prime}(0.57)\\approx-2.762\\)。使用 \\(\\operatorname{nDeriv}(X^3/\\ln X,X,0.57)\\) 得 \\(-2.7622119\\ldots\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "原函数与导函数 · 根据斜率作图",
+      "box": [
+        114,
+        368,
+        445,
+        258
+      ],
+      "time": 951,
+      "items": [
+        {
+          "label": "三个填空",
+          "loc": [
+            200,
+            392,
+            311,
+            29
+          ],
+          "ink": [
+            {
+              "box": [
+                209,
+                393,
+                59,
+                21
+              ],
+              "tex": "\\text{slope}"
+            },
+            {
+              "box": [
+                312,
+                393,
+                59,
+                21
+              ],
+              "tex": "\\text{slope}"
+            },
+            {
+              "box": [
+                416,
+                393,
+                58,
+                21
+              ],
+              "tex": "y\\text{-value}"
+            }
+          ],
+          "answer": "\\(f\\) 在每一点的斜率等于 \\(f^{\\prime}\\) 在同一横坐标处的纵坐标。"
+        },
+        {
+          "label": "勾画导函数",
+          "loc": [
+            143,
+            563,
+            385,
+            34
+          ],
+          "ink": "f^{\\prime}:\\quad +\\quad 0\\quad -\\quad 0\\quad +",
+          "answer": "\\(f^{\\prime}:\\quad +\\quad 0\\quad -\\quad 0\\quad +\\)。极大点和极小点处导数为零。导函数在这两点之间为负，两侧为正，图像呈开口向上的弧线。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M294.00,430.09 L295.00,433.45 L296.00,436.72 L297.00,439.92 L298.00,443.04 L299.00,446.08 L300.00,449.05 L301.00,451.93 L302.00,454.74 L303.00,457.47 L304.00,460.12 L305.00,462.70 L306.00,465.19 L307.00,467.61 L308.00,469.95 L309.00,472.21 L310.00,474.40 L311.00,476.50 L312.00,478.53 L313.00,480.48 L314.00,482.35 L315.00,484.15 L316.00,485.86 L317.00,487.50 L318.00,489.06 L319.00,490.54 L320.00,491.95 L321.00,493.27 L322.00,494.52 L323.00,495.69 L324.00,496.78 L325.00,497.80 L326.00,498.73 L327.00,499.59 L328.00,500.37 L329.00,501.07 L330.00,501.70 L331.00,502.24 L332.00,502.71 L333.00,503.10 L334.00,503.41 L335.00,503.65 L336.00,503.80 L337.00,503.88 L338.00,503.88 L339.00,503.80 L340.00,503.65 L341.00,503.41 L342.00,503.10 L343.00,502.71 L344.00,502.24 L345.00,501.70 L346.00,501.07 L347.00,500.37 L348.00,499.59 L349.00,498.73 L350.00,497.80 L351.00,496.78 L352.00,495.69 L353.00,494.52 L354.00,493.27 L355.00,491.95 L356.00,490.54 L357.00,489.06 L358.00,487.50 L359.00,485.86 L360.00,484.15 L361.00,482.35 L362.00,480.48 L363.00,478.53 L364.00,476.50 L365.00,474.40 L366.00,472.21 L367.00,469.95 L368.00,467.61 L369.00,465.19 L370.00,462.70 L371.00,460.12 L372.00,457.47 L373.00,454.74 L374.00,451.93 L375.00,449.05 L376.00,446.08 L377.00,443.04 L378.00,439.92 L379.00,436.72 L380.00,433.45 L381.00,430.09 L382.00,426.66",
+              "stroke": "#207594",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          ]
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "讲义小结 · 用导数检验局部变化",
+      "box": [
+        36,
+        673,
+        519,
+        66
+      ],
+      "time": 1135,
+      "items": [
+        {
+          "label": "局部线性近似",
+          "loc": [
+            127,
+            697,
+            418,
+            12
+          ],
+          "ink": "f(a+h)\\approx f(a)+f^{\\prime}(a)h",
+          "answer": "\\(f(a+h)\\approx f(a)+f^{\\prime}(a)h\\)。当 \\(f\\) 在 \\(a\\) 可导且 \\(h\\) 很小时，可用切线近似函数，斜率为 \\(f^{\\prime}(a)\\)。"
+        }
+      ],
+      "slide": 8
+    }
+  ]
+}</script>
+</body></html>

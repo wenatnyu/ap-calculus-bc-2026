@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 10.2 · u Sub Indefinite Integral · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 10</a>
+    <span class="topic" lang="en">长课版 10.2 · u Sub Indefinite Integral</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=Xfc6H6Ev1qw" href="https://www.youtube.com/watch?v=Xfc6H6Ev1qw" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/10.2/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/102-u-sub-indefinite-integral.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 10.2 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="10.2-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 10.2 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/10.2/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "10.2",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "第一行 · 复合幂的原函数",
+      "box": [
+        143,
+        65,
+        462,
+        193
+      ],
+      "time": 8,
+      "items": [
+        {
+          "label": "左题 · 思路",
+          "loc": [
+            147,
+            130,
+            222,
+            40
+          ],
+          "answer": "先换掉整段括号，再使用幂次法则。 \\(u=3x-4,\\quad dx=\\tfrac13du\\)。",
+          "ink": "u=3x-4,\\quad dx=\\tfrac13du"
+        },
+        {
+          "label": "左题 · 原函数",
+          "loc": [
+            147,
+            186.59,
+            222,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(\\tfrac1{18}(3x-4)^6+C\\)。",
+          "ink": "\\tfrac1{18}(3x-4)^6+C"
+        },
+        {
+          "label": "右题 · 思路",
+          "loc": [
+            378,
+            130,
+            222,
+            40
+          ],
+          "answer": "分离出的外因子正好是内函数的微分。 \\(u=x^3+4,\\quad du=3x^2\\,dx\\)。",
+          "ink": "u=x^3+4,\\quad du=3x^2\\,dx"
+        },
+        {
+          "label": "右题 · 原函数",
+          "loc": [
+            378,
+            186.59,
+            222,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(\\tfrac16(x^3+4)^6+C\\)。",
+          "ink": "\\tfrac16(x^3+4)^6+C"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "第二行 · 换元处理根式",
+      "box": [
+        144,
+        262,
+        460,
+        188
+      ],
+      "time": 297,
+      "items": [
+        {
+          "label": "左题 · 思路",
+          "loc": [
+            148,
+            327,
+            221,
+            40
+          ],
+          "answer": "根指数是二分之一，积分后指数升高一。 \\(u=4x-5,\\quad dx=\\tfrac14du\\)。",
+          "ink": "u=4x-5,\\quad dx=\\tfrac14du"
+        },
+        {
+          "label": "左题 · 原函数",
+          "loc": [
+            148,
+            380.44,
+            221,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(\\tfrac16(4x-5)^{3/2}+C\\)。",
+          "ink": "\\tfrac16(4x-5)^{3/2}+C"
+        },
+        {
+          "label": "右题 · 思路",
+          "loc": [
+            378,
+            327,
+            221,
+            40
+          ],
+          "answer": "原分母要求 \\(x>0\\)。换元后新积分为 \\(2\\int u^2\\,du\\)。 \\(u=\\sqrt{x}-1,\\quad du=\\frac{dx}{2\\sqrt{x}}\\)。",
+          "ink": "u=\\sqrt{x}-1,\\quad du=\\frac{dx}{2\\sqrt{x}}"
+        },
+        {
+          "label": "右题 · 原函数",
+          "loc": [
+            378,
+            380.44,
+            221,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(\\tfrac23(\\sqrt{x}-1)^3+C\\)。",
+          "ink": "\\tfrac23(\\sqrt{x}-1)^3+C"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "换元法 · 反向使用链式法则",
+      "box": [
+        142,
+        463,
+        457,
+        82
+      ],
+      "time": 581,
+      "items": [
+        {
+          "label": "记号",
+          "loc": [
+            300,
+            483,
+            78,
+            23
+          ],
+          "answer": "令 \\(u=f(x)\\)，则 \\(du=f^{\\prime}(x)\\,dx\\)。由链式法则有 \\(\\int g^{\\prime}(f(x))f^{\\prime}(x)\\,dx=g(f(x))+C\\)。",
+          "ink": "u=f(x)"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "三角函数 · 三个换元积分",
+      "box": [
+        143,
+        550,
+        463,
+        194
+      ],
+      "time": 667,
+      "items": [
+        {
+          "label": "左题 · 思路",
+          "loc": [
+            147,
+            615,
+            145.33333333333334,
+            40
+          ],
+          "answer": "负号来自余弦的导数。 \\(u=\\cos x,\\ du=-\\sin x\\,dx\\)。",
+          "ink": "u=\\cos x,\\ du=-\\sin x\\,dx"
+        },
+        {
+          "label": "左题 · 原函数",
+          "loc": [
+            147,
+            672.22,
+            145.33333333333334,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(-e^{\\cos x}+C\\)。",
+          "ink": "-e^{\\cos x}+C"
+        },
+        {
+          "label": "中题 · 思路",
+          "loc": [
+            301.33333333333337,
+            615,
+            145.33333333333334,
+            40
+          ],
+          "answer": "导数中的二倍系数需在积分时消去。 \\(u=2x+1,\\ dx=\\tfrac12du\\)。",
+          "ink": "u=2x+1,\\ dx=\\tfrac12du"
+        },
+        {
+          "label": "中题 · 原函数",
+          "loc": [
+            301.33333333333337,
+            672.22,
+            145.33333333333334,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(\\tfrac12\\sin(2x+1)+C\\)。",
+          "ink": "\\tfrac12\\sin(2x+1)+C"
+        },
+        {
+          "label": "右题 · 思路",
+          "loc": [
+            455.6666666666667,
+            615,
+            145.33333333333334,
+            40
+          ],
+          "answer": "设 \\(u=\\sin(3x)\\)，则 \\(du=3\\cos(3x)\\,dx\\)；在 \\(\\sin(3x)\\ne0\\) 的区间成立。 \\(\\cot(3x)=\\frac{\\cos(3x)}{\\sin(3x)}\\)。",
+          "ink": "\\cot(3x)=\\frac{\\cos(3x)}{\\sin(3x)}"
+        },
+        {
+          "label": "右题 · 原函数",
+          "loc": [
+            455.6666666666667,
+            672.22,
+            145.33333333333334,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(\\tfrac13\\ln|\\sin(3x)|+C\\)。",
+          "ink": "\\tfrac13\\ln|\\sin(3x)|+C"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "比较 · 化简还是换元",
+      "box": [
+        141,
+        13,
+        465,
+        265
+      ],
+      "time": 1011,
+      "items": [
+        {
+          "label": "左题 · 思路",
+          "loc": [
+            145,
+            78,
+            146,
+            40
+          ],
+          "answer": "新积分是 \\(\\int du/u\\)，分母始终为正。 \\(u=3+e^x,\\ du=e^x\\,dx\\)。",
+          "ink": "u=3+e^x,\\ du=e^x\\,dx"
+        },
+        {
+          "label": "左题 · 原函数",
+          "loc": [
+            145,
+            141,
+            146,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(\\ln(3+e^x)+C\\)。",
+          "ink": "\\ln(3+e^x)+C"
+        },
+        {
+          "label": "中题 · 思路",
+          "loc": [
+            300,
+            78,
+            146,
+            40
+          ],
+          "answer": "利用积分的线性直接拆项。 \\(\\int e^x\\,dx+\\int3\\,dx\\)。",
+          "ink": "\\int e^x\\,dx+\\int3\\,dx"
+        },
+        {
+          "label": "中题 · 原函数",
+          "loc": [
+            300,
+            141,
+            146,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(e^x+3x+C\\)。",
+          "ink": "e^x+3x+C"
+        },
+        {
+          "label": "右题 · 思路",
+          "loc": [
+            455,
+            78,
+            146,
+            40
+          ],
+          "answer": "先由对数与指数互逆化简；原题要求 \\(x\\ne0\\)。 \\(\\frac{\\ln(e^{2x})}{x^2}=\\frac2x\\)。",
+          "ink": "\\frac{\\ln(e^{2x})}{x^2}=\\frac2x"
+        },
+        {
+          "label": "右题 · 原函数",
+          "loc": [
+            455,
+            141,
+            146,
+            40
+          ],
+          "answer": "对结果求导可还原被积函数。 \\(2\\ln|x|+C\\)。",
+          "ink": "2\\ln|x|+C"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "恒等式 · 降幂与倍角",
+      "box": [
+        140,
+        306,
+        466,
+        158
+      ],
+      "time": 1193,
+      "items": [
+        {
+          "label": "毕达哥拉斯恒等式",
+          "loc": [
+            146,
+            439,
+            223,
+            23
+          ],
+          "answer": "由 \\(\\sin^2x+\\cos^2x=1\\) 解出余弦平方。 \\(\\cos^2x=1-\\sin^2x\\)。",
+          "ink": "\\cos^2x=1-\\sin^2x"
+        },
+        {
+          "label": "倍角公式的应用",
+          "loc": [
+            383,
+            424,
+            214,
+            29
+          ],
+          "answer": "当无法预留所需导数时，也可用倍角式把平方降幂。 \\(\\cos^2x=\\tfrac12(1+\\cos2x)\\)。",
+          "ink": "\\cos^2x=\\tfrac12(1+\\cos2x)"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "例题 · 余弦的三次幂",
+      "box": [
+        140,
+        475,
+        463,
+        149
+      ],
+      "time": 1218,
+      "items": [
+        {
+          "label": "改写与换元",
+          "loc": [
+            150,
+            535,
+            440,
+            32
+          ],
+          "answer": "取 \\(du=\\cos x\\,dx\\)。 \\(\\cos^3x=(1-\\sin^2x)\\cos x,\\quad u=\\sin x\\)。",
+          "ink": "\\cos^3x=(1-\\sin^2x)\\cos x,\\quad u=\\sin x"
+        },
+        {
+          "label": "原函数",
+          "loc": [
+            150,
+            576,
+            440,
+            38
+          ],
+          "answer": "积分为 \\(u-u^3/3+C\\)，最后代回正弦。 \\(\\int(1-u^2)\\,du=\\sin x-\\tfrac13\\sin^3x+C\\)。",
+          "ink": "\\int(1-u^2)\\,du=\\sin x-\\tfrac13\\sin^3x+C"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "Notes 小结",
+      "box": [
+        11,
+        633,
+        583,
+        123
+      ],
+      "time": 1381,
+      "items": [
+        {
+          "label": "换元关系",
+          "loc": [
+            127,
+            636,
+            462,
+            35
+          ],
+          "answer": "先整理常数，再把积分完全改写成新变量。 \\(u=g(x),\\qquad du=g^{\\prime}(x)\\,dx\\)。",
+          "ink": "u=g(x),\\qquad du=g^{\\prime}(x)\\,dx"
+        },
+        {
+          "label": "回代与检查",
+          "loc": [
+            127,
+            673,
+            462,
+            35
+          ],
+          "answer": "不定积分应包含积分常数，最后求导核对。 \\(\\frac{d}{dx}F(g(x))=F^{\\prime}(g(x))g^{\\prime}(x)\\)。",
+          "ink": "\\frac{d}{dx}F(g(x))=F^{\\prime}(g(x))g^{\\prime}(x)"
+        }
+      ],
+      "slide": 8
+    }
+  ]
+}</script>
+</body></html>

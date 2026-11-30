@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 11.3 · Solids of Revolution (Washers) · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 11</a>
+    <span class="topic" lang="en">长课版 11.3 · Solids of Revolution (Washers)</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=8fhjnPrm4qw" href="https://www.youtube.com/watch?v=8fhjnPrm4qw" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/11.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/113-solids-of-revolution-washers.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 11.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="11.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 11.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/11.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "11.3",
+  "pages": {
+    "1": 792,
+    "2": 417
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾 · 圆盘截面",
+      "box": [
+        103,
+        86,
+        453,
+        79
+      ],
+      "time": 25,
+      "items": [
+        {
+          "label": "圆盘法",
+          "loc": [
+            171,
+            120,
+            337,
+            38
+          ],
+          "answer": "切片垂直于旋转轴，\\(s\\) 是沿轴的坐标。 \\(A=\\pi R^2,\\qquad V=\\int_a^b A\\,ds\\)。",
+          "ink": "A=\\pi R^2,\\qquad V=\\int_a^b A\\,ds"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "定义 · 圆环的面积",
+      "box": [
+        100,
+        170,
+        458,
+        122
+      ],
+      "time": 86,
+      "items": [
+        {
+          "label": "截面与被积函数",
+          "loc": [
+            304,
+            204,
+            217,
+            34
+          ],
+          "answer": "截面面积为 \\(\\pi(R^2-r^2)\\)，体积是 \\(V=\\pi\\int_a^b(R^2-r^2)\\,ds\\)。",
+          "ink": "(R^2-r^2)\\,ds"
+        },
+        {
+          "label": "外、内半径",
+          "loc": [
+            345,
+            252,
+            49,
+            27
+          ],
+          "answer": "\\(R\\) 是旋转轴到外边界的距离，\\(r\\) 是旋转轴到内边界的距离，满足 \\(R\\ge r\\ge0\\)。",
+          "ink": [
+            {
+              "box": [
+                220,
+                251,
+                24,
+                17
+              ],
+              "tex": "R"
+            },
+            {
+              "box": [
+                220,
+                266,
+                24,
+                17
+              ],
+              "tex": "r"
+            },
+            {
+              "box": [
+                343,
+                251,
+                48,
+                17
+              ],
+              "tex": "\\rm outside"
+            },
+            {
+              "box": [
+                343,
+                266,
+                48,
+                17
+              ],
+              "tex": "\\rm inside"
+            }
+          ]
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "第 1 题 · 绕横轴",
+      "box": [
+        103,
+        304,
+        455,
+        120
+      ],
+      "time": 236,
+      "items": [
+        {
+          "label": "区间与两个半径",
+          "loc": [
+            111,
+            343,
+            308,
+            30
+          ],
+          "answer": "阴影标出封闭区域，线段为代表性切片。 \\(0\\le x\\le1,\\quad R=\\sqrt{x},\\quad r=x^2\\)。",
+          "ink": "0\\le x\\le1,\\quad R=\\sqrt{x},\\quad r=x^2",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M488.00,371.00 L488.92,365.80 L489.83,363.65 L490.75,362.00 L491.67,360.61 L492.58,359.38 L493.50,358.27 L494.42,357.25 L495.33,356.30 L496.25,355.41 L497.17,354.57 L498.08,353.77 L499.00,353.00 L499.92,352.27 L500.83,351.56 L501.75,350.88 L502.67,350.22 L503.58,349.58 L504.50,348.95 L505.42,348.35 L506.33,347.76 L507.25,347.19 L508.17,346.63 L509.08,346.08 L510.00,345.54 L510.92,345.02 L511.83,344.50 L512.75,344.00 L513.67,343.50 L514.58,343.02 L515.50,342.54 L516.42,342.07 L517.33,341.61 L518.25,341.15 L519.17,340.70 L520.08,340.26 L521.00,339.82 L521.92,339.39 L522.83,338.97 L523.75,338.55 L524.67,338.14 L525.58,337.73 L526.50,337.33 L527.42,336.93 L528.33,336.53 L529.25,336.14 L530.17,335.76 L531.08,335.38 L532.00,335.00 L532.00,335.00 L531.08,336.48 L530.17,337.94 L529.25,339.36 L528.33,340.75 L527.42,342.11 L526.50,343.44 L525.58,344.73 L524.67,346.00 L523.75,347.23 L522.83,348.44 L521.92,349.61 L521.00,350.75 L520.08,351.86 L519.17,352.94 L518.25,353.98 L517.33,355.00 L516.42,355.98 L515.50,356.94 L514.58,357.86 L513.67,358.75 L512.75,359.61 L511.83,360.44 L510.92,361.23 L510.00,362.00 L509.08,362.73 L508.17,363.44 L507.25,364.11 L506.33,364.75 L505.42,365.36 L504.50,365.94 L503.58,366.48 L502.67,367.00 L501.75,367.48 L500.83,367.94 L499.92,368.36 L499.00,368.75 L498.08,369.11 L497.17,369.44 L496.25,369.73 L495.33,370.00 L494.42,370.23 L493.50,370.44 L492.58,370.61 L491.67,370.75 L490.75,370.86 L489.83,370.94 L488.92,370.98 L488.00,371.00Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M512.64,359.71 L512.64,344.06",
+              "stroke": "#a8541c",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "积分与体积",
+          "loc": [
+            111,
+            380,
+            310,
+            43
+          ],
+          "answer": "把两个半径分别平方后相减，再对截面位置积分。 \\(V=\\pi\\int_0^1(x-x^4)\\,dx=\\tfrac{3\\pi}{10}\\)。",
+          "ink": "V=\\pi\\int_0^1(x-x^4)\\,dx=\\tfrac{3\\pi}{10}"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "第 2 题 · 绕 y = 1",
+      "box": [
+        103,
+        433,
+        455,
+        177
+      ],
+      "time": 459,
+      "items": [
+        {
+          "label": "区间与两个半径",
+          "loc": [
+            111,
+            472,
+            308,
+            30
+          ],
+          "answer": "阴影标出封闭区域，线段为代表性切片。 \\(0\\le x\\le1,\\quad R=1-x^2,\\quad r=1-\\sqrt x\\)。",
+          "ink": "0\\le x\\le1,\\quad R=1-x^2,\\quad r=1-\\sqrt x",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M487.00,558.00 L487.83,552.66 L488.67,550.45 L489.50,548.75 L490.33,547.32 L491.17,546.06 L492.00,544.92 L492.83,543.87 L493.67,542.89 L494.50,541.98 L495.33,541.11 L496.17,540.29 L497.00,539.50 L497.83,538.74 L498.67,538.02 L499.50,537.32 L500.33,536.64 L501.17,535.98 L502.00,535.34 L502.83,534.72 L503.67,534.12 L504.50,533.53 L505.33,532.95 L506.17,532.39 L507.00,531.84 L507.83,531.30 L508.67,530.77 L509.50,530.25 L510.33,529.74 L511.17,529.24 L512.00,528.75 L512.83,528.27 L513.67,527.79 L514.50,527.32 L515.33,526.86 L516.17,526.41 L517.00,525.96 L517.83,525.52 L518.67,525.08 L519.50,524.65 L520.33,524.22 L521.17,523.80 L522.00,523.39 L522.83,522.98 L523.67,522.58 L524.50,522.17 L525.33,521.78 L526.17,521.39 L527.00,521.00 L527.00,521.00 L526.17,522.53 L525.33,524.02 L524.50,525.48 L523.67,526.91 L522.83,528.31 L522.00,529.67 L521.17,531.00 L520.33,532.31 L519.50,533.57 L518.67,534.81 L517.83,536.02 L517.00,537.19 L516.17,538.33 L515.33,539.44 L514.50,540.51 L513.67,541.56 L512.83,542.57 L512.00,543.55 L511.17,544.49 L510.33,545.41 L509.50,546.29 L508.67,547.14 L507.83,547.96 L507.00,548.75 L506.17,549.50 L505.33,550.23 L504.50,550.92 L503.67,551.58 L502.83,552.20 L502.00,552.80 L501.17,553.36 L500.33,553.89 L499.50,554.39 L498.67,554.85 L497.83,555.29 L497.00,555.69 L496.17,556.06 L495.33,556.39 L494.50,556.70 L493.67,556.97 L492.83,557.21 L492.00,557.42 L491.17,557.60 L490.33,557.74 L489.50,557.86 L488.67,557.94 L487.83,557.98 L487.00,558.00Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M509.40,546.40 L509.40,530.31",
+              "stroke": "#a8541c",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M487.00,521.00 L527.00,521.00",
+              "stroke": "#a75c43",
+              "fill": "none",
+              "stroke-width": 1,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "积分与体积",
+          "loc": [
+            111,
+            509,
+            310,
+            44
+          ],
+          "answer": "把两个半径分别平方后相减，再对截面位置积分。 \\(V=\\pi\\!\\int_0^1\\![(1-x^2)^2-(1-\\sqrt x)^2]dx=\\tfrac{11\\pi}{30}\\)。",
+          "ink": "V=\\pi\\!\\int_0^1\\![(1-x^2)^2-(1-\\sqrt x)^2]dx=\\tfrac{11\\pi}{30}"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "第 3 题 · 绕纵轴",
+      "box": [
+        103,
+        618,
+        455,
+        131
+      ],
+      "time": 654,
+      "items": [
+        {
+          "label": "区间与两个半径",
+          "loc": [
+            111,
+            657,
+            308,
+            30
+          ],
+          "answer": "阴影标出封闭区域，线段为代表性切片。 \\(1\\le y\\le5,\\quad R=\\sqrt{y-1},\\quad r=\\tfrac{y-1}{2}\\)。",
+          "ink": "1\\le y\\le5,\\quad R=\\sqrt{y-1},\\quad r=\\tfrac{y-1}{2}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M488.00,718.90 L495.37,716.79 L498.42,714.68 L500.76,712.57 L502.74,710.46 L504.48,708.35 L506.05,706.24 L507.49,704.13 L508.84,702.02 L510.10,699.91 L511.30,697.80 L512.44,695.69 L513.52,693.58 L514.57,691.47 L515.57,689.36 L516.54,687.25 L517.47,685.14 L518.38,683.03 L519.26,680.92 L520.12,678.81 L520.95,676.70 L521.76,674.59 L522.56,672.48 L523.34,670.37 L524.10,668.26 L524.84,666.15 L525.57,664.04 L526.29,661.93 L526.99,659.82 L527.68,657.71 L528.36,655.60 L529.02,653.49 L529.68,651.38 L530.33,649.27 L530.96,647.16 L531.59,645.05 L532.21,642.94 L532.82,640.83 L533.42,638.72 L534.01,636.61 L534.60,634.50 L488.00,718.90Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M511.30,676.70 L520.95,676.70",
+              "stroke": "#a8541c",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "积分与体积",
+          "loc": [
+            111,
+            694,
+            310,
+            44
+          ],
+          "answer": "把两个半径分别平方后相减，再对截面位置积分。 \\(V=\\pi\\int_1^5\\!\\left[(y-1)-\\tfrac14(y-1)^2\\right]dy=\\tfrac{8\\pi}3\\)。",
+          "ink": "V=\\pi\\int_1^5\\!\\left[(y-1)-\\tfrac14(y-1)^2\\right]dy=\\tfrac{8\\pi}3"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "第 4 题 · 绕 x = −1",
+      "box": [
+        103,
+        1,
+        455,
+        168
+      ],
+      "time": 876,
+      "items": [
+        {
+          "label": "区间与两个半径",
+          "loc": [
+            110,
+            77,
+            294,
+            36
+          ],
+          "answer": "阴影标出封闭区域，线段为代表性切片。 \\(R=1+\\sqrt{y-1},\\quad r=1+\\tfrac{y-1}{2}\\)。",
+          "ink": "R=1+\\sqrt{y-1},\\quad r=1+\\tfrac{y-1}{2}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M500.00,134.60 L506.45,132.72 L509.12,130.84 L511.17,128.96 L512.90,127.08 L514.42,125.20 L515.80,123.32 L517.07,121.44 L518.25,119.56 L519.35,117.68 L520.40,115.80 L521.40,113.92 L522.35,112.04 L523.26,110.16 L524.14,108.28 L524.98,106.40 L525.80,104.52 L526.60,102.64 L527.37,100.76 L528.12,98.88 L528.85,97.00 L529.56,95.12 L530.26,93.24 L530.94,91.36 L531.60,89.48 L532.26,87.60 L532.89,85.72 L533.52,83.84 L534.14,81.96 L534.74,80.08 L535.33,78.20 L535.92,76.32 L536.49,74.44 L537.06,72.56 L537.62,70.68 L538.16,68.80 L538.71,66.92 L539.24,65.04 L539.77,63.16 L540.29,61.28 L540.80,59.40 L500.00,134.60Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M520.40,97.00 L528.85,97.00",
+              "stroke": "#a8541c",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M479.60,134.60 L479.60,59.40",
+              "stroke": "#a75c43",
+              "fill": "none",
+              "stroke-width": 1,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "积分与体积",
+          "loc": [
+            110,
+            121,
+            294,
+            36
+          ],
+          "answer": "把两个半径分别平方后相减，再对截面位置积分。 \\(V=\\pi\\int_1^5(R^2-r^2)\\,dy=\\tfrac{16\\pi}3\\)。",
+          "ink": "V=\\pi\\int_1^5(R^2-r^2)\\,dy=\\tfrac{16\\pi}3"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "第 5 题 · 平移到横轴后再旋转",
+      "box": [
+        103,
+        175,
+        455,
+        172
+      ],
+      "time": 1077,
+      "items": [
+        {
+          "label": "平移与新轴",
+          "loc": [
+            112,
+            297,
+            311,
+            38
+          ],
+          "answer": "平移不改变体积。新曲线为 \\(Y=x^2-1\\) 和 \\(Y=\\sqrt{x}-1\\)，故两半径分别为 \\(|x^2-1|\\) 与 \\(|\\sqrt{x}-1|\\)。 \\(Y=y-1,\\quad Y_{\\rm axis}=0\\)。",
+          "ink": "Y=y-1,\\quad Y_{\\rm axis}=0"
+        },
+        {
+          "label": "区间与两个半径",
+          "loc": [
+            111,
+            214,
+            308,
+            30
+          ],
+          "answer": "阴影标出封闭区域，线段为代表性切片。 \\(0\\le x\\le1,\\quad R=1-x^2,\\quad r=1-\\sqrt x\\)。",
+          "ink": "0\\le x\\le1,\\quad R=1-x^2,\\quad r=1-\\sqrt x",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M487.00,295.00 L487.83,289.66 L488.67,287.45 L489.50,285.75 L490.33,284.32 L491.17,283.06 L492.00,281.92 L492.83,280.87 L493.67,279.89 L494.50,278.98 L495.33,278.11 L496.17,277.29 L497.00,276.50 L497.83,275.74 L498.67,275.02 L499.50,274.32 L500.33,273.64 L501.17,272.98 L502.00,272.34 L502.83,271.72 L503.67,271.12 L504.50,270.53 L505.33,269.95 L506.17,269.39 L507.00,268.84 L507.83,268.30 L508.67,267.77 L509.50,267.25 L510.33,266.74 L511.17,266.24 L512.00,265.75 L512.83,265.27 L513.67,264.79 L514.50,264.32 L515.33,263.86 L516.17,263.41 L517.00,262.96 L517.83,262.52 L518.67,262.08 L519.50,261.65 L520.33,261.22 L521.17,260.80 L522.00,260.39 L522.83,259.98 L523.67,259.58 L524.50,259.17 L525.33,258.78 L526.17,258.39 L527.00,258.00 L527.00,258.00 L526.17,259.53 L525.33,261.02 L524.50,262.48 L523.67,263.91 L522.83,265.31 L522.00,266.67 L521.17,268.00 L520.33,269.31 L519.50,270.57 L518.67,271.81 L517.83,273.02 L517.00,274.19 L516.17,275.33 L515.33,276.44 L514.50,277.51 L513.67,278.56 L512.83,279.57 L512.00,280.55 L511.17,281.49 L510.33,282.41 L509.50,283.29 L508.67,284.14 L507.83,284.96 L507.00,285.75 L506.17,286.50 L505.33,287.23 L504.50,287.92 L503.67,288.58 L502.83,289.20 L502.00,289.80 L501.17,290.36 L500.33,290.89 L499.50,291.39 L498.67,291.85 L497.83,292.29 L497.00,292.69 L496.17,293.06 L495.33,293.39 L494.50,293.70 L493.67,293.97 L492.83,294.21 L492.00,294.42 L491.17,294.60 L490.33,294.74 L489.50,294.86 L488.67,294.94 L487.83,294.98 L487.00,295.00Z",
+              "stroke": "#49839a",
+              "fill": "#74b6ce",
+              "stroke-width": 0.45,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M509.40,283.40 L509.40,267.31",
+              "stroke": "#a8541c",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M487.00,258.00 L527.00,258.00",
+              "stroke": "#a75c43",
+              "fill": "none",
+              "stroke-width": 1,
+              "fill-opacity": 0.25,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "积分与体积",
+          "loc": [
+            111,
+            251,
+            310,
+            44
+          ],
+          "answer": "把两个半径分别平方后相减，再对截面位置积分。 \\(V=\\pi\\!\\int_0^1\\![(1-x^2)^2-(1-\\sqrt x)^2]dx=\\tfrac{11\\pi}{30}\\)。",
+          "ink": "V=\\pi\\!\\int_0^1\\![(1-x^2)^2-(1-\\sqrt x)^2]dx=\\tfrac{11\\pi}{30}"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "Notes 小结",
+      "box": [
+        37,
+        350,
+        522,
+        67
+      ],
+      "time": 1394,
+      "items": [
+        {
+          "label": "外圆减内圆",
+          "loc": [
+            127,
+            362.2,
+            427,
+            11.6
+          ],
+          "answer": "半径都从同一条旋转轴量起。 \\(A=\\pi(R^2-r^2),\\qquad R\\ge r\\ge0\\)。",
+          "ink": "A=\\pi(R^2-r^2),\\qquad R\\ge r\\ge0"
+        },
+        {
+          "label": "选择变量",
+          "loc": [
+            127,
+            391.2,
+            427,
+            11.6
+          ],
+          "answer": "横轴取竖切片，纵轴取横切片。 \\(V=\\int A(x)\\,dx\\quad\\text{or}\\quad V=\\int A(y)\\,dy\\)。",
+          "ink": "V=\\int A(x)\\,dx\\quad\\text{or}\\quad V=\\int A(y)\\,dy"
+        }
+      ],
+      "slide": 8
+    }
+  ]
+}</script>
+</body></html>

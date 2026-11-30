@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 3.1 · Power Rule · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 3</a>
+    <span class="topic" lang="en">长课版 3.1 · Power Rule</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=_Lgbdm7xMf0" href="https://www.youtube.com/watch?v=_Lgbdm7xMf0" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/3.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/31-power-rule.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 3.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="3.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 3.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/3.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "3.1",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "求导记号与幂法则",
+      "box": [
+        127,
+        69,
+        468,
+        112
+      ],
+      "time": 20,
+      "items": [
+        {
+          "label": "四种导数记号",
+          "loc": [
+            147,
+            116,
+            424,
+            18
+          ],
+          "ink": "f^{\\prime}=f^{\\prime}(x)=y^{\\prime}=\\frac{dy}{dx}",
+          "answer": "\\(f^{\\prime}=f^{\\prime}(x)=y^{\\prime}=\\frac{dy}{dx}\\)。这些记号都指 \\(y=f(x)\\) 的导数。"
+        },
+        {
+          "label": "幂法则",
+          "loc": [
+            291,
+            148,
+            210,
+            30
+          ],
+          "ink": [
+            {
+              "box": [
+                300,
+                153,
+                21,
+                24
+              ],
+              "tex": "\\frac d{dx}"
+            },
+            {
+              "box": [
+                365,
+                150,
+                105,
+                31
+              ],
+              "tex": "nx^{n-1}"
+            }
+          ],
+          "answer": "在幂函数可导的定义域内，\\(\\frac{d}{dx}x^n=nx^{n-1}\\)。在原纸左项前补上求导记号。"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "逐项求导 · 两个多项式型例题",
+      "box": [
+        127,
+        180,
+        467,
+        91
+      ],
+      "time": 200,
+      "items": [
+        {
+          "label": "左栏",
+          "loc": [
+            131,
+            228,
+            225,
+            32
+          ],
+          "ink": "f^{\\prime}=21x^6-20x^4-x^2+2x-3",
+          "answer": "\\(f^{\\prime}=21x^6-20x^4-x^2+2x-3\\)。例如 \\((-x^3/3)^{\\prime}=-x^2\\)。常数 \\(7\\) 消失。"
+        },
+        {
+          "label": "右栏",
+          "loc": [
+            367,
+            225,
+            224,
+            36
+          ],
+          "ink": "y^{\\prime}=-6x^{-4}+4",
+          "answer": "\\(y^{\\prime}=-6x^{-4}+4\\)。\\(2x^{-3}\\) 导出 \\(-6x^{-4}\\)，常数 \\(\\pi\\) 的导数为零，要求 \\(x\\ne0\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "先改写再求导 · 根式与分式",
+      "box": [
+        127,
+        281,
+        468,
+        161
+      ],
+      "time": 328,
+      "items": [
+        {
+          "label": "左栏 · 根式",
+          "loc": [
+            130,
+            334,
+            151,
+            95
+          ],
+          "ink": [
+            {
+              "box": [
+                130,
+                333,
+                151,
+                34
+              ],
+              "tex": "x^{7/3}-x^{1/2}+2x^{2/5}"
+            },
+            {
+              "box": [
+                130,
+                383,
+                151,
+                44
+              ],
+              "tex": "y'=\\tfrac73x^{4/3}-\\tfrac12x^{-1/2}+\\tfrac45x^{-3/5}"
+            }
+          ],
+          "answer": "改写为 \\(x^{7/3}-x^{1/2}+2x^{2/5}\\)，逐项求导得 \\(y^{\\prime}=\\tfrac73x^{4/3}-\\tfrac12x^{-1/2}+\\tfrac45x^{-3/5}\\)，在 \\(x>0\\) 适用。"
+        },
+        {
+          "label": "中栏 · 分母的幂",
+          "loc": [
+            289,
+            334,
+            147,
+            95
+          ],
+          "ink": [
+            {
+              "box": [
+                289,
+                333,
+                147,
+                34
+              ],
+              "tex": "x^{-1}+\\tfrac{35}{9}x^{-2}"
+            },
+            {
+              "box": [
+                289,
+                384,
+                147,
+                41
+              ],
+              "tex": "g'=-x^{-2}-\\tfrac{70}9x^{-3}"
+            }
+          ],
+          "answer": "\\(1/(3x)^2=1/(9x^2)\\)，故 \\(g=x^{-1}+35x^{-2}/9\\)，\\(g^{\\prime}=-x^{-2}-70x^{-3}/9\\)，\\(x\\ne0\\)。"
+        },
+        {
+          "label": "右栏 · 逐项除法",
+          "loc": [
+            445,
+            334,
+            145,
+            94
+          ],
+          "ink": [
+            {
+              "box": [
+                446,
+                333,
+                143,
+                34
+              ],
+              "tex": "-8x+\\tfrac52-\\tfrac12x^{-1}"
+            },
+            {
+              "box": [
+                446,
+                386,
+                143,
+                34
+              ],
+              "tex": "f'=-8+\\tfrac1{2x^2}"
+            }
+          ],
+          "answer": "将分子各项除以 \\(2x\\) 得 \\(-8x+5/2-1/(2x)\\)，故 \\(f^{\\prime}=-8+1/(2x^2)\\)，\\(x\\ne0\\)。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "Evaluate · 先求导再代值",
+      "box": [
+        127,
+        455,
+        467,
+        121
+      ],
+      "time": 665,
+      "items": [
+        {
+          "label": "左栏",
+          "loc": [
+            132,
+            530,
+            225,
+            40
+          ],
+          "ink": "f'(3)=2(3)^3+8(3)^{-3}=\\tfrac{1466}{27}",
+          "answer": "\\(f'(3)=2(3)^3+8(3)^{-3}=\\tfrac{1466}{27}\\)。\\(f^{\\prime}(x)=2x^3+8x^{-3}\\)。\\(e\\) 是常数。"
+        },
+        {
+          "label": "右栏",
+          "loc": [
+            369,
+            530,
+            220,
+            40
+          ],
+          "ink": "y'(4)=4-\\frac1{2\\cdot4^{3/2}}=\\frac{63}{16}",
+          "answer": "\\(y'(4)=4-\\frac1{2\\cdot4^{3/2}}=\\frac{63}{16}\\)。\\(y=x^{-1/2}+4x\\)，所以 \\(y^{\\prime}=-x^{-3/2}/2+4\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "高阶导数 · 连续求导",
+      "box": [
+        127,
+        589,
+        468,
+        176
+      ],
+      "time": 834,
+      "items": [
+        {
+          "label": "左栏一、二阶",
+          "loc": [
+            176,
+            636,
+            182,
+            57
+          ],
+          "ink": [
+            {
+              "box": [
+                179,
+                639,
+                177,
+                23
+              ],
+              "tex": "7x^6-8x^3+10x-3"
+            },
+            {
+              "box": [
+                179,
+                666,
+                177,
+                22
+              ],
+              "tex": "42x^5-24x^2+10"
+            }
+          ],
+          "answer": "\\(f^{\\prime}=7x^6-8x^3+10x-3\\)，\\(f^{\\prime\\prime}=42x^5-24x^2+10\\)。"
+        },
+        {
+          "label": "左栏三、四阶",
+          "loc": [
+            182,
+            692,
+            175,
+            56
+          ],
+          "ink": [
+            {
+              "box": [
+                183,
+                694,
+                174,
+                23
+              ],
+              "tex": "210x^4-48x"
+            },
+            {
+              "box": [
+                186,
+                723,
+                172,
+                23
+              ],
+              "tex": "840x^3-48"
+            }
+          ],
+          "answer": "\\(f^{\\prime\\prime\\prime}=210x^4-48x\\)，\\(f^{(4)}=840x^3-48\\)。"
+        },
+        {
+          "label": "右栏",
+          "loc": [
+            397,
+            645,
+            190,
+            98
+          ],
+          "ink": [
+            {
+              "box": [
+                399,
+                648,
+                186,
+                31
+              ],
+              "tex": "\\tfrac12 x^{-1/2}-2x^{-3}"
+            },
+            {
+              "box": [
+                400,
+                706,
+                186,
+                32
+              ],
+              "tex": "-\\tfrac14x^{-3/2}+6x^{-4}"
+            }
+          ],
+          "answer": "\\(y^{\\prime}=\\tfrac12x^{-1/2}-2x^{-3}\\)，\\(y^{\\prime\\prime}=-\\tfrac14x^{-3/2}+6x^{-4}\\)，要求 \\(x>0\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "计算器 · 数值导数与定义域",
+      "box": [
+        127,
+        16,
+        466,
+        133
+      ],
+      "time": 956,
+      "items": [
+        {
+          "label": "根式函数",
+          "loc": [
+            176,
+            69,
+            181,
+            66
+          ],
+          "ink": [
+            {
+              "box": [
+                179,
+                72,
+                178,
+                28
+              ],
+              "tex": "\\frac{11}{2\\sqrt7}\\approx2.079"
+            },
+            {
+              "box": [
+                179,
+                106,
+                178,
+                28
+              ],
+              "tex": "\\frac{3e-1}{2\\sqrt{2e-1}}\\approx1.698"
+            }
+          ],
+          "answer": "对 \\(f(x)=x\\sqrt{2x-1}/2\\) 数值求导，\\(f^{\\prime}(4)\\approx2.079\\)，\\(f^{\\prime}(e)\\approx1.698\\)。解析式是 \\((3x-1)/(2\\sqrt{2x-1})\\)。"
+        },
+        {
+          "label": "余割函数",
+          "loc": [
+            411,
+            68,
+            167,
+            67
+          ],
+          "ink": [
+            {
+              "box": [
+                415,
+                70,
+                156,
+                28
+              ],
+              "tex": "\\mathrm{DNE}"
+            },
+            {
+              "box": [
+                419,
+                108,
+                154,
+                23
+              ],
+              "tex": "0"
+            }
+          ],
+          "answer": "\\(1+\\csc\\theta\\) 在 \\(\\theta=\\pi\\) 无定义，所以 \\(f^{\\prime}(\\pi)\\) 不存在。\\(f^{\\prime}(\\pi/2)=-\\csc(\\pi/2)\\cot(\\pi/2)=0\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "导数的三个含义",
+      "box": [
+        127,
+        157,
+        470,
+        171
+      ],
+      "time": 1091,
+      "items": [
+        {
+          "label": "点的斜率",
+          "loc": [
+            132,
+            255,
+            148,
+            46
+          ],
+          "ink": "y'(2)=2(2)^3-1=15",
+          "answer": "\\(y'(2)=2(2)^3-1=15\\)。由 \\(y=x^4/2-x+2\\) 得 \\(y^{\\prime}=2x^3-1\\)。"
+        },
+        {
+          "label": "切线方程",
+          "loc": [
+            290,
+            264,
+            146,
+            40
+          ],
+          "ink": "y-8=15(x-2)",
+          "answer": "\\(y-8=15(x-2)\\)。切点为 \\((2,8)\\)，切线斜率为 \\(15\\)。"
+        },
+        {
+          "label": "瞬时变化率",
+          "loc": [
+            446,
+            271,
+            146,
+            42
+          ],
+          "ink": "s'(3)=-9.8(3)+40=10.6",
+          "answer": "\\(s'(3)=-9.8(3)+40=10.6\\)。位置函数的导数是 \\(s^{\\prime}(t)=-9.8t+40\\)。"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "法线 · 求方程并作图",
+      "box": [
+        127,
+        336,
+        470,
+        218
+      ],
+      "time": 1294,
+      "items": [
+        {
+          "label": "切点与两条直线的斜率",
+          "loc": [
+            132,
+            405,
+            255,
+            48
+          ],
+          "ink": "f(3)=-3,\\ m_{\\rm tan}=4,\\ m_{\\rm norm}=-\\tfrac14",
+          "answer": "\\(f(3)=-3,\\ m_{\\rm tan}=4,\\ m_{\\rm norm}=-\\tfrac14\\)。由 \\(f^{\\prime}(x)=3x^2-8x+1\\) 得 \\(f^{\\prime}(3)=4\\)。"
+        },
+        {
+          "label": "法线",
+          "loc": [
+            133,
+            464,
+            253,
+            42
+          ],
+          "ink": "y+3=-\\tfrac14(x-3)",
+          "answer": "\\(y+3=-\\tfrac14(x-3)\\)。从 \\((3,-3)\\) 向左四个单位、向上一个单位再定一点，即可画线。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M397.00,484.58 L590.00,528.20",
+              "stroke": "#207594",
+              "fill": "none",
+              "stroke-width": 1.5,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          ]
+        }
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "规则表与讲义小结",
+      "box": [
+        15,
+        563,
+        580,
+        216
+      ],
+      "time": 1487,
+      "items": [
+        {
+          "label": "幂、常数、常数倍和加减",
+          "loc": [
+            134,
+            690,
+            442,
+            57
+          ],
+          "ink": "(x^n)'=nx^{n-1},\\quad (cu\\pm v)'=cu'\\pm v',\\quad c'=0",
+          "answer": "\\((x^n)'=nx^{n-1},\\quad (cu\\pm v)'=cu'\\pm v',\\quad c'=0\\)。\\(c\\) 为常数，\\(u,v\\) 为可导函数。"
+        }
+      ],
+      "slide": 9
+    }
+  ]
+}</script>
+</body></html>

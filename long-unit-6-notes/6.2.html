@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 6.2 · Related Rates · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 6</a>
+    <span class="topic" lang="en">长课版 6.2 · Related Rates</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=buJGXwWm5X0" href="https://www.youtube.com/watch?v=buJGXwWm5X0" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/6.2/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/62-related-rates.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 6.2 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="6.2-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 6.2 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/6.2/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "6.2",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "建模步骤 · 随时间变化的量",
+      "box": [
+        111,
+        95,
+        449,
+        158
+      ],
+      "time": 27,
+      "items": [
+        {
+          "label": "先求导再代值",
+          "loc": [
+            376,
+            173,
+            65,
+            26
+          ],
+          "ink": "\\frac{\\mathrm d}{\\mathrm dt}",
+          "answer": "例如长度 \\(x(t)\\) 的平方，其变化率为 \\(2x(t)x^{\\prime}(t)\\)。警惕把变化量过早当成常数。　\\(\\frac{\\mathrm d}{\\mathrm dt}\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M134 189 L148 189",
+              "stroke": "#256c91",
+              "fill": "none",
+              "stroke-width": 1.5
+            }
+          ]
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "例 1 · 矩形面积的增长率",
+      "box": [
+        111,
+        253,
+        452,
+        185
+      ],
+      "time": 77,
+      "items": [
+        {
+          "label": "尺寸与面积",
+          "loc": [
+            120,
+            329,
+            240,
+            28
+          ],
+          "ink": [
+            {
+              "box": [
+                120,
+                329,
+                240,
+                28
+              ],
+              "tex": "A=\\ell w,\\quad \\ell^{\\prime}=3,\\ w^{\\prime}=2"
+            },
+            {
+              "box": [
+                415,
+                382,
+                36,
+                22
+              ],
+              "tex": "\\ell"
+            },
+            {
+              "box": [
+                468,
+                352,
+                35,
+                20
+              ],
+              "tex": "w"
+            }
+          ],
+          "answer": "宽和长都随时间变化。　\\(A=\\ell w,\\quad \\ell^{\\prime}=3,\\ w^{\\prime}=2\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M399 344 L468 344 L468 388 L399 388 L399 344",
+              "stroke": "#256c91",
+              "fill": "none",
+              "stroke-width": 1.5
+            }
+          ]
+        },
+        {
+          "label": "求导后代入",
+          "loc": [
+            120,
+            370,
+            270,
+            35
+          ],
+          "ink": "A^{\\prime}=\\ell^{\\prime}w+\\ell w^{\\prime}=3(4)+5(2)=22\\ \\mathrm{cm^2/s}",
+          "answer": "两个带状新增面积分别来自宽边与长边的移动。　\\(A^{\\prime}=\\ell^{\\prime}w+\\ell w^{\\prime}=3(4)+5(2)=22\\ \\mathrm{cm^2/s}\\)。"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "例 2 · 直角路口的两辆车",
+      "box": [
+        111,
+        445,
+        455,
+        298
+      ],
+      "time": 395,
+      "items": [
+        {
+          "label": "三个距离与符号",
+          "loc": [
+            119,
+            645,
+            400,
+            24
+          ],
+          "ink": "x=0.8,\\quad y=0.6,\\quad z=1,\\quad y^{\\prime}=-60,\\quad z^{\\prime}=20",
+          "answer": "三边满足 \\(x^2+y^2=z^2\\)，距离单位是英里，变化率单位是英里每小时。　\\(x=0.8,\\quad y=0.6,\\quad z=1,\\quad y^{\\prime}=-60,\\quad z^{\\prime}=20\\)。"
+        },
+        {
+          "label": "求向东车速",
+          "loc": [
+            119,
+            678,
+            410,
+            31
+          ],
+          "ink": "xx^{\\prime}+yy^{\\prime}=zz^{\\prime}\\quad\\Longrightarrow\\quad x^{\\prime}=\\frac{20-0.6(-60)}{0.8}=70\\ \\mathrm{mph}",
+          "answer": "对勾股关系求导并约去 2，得到向东的速度。　\\(xx^{\\prime}+yy^{\\prime}=zz^{\\prime}\\quad\\Longrightarrow\\quad x^{\\prime}=\\frac{20-0.6(-60)}{0.8}=70\\ \\mathrm{mph}\\)。"
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "page": 2,
+      "label": "仰角 · 摄像机跟踪火箭",
+      "box": [
+        112,
+        82,
+        450,
+        276
+      ],
+      "time": 731,
+      "items": [
+        {
+          "label": "高度与角度关系",
+          "loc": [
+            119,
+            180,
+            229,
+            32
+          ],
+          "ink": [
+            {
+              "box": [
+                119,
+                180,
+                229,
+                32
+              ],
+              "tex": "\\tan\\theta=\\frac{s}{2000},\\qquad s^{\\prime}(t)=100t"
+            },
+            {
+              "box": [
+                405,
+                282,
+                67,
+                19
+              ],
+              "tex": "2000\\ \\mathrm{ft}"
+            },
+            {
+              "box": [
+                498,
+                220,
+                38,
+                22
+              ],
+              "tex": "s(t)"
+            },
+            {
+              "box": [
+                402,
+                260,
+                20,
+                15
+              ],
+              "tex": "\\theta"
+            }
+          ],
+          "answer": "摄像机的位置固定。时刻 \\(t=10\\)，高度为 5000 ft，竖直速度为 1000 ft/s。　\\(\\tan\\theta=\\frac{s}{2000},\\qquad s^{\\prime}(t)=100t\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M379 281 L494 281 L494 194 L379 281",
+              "stroke": "#256c91",
+              "fill": "none",
+              "stroke-width": 1.5
+            },
+            {
+              "type": "path",
+              "d": "M482 281 L482 269 L494 269",
+              "stroke": "#256c91",
+              "fill": "none",
+              "stroke-width": 1.5
+            }
+          ]
+        },
+        {
+          "label": "角速度",
+          "loc": [
+            119,
+            230,
+            242,
+            60
+          ],
+          "ink": "\\theta^{\\prime}=\\frac{s^{\\prime}/2000}{1+(s/2000)^2}=\\frac{2}{29}\\ \\mathrm{rad/s}",
+          "answer": "由 \\(\\sec^2\\theta\\,\\theta^{\\prime}=s^{\\prime}/2000\\) 代入高度与速度。角速度使用弧度每秒。　\\(\\theta^{\\prime}=\\frac{s^{\\prime}/2000}{1+(s/2000)^2}=\\frac{2}{29}\\ \\mathrm{rad/s}\\)。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 2,
+      "label": "圆锥容器 · 水面上升的速度",
+      "box": [
+        111,
+        363,
+        459,
+        302
+      ],
+      "time": 1211,
+      "items": [
+        {
+          "label": "用相似关系消元",
+          "loc": [
+            122,
+            451,
+            290,
+            45
+          ],
+          "ink": "\\frac{r}{h}=\\frac5{10},\\qquad V=\\frac13\\pi r^2h=\\frac{\\pi}{12}h^3",
+          "answer": "容器和水体的截面相似，所以不同水位的半径与水深成正比。　\\(\\frac{r}{h}=\\frac5{10},\\qquad V=\\frac13\\pi r^2h=\\frac{\\pi}{12}h^3\\)。"
+        },
+        {
+          "label": "水面上升率",
+          "loc": [
+            122,
+            521,
+            300,
+            50
+          ],
+          "ink": "9=\\frac{\\pi}{4}(6)^2h^{\\prime}\\quad\\Longrightarrow\\quad h^{\\prime}=\\frac1\\pi\\ \\mathrm{ft/min}",
+          "answer": "左边代入流入的体积率，右边代入瞬时水深。　\\(9=\\frac{\\pi}{4}(6)^2h^{\\prime}\\quad\\Longrightarrow\\quad h^{\\prime}=\\frac1\\pi\\ \\mathrm{ft/min}\\)。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "讲义小结 · 区分量与变化率",
+      "box": [
+        35,
+        679,
+        515,
+        66
+      ],
+      "time": 1534,
+      "items": [
+        {
+          "label": "圆锥例的单位检查",
+          "loc": [
+            125,
+            705,
+            340,
+            21
+          ],
+          "ink": "V^{\\prime}\\ (\\mathrm{ft^3/min}),\\qquad h^{\\prime}\\ (\\mathrm{ft/min})",
+          "answer": "把体积的变化率除以水面面积，得到水深的变化率。　\\(V^{\\prime}\\ (\\mathrm{ft^3/min}),\\qquad h^{\\prime}\\ (\\mathrm{ft/min})\\)。"
+        }
+      ],
+      "slide": 6
+    }
+  ]
+}</script>
+</body></html>
