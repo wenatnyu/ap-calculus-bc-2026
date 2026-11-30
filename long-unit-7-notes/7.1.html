@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 7.1 · Rectangular Approximation · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 7</a>
+    <span class="topic" lang="en">长课版 7.1 · Rectangular Approximation</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=w1Z_QPP2ZtI" href="https://www.youtube.com/watch?v=w1Z_QPP2ZtI" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/7.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/71-rectangular-approximation.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 7.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="7.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 7.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/7.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "7.1",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "引例 · 从速度图读出行驶路程",
+      "box": [
+        142,
+        58,
+        452,
+        166
+      ],
+      "time": 19,
+      "items": [
+        {
+          "label": "画恒速图",
+          "loc": [
+            303,
+            81,
+            269,
+            34
+          ],
+          "answer": "横轴的单位是小时，纵轴的单位是英里/小时。在高度 \\(60\\) 处画水平线。",
+          "ink": "v(t)=60\\ \\mathrm{mi/h}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M156.12 112.53 L294.00 112.53",
+              "fill": "none",
+              "stroke": "#155b87",
+              "stroke-width": 1,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "标出三小时并求路程",
+          "loc": [
+            303,
+            136,
+            269,
+            47
+          ],
+          "answer": "对应区间为 \\(1\\le t\\le4\\)。长方形底长 \\(3\\) 小时，高为 \\(60\\) 英里/小时，所以路程是 \\(180\\) 英里。",
+          "ink": "(4-1)\\cdot60=180\\ \\mathrm{mi}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M177.42 206.25 L177.42 112.53 L241.32 112.53 L241.32 206.25 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            }
+          ]
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "左端点矩形 · 2 等分",
+      "box": [
+        145,
+        272,
+        153,
+        204
+      ],
+      "time": 176,
+      "items": [
+        {
+          "label": "分宽并画矩形",
+          "loc": [
+            148,
+            434,
+            146,
+            20
+          ],
+          "answer": "宽度为 \\(\\Delta x=1\\)。第一个和最后一个取样点分别是 \\(1\\) 和 \\(2\\)。蓝点标出矩形顶边与曲线相交的取样位置。",
+          "ink": "\\Delta x=1",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M191.29 425.62 L191.29 400.96 L222.70 400.96 L222.70 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 191.29,
+              "cy": 400.96,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M222.70 425.62 L222.70 363.97 L254.11 363.97 L254.11 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 222.7,
+              "cy": 363.97,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "相加得到近似面积",
+          "loc": [
+            148,
+            455,
+            146,
+            19
+          ],
+          "answer": "取样点依次为 \\(1,\\,2\\)。将每个取样点代入 \\(f(x)=x^2+1\\)，把矩形高度的和乘以 \\(1\\)，得到 \\(L_{2}=7\\)。函数在此区间递增，左端点矩形给出低估。 展开为 \\(L_{2}=1\\left(2+5\\right)=7\\)。",
+          "ink": "L_{2}=7"
+        }
+      ],
+      "context": [
+        141,
+        236,
+        460,
+        34
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "左端点矩形 · 4 等分",
+      "box": [
+        303,
+        272,
+        151,
+        204
+      ],
+      "time": 240,
+      "items": [
+        {
+          "label": "分宽并画矩形",
+          "loc": [
+            306,
+            434,
+            144,
+            20
+          ],
+          "answer": "宽度为 \\(\\Delta x=\\tfrac{1}{2}\\)。第一个和最后一个取样点分别是 \\(1\\) 和 \\(\\tfrac{5}{2}\\)。蓝点标出矩形顶边与曲线相交的取样位置。",
+          "ink": "\\Delta x=\\tfrac{1}{2}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M347.53 425.62 L347.53 400.96 L363.24 400.96 L363.24 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 347.53,
+              "cy": 400.96,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M363.24 425.62 L363.24 385.55 L378.94 385.55 L378.94 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 363.24,
+              "cy": 385.55,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M378.94 425.62 L378.94 363.97 L394.64 363.97 L394.64 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 378.94,
+              "cy": 363.97,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M394.64 425.62 L394.64 336.23 L410.35 336.23 L410.35 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 394.64,
+              "cy": 336.23,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "相加得到近似面积",
+          "loc": [
+            306,
+            455,
+            144,
+            19
+          ],
+          "answer": "取样点依次为 \\(1,\\,\\tfrac{3}{2},\\,2,\\,\\tfrac{5}{2}\\)。将每个取样点代入 \\(f(x)=x^2+1\\)，把矩形高度的和乘以 \\(\\tfrac{1}{2}\\)，得到 \\(L_{4}=\\tfrac{35}{4}=8.75\\)。函数在此区间递增，左端点矩形给出低估。 展开为 \\(L_{4}=\\tfrac{1}{2}\\left(2+\\tfrac{13}{4}+5+\\tfrac{29}{4}\\right)=\\tfrac{35}{4}\\)。",
+          "ink": "L_{4}=\\tfrac{35}{4}=8.75"
+        }
+      ],
+      "context": [
+        141,
+        236,
+        460,
+        34
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "左端点矩形 · 6 等分",
+      "box": [
+        459,
+        272,
+        151,
+        204
+      ],
+      "time": 269,
+      "items": [
+        {
+          "label": "分宽并画矩形",
+          "loc": [
+            462,
+            434,
+            144,
+            20
+          ],
+          "answer": "宽度为 \\(\\Delta x=\\tfrac{1}{3}\\)。第一个和最后一个取样点分别是 \\(1\\) 和 \\(\\tfrac{8}{3}\\)。蓝点标出矩形顶边与曲线相交的取样位置。",
+          "ink": "\\Delta x=\\tfrac{1}{3}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M504.03 425.62 L504.03 400.96 L514.50 400.96 L514.50 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 504.03,
+              "cy": 400.96,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M514.50 425.62 L514.50 391.37 L524.97 391.37 L524.97 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 514.5,
+              "cy": 391.37,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M524.97 425.62 L524.97 379.04 L535.44 379.04 L535.44 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 524.97,
+              "cy": 379.04,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M535.44 425.62 L535.44 363.97 L545.91 363.97 L545.91 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 535.44,
+              "cy": 363.97,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M545.91 425.62 L545.91 346.16 L556.38 346.16 L556.38 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 545.91,
+              "cy": 346.16,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M556.38 425.62 L556.38 325.61 L566.85 325.61 L566.85 425.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 556.38,
+              "cy": 325.61,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "相加得到近似面积",
+          "loc": [
+            462,
+            455,
+            144,
+            19
+          ],
+          "answer": "取样点依次为 \\(1,\\,\\tfrac{4}{3},\\,\\tfrac{5}{3},\\,2,\\,\\tfrac{7}{3},\\,\\tfrac{8}{3}\\)。将每个取样点代入 \\(f(x)=x^2+1\\)，把矩形高度的和乘以 \\(\\tfrac{1}{3}\\)，得到 \\(L_{6}=\\tfrac{253}{27}\\approx9.370\\)。函数在此区间递增，左端点矩形给出低估。",
+          "ink": "L_{6}=\\tfrac{253}{27}\\approx9.370"
+        }
+      ],
+      "context": [
+        141,
+        236,
+        460,
+        34
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "右端点矩形 · 2 等分",
+      "box": [
+        145,
+        531,
+        153,
+        204
+      ],
+      "time": 616,
+      "items": [
+        {
+          "label": "分宽并画矩形",
+          "loc": [
+            148,
+            693,
+            146,
+            20
+          ],
+          "answer": "宽度为 \\(\\Delta x=1\\)。第一个和最后一个取样点分别是 \\(2\\) 和 \\(3\\)。蓝点标出矩形顶边与曲线相交的取样位置。",
+          "ink": "\\Delta x=1",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M191.29 684.88 L191.29 623.23 L222.70 623.23 L222.70 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 222.7,
+              "cy": 623.23,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M222.70 684.88 L222.70 561.58 L254.11 561.58 L254.11 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 254.11,
+              "cy": 561.58,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "相加得到近似面积",
+          "loc": [
+            148,
+            714,
+            146,
+            19
+          ],
+          "answer": "取样点依次为 \\(2,\\,3\\)。将每个取样点代入 \\(f(x)=x^2+1\\)，把矩形高度的和乘以 \\(1\\)，得到 \\(R_{2}=15\\)。函数在此区间递增，右端点矩形给出高估。 展开为 \\(R_{2}=1\\left(5+10\\right)=15\\)。",
+          "ink": "R_{2}=15"
+        }
+      ],
+      "context": [
+        141,
+        495,
+        460,
+        34
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "右端点矩形 · 4 等分",
+      "box": [
+        303,
+        531,
+        151,
+        204
+      ],
+      "time": 637,
+      "items": [
+        {
+          "label": "分宽并画矩形",
+          "loc": [
+            306,
+            693,
+            144,
+            20
+          ],
+          "answer": "宽度为 \\(\\Delta x=\\tfrac{1}{2}\\)。第一个和最后一个取样点分别是 \\(\\tfrac{3}{2}\\) 和 \\(3\\)。蓝点标出矩形顶边与曲线相交的取样位置。",
+          "ink": "\\Delta x=\\tfrac{1}{2}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M347.53 684.88 L347.53 644.81 L363.24 644.81 L363.24 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 363.24,
+              "cy": 644.81,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M363.24 684.88 L363.24 623.23 L378.94 623.23 L378.94 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 378.94,
+              "cy": 623.23,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M378.94 684.88 L378.94 595.49 L394.64 595.49 L394.64 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 394.64,
+              "cy": 595.49,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M394.64 684.88 L394.64 561.58 L410.35 561.58 L410.35 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 410.35,
+              "cy": 561.58,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "相加得到近似面积",
+          "loc": [
+            306,
+            714,
+            144,
+            19
+          ],
+          "answer": "取样点依次为 \\(\\tfrac{3}{2},\\,2,\\,\\tfrac{5}{2},\\,3\\)。将每个取样点代入 \\(f(x)=x^2+1\\)，把矩形高度的和乘以 \\(\\tfrac{1}{2}\\)，得到 \\(R_{4}=\\tfrac{51}{4}=12.75\\)。函数在此区间递增，右端点矩形给出高估。 展开为 \\(R_{4}=\\tfrac{1}{2}\\left(\\tfrac{13}{4}+5+\\tfrac{29}{4}+10\\right)=\\tfrac{51}{4}\\)。",
+          "ink": "R_{4}=\\tfrac{51}{4}=12.75"
+        }
+      ],
+      "context": [
+        141,
+        495,
+        460,
+        34
+      ],
+      "slide": 6
+    },
+    {
+      "page": 1,
+      "label": "右端点矩形 · 6 等分",
+      "box": [
+        459,
+        531,
+        151,
+        204
+      ],
+      "time": 681,
+      "items": [
+        {
+          "label": "分宽并画矩形",
+          "loc": [
+            462,
+            693,
+            144,
+            20
+          ],
+          "answer": "宽度为 \\(\\Delta x=\\tfrac{1}{3}\\)。第一个和最后一个取样点分别是 \\(\\tfrac{4}{3}\\) 和 \\(3\\)。蓝点标出矩形顶边与曲线相交的取样位置。",
+          "ink": "\\Delta x=\\tfrac{1}{3}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M504.03 684.88 L504.03 650.63 L514.50 650.63 L514.50 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 514.5,
+              "cy": 650.63,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M514.50 684.88 L514.50 638.30 L524.97 638.30 L524.97 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 524.97,
+              "cy": 638.3,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M524.97 684.88 L524.97 623.23 L535.44 623.23 L535.44 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 535.44,
+              "cy": 623.23,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M535.44 684.88 L535.44 605.42 L545.91 605.42 L545.91 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 545.91,
+              "cy": 605.42,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M545.91 684.88 L545.91 584.87 L556.38 584.87 L556.38 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 556.38,
+              "cy": 584.87,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M556.38 684.88 L556.38 561.58 L566.85 561.58 L566.85 684.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 566.85,
+              "cy": 561.58,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "相加得到近似面积",
+          "loc": [
+            462,
+            714,
+            144,
+            19
+          ],
+          "answer": "取样点依次为 \\(\\tfrac{4}{3},\\,\\tfrac{5}{3},\\,2,\\,\\tfrac{7}{3},\\,\\tfrac{8}{3},\\,3\\)。将每个取样点代入 \\(f(x)=x^2+1\\)，把矩形高度的和乘以 \\(\\tfrac{1}{3}\\)，得到 \\(R_{6}=\\tfrac{325}{27}\\approx12.037\\)。函数在此区间递增，右端点矩形给出高估。",
+          "ink": "R_{6}=\\tfrac{325}{27}\\approx12.037"
+        }
+      ],
+      "context": [
+        141,
+        495,
+        460,
+        34
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "中点矩形 · 2 等分",
+      "box": [
+        145,
+        56,
+        153,
+        204
+      ],
+      "time": 814,
+      "items": [
+        {
+          "label": "分宽并画矩形",
+          "loc": [
+            148,
+            218,
+            146,
+            20
+          ],
+          "answer": "宽度为 \\(\\Delta x=1\\)。第一个和最后一个取样点分别是 \\(\\tfrac{3}{2}\\) 和 \\(\\tfrac{5}{2}\\)。蓝点标出矩形顶边与曲线相交的取样位置。",
+          "ink": "\\Delta x=1",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M191.29 209.50 L191.29 169.43 L222.70 169.43 L222.70 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 207,
+              "cy": 169.43,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M222.70 209.50 L222.70 120.11 L254.11 120.11 L254.11 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 238.41,
+              "cy": 120.11,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "相加得到近似面积",
+          "loc": [
+            148,
+            239,
+            146,
+            19
+          ],
+          "answer": "取样点依次为 \\(\\tfrac{3}{2},\\,\\tfrac{5}{2}\\)。将每个取样点代入 \\(f(x)=x^2+1\\)，把矩形高度的和乘以 \\(1\\)，得到 \\(M_{2}=\\tfrac{21}{2}=10.5\\)。此函数的图像凹向上，中点和略小于真实面积。 展开为 \\(M_{2}=1\\left(\\tfrac{13}{4}+\\tfrac{29}{4}\\right)=\\tfrac{21}{2}\\)。",
+          "ink": "M_{2}=\\tfrac{21}{2}=10.5"
+        }
+      ],
+      "context": [
+        141,
+        18,
+        460,
+        34
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "中点矩形 · 4 等分",
+      "box": [
+        303,
+        56,
+        151,
+        204
+      ],
+      "time": 846,
+      "items": [
+        {
+          "label": "分宽并画矩形",
+          "loc": [
+            306,
+            218,
+            144,
+            20
+          ],
+          "answer": "宽度为 \\(\\Delta x=\\tfrac{1}{2}\\)。第一个和最后一个取样点分别是 \\(\\tfrac{5}{4}\\) 和 \\(\\tfrac{11}{4}\\)。蓝点标出矩形顶边与曲线相交的取样位置。",
+          "ink": "\\Delta x=\\tfrac{1}{2}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M347.53 209.50 L347.53 177.90 L363.24 177.90 L363.24 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 355.38,
+              "cy": 177.9,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M363.24 209.50 L363.24 159.41 L378.94 159.41 L378.94 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 371.09,
+              "cy": 159.41,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M378.94 209.50 L378.94 134.75 L394.64 134.75 L394.64 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 386.79,
+              "cy": 134.75,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M394.64 209.50 L394.64 103.92 L410.35 103.92 L410.35 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 402.5,
+              "cy": 103.92,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "相加得到近似面积",
+          "loc": [
+            306,
+            239,
+            144,
+            19
+          ],
+          "answer": "取样点依次为 \\(\\tfrac{5}{4},\\,\\tfrac{7}{4},\\,\\tfrac{9}{4},\\,\\tfrac{11}{4}\\)。将每个取样点代入 \\(f(x)=x^2+1\\)，把矩形高度的和乘以 \\(\\tfrac{1}{2}\\)，得到 \\(M_{4}=\\tfrac{85}{8}=10.625\\)。此函数的图像凹向上，中点和略小于真实面积。 展开为 \\(M_{4}=\\tfrac{1}{2}\\left(\\tfrac{41}{16}+\\tfrac{65}{16}+\\tfrac{97}{16}+\\tfrac{137}{16}\\right)=\\tfrac{85}{8}\\)。",
+          "ink": "M_{4}=\\tfrac{85}{8}=10.625"
+        }
+      ],
+      "context": [
+        141,
+        18,
+        460,
+        34
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "中点矩形 · 6 等分",
+      "box": [
+        459,
+        56,
+        151,
+        204
+      ],
+      "time": 874,
+      "items": [
+        {
+          "label": "分宽并画矩形",
+          "loc": [
+            462,
+            218,
+            144,
+            20
+          ],
+          "answer": "宽度为 \\(\\Delta x=\\tfrac{1}{3}\\)。第一个和最后一个取样点分别是 \\(\\tfrac{7}{6}\\) 和 \\(\\tfrac{17}{6}\\)。蓝点标出矩形顶边与曲线相交的取样位置。",
+          "ink": "\\Delta x=\\tfrac{1}{3}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M504.03 209.50 L504.03 180.39 L514.50 180.39 L514.50 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 509.26,
+              "cy": 180.39,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M514.50 209.50 L514.50 169.43 L524.97 169.43 L524.97 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 519.74,
+              "cy": 169.43,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M524.97 209.50 L524.97 155.73 L535.44 155.73 L535.44 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 530.21,
+              "cy": 155.73,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M535.44 209.50 L535.44 139.29 L545.91 139.29 L545.91 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 540.67,
+              "cy": 139.29,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M545.91 209.50 L545.91 120.11 L556.38 120.11 L556.38 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 551.14,
+              "cy": 120.11,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M556.38 209.50 L556.38 98.19 L566.85 98.19 L566.85 209.50 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 561.62,
+              "cy": 98.19,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "相加得到近似面积",
+          "loc": [
+            462,
+            239,
+            144,
+            19
+          ],
+          "answer": "取样点依次为 \\(\\tfrac{7}{6},\\,\\tfrac{3}{2},\\,\\tfrac{11}{6},\\,\\tfrac{13}{6},\\,\\tfrac{5}{2},\\,\\tfrac{17}{6}\\)。将每个取样点代入 \\(f(x)=x^2+1\\)，把矩形高度的和乘以 \\(\\tfrac{1}{3}\\)，得到 \\(M_{6}=\\tfrac{575}{54}\\approx10.648\\)。此函数的图像凹向上，中点和略小于真实面积。",
+          "ink": "M_{6}=\\tfrac{575}{54}\\approx10.648"
+        }
+      ],
+      "context": [
+        141,
+        18,
+        460,
+        34
+      ],
+      "slide": 10
+    },
+    {
+      "page": 2,
+      "label": "原图作图 1 · 左端点，5 个矩形",
+      "box": [
+        145,
+        298,
+        153,
+        188
+      ],
+      "time": 1069,
+      "items": [
+        {
+          "label": "标出每段宽度",
+          "loc": [
+            148,
+            470,
+            147,
+            15
+          ],
+          "answer": "每个小区间长度为 \\((3-1)/5=\\tfrac{2}{5}\\)。",
+          "ink": "\\Delta x=\\tfrac{2}{5}"
+        },
+        {
+          "label": "画出矩形与取样点",
+          "loc": [
+            148,
+            470,
+            147,
+            15
+          ],
+          "answer": "第一个取样点为 \\(x=1\\)，最后一个为 \\(x=\\tfrac{13}{5}\\)，相邻取样点间隔 \\(\\tfrac{2}{5}\\)。题目只要求作图。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M191.15 460.25 L191.15 354.12 L203.21 354.12 L203.21 460.25 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 191.15,
+              "cy": 354.12,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M203.21 460.25 L203.21 365.25 L215.27 365.25 L215.27 460.25 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 203.21,
+              "cy": 365.25,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M215.27 460.25 L215.27 380.25 L227.33 380.25 L227.33 460.25 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 215.27,
+              "cy": 380.25,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M227.33 460.25 L227.33 398.88 L239.39 398.88 L239.39 460.25 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 227.33,
+              "cy": 398.88,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M239.39 460.25 L239.39 421.75 L251.45 421.75 L251.45 460.25 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 239.39,
+              "cy": 421.75,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        }
+      ],
+      "context": [
+        140,
+        275,
+        450,
+        22
+      ],
+      "slide": 11
+    },
+    {
+      "page": 2,
+      "label": "原图作图 2 · 右端点，8 个矩形",
+      "box": [
+        303,
+        298,
+        151,
+        188
+      ],
+      "time": 1183,
+      "items": [
+        {
+          "label": "标出每段宽度",
+          "loc": [
+            306,
+            470,
+            145,
+            15
+          ],
+          "answer": "每个小区间长度为 \\((4-1)/8=\\tfrac{3}{8}\\)。",
+          "ink": "\\Delta x=\\tfrac{3}{8}"
+        },
+        {
+          "label": "画出矩形与取样点",
+          "loc": [
+            306,
+            470,
+            145,
+            15
+          ],
+          "answer": "第一个取样点为 \\(x=\\tfrac{11}{8}\\)，最后一个为 \\(x=4\\)，相邻取样点间隔 \\(\\tfrac{3}{8}\\)。题目只要求作图。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M346.98 462.62 L346.98 395.38 L358.45 395.38 L358.45 462.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 358.45,
+              "cy": 395.38,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M358.45 462.62 L358.45 389.50 L369.93 389.50 L369.93 462.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 369.93,
+              "cy": 389.5,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M369.93 462.62 L369.93 392.62 L381.40 392.62 L381.40 462.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 381.4,
+              "cy": 392.62,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M381.40 462.62 L381.40 401.50 L392.88 401.50 L392.88 462.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 392.88,
+              "cy": 401.5,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M392.88 462.62 L392.88 411.25 L404.36 411.25 L404.36 462.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 404.36,
+              "cy": 411.25,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M404.36 462.62 L404.36 419.50 L415.83 419.50 L415.83 462.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 415.83,
+              "cy": 419.5,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M415.83 462.62 L415.83 422.25 L427.31 422.25 L427.31 462.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 427.31,
+              "cy": 422.25,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M427.31 462.62 L427.31 414.50 L438.78 414.50 L438.78 462.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 438.78,
+              "cy": 414.5,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        }
+      ],
+      "context": [
+        140,
+        275,
+        450,
+        22
+      ],
+      "slide": 12
+    },
+    {
+      "page": 2,
+      "label": "原图作图 3 · 中点，6 个矩形",
+      "box": [
+        459,
+        298,
+        151,
+        188
+      ],
+      "time": 1214,
+      "items": [
+        {
+          "label": "标出每段宽度",
+          "loc": [
+            462,
+            470,
+            145,
+            15
+          ],
+          "answer": "每个小区间长度为 \\((4-2)/6=\\tfrac{1}{3}\\)。",
+          "ink": "\\Delta x=\\tfrac{1}{3}"
+        },
+        {
+          "label": "画出矩形与取样点",
+          "loc": [
+            462,
+            470,
+            145,
+            15
+          ],
+          "answer": "第一个取样点为 \\(x=\\tfrac{13}{6}\\)，最后一个为 \\(x=\\tfrac{23}{6}\\)，相邻取样点间隔 \\(\\tfrac{1}{3}\\)。题目只要求作图。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M533.36 460.62 L533.36 392.25 L543.42 392.25 L543.42 460.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 538.39,
+              "cy": 392.25,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M543.42 460.62 L543.42 402.25 L553.48 402.25 L553.48 460.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 548.45,
+              "cy": 402.25,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M553.48 460.62 L553.48 409.25 L563.54 409.25 L563.54 460.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 558.51,
+              "cy": 409.25,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M563.54 460.62 L563.54 410.75 L573.60 410.75 L573.60 460.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 568.57,
+              "cy": 410.75,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M573.60 460.62 L573.60 402.75 L583.66 402.75 L583.66 460.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 578.63,
+              "cy": 402.75,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M583.66 460.62 L583.66 381.00 L593.72 381.00 L593.72 460.62 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 588.69,
+              "cy": 381,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        }
+      ],
+      "context": [
+        140,
+        275,
+        450,
+        22
+      ],
+      "slide": 13
+    },
+    {
+      "page": 2,
+      "label": "水箱流量表 · 四段右端点和",
+      "box": [
+        140,
+        606,
+        461,
+        53
+      ],
+      "time": 1284,
+      "items": [
+        {
+          "label": "四段的宽和高",
+          "loc": [
+            148,
+            628,
+            440,
+            15
+          ],
+          "answer": "分点为 \\(0,4,6,10,13\\)，右端点为 \\(4,6,10,13\\)。每段长度要从相邻时间求差。",
+          "ink": "\\Delta t_i: 4,2,4,3\\qquad R(t_i):13,18,23,27"
+        },
+        {
+          "label": "合计流入量",
+          "loc": [
+            148,
+            645,
+            440,
+            13
+          ],
+          "answer": "四项分别为 \\(52,36,92,81\\) 加仑，合计约 \\(261\\) 加仑。",
+          "ink": "4(13)+2(18)+4(23)+3(27)=261\\ \\mathrm{gal}"
+        }
+      ],
+      "context": [
+        141,
+        487,
+        461,
+        118
+      ],
+      "slide": 14
+    },
+    {
+      "page": 2,
+      "label": "水箱流量表 · 解释数值与估计方向",
+      "box": [
+        140,
+        659,
+        461,
+        71
+      ],
+      "time": 1391,
+      "items": [
+        {
+          "label": "解释含义",
+          "loc": [
+            145,
+            675,
+            450,
+            23
+          ],
+          "answer": "这是最初 \\(13\\) 分钟内注入水箱的水量。若水箱起初已有水，需要加上初始水量才能得到最后的水量。",
+          "ink": "\\int_0^{13}R(t)\\,dt\\ \\approx\\ 261\\ \\mathrm{gal}"
+        },
+        {
+          "label": "判断估计方向",
+          "loc": [
+            411,
+            700,
+            175,
+            23
+          ],
+          "answer": "\\(R(t)\\) 连续且递增，各小区间的右端点给出该段最大流量，因此右端点和高估了实际注水量。",
+          "ink": "R_4>\\int_0^{13}R(t)\\,dt"
+        }
+      ],
+      "context": [
+        141,
+        487,
+        461,
+        118
+      ],
+      "slide": 15
+    },
+    {
+      "page": 2,
+      "label": "Notes 小结 · 宽度与取样点",
+      "box": [
+        138,
+        730,
+        461,
+        57
+      ],
+      "time": 1470,
+      "items": [
+        {
+          "label": "矩形和的通式",
+          "loc": [
+            142,
+            732,
+            451,
+            21
+          ],
+          "answer": "第 \\(i\\) 段的左右端点为 \\(x_{i-1}\\)、\\(x_i\\)，整个矩形和为 \\(\\sum_{i=1}^{n} f(c_i)(x_i-x_{i-1})\\)。",
+          "ink": "\\sum_{i=1}^{n} f(c_i)(x_i-x_{i-1})"
+        },
+        {
+          "label": "三种取样点",
+          "loc": [
+            142,
+            757,
+            451,
+            25
+          ],
+          "answer": "左端点取 \\(c_i=x_{i-1}\\)，右端点取 \\(c_i=x_i\\)，中点取 \\(c_i=(x_{i-1}+x_i)/2\\)。等分时每个矩形的宽度都为 \\((b-a)/n\\)。",
+          "ink": "c_i=x_{i-1},\\qquad x_i,\\qquad \\tfrac12(x_{i-1}+x_i)"
+        }
+      ],
+      "context": [
+        26,
+        608,
+        91,
+        120
+      ],
+      "slide": 16
+    }
+  ]
+}</script>
+</body></html>

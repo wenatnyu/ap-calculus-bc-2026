@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 9.3 · Average Value · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 9</a>
+    <span class="topic" lang="en">长课版 9.3 · Average Value</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=DfXXxoZXajg" href="https://www.youtube.com/watch?v=DfXXxoZXajg" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/9.3/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/93-average-value.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 9.3 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="9.3-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 9.3 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/9.3/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "9.3",
+  "pages": {
+    "1": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "回顾 · 割线斜率与导数中值定理",
+      "box": [
+        112,
+        66,
+        447,
+        98
+      ],
+      "time": 27,
+      "items": [
+        {
+          "label": "平均变化率",
+          "loc": [
+            249,
+            100,
+            218,
+            27
+          ],
+          "answer": "平均变化率为 \\(\\dfrac{f(b)-f(a)}{b-a}\\)。这条割线经过 \\((a,f(a))\\) 与 \\((b,f(b))\\)。",
+          "ink": "\\dfrac{f(b)-f(a)}{b-a}"
+        },
+        {
+          "label": "导数中值定理",
+          "loc": [
+            346,
+            124,
+            203,
+            37
+          ],
+          "answer": "若 \\(a\u003cb\\)，且 \\(f\\) 在 \\([a,b]\\) 上连续、在 \\((a,b)\\) 内可导，则至少有一个 \\(c\\in(a,b)\\) 使 \\(f^{\\prime}(c)=\\dfrac{f(b)-f(a)}{b-a}\\)。",
+          "ink": "f^{\\prime}(c)=\\dfrac{f(b)-f(a)}{b-a}"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "定义 · 函数在区间上的平均值",
+      "box": [
+        109,
+        165,
+        454,
+        84
+      ],
+      "time": 97,
+      "items": [
+        {
+          "label": "平均值公式",
+          "loc": [
+            145,
+            194,
+            210,
+            42
+          ],
+          "answer": "设 \\(a\u003cb\\)，且 \\(f\\) 在 \\([a,b]\\) 上可积。平均值为 \\(f_{\\mathrm{avg}}=\\dfrac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x\\)。",
+          "ink": "f_{\\mathrm{avg}}=\\frac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x"
+        },
+        {
+          "label": "等价的面积关系",
+          "loc": [
+            357,
+            193,
+            193,
+            43
+          ],
+          "answer": "把定义两边乘以区间长度，得 \\((b-a)f_{\\mathrm{avg}}=\\int_a^b f(x)\\,\\mathrm{d}x\\)。用平均值作恒定高度，可以保留区间上的有向面积。",
+          "ink": "(b-a)f_{\\mathrm{avg}}=\\int_a^b f(x)\\,\\mathrm{d}x"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "第 1 题 · 抛物线的平均高度",
+      "box": [
+        112,
+        251,
+        445,
+        162
+      ],
+      "time": 135,
+      "items": [
+        {
+          "label": "列式与原函数",
+          "loc": [
+            122,
+            280,
+            274,
+            25
+          ],
+          "answer": "区间宽为 \\(3-(-1)=4\\)，所以 \\(f_{\\mathrm{avg}}=\\tfrac14\\int_{-1}^{3}(6-x^2)\\,\\mathrm{d}x\\)。取原函数 \\(F(x)=6x-x^3/3\\)，得 \\(f_{\\mathrm{avg}}=\\tfrac14[F(x)]_{-1}^{3}\\)。",
+          "ink": "\\frac14\\int_{-1}^{3}(6-x^2)\\,\\mathrm{d}x=\\frac14\\left[6x-\\frac{x^3}{3}\\right]_{-1}^{3}"
+        },
+        {
+          "label": "平均高度与水平线",
+          "loc": [
+            125,
+            307,
+            268,
+            24
+          ],
+          "answer": "原函数在 \\(3\\) 和 \\(-1\\) 处分别为 \\(9\\)、\\(-17/3\\)。有向积分为 \\(44/3\\)，所以平均高度为 \\(11/3\\)。蓝线标出该高度在题设区间内的位置。",
+          "ink": "f_{\\mathrm{avg}}=\\tfrac14\\left(9+\\tfrac{17}{3}\\right)=\\tfrac{11}{3}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M462.990 303.087 L531.510 303.087",
+              "stroke": "#236a9e",
+              "fill": "none",
+              "stroke-width": 1.55,
+              "fill-opacity": 1,
+              "stroke-linejoin": "round"
+            }
+          ]
+        }
+      ],
+      "focus": [
+        113,
+        258,
+        288,
+        20
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "第 1 题 · 在何处达到平均值",
+      "box": [
+        112,
+        251,
+        445,
+        162
+      ],
+      "time": 319,
+      "items": [
+        {
+          "label": "求可能的横坐标",
+          "loc": [
+            129,
+            353,
+            272,
+            24
+          ],
+          "answer": "由 \\(6-x^2=11/3\\) 得 \\(x^2=7/3\\)，所以 \\(x=\\pm\\sqrt{7/3}\\)。将两个代数根与区间端点比较。",
+          "ink": "6-x^2=\\tfrac{11}{3}\\quad\\Longrightarrow\\quad x=\\pm\\sqrt{\\tfrac73}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M462.990 303.087 L531.510 303.087",
+              "stroke": "#236a9e",
+              "fill": "none",
+              "stroke-width": 1.55,
+              "fill-opacity": 1,
+              "stroke-linejoin": "round"
+            }
+          ]
+        },
+        {
+          "label": "区间内的点",
+          "loc": [
+            129,
+            380,
+            272,
+            26
+          ],
+          "answer": "\\(-\\sqrt{7/3}\u003c-1\\)，只有正根位于 \\([-1,3]\\)。图上这个交点的高度是 \\(11/3\\)，其横坐标为 \\(c=\\sqrt{7/3}\\approx1.528\\)。",
+          "ink": "c=\\sqrt{\\tfrac73}\\approx1.528",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M506.287 303.087 L506.287 342.540",
+              "stroke": "#ab590e",
+              "fill": "none",
+              "stroke-width": 1.05,
+              "fill-opacity": 1,
+              "stroke-linejoin": "round",
+              "stroke-dasharray": "2 1.6"
+            },
+            {
+              "type": "circle",
+              "cx": 506.287,
+              "cy": 303.087,
+              "r": 2.05,
+              "fill": "#aa540e",
+              "stroke": "white",
+              "stroke-width": 0.6
+            }
+          ]
+        }
+      ],
+      "focus": [
+        132,
+        334,
+        230,
+        18
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "定理 · 积分中值定理",
+      "box": [
+        110,
+        415,
+        452,
+        83
+      ],
+      "time": 393,
+      "items": [
+        {
+          "label": "连续性与结论",
+          "loc": [
+            150,
+            445,
+            376,
+            43
+          ],
+          "answer": "若 \\(a\u003cb\\) 且 \\(f\\) 在 \\([a,b]\\) 上连续，则存在 \\(c\\in(a,b)\\) 使 \\(f(c)=\\dfrac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x\\)。上一题的 \\(c\\) 就是抛物线达到平均高度的横坐标。",
+          "ink": "f(c)=\\frac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x,\\qquad c\\in(a,b)"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "第 2 题 · 平均高度与平均速度",
+      "box": [
+        113,
+        502,
+        447,
+        130
+      ],
+      "time": 448,
+      "items": [
+        {
+          "label": "(a) 平均高度",
+          "loc": [
+            146,
+            569,
+            396,
+            24
+          ],
+          "answer": "在 \\([0,3]\\) 上，平均高度列作 \\(\\dfrac{1}{3}\\int_0^3 h(t)\\,\\mathrm{d}t\\)。积分的单位为 \\(\\mathrm{ft}\\cdot\\mathrm{s}\\)。除以 \\(3\\) 秒后保留英尺。",
+          "ink": "\\frac{1}{3}\\int_{0}^{3}h(t)\\,\\mathrm{d}t\\qquad (\\mathrm{ft})"
+        },
+        {
+          "label": "(b) 平均速度",
+          "loc": [
+            146,
+            611,
+            396,
+            22
+          ],
+          "answer": "在 \\([0,3]\\) 上，平均速度列作 \\(\\dfrac{h(3)-h(0)}{3-0}\\)。分子是竖直位移，除以经过的时间，单位为英尺每秒（\\(\\mathrm{ft/s}\\)）。",
+          "ink": "\\frac{h(3)-h(0)}{3-0}\\qquad (\\mathrm{ft}/\\mathrm{s})"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 1,
+      "label": "第 3 题 · 对变化率取平均",
+      "box": [
+        113,
+        634,
+        447,
+        137
+      ],
+      "time": 596,
+      "items": [
+        {
+          "label": "(a) 变化速率的平均值",
+          "loc": [
+            148,
+            696,
+            397,
+            24
+          ],
+          "answer": "在 \\([10,12]\\) 上，平均速率列作 \\(\\dfrac{1}{12-10}\\int_{10}^{12}r(x)\\,\\mathrm{d}x\\)。将腰围净变化除以两个月，单位为英寸每月（\\(\\mathrm{in/mo}\\)）。",
+          "ink": "\\frac{1}{12-10}\\int_{10}^{12}r(x)\\,\\mathrm{d}x\\qquad (\\mathrm{in}/\\mathrm{mo})"
+        },
+        {
+          "label": "(b) 速率本身的平均变化率",
+          "loc": [
+            148,
+            741,
+            397,
+            26
+          ],
+          "answer": "在 \\([0,5]\\) 上，速率的平均变化率列作 \\(\\dfrac{r(5)-r(0)}{5-0}\\)。分子是速率之差，再除以 \\(5\\) 个月，单位为英寸每月平方（\\(\\mathrm{in/mo^2}\\)）。",
+          "ink": "\\frac{r(5)-r(0)}{5-0}\\qquad (\\mathrm{in}/\\mathrm{mo}^{2})"
+        }
+      ],
+      "context": [
+        115,
+        503,
+        445,
+        34
+      ],
+      "slide": 7
+    }
+  ]
+}</script>
+</body></html>

@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 9.1 · The 2nd FTC · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 9</a>
+    <span class="topic" lang="en">长课版 9.1 · The 2nd FTC</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=gC4jF3PR9zI" href="https://www.youtube.com/watch?v=gC4jF3PR9zI" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/9.1/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/91-the-2nd-ftc.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 9.1 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="9.1-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 9.1 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/9.1/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "9.1",
+  "pages": {
+    "1": 792,
+    "2": 456
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "1(a) · 从图中逐格填写累积积分",
+      "box": [
+        113,
+        80,
+        450,
+        201
+      ],
+      "time": 66,
+      "items": [
+        {
+          "label": "第一格 · F(0)",
+          "loc": [
+            186,
+            250,
+            35,
+            23
+          ],
+          "ink": "0",
+          "answer": "积分的上下限相同，所以 \\(F(0)=\\int_0^0 f(t)\\,dt=0\\)。"
+        },
+        {
+          "label": "第二格 · F(1)",
+          "loc": [
+            225,
+            250,
+            35,
+            23
+          ],
+          "ink": "1",
+          "answer": "从 \\(0\\) 到 \\(1\\)，图像与横轴围成宽、高都为 \\(1\\) 的矩形，故 \\(F(1)=1\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M431.15,212.60 L431.15,187.65 L459.18,187.65 L459.18,212.60 Z",
+              "fill": "#3392aa",
+              "fill-opacity": 0.27,
+              "stroke": "none"
+            }
+          ]
+        },
+        {
+          "label": "第三格 · F(2)",
+          "loc": [
+            264,
+            250,
+            35,
+            23
+          ],
+          "ink": "1",
+          "answer": "从 \\(1\\) 到 \\(2\\)，两块三角形面积各为 \\(1/4\\)，一正一负。故 \\(F(2)=1+1/4-1/4=1\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M459.18,212.60 L459.18,187.65 L473.19,212.60 L473.19,212.60 Z",
+              "fill": "#3392aa",
+              "fill-opacity": 0.27,
+              "stroke": "none"
+            },
+            {
+              "type": "path",
+              "d": "M473.19,212.60 L473.19,212.60 L487.21,237.55 L487.21,212.60 Z",
+              "fill": "#dc9047",
+              "fill-opacity": 0.27,
+              "stroke": "none"
+            }
+          ]
+        },
+        {
+          "label": "第四格 · F(3)",
+          "loc": [
+            303,
+            250,
+            35,
+            23
+          ],
+          "ink": "\\tfrac14",
+          "answer": "在 \\([2,3]\\) 上，图线在横轴下方。新增梯形的有向面积为 \\(-\\tfrac12(1+\\tfrac12)=-\\tfrac34\\)，所以 \\(F(3)=1-\\tfrac34=\\tfrac14\\)。视频口述把这块面积加成了正值。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M487.21,212.60 L487.21,237.55 L515.24,225.07 L515.24,212.60 Z",
+              "fill": "#dc9047",
+              "fill-opacity": 0.27,
+              "stroke": "none"
+            }
+          ]
+        },
+        {
+          "label": "第五格 · F(4)",
+          "loc": [
+            342,
+            250,
+            34,
+            23
+          ],
+          "ink": "0",
+          "answer": "从 \\(3\\) 到 \\(4\\) 的有向面积为 \\(-\\tfrac12(1)(\\tfrac12)=-\\tfrac14\\)，因此 \\(F(4)=0\\)。",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M515.24,212.60 L515.24,225.07 L543.27,212.60 L543.27,212.60 Z",
+              "fill": "#dc9047",
+              "fill-opacity": 0.27,
+              "stroke": "none"
+            }
+          ]
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "1(b) · 累积函数在哪里最小？",
+      "box": [
+        116,
+        287,
+        220,
+        97
+      ],
+      "time": 338,
+      "items": [
+        {
+          "label": "先看增减",
+          "loc": [
+            123,
+            311,
+            203,
+            29
+          ],
+          "ink": "F\\nearrow\\ (0,\\tfrac32),\\qquad F\\searrow\\ (\\tfrac32,4)",
+          "answer": "\\(f\\) 在 \\(0\u003cx\u003c3/2\\) 为正，随上限增加，累积面积增加。此后 \\(f\u003c0\\) 直至 \\(x=4\\)，累积面积减少。"
+        },
+        {
+          "label": "最小值及其位置",
+          "loc": [
+            123,
+            345,
+            203,
+            28
+          ],
+          "ink": "F(0)=F(4)=0",
+          "answer": "\\(F\\) 先增后减，只需比较两端。\\(F(0)=F(4)=0\\)，故 \\(x=0\\) 和 \\(x=4\\) 都是绝对最小值点。"
+        }
+      ],
+      "context": [
+        413,
+        153,
+        148,
+        104
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "1(c) · 累积函数在哪里最大？",
+      "box": [
+        337,
+        287,
+        225,
+        97
+      ],
+      "time": 389,
+      "items": [
+        {
+          "label": "最大值点",
+          "loc": [
+            347,
+            311,
+            202,
+            28
+          ],
+          "ink": "x=\\tfrac32",
+          "answer": "在 \\(x=3/2\\) 处，\\(f\\) 从正变负，\\(F\\) 从增加转为减少。绝对最大值在 \\(x=3/2\\) 处取得。"
+        },
+        {
+          "label": "对应的最大值",
+          "loc": [
+            347,
+            345,
+            202,
+            28
+          ],
+          "ink": "F(\\tfrac32)=1+\\tfrac14=\\tfrac54",
+          "answer": "从 \\(0\\) 到 \\(1\\) 的矩形面积为 \\(1\\)，从 \\(1\\) 到 \\(3/2\\) 的小三角形面积为 \\(1/4\\)，所以最大值为 \\(F(3/2)=1+1/4=5/4\\)。"
+        }
+      ],
+      "context": [
+        413,
+        153,
+        148,
+        104
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "1(d) · 用原函数写出定积分",
+      "box": [
+        115,
+        385,
+        221,
+        129
+      ],
+      "time": 416,
+      "items": [
+        {
+          "label": "代入上下限",
+          "loc": [
+            126,
+            408,
+            198,
+            44
+          ],
+          "ink": "F(x)=\\int_0^x f(t)\\,dt=\\bigl[H(t)\\bigr]_0^x",
+          "answer": "取 \\(H^{\\prime}=f\\)，则由上一章的微积分基本定理，\\(F(x)=\\int_0^x f(t)\\,dt=[H(t)]_0^x\\)。"
+        },
+        {
+          "label": "写成两个函数值之差",
+          "loc": [
+            126,
+            459,
+            198,
+            41
+          ],
+          "ink": "F(x)=H(x)-H(0)",
+          "answer": "\\(F(x)=H(x)-H(0)\\)。这里 \\(H(x)\\) 随 \\(x\\) 变化，而 \\(H(0)\\) 是固定数。若把 \\(H\\) 换成另一个相差常数的原函数，两个常数会相消。"
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "1(e) · 再对上限求导",
+      "box": [
+        337,
+        385,
+        225,
+        129
+      ],
+      "time": 455,
+      "items": [
+        {
+          "label": "常数项的导数",
+          "loc": [
+            345,
+            412,
+            207,
+            35
+          ],
+          "ink": "F^{\\prime}(x)=H^{\\prime}(x)-0",
+          "answer": "\\(F^{\\prime}(x)=H^{\\prime}(x)-0\\)，因为 \\(H(0)\\) 是常数。"
+        },
+        {
+          "label": "还原被积函数",
+          "loc": [
+            345,
+            459,
+            207,
+            38
+          ],
+          "ink": "F^{\\prime}(x)=f(x)",
+          "answer": "代回 \\(H^{\\prime}=f\\)，得到 \\(F^{\\prime}(x)=f(x)\\)。图中 \\(f\\) 连续，所以此结论在区间内部成立。"
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "page": 1,
+      "label": "定理框 · 上限是 x 或 g(x)",
+      "box": [
+        112,
+        546,
+        451,
+        170
+      ],
+      "time": 518,
+      "items": [
+        {
+          "label": "上限为 x",
+          "loc": [
+            126,
+            593,
+            420,
+            35
+          ],
+          "ink": "F^{\\prime}(x)=f(x)",
+          "answer": "\\(F(x)=\\int_a^x f(t)\\,dt\\)，且 \\(f\\) 连续，所以 \\(F^{\\prime}(x)=f(x)\\)。"
+        },
+        {
+          "label": "上限为 g(x)",
+          "loc": [
+            126,
+            672,
+            420,
+            33
+          ],
+          "ink": "F^{\\prime}(x)=f\\bigl(g(x)\\bigr)\\,g^{\\prime}(x)",
+          "answer": "令 \\(A(u)=\\int_a^u f(t)\\,dt\\)，则 \\(A^{\\prime}(u)=f(u)\\)。对 \\(F(x)=A(g(x))\\) 应用链式法则，得 \\(F^{\\prime}(x)=f(g(x))\\,g^{\\prime}(x)\\)。"
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "第 1 题 · 上限为 x",
+      "box": [
+        116,
+        98,
+        147,
+        116
+      ],
+      "time": 587,
+      "items": [
+        {
+          "label": "代入上限",
+          "loc": [
+            123,
+            134,
+            132,
+            44
+          ],
+          "ink": "F^{\\prime}(x)=3x^2+4x",
+          "answer": "由基本定理，\\(F^{\\prime}(x)=3x^2+4x\\)，上限对 \\(x\\) 的导数为 \\(1\\)。"
+        }
+      ],
+      "context": [
+        114,
+        80,
+        130,
+        18
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "第 2 题 · 上限为立方",
+      "box": [
+        265,
+        98,
+        144,
+        116
+      ],
+      "time": 649,
+      "items": [
+        {
+          "label": "内层与外层",
+          "loc": [
+            270,
+            124,
+            132,
+            33
+          ],
+          "ink": "u=x^3,\\qquad u^{\\prime}=3x^2",
+          "answer": "取 \\(u=x^3\\)，则 \\(u^{\\prime}=3x^2\\)。这里 \\(f(u)=\\sin u\\)，固定下限 \\(\\pi/2\\) 对导数没有贡献。"
+        },
+        {
+          "label": "导数",
+          "loc": [
+            269,
+            166,
+            135,
+            35
+          ],
+          "ink": "F^{\\prime}(x)=3x^2\\sin(x^3)",
+          "answer": "把 \\(\\sin(x^3)\\) 乘以上限的导数，得 \\(F^{\\prime}(x)=3x^2\\sin(x^3)\\)。"
+        }
+      ],
+      "context": [
+        114,
+        80,
+        130,
+        18
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "第 3 题 · 上限为 4x",
+      "box": [
+        410,
+        98,
+        150,
+        116
+      ],
+      "time": 694,
+      "items": [
+        {
+          "label": "应用链式法则",
+          "loc": [
+            415,
+            135,
+            139,
+            44
+          ],
+          "ink": "F^{\\prime}(x)=4h(4x)",
+          "answer": "上限是 \\(4x\\)，其导数是 \\(4\\)。因此 \\(F^{\\prime}(x)=4h(4x)\\)。"
+        }
+      ],
+      "context": [
+        114,
+        80,
+        130,
+        18
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "第 4 题 · 两个界限互为相反数",
+      "box": [
+        116,
+        216,
+        220,
+        152
+      ],
+      "time": 734,
+      "items": [
+        {
+          "label": "拆开并调转下限",
+          "loc": [
+            121,
+            244,
+            207,
+            45
+          ],
+          "ink": "F(x)=\\int_0^x5t\\,dt-\\int_0^{-x}5t\\,dt",
+          "answer": "在零点拆分，并将第一段调换方向，得 \\(F(x)=\\int_0^x5t\\,dt-\\int_0^{-x}5t\\,dt\\)。"
+        },
+        {
+          "label": "上下限各自的贡献",
+          "loc": [
+            121,
+            294,
+            207,
+            30
+          ],
+          "ink": "F^{\\prime}(x)=5x-5(-x)(-1)",
+          "answer": "两端的导数组合为 \\(F^{\\prime}(x)=5x-5(-x)(-1)\\)，其中最后的 \\(-1\\) 来自下限的导数。"
+        },
+        {
+          "label": "化简与验证",
+          "loc": [
+            121,
+            329,
+            207,
+            27
+          ],
+          "ink": "F^{\\prime}(x)=0",
+          "answer": "两个贡献抵消，得 \\(F^{\\prime}(x)=0\\)。也可用奇函数的对称性验证，\\(5t\\) 在对称区间上的有向积分始终为零。"
+        }
+      ],
+      "context": [
+        114,
+        80,
+        130,
+        18
+      ],
+      "slide": 10
+    },
+    {
+      "page": 2,
+      "label": "第 5 题 · 上下限分别为 3x 与 2x",
+      "box": [
+        337,
+        216,
+        224,
+        152
+      ],
+      "time": 936,
+      "items": [
+        {
+          "label": "代入两个界限",
+          "loc": [
+            343,
+            248,
+            208,
+            47
+          ],
+          "ink": [
+            {
+              "box": [
+                345,
+                248,
+                204,
+                21
+              ],
+              "tex": "U=3\\bigl((3x)^2-3x\\bigr)"
+            },
+            {
+              "box": [
+                345,
+                272,
+                204,
+                21
+              ],
+              "tex": "L=2\\bigl((2x)^2-2x\\bigr)"
+            }
+          ],
+          "answer": "上限产生 \\(3(9x^2-3x)\\)，下限产生 \\(2(4x^2-2x)\\)。这里的系数 \\(3\\) 和 \\(2\\) 分别是两个界限的导数。"
+        },
+        {
+          "label": "上限项减下限项",
+          "loc": [
+            343,
+            302,
+            208,
+            49
+          ],
+          "ink": [
+            {
+              "box": [
+                345,
+                302,
+                204,
+                22
+              ],
+              "tex": "F^{\\prime}(x)=U-L"
+            },
+            {
+              "box": [
+                345,
+                328,
+                204,
+                22
+              ],
+              "tex": "=19x^2-5x"
+            }
+          ],
+          "answer": "\\(F^{\\prime}(x)=(27x^2-9x)-(8x^2-4x)=19x^2-5x\\)。"
+        }
+      ],
+      "context": [
+        114,
+        80,
+        130,
+        18
+      ],
+      "slide": 11
+    },
+    {
+      "page": 2,
+      "label": "讲义总结 · 变上限与变下限",
+      "box": [
+        30,
+        387,
+        528,
+        67
+      ],
+      "time": 958,
+      "items": [
+        {
+          "label": "两端都随 x 变化",
+          "loc": [
+            124,
+            396,
+            419,
+            35
+          ],
+          "ink": "\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)\\,dt=f(v(x))\\,v^{\\prime}(x)-f(u(x))\\,u^{\\prime}(x)",
+          "answer": "若 \\(F(x)=\\int_{u(x)}^{v(x)}f(t)\\,dt\\)，则 \\(F^{\\prime}(x)=f(v(x))v^{\\prime}(x)-f(u(x))u^{\\prime}(x)\\)。若某个界限是常数，其贡献就是零。",
+          "draw": [
+            {
+              "type": "rect",
+              "x": 205,
+              "y": 399,
+              "width": 259,
+              "height": 28,
+              "fill": "white"
+            }
+          ]
+        }
+      ],
+      "slide": 12
+    }
+  ]
+}</script>
+</body></html>

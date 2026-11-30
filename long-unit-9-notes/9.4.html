@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 9.4 · Net Change · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 9</a>
+    <span class="topic" lang="en">长课版 9.4 · Net Change</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=lddS1aXvUX8" href="https://www.youtube.com/watch?v=lddS1aXvUX8" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/9.4/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/94-net-change.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 9.4 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="9.4-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 9.4 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/9.4/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "9.4",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "净变化 · 对变化率积分",
+      "box": [
+        102,
+        107,
+        453,
+        82
+      ],
+      "time": 21,
+      "items": [
+        {
+          "label": "被积函数与区间",
+          "loc": [
+            214,
+            135,
+            128,
+            48
+          ],
+          "answer": "对变化率 \\(Q^{\\prime}(t)\\) 积分，上下限对应区间终点 \\(b\\) 和起点 \\(a\\)。",
+          "ink": [
+            {
+              "box": [
+                239,
+                135,
+                14,
+                13
+              ],
+              "tex": "b"
+            },
+            {
+              "box": [
+                215,
+                169,
+                15,
+                13
+              ],
+              "tex": "a"
+            },
+            {
+              "box": [
+                244,
+                144,
+                97,
+                29
+              ],
+              "tex": "Q^{\\prime}(t)\\,\\mathrm{d}t"
+            }
+          ]
+        },
+        {
+          "label": "净变化",
+          "loc": [
+            359,
+            143,
+            179,
+            34
+          ],
+          "answer": "\\(\\int_a^b Q^{\\prime}(t)\\,\\mathrm{d}t=Q(b)-Q(a)\\)。若积分的是速度，结果就是位移。",
+          "ink": "Q(b)-Q(a)"
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "例 1(a) · 出发 10 分钟后离家多远",
+      "box": [
+        104,
+        202,
+        453,
+        235
+      ],
+      "time": 70,
+      "items": [
+        {
+          "label": "列出位移积分",
+          "loc": [
+            118,
+            353,
+            211,
+            31
+          ],
+          "answer": "列式为 \\(\\Delta x=\\int_0^{10}v(t)\\,\\mathrm{d}t\\)。图中横轴下方的部分贡献负位移，上方的部分贡献正位移。先按符号相加。",
+          "ink": "\\Delta x=\\int_0^{10}v(t)\\,\\mathrm{d}t",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M338.480 363.060 L338.480 404.840 L339.722 400.063 L340.963 395.820 L342.205 391.978 L343.447 388.451 L344.688 385.181 L345.930 382.127 L347.172 379.259 L348.414 376.554 L349.655 373.996 L350.897 371.573 L352.139 369.274 L353.380 367.093 L354.622 365.023 L355.864 363.060 L355.864 363.060 Z",
+              "stroke": "none",
+              "fill": "#d38134",
+              "stroke-width": 0,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round"
+            },
+            {
+              "type": "path",
+              "d": "M355.864 363.060 L355.864 363.060 L357.179 361.093 L358.494 359.239 L359.809 357.495 L361.124 355.859 L362.439 354.328 L363.754 352.903 L365.069 351.581 L366.384 350.361 L367.699 349.243 L369.014 348.225 L370.329 347.307 L371.644 346.487 L372.959 345.765 L374.274 345.138 L375.589 344.606 L376.904 344.167 L378.219 343.819 L379.534 343.561 L380.849 343.389 L382.164 343.303 L383.479 343.299 L384.794 343.375 L386.110 343.529 L387.425 343.756 L388.740 344.054 L390.055 344.420 L391.370 344.850 L392.685 345.340 L394.000 345.887 L395.315 346.486 L396.630 347.134 L397.945 347.827 L399.260 348.559 L400.575 349.327 L401.890 350.126 L403.205 350.952 L404.520 351.800 L404.520 363.060 Z",
+              "stroke": "none",
+              "fill": "#368aa3",
+              "stroke-width": 0,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round"
+            },
+            {
+              "type": "path",
+              "d": "M404.520 363.060 L404.520 351.800",
+              "stroke": "#276783",
+              "fill": "none",
+              "stroke-width": 0.9,
+              "fill-opacity": 1,
+              "stroke-linejoin": "round"
+            }
+          ]
+        },
+        {
+          "label": "离家的距离",
+          "loc": [
+            118,
+            393,
+            213,
+            29
+          ],
+          "answer": "把 \\(v\\) 存入计算器，在弧度制下数值积分得 \\(\\Delta x\\approx 3.010156\\) 英里。位移为正，故离家约 \\(3.010\\) 英里。",
+          "ink": "|\\Delta x|\\approx3.010\\ \\mathrm{mi}"
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "例 1(b) · 出发 15 分钟后离家多远",
+      "box": [
+        105,
+        442,
+        448,
+        95
+      ],
+      "time": 244,
+      "items": [
+        {
+          "label": "延长积分区间",
+          "loc": [
+            123,
+            469,
+            411,
+            30
+          ],
+          "answer": "列式为 \\(\\Delta x=\\int_0^{15}v(t)\\,\\mathrm{d}t\\)。从 \\(10\\) 分钟继续到 \\(15\\) 分钟，新增的两块有向面积一正一负。它们只使净位移略有增加。",
+          "ink": "\\Delta x=\\int_{0}^{15}v(t)\\,\\mathrm{d}t",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M404.520 363.060 L404.520 351.800 L405.787 352.633 L407.054 353.478 L408.321 354.331 L409.587 355.188 L410.854 356.044 L412.121 356.895 L413.388 357.738 L414.655 358.567 L415.922 359.380 L417.188 360.172 L418.455 360.940 L419.722 361.680 L420.989 362.387 L422.256 363.060 L422.256 363.060 Z",
+              "stroke": "none",
+              "fill": "#368aa3",
+              "stroke-width": 0,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round"
+            },
+            {
+              "type": "path",
+              "d": "M422.256 363.060 L422.256 363.060 L423.530 363.697 L424.803 364.293 L426.077 364.843 L427.351 365.344 L428.624 365.795 L429.898 366.193 L431.172 366.535 L432.445 366.819 L433.719 367.043 L434.993 367.206 L436.266 367.306 L437.540 367.341 L437.540 363.060 Z",
+              "stroke": "none",
+              "fill": "#d38134",
+              "stroke-width": 0,
+              "fill-opacity": 0.28,
+              "stroke-linejoin": "round"
+            },
+            {
+              "type": "path",
+              "d": "M437.540 363.060 L437.540 367.341",
+              "stroke": "#855323",
+              "fill": "none",
+              "stroke-width": 0.85,
+              "fill-opacity": 1,
+              "stroke-linejoin": "round"
+            }
+          ]
+        },
+        {
+          "label": "计算离家距离",
+          "loc": [
+            121,
+            504,
+            411,
+            25
+          ],
+          "answer": "计算器给出的位移为 \\(3.397405\\ldots\\) 英里。它为正，因此离家距离也是 \\(3.397\\) 英里。",
+          "ink": "|\\Delta x|\\approx3.397\\ \\mathrm{mi}"
+        }
+      ],
+      "context": [
+        335,
+        280,
+        206,
+        150
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "例 1(c) · 两户人家相距多远",
+      "box": [
+        105,
+        550,
+        448,
+        92
+      ],
+      "time": 315,
+      "items": [
+        {
+          "label": "两家之间的位移",
+          "loc": [
+            120,
+            589,
+            413,
+            22
+          ],
+          "answer": "汽车从家出发，\\(30\\) 分钟时抵达目的地，故 \\(\\Delta x=\\int_0^{30}v(t)\\,\\mathrm{d}t\\)。速度积分将途中方向相反的位移相抵。",
+          "ink": "\\Delta x=\\int_{0}^{30} v(t)\\,\\mathrm{d}t"
+        },
+        {
+          "label": "两家的间距",
+          "loc": [
+            120,
+            614,
+            413,
+            26
+          ],
+          "answer": "数值积分约为 \\(22.824038\\) 英里，故两家沿这条直线相距约 \\(22.824\\) 英里。",
+          "ink": "|\\Delta x|\\approx22.824\\ \\mathrm{mi}"
+        }
+      ],
+      "context": [
+        335,
+        280,
+        206,
+        150
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "例 1(d) · 汽车实际行驶的路程",
+      "box": [
+        106,
+        650,
+        447,
+        88
+      ],
+      "time": 367,
+      "items": [
+        {
+          "label": "积分速率",
+          "loc": [
+            121,
+            677,
+            410,
+            27
+          ],
+          "answer": "总路程列作 \\(D=\\int_0^{30}|v(t)|\\,\\mathrm{d}t\\)。速度过零约在 \\(2.632\\)、\\(12.686\\)、\\(17.200\\) 分钟。横轴上下的区域都按正面积计入总路程。",
+          "ink": "D=\\int_{0}^{30}|v(t)|\\,\\mathrm{d}t"
+        },
+        {
+          "label": "计算总路程",
+          "loc": [
+            121,
+            708,
+            410,
+            25
+          ],
+          "answer": "用计算器对 \\(|v|\\) 积分得 \\(28.496999\\ldots\\) 英里。把最终位移直接取绝对值只得到两家间距。",
+          "ink": "D\\approx28.497\\ \\mathrm{mi}"
+        }
+      ],
+      "context": [
+        335,
+        280,
+        206,
+        150
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "位移、路程与速率",
+      "box": [
+        102,
+        40,
+        453,
+        108
+      ],
+      "time": 479,
+      "items": [
+        {
+          "label": "速度积分给出位移",
+          "loc": [
+            114,
+            47,
+            214,
+            43
+          ],
+          "answer": "在 \\([a,b]\\) 上，\\(\\int_a^b v(t)\\,\\mathrm{d}t=x(b)-x(a)\\)。位移记录位置的净变化。",
+          "ink": [
+            {
+              "box": [
+                138,
+                46,
+                12,
+                11
+              ],
+              "tex": "b"
+            },
+            {
+              "box": [
+                117,
+                77,
+                13,
+                11
+              ],
+              "tex": "a"
+            },
+            {
+              "box": [
+                140,
+                54,
+                55,
+                29
+              ],
+              "tex": "v(t)\\,\\mathrm{d}t"
+            },
+            {
+              "box": [
+                215,
+                54,
+                108,
+                29
+              ],
+              "tex": "\\Delta x"
+            }
+          ]
+        },
+        {
+          "label": "速率积分给出路程",
+          "loc": [
+            331,
+            47,
+            208,
+            43
+          ],
+          "answer": "单个时刻的速率是 \\(|v(t)|\\)。总路程是 \\(D=\\int_a^b|v(t)|\\,\\mathrm{d}t\\)。",
+          "ink": [
+            {
+              "box": [
+                354,
+                46,
+                12,
+                11
+              ],
+              "tex": "b"
+            },
+            {
+              "box": [
+                333,
+                77,
+                13,
+                11
+              ],
+              "tex": "a"
+            },
+            {
+              "box": [
+                357,
+                54,
+                66,
+                29
+              ],
+              "tex": "|v(t)|\\,\\mathrm{d}t"
+            },
+            {
+              "box": [
+                442,
+                54,
+                99,
+                29
+              ],
+              "tex": "D"
+            }
+          ]
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "例 2(a) · 从初始位置求三秒时的位置",
+      "box": [
+        104,
+        159,
+        450,
+        120
+      ],
+      "time": 507,
+      "items": [
+        {
+          "label": "位置等于起始位置加位移",
+          "loc": [
+            120,
+            231,
+            410,
+            22
+          ],
+          "answer": "从给定初值出发，\\(x(3)=5+\\int_0^3(t^3-2t^2+1)\\,\\mathrm{d}t\\)。下限 \\(0\\) 对应已知位置，积分值是前三秒的位置改变量。",
+          "ink": "x(3)=5+\\int_{0}^{3}(t^3-2t^2+1)\\,\\mathrm{d}t"
+        },
+        {
+          "label": "端点代入",
+          "loc": [
+            118,
+            255,
+            414,
+            22
+          ],
+          "answer": "取原函数 \\(V(t)=t^4/4-2t^3/3+t\\)。在 \\(t=3\\) 处原函数值为 \\(81/4-18+3=21/4\\)，在 \\(t=0\\) 处为 \\(0\\)。加回 \\(5\\) 得 \\(41/4\\)。",
+          "ink": "x(3)=5+\\left[\\tfrac{t^4}{4}-\\tfrac{2t^3}{3}+t\\right]_{0}^{3}=\\tfrac{41}{4}"
+        }
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "例 2(b) · 从一秒时的已知位置出发",
+      "box": [
+        104,
+        282,
+        450,
+        80
+      ],
+      "time": 673,
+      "items": [
+        {
+          "label": "以已知时刻为下限",
+          "loc": [
+            118,
+            308,
+            420,
+            23
+          ],
+          "answer": "在 \\([1,2]\\) 上，\\(x(2)=-2+\\int_1^2(t^3-2t^2+1)\\,\\mathrm{d}t\\)。取 \\(V(t)=t^4/4-2t^3/3+t\\)，代入得 \\(V(2)=4-16/3+2=2/3\\)，\\(V(1)=1/4-2/3+1=7/12\\)。",
+          "ink": "x(2)=-2+\\int_{1}^{2}v(t)\\,\\mathrm{d}t"
+        },
+        {
+          "label": "复核端点与位置",
+          "loc": [
+            118,
+            333,
+            420,
+            25
+          ],
+          "answer": "位移为 \\(8/12-7/12=1/12\\)，故 \\(x(2)=-23/12\\)。原视频末步写为 \\(-3/4\\)，这里按讲义给出的速度与初值重新计算。",
+          "ink": "x(2)=-2+\\left(\\tfrac23-\\tfrac7{12}\\right)=-\\tfrac{23}{12}"
+        }
+      ],
+      "context": [
+        105,
+        160,
+        448,
+        39
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "例 3 · 在速度变号点分段求路程",
+      "box": [
+        105,
+        364,
+        455,
+        163
+      ],
+      "time": 768,
+      "items": [
+        {
+          "label": "速度零点与两段方向",
+          "loc": [
+            113,
+            416,
+            288,
+            23
+          ],
+          "answer": "\\(0\\le t\u003c3/2\\) 时速度为正，\\(3/2\u003ct\\le4\\) 时速度为负。横轴下的三角形同样计入路程。",
+          "ink": "-2t+3=0\\quad\\Longrightarrow\\quad t=\\tfrac32",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M466.120 424.700 L466.120 379.670 L490.900 424.700 Z",
+              "stroke": "none",
+              "fill": "#368aa3",
+              "stroke-width": 0,
+              "fill-opacity": 0.32,
+              "stroke-linejoin": "round"
+            },
+            {
+              "type": "path",
+              "d": "M490.900 424.700 L532.200 424.700 L532.200 499.750 Z",
+              "stroke": "none",
+              "fill": "#d38134",
+              "stroke-width": 0,
+              "fill-opacity": 0.32,
+              "stroke-linejoin": "round"
+            },
+            {
+              "type": "path",
+              "d": "M532.200 424.700 L532.200 499.750",
+              "stroke": "#985d27",
+              "fill": "none",
+              "stroke-width": 0.95,
+              "fill-opacity": 1,
+              "stroke-linejoin": "round"
+            },
+            {
+              "type": "circle",
+              "cx": 490.9,
+              "cy": 424.7,
+              "r": 2.05,
+              "fill": "#225f88",
+              "stroke": "white",
+              "stroke-width": 0.6
+            }
+          ]
+        },
+        {
+          "label": "列出分段积分",
+          "loc": [
+            111,
+            442,
+            291,
+            30
+          ],
+          "answer": "设 \\(I_1=\\int_0^{3/2}(-2t+3)\\,\\mathrm{d}t\\)，\\(I_2=\\int_{3/2}^{4}(-2t+3)\\,\\mathrm{d}t\\)。第二段速度为负，故总路程为 \\(D=I_1-I_2\\)。",
+          "ink": "D=\\int_0^{3/2}(-2t+3)\\,\\mathrm{d}t-\\int_{3/2}^{4}(-2t+3)\\,\\mathrm{d}t"
+        },
+        {
+          "label": "求总路程",
+          "loc": [
+            112,
+            476,
+            288,
+            37
+          ],
+          "answer": "取原函数 \\(V(t)=-t^2+3t\\)。两段位移分别为 \\(9/4\\) 与 \\(-25/4\\)，所以总路程是 \\(17/2\\) 个长度单位。",
+          "ink": "D=\\tfrac94+\\left|-\\tfrac{25}{4}\\right|=\\tfrac{17}{2}"
+        }
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "例 4 · 从导数恢复函数值",
+      "box": [
+        105,
+        533,
+        448,
+        117
+      ],
+      "time": 1028,
+      "items": [
+        {
+          "label": "写出初值与净变化",
+          "loc": [
+            120,
+            566,
+            410,
+            34
+          ],
+          "answer": "把已知的 \\(H(-\\pi)=12\\) 与净变化相加，得 \\(H(3\\pi/2)=12+\\int_{-\\pi}^{3\\pi/2}\\cos t\\,\\mathrm{d}t\\)。",
+          "ink": "H\\!\\left(\\tfrac{3\\pi}{2}\\right)=12+\\int_{-\\pi}^{3\\pi/2}\\cos t\\,\\mathrm{d}t"
+        },
+        {
+          "label": "计算端点函数值",
+          "loc": [
+            120,
+            608,
+            410,
+            32
+          ],
+          "answer": "\\(\\sin(3\\pi/2)=-1\\)，而 \\(\\sin(-\\pi)=0\\)。净变化为 \\(-1\\)，所求函数值为 \\(11\\)。",
+          "ink": "12+\\sin(3\\pi/2)-\\sin(-\\pi)=11"
+        }
+      ],
+      "slide": 10
+    },
+    {
+      "page": 2,
+      "label": "讲义末尾 · 用速率或变化率积分",
+      "box": [
+        37,
+        672,
+        519,
+        68
+      ],
+      "time": 1142,
+      "items": [
+        {
+          "label": "从初值求终值",
+          "loc": [
+            121,
+            685.3,
+            419,
+            12.4
+          ],
+          "answer": "终点值为 \\(Q(b)=Q(a)+\\int_a^b Q^{\\prime}(t)\\,\\mathrm{d}t\\)。运动问题中 \\(Q=x\\) 且 \\(Q^{\\prime}=v\\)。",
+          "ink": "Q(b)=Q(a)+\\int_a^b Q^{\\prime}(t)\\,\\mathrm{d}t"
+        },
+        {
+          "label": "累计路程",
+          "loc": [
+            121,
+            714.2,
+            419,
+            12.4
+          ],
+          "answer": "在 \\([a,b]\\) 上，总路程为 \\(D=\\int_a^b|v(t)|\\,\\mathrm{d}t\\)。也可以在速度变号的位置分段，把各段位移的绝对值相加。",
+          "ink": "D=\\int_a^b|v(t)|\\,\\mathrm{d}t"
+        }
+      ],
+      "slide": 11
+    }
+  ]
+}</script>
+</body></html>

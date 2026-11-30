@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>长课版 7.2 · Trapezoidal Approximation · Notes 原题放映</title>
+  <link rel="stylesheet" href="../unit-1-notes/presentation.css">
+  <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+  <link rel="stylesheet" href="../unit-1-notes/paper.css">
+  <script defer src="../unit-1-notes/math/katex.min.js"></script>
+  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
+</head>
+<body class="paper-viewer">
+  <header class="top">
+    <a class="back" href="index.html">← 长课版 · Unit 7</a>
+    <span class="topic" lang="en">长课版 7.2 · Trapezoidal Approximation</span><span class="spacer"></span>
+    <details class="sources"><summary>配套资料</summary><nav><a id="video" data-url="https://www.youtube.com/watch?v=R-NtpDCl3n8" href="https://www.youtube.com/watch?v=R-NtpDCl3n8" target="_blank" rel="noopener">本节视频 ↗</a><a id="packet" href="sheets/7.2/packet.pdf#page=1" target="_blank" rel="noopener">Packet · Notes p. 1 ↗</a><a href="https://calculus.flippedmath.com/72-trapezoidal-approximation.html" target="_blank" rel="noopener">FlippedMath 原课 ↗</a></nav></details>
+    <button id="fullscreen" hidden>全屏</button>
+  </header>
+  <main class="workbench">
+    <div class="question-head">
+      <div><p class="paper-ref">FlippedMath · 7.2 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
+    </div>
+    <div class="spread">
+      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <aside class="answer-panel" aria-labelledby="answers-heading">
+        <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
+        <div id="answer-list"></div>
+        <a id="lesson-link" href="7.2-lesson.html">本题讲解 →</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="controls">
+    <div id="progress"></div>
+    <label for="question-picker" class="picker-label">讲义题目</label>
+    <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
+    <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
+  </footer>
+  <dialog id="whole-sheet" aria-labelledby="map-title">
+    <div class="map-head"><div><small>FlippedMath · 7.2 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
+    <div id="map-stage"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以按题显示答案。<a href="sheets/7.2/packet.pdf#page=1">打开 Notes 原 PDF</a></noscript>
+  <script type="application/json" id="sheet-data">{
+  "topic": "7.2",
+  "pages": {
+    "1": 792,
+    "2": 792
+  },
+  "groups": [
+    {
+      "page": 1,
+      "label": "黎曼和 · 从矩形到求和符号",
+      "box": [
+        290,
+        88,
+        291,
+        161
+      ],
+      "time": 43,
+      "items": [
+        {
+          "label": "画左端点矩形",
+          "loc": [
+            294,
+            92,
+            278,
+            32
+          ],
+          "answer": "等分宽度为 \\(\\Delta x=(b-a)/n\\)。例如，将 \\([1,3]\\) 四等分，在每段左端点取高。随着划分变细，对这条连续曲线的面积估计会趋于真实面积。",
+          "ink": "\\Delta x=\\frac{b-a}{n}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M176.80 261.12 L176.80 236.48 L192.51 236.48 L192.51 261.12 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 176.8,
+              "cy": 236.48,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M192.51 261.12 L192.51 221.08 L208.22 221.08 L208.22 261.12 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 192.51,
+              "cy": 221.08,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M208.22 261.12 L208.22 199.52 L223.93 199.52 L223.93 261.12 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 208.22,
+              "cy": 199.52,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M223.93 261.12 L223.93 171.80 L239.64 171.80 L239.64 261.12 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 223.93,
+              "cy": 171.8,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "单个矩形",
+          "loc": [
+            294,
+            141,
+            278,
+            37
+          ],
+          "answer": "把第 \\(i\\) 段的取样点记作 \\(c_i\\)。宽乘高度为 \\(f(c_i)\\Delta x\\)；既可以取端点，也可以取中点。",
+          "ink": "A_i=f(c_i)\\,\\Delta x,\\quad c_i\\in[x_{i-1},x_i]"
+        },
+        {
+          "label": "n 个矩形之和",
+          "loc": [
+            294,
+            197,
+            278,
+            48
+          ],
+          "answer": "\\(S_n=\\sum_{i=1}^nf(c_i)\\,\\Delta x\\)。下标 \\(i\\) 从 \\(1\\) 到 \\(n\\)，每个子区间恰好贡献一项。若分段不等宽，第 \\(i\\) 项要使用 \\(\\Delta x_i=x_i-x_{i-1}\\)。",
+          "ink": "S_n=\\sum_{i=1}^{n} f(c_i)\\,\\Delta x"
+        }
+      ],
+      "context": [
+        132,
+        73,
+        151,
+        199
+      ],
+      "slide": 1
+    },
+    {
+      "page": 1,
+      "label": "定积分 · 极限、上下限与计算器",
+      "box": [
+        131,
+        275,
+        305,
+        151
+      ],
+      "time": 276,
+      "items": [
+        {
+          "label": "从黎曼和取极限",
+          "loc": [
+            138,
+            276,
+            291,
+            26
+          ],
+          "answer": "对连续函数使用等宽分割。令 \\(n\\to\\infty\\)，矩形宽度趋于零，由此得到 \\(\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^{n}f(c_i)\\Delta x\\)。",
+          "ink": "\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^n f(c_i)\\,\\Delta x"
+        },
+        {
+          "label": "标记上下限和被积函数",
+          "loc": [
+            139,
+            333,
+            153,
+            46
+          ],
+          "answer": "\\(a\\) 为下限，\\(b\\) 为上限，\\(f(x)\\) 为被积函数，\\(dx\\) 表示对 \\(x\\) 积分。图上涂色覆盖 \\(1\\le x\\le3\\)。",
+          "ink": "\\begin{gathered}a=1,\\ b=3\\\\ f(x)=x^2+1\\end{gathered}"
+        },
+        {
+          "label": "求真实面积",
+          "loc": [
+            145,
+            384,
+            295,
+            38
+          ],
+          "answer": "\\(\\int_1^3(x^2+1)\\,dx=32/3\\approx10.667\\)。计算器上选用 MATH 菜单中的 fnInt，输入下限 \\(1\\)、上限 \\(3\\) 和函数 \\(x^2+1\\)。该曲线在此区间恒正，故定积分等于蓝色区域面积。",
+          "ink": "\\int_1^3(x^2+1)\\,dx=\\frac{32}{3}\\approx10.667"
+        }
+      ],
+      "context": [
+        441,
+        245,
+        153,
+        185
+      ],
+      "slide": 2
+    },
+    {
+      "page": 1,
+      "label": "梯形近似 · 2 等分",
+      "box": [
+        133,
+        502,
+        151,
+        238
+      ],
+      "time": 579,
+      "items": [
+        {
+          "label": "画梯形并取宽",
+          "loc": [
+            137,
+            666,
+            142,
+            19
+          ],
+          "answer": "每段宽为 \\(1\\)。相邻端点的函数值依次是 \\(2,\\,5,\\,10\\)。将相邻蓝点用线段相连。",
+          "ink": "\\Delta x=1",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M177.04 655.88 L177.04 631.22 L208.46 594.23 L208.46 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 177.04,
+              "cy": 631.22,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M208.46 655.88 L208.46 594.23 L239.88 532.58 L239.88 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 208.46,
+              "cy": 594.23,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "circle",
+              "cx": 239.88,
+              "cy": 532.58,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "梯形和",
+          "loc": [
+            137,
+            689,
+            142,
+            20
+          ],
+          "answer": "每个梯形的面积为 \\(\\tfrac12\\Delta x[f(x_{i-1})+f(x_i)]\\)，逐段相加得到 \\(T_{2}=11\\)。",
+          "ink": "T_{2}=11"
+        },
+        {
+          "label": "与真实值比较",
+          "loc": [
+            136,
+            713,
+            144,
+            23
+          ],
+          "answer": "梯形和比真实面积 \\(32/3\\) 大 \\(\\tfrac{1}{3}\\)。在本题中，细分后梯形顶边更贴近曲线。",
+          "ink": "T_{2}-\\tfrac{32}{3}=\\tfrac{1}{3}"
+        }
+      ],
+      "context": [
+        133,
+        442,
+        464,
+        59
+      ],
+      "slide": 3
+    },
+    {
+      "page": 1,
+      "label": "梯形近似 · 4 等分",
+      "box": [
+        289,
+        502,
+        151,
+        238
+      ],
+      "time": 615,
+      "items": [
+        {
+          "label": "画梯形并取宽",
+          "loc": [
+            293,
+            666,
+            142,
+            19
+          ],
+          "answer": "每段宽为 \\(\\tfrac{1}{2}\\)。相邻端点的函数值依次是 \\(2,\\,\\tfrac{13}{4},\\,5,\\,\\tfrac{29}{4},\\,10\\)。将相邻蓝点用线段相连。",
+          "ink": "\\Delta x=\\tfrac{1}{2}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M333.30 655.88 L333.30 631.22 L349.01 615.81 L349.01 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 333.3,
+              "cy": 631.22,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M349.01 655.88 L349.01 615.81 L364.72 594.23 L364.72 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 349.01,
+              "cy": 615.81,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M364.72 655.88 L364.72 594.23 L380.43 566.49 L380.43 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 364.72,
+              "cy": 594.23,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M380.43 655.88 L380.43 566.49 L396.14 532.58 L396.14 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 380.43,
+              "cy": 566.49,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "circle",
+              "cx": 396.14,
+              "cy": 532.58,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "梯形和",
+          "loc": [
+            293,
+            689,
+            142,
+            20
+          ],
+          "answer": "每个梯形的面积为 \\(\\tfrac12\\Delta x[f(x_{i-1})+f(x_i)]\\)，逐段相加得到 \\(T_{4}=\\tfrac{43}{4}=10.75\\)。 本题展开为 \\(T_4=\\tfrac14[2+2(3.25+5+7.25)+10]=10.75\\)。",
+          "ink": "T_{4}=\\tfrac{43}{4}=10.75"
+        },
+        {
+          "label": "与真实值比较",
+          "loc": [
+            292,
+            713,
+            144,
+            23
+          ],
+          "answer": "梯形和比真实面积 \\(32/3\\) 大 \\(\\tfrac{1}{12}\\)。在本题中，细分后梯形顶边更贴近曲线。",
+          "ink": "T_{4}-\\tfrac{32}{3}=\\tfrac{1}{12}"
+        }
+      ],
+      "context": [
+        133,
+        442,
+        464,
+        59
+      ],
+      "slide": 4
+    },
+    {
+      "page": 1,
+      "label": "梯形近似 · 6 等分",
+      "box": [
+        445,
+        502,
+        151,
+        238
+      ],
+      "time": 632,
+      "items": [
+        {
+          "label": "画梯形并取宽",
+          "loc": [
+            449,
+            666,
+            142,
+            19
+          ],
+          "answer": "每段宽为 \\(\\tfrac{1}{3}\\)。相邻端点的函数值依次是 \\(2,\\,\\tfrac{25}{9},\\,\\tfrac{34}{9},\\,5,\\,\\tfrac{58}{9},\\,\\tfrac{73}{9},\\,10\\)。将相邻蓝点用线段相连。",
+          "ink": "\\Delta x=\\tfrac{1}{3}",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M489.54 655.88 L489.54 631.22 L500.01 621.63 L500.01 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 489.54,
+              "cy": 631.22,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M500.01 655.88 L500.01 621.63 L510.49 609.30 L510.49 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 500.01,
+              "cy": 621.63,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M510.49 655.88 L510.49 609.30 L520.96 594.23 L520.96 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 510.49,
+              "cy": 609.3,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M520.96 655.88 L520.96 594.23 L531.43 576.42 L531.43 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 520.96,
+              "cy": 594.23,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M531.43 655.88 L531.43 576.42 L541.91 555.87 L541.91 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 531.43,
+              "cy": 576.42,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M541.91 655.88 L541.91 555.87 L552.38 532.58 L552.38 655.88 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 541.91,
+              "cy": 555.87,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "circle",
+              "cx": 552.38,
+              "cy": 532.58,
+              "r": 1.28,
+              "fill": "#164d78"
+            }
+          ]
+        },
+        {
+          "label": "梯形和",
+          "loc": [
+            449,
+            689,
+            142,
+            20
+          ],
+          "answer": "每个梯形的面积为 \\(\\tfrac12\\Delta x[f(x_{i-1})+f(x_i)]\\)，逐段相加得到 \\(T_{6}=\\tfrac{289}{27}\\approx10.704\\)。",
+          "ink": "T_{6}=\\tfrac{289}{27}\\approx10.704"
+        },
+        {
+          "label": "与真实值比较",
+          "loc": [
+            448,
+            713,
+            144,
+            23
+          ],
+          "answer": "梯形和比真实面积 \\(32/3\\) 大 \\(\\tfrac{1}{27}\\)。在本题中，细分后梯形顶边更贴近曲线。",
+          "ink": "T_{6}-\\tfrac{32}{3}=\\tfrac{1}{27}"
+        }
+      ],
+      "context": [
+        133,
+        442,
+        464,
+        59
+      ],
+      "slide": 5
+    },
+    {
+      "page": 2,
+      "label": "抛物线 a · 三个梯形",
+      "box": [
+        145,
+        66,
+        446,
+        95
+      ],
+      "time": 1031,
+      "items": [
+        {
+          "label": "分点与图示",
+          "loc": [
+            149,
+            86,
+            287,
+            22
+          ],
+          "answer": "分点为 \\(-1,0,1,2\\)，每段宽 \\(1\\)。右图连接了四个端点，红线是 \\(y=10-x^2\\)。",
+          "ink": "\\Delta x=1,\\quad f(-1),f(0),f(1),f(2)=9,10,9,6",
+          "draw": [
+            {
+              "type": "path",
+              "d": "M452.00 156.00 L559.00 156.00",
+              "fill": "none",
+              "stroke": "#5d6c70",
+              "stroke-width": 0.6,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M493.00 156.00 L493.00 89.00",
+              "fill": "none",
+              "stroke": "#5d6c70",
+              "stroke-width": 0.6,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            },
+            {
+              "type": "path",
+              "d": "M467.00 156.00 L467.00 102.00 L493.00 96.00 L493.00 156.00 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 467,
+              "cy": 102,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M493.00 156.00 L493.00 96.00 L519.00 102.00 L519.00 156.00 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 493,
+              "cy": 96,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M519.00 156.00 L519.00 102.00 L545.00 120.00 L545.00 156.00 Z",
+              "fill": "#6ea9cc",
+              "stroke": "#205a84",
+              "stroke-width": 0.84,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round",
+              "fill-opacity": 0.24
+            },
+            {
+              "type": "circle",
+              "cx": 519,
+              "cy": 102,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "circle",
+              "cx": 545,
+              "cy": 120,
+              "r": 1.28,
+              "fill": "#164d78"
+            },
+            {
+              "type": "path",
+              "d": "M455.04 108.79 L456.71 107.69 L458.39 106.63 L460.06 105.63 L461.73 104.68 L463.40 103.77 L465.08 102.92 L466.75 102.12 L468.42 101.36 L470.09 100.66 L471.77 100.00 L473.44 99.40 L475.11 98.84 L476.78 98.33 L478.46 97.88 L480.13 97.47 L481.80 97.11 L483.48 96.81 L485.15 96.55 L486.82 96.34 L488.49 96.18 L490.17 96.07 L491.84 96.01 L493.51 96.00 L495.18 96.04 L496.86 96.13 L498.53 96.27 L500.20 96.46 L501.87 96.70 L503.55 96.99 L505.22 97.33 L506.89 97.71 L508.57 98.15 L510.24 98.64 L511.91 99.17 L513.58 99.76 L515.26 100.40 L516.93 101.08 L518.60 101.82 L520.27 102.60 L521.95 103.44 L523.62 104.32 L525.29 105.26 L526.96 106.24 L528.64 107.27 L530.31 108.36 L531.98 109.49 L533.66 110.67 L535.33 111.90 L537.00 113.18 L538.67 114.52 L540.35 115.90 L542.02 117.33 L543.69 118.81 L545.36 120.34 L547.04 121.92 L548.71 123.55 L550.38 125.23 L552.05 126.95 L553.73 128.73 L555.40 130.56",
+              "fill": "none",
+              "stroke": "#993d51",
+              "stroke-width": 1.2,
+              "stroke-linejoin": "round",
+              "stroke-linecap": "round"
+            }
+          ]
+        },
+        {
+          "label": "三项相加",
+          "loc": [
+            148,
+            113,
+            289,
+            37
+          ],
+          "answer": "三个梯形面积分别为 \\(9.5,9.5,7.5\\)，合计 \\(26.5=53/2\\)。",
+          "ink": "T_3=\\tfrac{9+10}{2}+\\tfrac{10+9}{2}+\\tfrac{9+6}{2}=\\tfrac{53}{2}"
+        }
+      ],
+      "context": [
+        131,
+        18,
+        440,
+        48
+      ],
+      "slide": 6
+    },
+    {
+      "page": 2,
+      "label": "抛物线 b–c · 估计方向与准确值",
+      "box": [
+        146,
+        163,
+        441,
+        140
+      ],
+      "time": 1172,
+      "items": [
+        {
+          "label": "b · 估计方向",
+          "loc": [
+            155,
+            181,
+            407,
+            30
+          ],
+          "answer": "抛物线凹向下，各段的弦在图像下方，因此梯形和是低估。",
+          "ink": "f^{\\prime\\prime}(x)=-2\u003c0,\\qquad T_3\u003c\\int_{-1}^{2}f(x)\\,dx"
+        },
+        {
+          "label": "c · 准确值与误差",
+          "loc": [
+            154,
+            244,
+            411,
+            43
+          ],
+          "answer": "计算器的定积分功能给出 \\(27\\)。也可用原函数 \\(10x-x^3/3\\) 复核。梯形近似比准确值小 \\(27-26.5=0.5\\)。",
+          "ink": "\\int_{-1}^2(10-x^2)\\,dx=27,\\qquad 27-26.5=0.5"
+        }
+      ],
+      "context": [
+        131,
+        18,
+        440,
+        48
+      ],
+      "slide": 7
+    },
+    {
+      "page": 2,
+      "label": "顾客服务率 · 四段梯形和",
+      "box": [
+        130,
+        438,
+        454,
+        156
+      ],
+      "time": 1247,
+      "items": [
+        {
+          "label": "各段时长与平均服务率",
+          "loc": [
+            138,
+            486,
+            430,
+            38
+          ],
+          "answer": "四段时长为 \\(2,1,3,4\\) 小时，端点服务率的平均数依次为 \\(40.5,40,39,45\\) 人/小时。例如第一段的平均数为 \\((37+44)/2=40.5\\)。",
+          "ink": "\\Delta t_i:2,1,3,4\\qquad \\overline{R}_i:40.5,40,39,45"
+        },
+        {
+          "label": "估计新增人数",
+          "loc": [
+            138,
+            537,
+            430,
+            43
+          ],
+          "answer": "四段分别估计新增 \\(81,40,117,180\\) 人，故 \\(\\int_0^{10}R(t)\\,dt\\approx418\\) 人。",
+          "ink": "2(40.5)+1(40)+3(39)+4(45)=418"
+        }
+      ],
+      "context": [
+        127,
+        312,
+        454,
+        119
+      ],
+      "slide": 8
+    },
+    {
+      "page": 2,
+      "label": "顾客服务率 · 加上初始人数",
+      "box": [
+        130,
+        598,
+        454,
+        60
+      ],
+      "time": 1475,
+      "items": [
+        {
+          "label": "已服务总数",
+          "loc": [
+            143,
+            631,
+            431,
+            23
+          ],
+          "answer": "开始时已服务 \\(200\\) 人，十小时内又服务约 \\(418\\) 人，总计约 \\(618\\) 人。",
+          "ink": "N(10)=200+\\int_0^{10}R(t)\\,dt\\approx 200+418=618"
+        }
+      ],
+      "context": [
+        127,
+        312,
+        454,
+        119
+      ],
+      "slide": 9
+    },
+    {
+      "page": 2,
+      "label": "Notes 小结 · 梯形公式与凹向",
+      "box": [
+        19,
+        659,
+        577,
+        127
+      ],
+      "time": 1512,
+      "items": [
+        {
+          "label": "梯形求和",
+          "loc": [
+            138,
+            667,
+            443,
+            47
+          ],
+          "answer": "\\(T=\\sum_{i=1}^{n}\\tfrac12[f(x_{i-1})+f(x_i)](x_i-x_{i-1})\\)。左右端点的函数值决定每段平均高度，\\(x_i-x_{i-1}\\) 是实际宽度。",
+          "ink": "T=\\sum_{i=1}^n\\frac{f(x_{i-1})+f(x_i)}{2}\\,(x_i-x_{i-1})"
+        },
+        {
+          "label": "凹向与高低估",
+          "loc": [
+            138,
+            721,
+            443,
+            45
+          ],
+          "answer": "若整段图像凹向上，弦在图像上方，梯形和高估或等于精确值。若图像凹向下，方向相反。",
+          "ink": "f^{\\prime\\prime}\\ge0\\ \\Rightarrow\\ T\\ge\\int_a^b f(x)\\,dx,\\quad f^{\\prime\\prime}\\le0\\ \\Rightarrow\\ T\\le\\int_a^b f(x)\\,dx"
+        }
+      ],
+      "slide": 10
+    }
+  ]
+}</script>
+</body></html>
