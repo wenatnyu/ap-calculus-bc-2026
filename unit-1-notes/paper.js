@@ -200,6 +200,7 @@
       const count = groups[current].items.length;
       const allOpen = answered.size === count;
       actionIcon(toggleAllButton, allOpen ? 'collapse-all' : 'expand-all', allOpen ? '收起本组全部答案' : '显示本组全部答案');
+      toggleAllButton.setAttribute('aria-expanded', String(allOpen));
       toggleAllButton.hidden = answerList.hidden || count < 2;
     }
     paint();
@@ -237,6 +238,10 @@
       return section;
     });
     answerList.replaceChildren(...entries);
+    if (toggleAllButton) {
+      const bodies = answerList.querySelectorAll('.answer-body');
+      toggleAllButton.setAttribute('aria-controls', Array.from(bodies, body => body.id).join(' '));
+    }
     updateAnswers();
   }
 
@@ -307,7 +312,6 @@
       updateAnswers();
     });
   }
-  toggleAllButton?.setAttribute('aria-controls', answerList.id);
   toggleAllButton?.addEventListener('click', toggleAll);
   const lessonLink = byId('lesson-link');
   actionIcon(lessonLink, 'lesson', '本题讲解');
@@ -321,7 +325,7 @@
   });
   const locate = byId('locate');
   const dismiss = byId('dismiss');
-  actionIcon(locate, 'locate', '整页定位');
+  actionIcon(locate, 'locate', '定位原题（整页）');
   actionIcon(dismiss, 'close', '关闭整页定位');
   locate?.addEventListener('click', () => { dialog?.showModal(); paint(); });
   dismiss?.addEventListener('click', () => dialog?.close());

@@ -39,7 +39,7 @@ a:focus-visible,button:focus-visible { outline:3px solid #1d7860;outline-offset:
 .notes-home:hover,.unit-link:hover { color:var(--green);text-decoration:underline;text-underline-offset:3px; }
 .lang-switch { display:none; }
 .directory-heading {
-  isolation:isolate;position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(160px,20vw,265px);align-items:center;
+  isolation:isolate;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
   gap:18px; padding:clamp(12px,1.75vh,21px) clamp(18px,2.6vw,38px);
   border:1px solid #d9e7dc;border-radius:12px;background:linear-gradient(105deg,#eaf5ec 4%,#edf5ec 58%,#e0efe5);
   margin-bottom:clamp(10px,1.9vh,20px);
@@ -52,7 +52,14 @@ h1 { margin:0; }
 .chapter-en { display:block;font-size:clamp(32px,3.45vw,54px);line-height:1.035;letter-spacing:-.045em;font-weight:640;color:#143c30;text-wrap:balance; }
 .long-title .chapter-en { font-size:clamp(26px,2.55vw,42px);line-height:1.06;letter-spacing:-.043em; }
 .chapter-zh { display:block;margin-top:5px;font-size:14px;line-height:1.35;font-weight:500;letter-spacing:.045em;color:#3d5e51; }
-.chapter-figure { align-self:center;justify-self:end;width:100%;height:clamp(72px,12vh,118px); }
+.chapter-mark {
+  justify-self:end;
+  color:#46735f;
+  font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;
+  font-size:clamp(27px,2.5vw,39px);
+  line-height:1;
+  math-style:normal;
+}
 .catalog-list {
   min-width:0;min-height:0;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));
   grid-template-rows:repeat(var(--rows),max-content);grid-auto-flow:column;align-content:start;
@@ -98,7 +105,6 @@ h1 { margin:0; }
 @media (min-width:720px) and (max-height:749px) {
   .directory-top { min-height:42px; }
   .directory-heading { margin-bottom:8px;padding-block:9px; }
-  .chapter-figure { height:70px; }
   .lesson { min-height:42px;padding-block:4px; }
   .catalog-review { min-height:35px; }
   .directory-footer { min-height:35px;padding-block:3px; }
@@ -111,14 +117,17 @@ h1 { margin:0; }
   .notes-home {font-size:12.5px;min-height:40px;}
   .top-actions {gap:10px;}
   .directory[data-paged] .lang-switch {display:grid;place-content:center;min-height:34px;min-width:36px;font-size:12px;font-weight:650;color:var(--green);}
-  .directory-heading { grid-template-columns:minmax(0,1fr) minmax(65px,22%);gap:7px;margin-bottom:8px;padding:11px 13px;border-radius:9px; }
-  .chapter-figure {height:56px;}
+  .directory-heading {grid-template-columns:minmax(0,1fr) auto;gap:2px 7px;margin-bottom:8px;padding:11px 13px;border-radius:9px;}
+  .chapter-info {display:contents;}
+  .chapter-info > .edition {grid-column:1 / -1;}
+  .chapter-info > h1 {grid-column:1;grid-row:2;}
+  .chapter-mark {grid-column:2;grid-row:2;font-size:clamp(17px,4vw,23px);}
   .edition {font-size:11px;margin-bottom:4px;gap:6px;}
   .edition [lang=en] {font-size:11px;}
   .edition-rule {width:10px;}
   .chapter-count {font-size:11px;padding-left:6px;}
   .chapter-en {display:none;}
-  .chapter-zh {font-size:clamp(20px,5.4vw,30px);font-weight:660;letter-spacing:-.035em;line-height:1.2;margin:0;color:#193b30;}
+  .chapter-zh {text-wrap:balance;font-size:clamp(20px,5.4vw,30px);font-weight:660;letter-spacing:-.035em;line-height:1.2;margin:0;color:#193b30;}
   .catalog-list {column-gap:clamp(8px,2.6vw,17px);}
   .lesson {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:3px;min-height:clamp(45px,6.65dvh,59px);padding:4px 2px;}
   .number {font-size:12px;line-height:1.15;letter-spacing:0;}
@@ -143,7 +152,6 @@ h1 { margin:0; }
   .directory-top { min-height:37px; }
   .directory-heading { padding-block:6px; margin-bottom:5px; }
   .chapter-en { font-size:clamp(27px,3vw,37px); }
-  .chapter-figure { height:54px; }
   .lesson { padding-block:3px; min-height:39px; }
   .title-zh { line-height:1.25; }
 }
@@ -157,7 +165,6 @@ h1 { margin:0; }
   .directory-top { min-height:37px; }
   .notes-home { min-height:35px; }
   .directory-heading { padding-block:7px; margin-bottom:5px; }
-  .chapter-figure { height:40px; }
   .directory-footer { min-height:33px; }
   .lesson { min-height:41px; gap:2px; padding-block:2px; }
   .catalog-review,.catalog-supplement { padding-block:2px; }
