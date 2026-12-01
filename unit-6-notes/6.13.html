@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "Infinite limits of integration",
+      "label": "无穷积分限（infinite limits of integration）",
       "box": [
         104,
         88,
@@ -62,8 +62,8 @@
       "time": 40,
       "items": [
         {
-          "label": "导入 · 两类反常积分",
-          "answer": "\\(\\displaystyle\\int_1^\\infty\\frac1x\\,dx\\) 的上限无穷；\\(\\displaystyle\\int_{-1}^1\\frac1x\\,dx\\) 的积分区间包含无穷间断点 \\(x=0\\)。",
+          "label": "导入 · 两类反常积分（improper integral）",
+          "answer": "\\(\\displaystyle\\int_1^\\infty\\frac1x\\,dx\\) 的上限无穷；\\(\\displaystyle\\int_{-1}^1\\frac1x\\,dx\\) 的积分区间包含无穷间断点（infinite discontinuity） \\(x=0\\)。",
           "loc": [
             166,
             123,
@@ -99,7 +99,7 @@
     },
     {
       "page": 1,
-      "label": "1 · A finite area",
+      "label": "1 · 有限面积（finite area）",
       "box": [
         106,
         286,
@@ -130,7 +130,7 @@
         },
         {
           "label": "1 · 面积与结论",
-          "answer": "\\(\\displaystyle\\lim_{b\\to\\infty}\\left(\\frac13-\\frac{1}{3b^3}\\right)=\\frac13\\)，所以积分收敛，面积为 \\(\\frac13\\)。",
+          "answer": "\\(\\displaystyle\\lim_{b\\to\\infty}\\left(\\frac13-\\frac{1}{3b^3}\\right)=\\frac13\\)，所以积分收敛（convergence），面积为 \\(\\frac13\\)。",
           "loc": [
             115,
             392,
@@ -144,7 +144,7 @@
     },
     {
       "page": 1,
-      "label": "Convergence and divergence",
+      "label": "收敛（convergence）与发散（divergence）",
       "box": [
         105,
         497,
@@ -154,7 +154,7 @@
       "time": 320,
       "items": [
         {
-          "label": "术语 · 有有限极限",
+          "label": "术语 · 有有限极限（finite limit）",
           "answer": "极限存在且为有限实数时，积分收敛，原题填 \\(\\text{converge}\\)。",
           "loc": [
             344,
@@ -165,7 +165,7 @@
           "ink": "\\text{converge}"
         },
         {
-          "label": "术语 · 无有限极限",
+          "label": "术语 · 无有限极限（no finite limit）",
           "answer": "无有限极限时，积分发散，原题填 \\(\\text{diverge}\\)。趋于 \\(+\\infty\\) 或 \\(-\\infty\\) 也属于发散。",
           "loc": [
             189,
@@ -216,8 +216,8 @@
           ]
         },
         {
-          "label": "2 · 发散",
-          "answer": "\\(\\displaystyle\\lim_{b\\to\\infty}\\ln b=+\\infty\\)，所以此反常积分发散。",
+          "label": "2 · 发散（divergence）",
+          "answer": "\\(\\displaystyle\\lim_{b\\to\\infty}\\ln b=+\\infty\\)，所以此反常积分（improper integral）发散。",
           "loc": [
             115,
             600,
@@ -231,7 +231,7 @@
     },
     {
       "page": 1,
-      "label": "The improper p-integral",
+      "label": "反常 p 积分（improper p-integral）",
       "box": [
         105,
         660,
@@ -241,7 +241,7 @@
       "time": 440,
       "items": [
         {
-          "label": "收敛时的指数",
+          "label": "收敛（convergence）时的指数",
           "answer": "若 \\(p>1\\)，则 \\(1-p\u003c0\\)，故 \\(\\displaystyle\\int_1^\\infty x^{-p}\\,dx=\\frac{1}{p-1}\\)。",
           "loc": [
             318,
@@ -252,7 +252,7 @@
           "ink": "p>1"
         },
         {
-          "label": "发散时的指数",
+          "label": "发散（divergence）时的指数",
           "answer": "\\(p=1\\) 时得到对数发散。\\(p\u003c1\\) 时 \\(b^{1-p}\\) 随 \\(b\\to\\infty\\) 无界，故 \\(p\\le1\\) 时均发散。",
           "loc": [
             437,
@@ -278,7 +278,7 @@
       "items": [
         {
           "label": "3 · 分开两个端点",
-          "answer": "取分割点 \\(0\\)，写成 \\(\\displaystyle\\int_{-\\infty}^{0}e^x\\,dx+\\int_0^\\infty e^x\\,dx\\)。左半段为 \\(\\displaystyle\\lim_{a\\to-\\infty}(1-e^a)=1\\)。",
+          "answer": "取分割点（point of subdivision） \\(0\\)，写成 \\(\\displaystyle\\int_{-\\infty}^{0}e^x\\,dx+\\int_0^\\infty e^x\\,dx\\)。左半段为 \\(\\displaystyle\\lim_{a\\to-\\infty}(1-e^a)=1\\)。",
           "loc": [
             116,
             215,
@@ -288,7 +288,7 @@
           "ink": "\\int_{-\\infty}^0 e^x\\,dx=\\lim_{a\\to-\\infty}(1-e^a)=1"
         },
         {
-          "label": "3 · 发散的一侧",
+          "label": "3 · 发散（divergence）的一侧",
           "answer": "右半段为 \\(\\displaystyle\\lim_{b\\to\\infty}(e^b-1)=+\\infty\\)。右半段发散，所以整个积分发散。",
           "loc": [
             116,
@@ -303,7 +303,7 @@
     },
     {
       "page": 2,
-      "label": "Infinite discontinuities at an endpoint",
+      "label": "端点处的无穷间断（infinite discontinuity at an endpoint）",
       "box": [
         104,
         308,
@@ -313,7 +313,7 @@
       "time": 720,
       "items": [
         {
-          "label": "在右端点间断",
+          "label": "在右端点（right endpoint）间断",
           "answer": "右端点 \\(b\\) 有无穷间断，截断上限 \\(t\\) 从区间内部趋近 \\(b\\)，即 \\(t\\to b^-\\)。",
           "loc": [
             330,
@@ -324,7 +324,7 @@
           "ink": "\\displaystyle \\lim_{t\\to b^-}\\int_a^t f(x)\\,dx"
         },
         {
-          "label": "在左端点间断",
+          "label": "在左端点（left endpoint）间断",
           "answer": "左端点 \\(a\\) 有无穷间断，截断下限 \\(t\\) 从区间内部趋近 \\(a\\)，即 \\(t\\to a^+\\)。",
           "loc": [
             330,
@@ -349,7 +349,7 @@
       "time": 840,
       "items": [
         {
-          "label": "4 · 写出单侧极限",
+          "label": "4 · 写出单侧极限（one-sided limit）",
           "answer": "分母在 \\(x=0\\) 为零。因 \\(\\frac{d}{dx}\\sqrt{x^2+4x}=\\frac{x+2}{\\sqrt{x^2+4x}}\\)（\\(x>0\\)），写成一个右极限。",
           "loc": [
             117,
@@ -361,7 +361,7 @@
         },
         {
           "label": "4 · 计算面积",
-          "answer": "\\(\\displaystyle\\lim_{t\\to0^+}\\left(\\sqrt{12}-\\sqrt{t^2+4t}\\right)=2\\sqrt3\\)，所以积分收敛。",
+          "answer": "\\(\\displaystyle\\lim_{t\\to0^+}\\left(\\sqrt{12}-\\sqrt{t^2+4t}\\right)=2\\sqrt3\\)，所以积分收敛（convergence）。",
           "loc": [
             117,
             521,
@@ -375,7 +375,7 @@
     },
     {
       "page": 2,
-      "label": "5 · An interior discontinuity",
+      "label": "5 · 区间内部的间断点（interior discontinuity）",
       "box": [
         105,
         573,
@@ -397,7 +397,7 @@
         },
         {
           "label": "5 · 右半段与结论",
-          "answer": "右半段为 \\(\\displaystyle\\lim_{t\\to0^+}[\\ln x]_t^1=+\\infty\\)。两段各自发散，因此原反常积分发散。",
+          "answer": "右半段为 \\(\\displaystyle\\lim_{t\\to0^+}[\\ln x]_t^1=+\\infty\\)。两段各自发散（divergence），因此原反常积分（improper integral）发散。",
           "loc": [
             117,
             675,

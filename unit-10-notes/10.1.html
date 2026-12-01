@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "数列 · 项与下标",
+      "label": "数列 · 项与下标（index）",
       "box": [
         104,
         88,
@@ -150,7 +150,7 @@
     },
     {
       "page": 1,
-      "label": "单调性与有界性",
+      "label": "单调性（monotonicity）与有界性",
       "box": [
         103,
         248,
@@ -166,7 +166,7 @@
             220,
             41
           ],
-          "answer": "\\(a_n\\le a_{n+1}\\) 对所有 \\(n\\) 成立时单调不减；\\(a_n\\ge a_{n+1}\\) 对所有 \\(n\\) 成立时单调不增。",
+          "answer": "\\(a_n\\le a_{n+1}\\) 对所有 \\(n\\) 成立时单调不减（nondecreasing）；\\(a_n\\ge a_{n+1}\\) 对所有 \\(n\\) 成立时单调不增（nonincreasing）。",
           "masks": [
             [
               111,
@@ -177,7 +177,7 @@
           ]
         },
         {
-          "label": "有界 · 上界与下界",
+          "label": "有界 · 上界（upper bound）与下界（lower bound）",
           "loc": [
             336,
             282,
@@ -200,7 +200,7 @@
     },
     {
       "page": 1,
-      "label": "无穷级数、部分和与通项",
+      "label": "无穷级数（infinite series）、部分和与通项",
       "box": [
         103,
         345,
@@ -216,11 +216,11 @@
             43,
             24
           ],
-          "answer": "原图在 \\(a_n\\) 后仍应继续相加：\\(\\sum_{k=1}^{\\infty}a_k=a_1+a_2+\\cdots+a_n+\\cdots\\)（收敛时取其和）。",
+          "answer": "原图在 \\(a_n\\) 后仍应继续相加：\\(\\sum_{k=1}^{\\infty}a_k=a_1+a_2+\\cdots+a_n+\\cdots\\)（收敛（convergence）时取其和）。",
           "ink": "+\\cdots"
         },
         {
-          "label": "部分和",
+          "label": "部分和（partial sum）",
           "loc": [
             257,
             442,
@@ -238,7 +238,7 @@
           ]
         },
         {
-          "label": "通项的意义",
+          "label": "通项（general term）的意义",
           "loc": [
             331,
             515,
@@ -265,7 +265,7 @@
     },
     {
       "page": 1,
-      "label": "1 · 第四项与第四个部分和",
+      "label": "1 · 第四项与第四个部分和（partial sum）",
       "box": [
         103,
         584,
@@ -312,7 +312,7 @@
     },
     {
       "page": 2,
-      "label": "收敛与发散 · 定义",
+      "label": "收敛（convergence）与发散 · 定义",
       "box": [
         101,
         40,
@@ -328,7 +328,7 @@
             247,
             25
           ],
-          "answer": "若 \\(S_n\\to S\\) 且 \\(S\\) 为有限数，则级数收敛，其和为 \\(S\\)。",
+          "answer": "若 \\(S_n\\to S\\) 且 \\(S\\) 为有限数，则级数收敛（the series converges），其和为 \\(S\\)。",
           "ink": [
             {
               "box": [
@@ -351,14 +351,14 @@
           ]
         },
         {
-          "label": "发散",
+          "label": "发散（divergence）",
           "loc": [
             191,
             146,
             176,
             22
           ],
-          "answer": "如果部分和数列没有有限极限，级数就发散。",
+          "answer": "如果部分和数列（sequence of partial sums）没有有限极限（finite limit），级数就发散。",
           "ink": [
             {
               "box": [
@@ -395,7 +395,7 @@
       ],
       "items": [
         {
-          "label": "2 · 部分和",
+          "label": "2 · 部分和（partial sum）",
           "loc": [
             122,
             224,
@@ -413,7 +413,7 @@
             383,
             44
           ],
-          "answer": "把 \\(S_n\\) 与 \\(S_n/2\\) 相减得 \\(S_n=1-2^{-n}\\)，故该级数收敛到 \\(1\\)。",
+          "answer": "把 \\(S_n\\) 与 \\(S_n/2\\) 相减得 \\(S_n=1-2^{-n}\\)，故该级数收敛（the series converges）到 \\(1\\)。",
           "ink": "S_n=1-2^{-n}\\longrightarrow 1"
         }
       ],
@@ -422,7 +422,7 @@
     },
     {
       "page": 2,
-      "label": "3 · 计算器与部分和",
+      "label": "3 · 计算器与部分和（partial sum）",
       "box": [
         103,
         354,
@@ -458,7 +458,7 @@
     },
     {
       "page": 2,
-      "label": "4 · 自然数之和",
+      "label": "4 · 自然数之和 · 部分和（partial sum）",
       "box": [
         103,
         445,
@@ -474,7 +474,7 @@
             378,
             55
           ],
-          "answer": "\\(S_n=1+2+\\cdots+n=n(n+1)/2\\) 无界，所以级数发散。",
+          "answer": "\\(S_n=1+2+\\cdots+n=n(n+1)/2\\) 无界，所以级数发散（the series diverges）。",
           "ink": "S_n=\\dfrac{n(n+1)}2\\longrightarrow+\\infty"
         }
       ],

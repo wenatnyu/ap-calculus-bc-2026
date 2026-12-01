@@ -61,7 +61,7 @@
       ],
       "items": [
         {
-          "label": "速率公式",
+          "label": "速率（speed）公式",
           "answer": "\\(\\mathbf v=\\mathbf r^{\\prime}\\)，\\(\\mathbf a=\\mathbf r^{\\prime\\prime}\\)，速率是非负实数 \\(\\|\\mathbf v\\|=\\sqrt{[x^{\\prime}(t)]^2+[y^{\\prime}(t)]^2}\\)。",
           "loc": [
             280,
@@ -86,7 +86,7 @@
       ],
       "items": [
         {
-          "label": "1 · 速度向量",
+          "label": "1 · 速度向量（velocity vector）",
           "answer": "对两个分量分别求导，内层导数 \\(1/5\\) 与系数 \\(5\\) 抵消，故 \\(\\mathbf v(t)=\\langle\\cos(t/5),-\\sin(t/5)\\rangle\\)。",
           "loc": [
             116,
@@ -97,7 +97,7 @@
           "ink": "\\mathbf v(t)=\\langle\\cos(t/5),-\\sin(t/5)\\rangle"
         },
         {
-          "label": "1 · 速率",
+          "label": "1 · 速率（speed）",
           "answer": "\\(\\|\\mathbf v(t)\\|=\\sqrt{\\cos^2(t/5)+\\sin^2(t/5)}=1\\)。",
           "loc": [
             116,
@@ -108,8 +108,8 @@
           "ink": "\\|\\mathbf v(t)\\|=1"
         },
         {
-          "label": "1 · 加速度向量",
-          "answer": "对速度再求导，得 \\(\\mathbf a(t)=\\langle-\\tfrac15\\sin(t/5),-\\tfrac15\\cos(t/5)\\rangle\\)。",
+          "label": "1 · 加速度向量（acceleration vector）",
+          "answer": "对速度（velocity）再求导，得 \\(\\mathbf a(t)=\\langle-\\tfrac15\\sin(t/5),-\\tfrac15\\cos(t/5)\\rangle\\)。",
           "loc": [
             116,
             353,
@@ -133,8 +133,8 @@
       ],
       "items": [
         {
-          "label": "加速 · 直线运动",
-          "answer": "一维运动中，速度与加速度同号时速率增大。平面运动中，当 \\(\\|\\mathbf v\\|>0\\) 时，\\(\\dfrac{d}{dt}\\|\\mathbf v\\|=\\dfrac{\\mathbf v\\cdot\\mathbf a}{\\|\\mathbf v\\|}\\)，因此 \\(\\mathbf v\\cdot\\mathbf a>0\\) 表示速率正在增大。",
+          "label": "加速（speeding up） · 直线运动",
+          "answer": "一维运动中，速度（velocity）与加速度（acceleration）同号时速率增大。平面运动中，当 \\(\\|\\mathbf v\\|>0\\) 时，\\(\\dfrac{d}{dt}\\|\\mathbf v\\|=\\dfrac{\\mathbf v\\cdot\\mathbf a}{\\|\\mathbf v\\|}\\)，因此 \\(\\mathbf v\\cdot\\mathbf a>0\\) 表示速率正在增大。",
           "loc": [
             291,
             412,
@@ -144,8 +144,8 @@
           "ink": "\\text{the same sign (1D)}"
         },
         {
-          "label": "减速 · 直线运动",
-          "answer": "一维运动中，速度与加速度异号时速率减小。平面运动中，若 \\(\\mathbf v\\cdot\\mathbf a\u003c0\\)，则速率正在减小。",
+          "label": "减速（slowing down） · 直线运动",
+          "answer": "一维运动中，速度与加速度异号时速率（speed）减小。平面运动中，若 \\(\\mathbf v\\cdot\\mathbf a\u003c0\\)，则速率正在减小。",
           "loc": [
             291,
             452,
@@ -160,7 +160,7 @@
     },
     {
       "page": 1,
-      "label": "2 · Velocity and acceleration",
+      "label": "2 · 速度（velocity）与加速度（acceleration）",
       "box": [
         106,
         480,
@@ -205,7 +205,7 @@
       ],
       "items": [
         {
-          "label": "3 · 指定时刻的速度向量",
+          "label": "3 · 指定时刻的速度向量（velocity vector）",
           "answer": "\\(\\mathbf v(t)=\\langle3,-2te^{-t^2}\\rangle\\)，因此 \\(\\mathbf v(2)=\\langle3,-4e^{-4}\\rangle\\)。",
           "loc": [
             116,
@@ -216,7 +216,7 @@
           "ink": "\\mathbf v(2)=\\langle3,-4e^{-4}\\rangle"
         },
         {
-          "label": "3 · 速率",
+          "label": "3 · 速率（speed）",
           "answer": "\\(\\|\\mathbf v(2)\\|=\\sqrt{3^2+(-4e^{-4})^2}=\\sqrt{9+16e^{-8}}\\approx3.000894\\)。",
           "loc": [
             116,
@@ -241,8 +241,8 @@
       ],
       "items": [
         {
-          "label": "路程公式",
-          "answer": "从 \\(t=a\\) 到 \\(t=b\\) 的总路程为 \\(\\displaystyle\\int_a^b\\|\\mathbf v(t)\\|\\,dt=\\int_a^b\\sqrt{[x^{\\prime}(t)]^2+[y^{\\prime}(t)]^2}\\,dt\\)。",
+          "label": "路程公式（distance traveled formula）",
+          "answer": "从 \\(t=a\\) 到 \\(t=b\\) 的总路程（total distance traveled）为 \\(\\displaystyle\\int_a^b\\|\\mathbf v(t)\\|\\,dt=\\int_a^b\\sqrt{[x^{\\prime}(t)]^2+[y^{\\prime}(t)]^2}\\,dt\\)。",
           "loc": [
             291,
             679,
@@ -278,7 +278,7 @@
         },
         {
           "label": "4 · 用定积分找位置",
-          "answer": "位置也等于初始位置加位移，\\(\\mathbf r(3)=\\langle1,2\\rangle+\\int_0^3\\langle2t+1,5\\rangle\\,dt=\\langle1,2\\rangle+\\langle12,15\\rangle=\\langle13,17\\rangle\\)。",
+          "answer": "位置也等于初始位置（initial position）加位移（displacement），\\(\\mathbf r(3)=\\langle1,2\\rangle+\\int_0^3\\langle2t+1,5\\rangle\\,dt=\\langle1,2\\rangle+\\langle12,15\\rangle=\\langle13,17\\rangle\\)。",
           "loc": [
             116,
             142,
@@ -288,8 +288,8 @@
           "ink": "\\displaystyle\\mathbf r(3)=\\langle1,2\\rangle+\\int_0^3\\langle2t+1,5\\rangle\\,dt=\\langle13,17\\rangle"
         },
         {
-          "label": "4 · 总路程",
-          "answer": "对速率积分得 \\(\\displaystyle D=\\int_0^3\\sqrt{(2t+1)^2+25}\\,dt\\approx19.649889\\)，取三位小数为 \\(19.650\\)。",
+          "label": "4 · 总路程（total distance traveled）",
+          "answer": "对速率（speed）积分得 \\(\\displaystyle D=\\int_0^3\\sqrt{(2t+1)^2+25}\\,dt\\approx19.649889\\)，取三位小数为 \\(19.650\\)。",
           "loc": [
             116,
             194,
@@ -313,8 +313,8 @@
       ],
       "items": [
         {
-          "label": "5a · 向右的时刻",
-          "answer": "横向速度 \\(x^{\\prime}(t)=2e^{-t/4}>0\\)，因此粒子在所有 \\(t\\ge0\\) 的时刻都向右运动。",
+          "label": "5a · 向右的时刻（times when the particle moves right）",
+          "answer": "横向速度（horizontal velocity） \\(x^{\\prime}(t)=2e^{-t/4}>0\\)，因此粒子在所有 \\(t\\ge0\\) 的时刻都向右运动。",
           "loc": [
             116,
             300,
@@ -338,8 +338,8 @@
       ],
       "items": [
         {
-          "label": "5b · 向上的时刻",
-          "answer": "在 \\(t\\ge0\\) 时分母 \\(t+5>0\\)，所以 \\(y^{\\prime}(t)=\\dfrac{t-4}{t+5}>0\\) 当且仅当 \\(t>4\\)。在 \\(t=4\\) 处纵向速度为零。",
+          "label": "5b · 向上的时刻（times when the particle moves upward）",
+          "answer": "在 \\(t\\ge0\\) 时分母 \\(t+5>0\\)，所以 \\(y^{\\prime}(t)=\\dfrac{t-4}{t+5}>0\\) 当且仅当 \\(t>4\\)。在 \\(t=4\\) 处纵向速度（vertical velocity）为零。",
           "loc": [
             128,
             402,

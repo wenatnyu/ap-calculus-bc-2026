@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "引例 · 换元后的两种代入顺序",
+      "label": "引例 · 换元（substitution）后的两种代入顺序",
       "box": [
         127,
         64,
@@ -62,7 +62,7 @@
       "time": 16,
       "items": [
         {
-          "label": "内函数与微分",
+          "label": "内函数（inner function）与微分",
           "loc": [
             145,
             125,
@@ -73,7 +73,7 @@
           "ink": "u=t^3+1,\\qquad du=3t^2\\,dt"
         },
         {
-          "label": "先换回原变量",
+          "label": "先换回原变量（original variable）",
           "loc": [
             130,
             191,
@@ -84,7 +84,7 @@
           "ink": "\\left[\\frac{(t^3+1)^3}{9}\\right]_0^1=\\frac79"
         },
         {
-          "label": "先换积分限",
+          "label": "先换积分限（limits of integration）",
           "loc": [
             364,
             194,
@@ -102,7 +102,7 @@
             223,
             42
           ],
-          "answer": "换限后用新变量直接求值。 \\(\\frac13\\int_1^2u^2\\,du=\\frac{2^3-1^3}{9}=\\frac79\\)。",
+          "answer": "换限后用新变量（new variable）直接求值。 \\(\\frac13\\int_1^2u^2\\,du=\\frac{2^3-1^3}{9}=\\frac79\\)。",
           "ink": "\\frac13\\int_1^2u^2\\,du=\\frac{2^3-1^3}{9}=\\frac79"
         }
       ],
@@ -110,7 +110,7 @@
     },
     {
       "page": 1,
-      "label": "例 1 · 正弦根式",
+      "label": "例 1 · 正弦函数（sine function）的平方根",
       "box": [
         128,
         307,
@@ -120,7 +120,7 @@
       "time": 326,
       "items": [
         {
-          "label": "换元与界限",
+          "label": "换元（substitution）与界限",
           "loc": [
             140,
             393,
@@ -138,7 +138,7 @@
             420,
             47
           ],
-          "answer": "用幂次法则积分，再计算两个端点的差。 \\(\\int_0^1u^{1/2}\\,du=\\left[\\frac23u^{3/2}\\right]_0^1=\\frac23\\)。",
+          "answer": "用幂次法则（power rule for integration）积分，再计算两个端点的差。 \\(\\int_0^1u^{1/2}\\,du=\\left[\\frac23u^{3/2}\\right]_0^1=\\frac23\\)。",
           "ink": "\\int_0^1u^{1/2}\\,du=\\left[\\frac23u^{3/2}\\right]_0^1=\\frac23"
         }
       ],
@@ -146,7 +146,7 @@
     },
     {
       "page": 1,
-      "label": "例 2 · 分母与对数",
+      "label": "例 2 · 分母（denominator）与对数",
       "box": [
         128,
         549,
@@ -156,18 +156,18 @@
       "time": 462,
       "items": [
         {
-          "label": "换元与界限",
+          "label": "换元（substitution）与界限",
           "loc": [
             138,
             627,
             430,
             41
           ],
-          "answer": "换元后被积函数是新变量的倒数。 \\(u=x^2+4,\\quad x\\,dx=\\tfrac12du,\\quad u:4\\to e^2+4\\)。",
+          "answer": "换元后被积函数是新变量（new variable）的倒数。 \\(u=x^2+4,\\quad x\\,dx=\\tfrac12du,\\quad u:4\\to e^2+4\\)。",
           "ink": "u=x^2+4,\\quad x\\,dx=\\tfrac12du,\\quad u:4\\to e^2+4"
         },
         {
-          "label": "取对数差",
+          "label": "取对数差（difference of logarithms）",
           "loc": [
             136,
             681,
@@ -182,7 +182,7 @@
     },
     {
       "page": 2,
-      "label": "特殊情形 · 用新变量改写分子",
+      "label": "特殊情形 · 用新变量（new variable）改写分子",
       "box": [
         122,
         12,
@@ -192,7 +192,7 @@
       "time": 719,
       "items": [
         {
-          "label": "改写分子",
+          "label": "改写分子（numerator）",
           "loc": [
             132,
             81,
@@ -214,14 +214,14 @@
           "ink": "\\int\\frac{u-1}{\\sqrt u}\\,du=\\int(u^{1/2}-u^{-1/2})\\,du"
         },
         {
-          "label": "换回原变量",
+          "label": "换回原变量（original variable）",
           "loc": [
             130,
             180,
             445,
             51
           ],
-          "answer": "分别用幂次法则，再以 \\(x+1\\) 替换 \\(u\\)。 \\(\\frac23(x+1)^{3/2}-2\\sqrt{x+1}+C\\)。",
+          "answer": "分别用幂次法则（power rule for integration），再以 \\(x+1\\) 替换 \\(u\\)。 \\(\\frac23(x+1)^{3/2}-2\\sqrt{x+1}+C\\)。",
           "ink": "\\frac23(x+1)^{3/2}-2\\sqrt{x+1}+C"
         }
       ],
@@ -229,7 +229,7 @@
     },
     {
       "page": 2,
-      "label": "Notes 小结",
+      "label": "Notes 小结 · 换元后更换积分限（limits of integration）或回代",
       "box": [
         17,
         257,
@@ -239,7 +239,7 @@
       "time": 875,
       "items": [
         {
-          "label": "定积分换限",
+          "label": "定积分换限（changing the limits）",
           "loc": [
             127,
             260,
@@ -250,14 +250,14 @@
           "ink": "\\int_a^b f(g(x))g^{\\prime}(x)\\,dx=\\int_{g(a)}^{g(b)}f(u)\\,du"
         },
         {
-          "label": "不定积分回代",
+          "label": "不定积分回代（substituting back）",
           "loc": [
             127,
             297,
             454,
             35
           ],
-          "answer": "写出原变量的原函数，并保留积分常数。 \\(u=g(x),\\quad \\int f(u)\\,du=F(g(x))+C\\)。",
+          "answer": "写出原变量（original variable）的原函数，并保留积分常数。 \\(u=g(x),\\quad \\int f(u)\\,du=F(g(x))+C\\)。",
           "ink": "u=g(x),\\quad \\int f(u)\\,du=F(g(x))+C"
         }
       ],

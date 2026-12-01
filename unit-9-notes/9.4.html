@@ -60,8 +60,8 @@
       ],
       "items": [
         {
-          "label": "向量的方向与模",
-          "answer": "向量由方向与模长决定。两个方向和长度都相同的箭头表示相等的向量。分量形式为 \\(\\mathbf v=\\langle v_x,v_y\\rangle\\)。",
+          "label": "向量的方向与模（direction and magnitude of a vector）",
+          "answer": "向量由方向与模长决定。两个方向和长度都相同的箭头表示相等的向量。分量形式（component form）为 \\(\\mathbf v=\\langle v_x,v_y\\rangle\\)。",
           "loc": [
             442,
             90,
@@ -122,8 +122,8 @@
       ],
       "items": [
         {
-          "label": "1 · 分量形式",
-          "answer": "由初始点 \\((1,2)\\) 到终点 \\((5,4)\\)，水平位移为 \\(5-1=4\\)，竖直位移为 \\(4-2=2\\)。向量为 \\(\\langle4,2\\rangle\\)。",
+          "label": "1 · 分量形式（component form）",
+          "answer": "由初始点 \\((1,2)\\) 到终点 \\((5,4)\\)，水平位移（horizontal displacement）为 \\(5-1=4\\)，竖直位移（vertical displacement）为 \\(4-2=2\\)。向量为 \\(\\langle4,2\\rangle\\)。",
           "loc": [
             262,
             201,
@@ -170,7 +170,7 @@
           ]
         },
         {
-          "label": "1 · 向量的模",
+          "label": "1 · 向量的模（vector magnitude）",
           "answer": "\\(\\|\\mathbf v\\|=\\sqrt{4^2+2^2}=\\sqrt{20}=2\\sqrt5\\)。",
           "loc": [
             234,
@@ -186,7 +186,7 @@
     },
     {
       "page": 1,
-      "label": "Differentiation of vector-valued functions",
+      "label": "向量值函数（vector-valued function）的求导法则",
       "box": [
         103,
         255,
@@ -195,7 +195,7 @@
       ],
       "items": [
         {
-          "label": "逐分量求导",
+          "label": "逐分量求导（differentiate componentwise）",
           "answer": "当 \\(\\mathbf r(t)=\\langle f(t),g(t)\\rangle\\) 时，\\(\\mathbf r^{\\prime}(t)=\\langle f^{\\prime}(t),g^{\\prime}(t)\\rangle\\)。",
           "loc": [
             113,
@@ -220,7 +220,7 @@
       ],
       "items": [
         {
-          "label": "常数倍法则",
+          "label": "常数倍法则（constant multiple rule）",
           "answer": "\\(c\\) 为常数时，\\(\\dfrac{d}{dt}[c\\mathbf r(t)]=c\\mathbf r^{\\prime}(t)\\)。",
           "loc": [
             216,
@@ -249,8 +249,8 @@
           ]
         },
         {
-          "label": "点积的乘积法则",
-          "answer": "\\(\\dfrac d{dt}[\\mathbf r(t)\\cdot\\mathbf s(t)]=\\mathbf r^{\\prime}(t)\\cdot\\mathbf s(t)+\\mathbf r(t)\\cdot\\mathbf s^{\\prime}(t)\\)。点积的每一项都是标量。",
+          "label": "点积（dot product）的乘积法则",
+          "answer": "\\(\\dfrac d{dt}[\\mathbf r(t)\\cdot\\mathbf s(t)]=\\mathbf r^{\\prime}(t)\\cdot\\mathbf s(t)+\\mathbf r(t)\\cdot\\mathbf s^{\\prime}(t)\\)。点积的每一项都是标量（scalar）。",
           "loc": [
             432,
             393,
@@ -278,7 +278,7 @@
           ]
         },
         {
-          "label": "和差法则",
+          "label": "和差法则（sum and difference rules）",
           "answer": "\\(\\dfrac d{dt}[\\mathbf r(t)\\pm\\mathbf s(t)]=\\mathbf r^{\\prime}(t)\\pm\\mathbf s^{\\prime}(t)\\)。",
           "loc": [
             233,
@@ -307,8 +307,8 @@
           ]
         },
         {
-          "label": "复合函数的链式法则",
-          "answer": "内层 \\(s(t)\\) 为标量时，\\(\\dfrac d{dt}\\mathbf r(s(t))=\\mathbf r^{\\prime}(s(t))\\,s^{\\prime}(t)\\)，外层导数是向量，内层导数是标量。",
+          "label": "复合函数的链式法则（chain rule）",
+          "answer": "内层 \\(s(t)\\) 为标量时，\\(\\dfrac d{dt}\\mathbf r(s(t))=\\mathbf r^{\\prime}(s(t))\\,s^{\\prime}(t)\\)，外层导数（derivative of the outer function）是向量，内层导数是标量。",
           "loc": [
             421,
             426,
@@ -341,7 +341,7 @@
     },
     {
       "page": 1,
-      "label": "Derivatives · 1. Differentiate each component",
+      "label": "Derivatives · 1. 逐分量求导（differentiate componentwise）",
       "box": [
         106,
         467,
@@ -350,7 +350,7 @@
       ],
       "items": [
         {
-          "label": "1 · 一阶导向量",
+          "label": "1 · 一阶导向量（derivative vector）",
           "answer": "\\((2t^2+4t+1)^{\\prime}=4t+4\\)，\\((3t^3-4t)^{\\prime}=9t^2-4\\)。于是 \\(\\mathbf r^{\\prime}(t)=\\langle4t+4,9t^2-4\\rangle\\)。",
           "loc": [
             166,
@@ -375,7 +375,7 @@
       ],
       "items": [
         {
-          "label": "2 · 外层导数",
+          "label": "2 · 外层导数（derivative of the outer function）",
           "answer": "写 \\(\\mathbf r(u)=\\langle u^3+5,2u\\rangle\\)，得 \\(\\mathbf r^{\\prime}(u)=\\langle3u^2,2\\rangle\\)，从而 \\(\\mathbf r^{\\prime}(2t)=\\langle12t^2,2\\rangle\\)。",
           "loc": [
             341,
@@ -411,8 +411,8 @@
       ],
       "items": [
         {
-          "label": "3 · 从导向量到斜率",
-          "answer": "\\(\\mathbf f(t)=\\langle t^2,\\sin t\\rangle\\)，所以 \\(\\mathbf f^{\\prime}(t)=\\langle2t,\\cos t\\rangle\\)，曲线斜率为 \\(\\dfrac{dy}{dx}=\\dfrac{\\cos t}{2t}\\)。",
+          "label": "3 · 从导向量（derivative vector）到斜率",
+          "answer": "\\(\\mathbf f(t)=\\langle t^2,\\sin t\\rangle\\)，所以 \\(\\mathbf f^{\\prime}(t)=\\langle2t,\\cos t\\rangle\\)，曲线斜率（slope of the curve）为 \\(\\dfrac{dy}{dx}=\\dfrac{\\cos t}{2t}\\)。",
           "loc": [
             113,
             646,

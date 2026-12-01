@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "Exponential growth and decay · 初值与增长因子",
+      "label": "Exponential growth and decay · 初值（initial value）与增长因子",
       "box": [
         107,
         89,
@@ -62,7 +62,7 @@
       "items": [
         {
           "label": "模型中的参数",
-          "answer": "对正数量，\\(a=y(0)>0\\)，每单位时间的变化因子为 \\(b\\)。当 \\(b>1\\) 时增长，当 \\(0\u003cb\u003c1\\) 时衰减。对 \\(y=ab^t\\) 求导得 \\(dy/dt=ab^t\\ln b=(\\ln b)y\\)。因此连续相对变化率为 \\(k=\\ln b\\)。",
+          "answer": "对正数量，\\(a=y(0)>0\\)，每单位时间的变化因子（growth or decay factor）为 \\(b\\)。当 \\(b>1\\) 时增长，当 \\(0\u003cb\u003c1\\) 时衰减。对 \\(y=ab^t\\) 求导得 \\(dy/dt=ab^t\\ln b=(\\ln b)y\\)。因此连续相对变化率（continuous relative rate of change）为 \\(k=\\ln b\\)。",
           "loc": [
             131,
             138,
@@ -96,7 +96,7 @@
     },
     {
       "page": 1,
-      "label": "1–2 · 从文字建立微分方程",
+      "label": "1–2 · 从文字建立微分方程（differential equation）",
       "box": [
         106,
         256,
@@ -106,7 +106,7 @@
       "items": [
         {
           "label": "1 · 动物体重",
-          "answer": "设 \\(W(t)\\) 为体重。增长率与体重成正比，故 \\(dW/dt=kW\\)，其中 \\(k>0\\)。",
+          "answer": "设 \\(W(t)\\) 为体重。增长率与体重成正比（directly proportional），故 \\(dW/dt=kW\\)，其中 \\(k>0\\)。",
           "loc": [
             115,
             298,
@@ -132,7 +132,7 @@
     },
     {
       "page": 1,
-      "label": "模型推导 · 分离变量",
+      "label": "模型推导 · 分离变量（separation of variables）",
       "box": [
         106,
         348,
@@ -141,7 +141,7 @@
       ],
       "items": [
         {
-          "label": "通解与初值",
+          "label": "通解（general solution）与初值",
           "answer": "由 \\(dy/y=k\\,dt\\) 得 \\(\\ln|y|=kt+C_1\\)。指数化后的等式为 \\(|y|=e^{kt+C_1}\\)。将符号并入常数得 \\(y=Ce^{kt}\\)，其中 \\(C=y(0)\\)。令 \\(C=0\\) 即得平衡解 \\(y\\equiv0\\)。",
           "loc": [
             137,
@@ -176,7 +176,7 @@
     },
     {
       "page": 1,
-      "label": "3–4 · 从比例常数与初值得到特解",
+      "label": "3–4 · 从比例常数（constant of proportionality）与初值得到特解",
       "box": [
         106,
         510,
@@ -185,8 +185,8 @@
       ],
       "items": [
         {
-          "label": "3 · 指数增长",
-          "answer": "增长率常数为 \\(6\\)，初值为 \\(5\\)，故 \\(y(t)=5e^{6t}\\)。",
+          "label": "3 · 指数增长（exponential growth）",
+          "answer": "增长率常数为 \\(6\\)，初值（initial value）为 \\(5\\)，故 \\(y(t)=5e^{6t}\\)。",
           "loc": [
             115,
             550,
@@ -196,7 +196,7 @@
           "ink": "y=5e^{6t}"
         },
         {
-          "label": "4 · 指数衰减",
+          "label": "4 · 指数衰减（exponential decay）",
           "answer": "自变量为 \\(x\\)，比例常数为 \\(-3\\)，初值为 \\(4\\)，所以 \\(y(x)=4e^{-3x}\\)。",
           "loc": [
             339,
@@ -221,7 +221,7 @@
       ],
       "items": [
         {
-          "label": "5 · 微分方程与参数",
+          "label": "5 · 微分方程（differential equation）与参数",
           "answer": "以月计时，以磅计重。\\(W^{\\prime}=kW\\)，并且 \\(W(0)=3\\)，\\(W(3)=4\\)。由 \\(4=3e^{3k}\\)，得 \\(k=\\ln(4/3)/3\\)（每月）。",
           "loc": [
             116,
@@ -248,7 +248,7 @@
     },
     {
       "page": 2,
-      "label": "增长与衰减 · 指数的符号",
+      "label": "增长与衰减 · 指数的符号 · 变化因子（growth or decay factor）",
       "box": [
         106,
         36,
@@ -258,7 +258,7 @@
       "items": [
         {
           "label": "两种等价写法",
-          "answer": "在 \\(5e^{2t}\\) 中，单位时间的增长因子是 \\(e^2>1\\)。在 \\(7e^{-3t}=7(1/e)^{3t}\\) 中，单位时间的因子是 \\(e^{-3}\u003c1\\)。",
+          "answer": "在 \\(5e^{2t}\\) 中，单位时间的增长因子（growth factor）是 \\(e^2>1\\)。在 \\(7e^{-3t}=7(1/e)^{3t}\\) 中，单位时间的因子是 \\(e^{-3}\u003c1\\)。",
           "loc": [
             433,
             54,
@@ -273,7 +273,7 @@
     },
     {
       "page": 2,
-      "label": "6 · 由倍增时间求连续增长率",
+      "label": "6 · 由倍增时间（doubling time）求连续增长率",
       "box": [
         106,
         107,
@@ -282,7 +282,7 @@
       ],
       "items": [
         {
-          "label": "6 · 连续增长率",
+          "label": "6 · 连续增长率（continuous growth rate）",
           "answer": "设初始人口为 \\(C>0\\)。由 \\(2C=Ce^{7k}\\) 得 \\(k=\\ln 2/7\\approx0.09902\\)，单位为每年。对衰减常数 \\(k\u003c0\\)，同理有 \\(T_{1/2}=\\ln2/|k|\\)。",
           "loc": [
             124,

@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "幂级数的展开中心",
+      "label": "幂级数（power series）的展开中心（center of expansion）",
       "box": [
         105,
         107,
@@ -97,18 +97,18 @@
       ],
       "items": [
         {
-          "label": "1 · 有限半径",
+          "label": "1 · 有限半径（finite radius of convergence）",
           "loc": [
             142,
             345,
             405,
             25
           ],
-          "answer": "中心左右距离小于半径时绝对收敛；距离大于半径时发散。",
+          "answer": "中心左右距离小于半径时绝对收敛（absolute convergence）；距离大于半径时发散。",
           "ink": "0\u003cR\u003c\\infty:\\quad |x-c|\u003cR"
         },
         {
-          "label": "1a · 半径和端点",
+          "label": "1a · 半径和端点（endpoint）",
           "loc": [
             159,
             369,
@@ -119,14 +119,14 @@
           "ink": "c-R,\\quad c+R\\quad\\text{(test separately)}"
         },
         {
-          "label": "2 · 所有实数",
+          "label": "2 · 所有实数（all real numbers）",
           "loc": [
             141,
             394,
             402,
             22
           ],
-          "answer": "每个实数都给出收敛级数，端点检验无须进行。",
+          "answer": "每个实数都给出收敛级数，端点检验（endpoint test）无须进行。",
           "ink": "R=\\infty:\\quad x\\in\\mathbb R"
         },
         {
@@ -137,7 +137,7 @@
             400,
             23
           ],
-          "answer": "除中心外均发散，收敛集是单元素集合。",
+          "answer": "除中心外均发散，收敛集（set of convergence）是单元素集合。",
           "ink": "R=0:\\quad x=c"
         }
       ],
@@ -146,7 +146,7 @@
     },
     {
       "page": 1,
-      "label": "比值判别与端点复核",
+      "label": "比值判别（ratio test）与端点复核",
       "box": [
         104,
         474,
@@ -162,7 +162,7 @@
             141,
             29
           ],
-          "answer": "固定一个 \\(x\\)，若 \\(L(x)=\\lim |u_{n+1}(x)/u_n(x)|\u003c1\\)，则在该点绝对收敛；解出此不等式可找区间内部。",
+          "answer": "固定一个 \\(x\\)，若 \\(L(x)=\\lim |u_{n+1}(x)/u_n(x)|\u003c1\\)，则在该点绝对收敛（absolute convergence）；解出此不等式可找区间内部。",
           "ink": "\\text{absolutely}"
         },
         {
@@ -173,7 +173,7 @@
             142,
             28
           ],
-          "answer": "如果每个非中心点的比值极限都是 \\(0\\)，则 \\(R=\\infty\\)。单独某一点的 \\(L=0\\) 只说明该点收敛。",
+          "answer": "如果每个非中心点的比值极限（limit of the ratio）都是 \\(0\\)，则 \\(R=\\infty\\)。单独某一点的 \\(L=0\\) 只说明该点收敛。",
           "ink": "\\text{for all }x"
         },
         {
@@ -209,7 +209,7 @@
             210,
             69
           ],
-          "answer": "比值极限为 \\(|x-5|/3\\)，因此内部为 \\(2\u003cx\u003c8\\)。",
+          "answer": "比值极限（limit of the ratio）为 \\(|x-5|/3\\)，因此内部为 \\(2\u003cx\u003c8\\)。",
           "ink": [
             {
               "box": [
@@ -232,7 +232,7 @@
           ]
         },
         {
-          "label": "1 · 端点和区间",
+          "label": "1 · 端点（endpoint）和区间",
           "loc": [
             114,
             181,
@@ -282,7 +282,7 @@
     },
     {
       "page": 2,
-      "label": "2 · 几何级数的区间",
+      "label": "2 · 几何级数（geometric series）的区间",
       "box": [
         333,
         53,
@@ -302,7 +302,7 @@
           "ink": "|x-2|\u003c1,\\quad R=1"
         },
         {
-          "label": "2 · 端点和区间",
+          "label": "2 · 端点（endpoint）和区间",
           "loc": [
             340,
             180,
@@ -352,7 +352,7 @@
     },
     {
       "page": 2,
-      "label": "3 · 两个端点均收敛",
+      "label": "3 · 两个端点（endpoint）均收敛",
       "box": [
         106,
         328,
@@ -398,7 +398,7 @@
             211,
             97
           ],
-          "answer": "两端点的项绝对值同为 \\(1/n^3\\)。由于 \\(p=3>1\\)，两端点都绝对收敛。",
+          "answer": "两端点的项绝对值同为 \\(1/n^3\\)。由于 \\(p=3>1\\)，两端点都绝对收敛（absolute convergence）。",
           "ink": [
             {
               "box": [
@@ -432,7 +432,7 @@
     },
     {
       "page": 2,
-      "label": "4 · 只有中心收敛",
+      "label": "4 · 只有中心收敛 · 收敛集（set of convergence）",
       "box": [
         333,
         328,
@@ -474,7 +474,7 @@
     },
     {
       "page": 2,
-      "label": "5 · 全体实数收敛",
+      "label": "5 · 全体实数（all real numbers）收敛",
       "box": [
         105,
         580,
@@ -494,14 +494,14 @@
           "ink": "L=\\lim_{n\\to\\infty}\\dfrac{|x|^3}{n+1}=0"
         },
         {
-          "label": "5 · 半径与区间",
+          "label": "5 · 半径与区间（radius and interval of convergence）",
           "loc": [
             113,
             685,
             434,
             34
           ],
-          "answer": "所有实数都使级数绝对收敛，故收敛半径无穷大。",
+          "answer": "所有实数都使级数绝对收敛（absolute convergence），故收敛半径（radius of convergence）无穷大。",
           "ink": "R=\\infty,\\qquad I=(-\\infty,\\infty)"
         }
       ],

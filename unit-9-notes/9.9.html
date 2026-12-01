@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "Recall · 极坐标区域的边界",
+      "label": "Recall · 极坐标区域（polar region）的边界",
       "box": [
         105,
         92,
@@ -61,8 +61,8 @@
       ],
       "items": [
         {
-          "label": "一条极曲线围成的面积",
-          "answer": "当区域沿射线从 \\(0\\) 延伸到 \\(r(\\theta)\\)，面积为 \\(\\displaystyle\\frac12\\int_\\alpha^\\beta r(\\theta)^2\\,d\\theta\\)。交点和对称性帮助确定积分区间。",
+          "label": "一条极曲线（polar curve）围成的面积",
+          "answer": "当区域沿射线从 \\(0\\) 延伸到 \\(r(\\theta)\\)，面积为 \\(\\displaystyle\\frac12\\int_\\alpha^\\beta r(\\theta)^2\\,d\\theta\\)。交点和对称性（symmetry）帮助确定积分区间。",
           "loc": [
             317,
             87,
@@ -77,7 +77,7 @@
     },
     {
       "page": 1,
-      "label": "1 · 两圆的公共部分",
+      "label": "1 · 两圆的公共部分（region common to both curves）",
       "box": [
         105,
         181,
@@ -86,8 +86,8 @@
       ],
       "items": [
         {
-          "label": "边界交点与共有区域",
-          "answer": "两圆都经过极点。非极点的交角满足 \\(4\\cos\\alpha=2\\sin\\alpha\\)，故 \\(\\alpha=\\arctan 2\\)，其中 \\(0\u003c\\alpha\u003c\\pi/2\\)。",
+          "label": "边界交点（intersection points of the boundaries）与共有区域",
+          "answer": "两圆都经过极点（pole）。非极点（point other than the pole）的交角满足 \\(4\\cos\\alpha=2\\sin\\alpha\\)，故 \\(\\alpha=\\arctan 2\\)，其中 \\(0\u003c\\alpha\u003c\\pi/2\\)。",
           "loc": [
             110,
             198,
@@ -156,7 +156,7 @@
           ]
         },
         {
-          "label": "分段积分与面积",
+          "label": "分段积分（integration over separate intervals）与面积",
           "answer": "\\(0\\le\\theta\\le\\alpha\\) 取 \\(2\\sin\\theta\\)，\\(\\alpha\\le\\theta\\le\\pi/2\\) 取 \\(4\\cos\\theta\\)。用 \\(\\sin2\\alpha=4/5\\) 化简，得 \\(A=2\\pi-3\\arctan 2-2\\approx0.962\\)。",
           "loc": [
             109,
@@ -191,7 +191,7 @@
     },
     {
       "page": 1,
-      "label": "2 · 圆与心形线的公共部分",
+      "label": "2 · 圆与心形线（cardioid）的公共部分",
       "box": [
         105,
         296,
@@ -224,7 +224,7 @@
         },
         {
           "label": "两部分的面积",
-          "answer": "上半部是 \\(\\frac12\\int_0^\\pi(2-2\\sin\\theta)^2\\,d\\theta=3\\pi-8\\)，下半部是半径 \\(2\\) 的半圆，面积为 \\(2\\pi\\)。总面积 \\(5\\pi-8\\approx7.708\\)。视频利用左右对称性，先算右半部，再乘以 \\(2\\)，两种分法得到相同结果。",
+          "answer": "上半部是 \\(\\frac12\\int_0^\\pi(2-2\\sin\\theta)^2\\,d\\theta=3\\pi-8\\)，下半部是半径 \\(2\\) 的半圆，面积为 \\(2\\pi\\)。总面积 \\(5\\pi-8\\approx7.708\\)。视频利用左右对称性（left-right symmetry），先算右半部，再乘以 \\(2\\)，两种分法得到相同结果。",
           "loc": [
             110,
             360,
@@ -258,7 +258,7 @@
     },
     {
       "page": 1,
-      "label": "3 · 利用对称性分段求公共面积",
+      "label": "3 · 利用对称性（symmetry）分段求公共面积",
       "box": [
         105,
         446,
@@ -268,7 +268,7 @@
       "items": [
         {
           "label": "相交方向与上半部",
-          "answer": "除极点外，令 \\(-6\\cos\\theta=2-2\\cos\\theta\\) 得 \\(\\cos\\theta=-1/2\\)，上、下交角分别为 \\(2\\pi/3,4\\pi/3\\)。第二象限内先取圆，再取心形线。",
+          "answer": "除极点（pole）外，令 \\(-6\\cos\\theta=2-2\\cos\\theta\\) 得 \\(\\cos\\theta=-1/2\\)，上、下交角分别为 \\(2\\pi/3,4\\pi/3\\)。第二象限内先取圆，再取心形线（cardioid）。",
           "loc": [
             111,
             478,
@@ -290,8 +290,8 @@
           ]
         },
         {
-          "label": "分段积分与化简",
-          "answer": "设 \\(c=2\\pi/3\\)。用关于极轴的对称性，\\(2\\) 与扇形公式中的 \\(1/2\\) 抵消。两段的积分分别为 \\(3\\pi-9\\sqrt3/2\\) 与 \\(2\\pi+9\\sqrt3/2\\)，故公共面积为 \\(5\\pi\\)。",
+          "label": "分段积分（integration over separate intervals）与化简",
+          "answer": "设 \\(c=2\\pi/3\\)。用关于极轴（polar axis）的对称性，\\(2\\) 与扇形公式中的 \\(1/2\\) 抵消。两段的积分分别为 \\(3\\pi-9\\sqrt3/2\\) 与 \\(2\\pi+9\\sqrt3/2\\)，故公共面积（area common to both curves）为 \\(5\\pi\\)。",
           "loc": [
             109,
             514,
@@ -325,7 +325,7 @@
     },
     {
       "page": 1,
-      "label": "Outer and inner radii · 两条极曲线之间",
+      "label": "Outer and inner radii · 两条极曲线（polar curve）之间",
       "box": [
         105,
         604,
@@ -361,7 +361,7 @@
     },
     {
       "page": 2,
-      "label": "4 · 圆内、心形线外的阴影",
+      "label": "4 · 圆内、心形线（cardioid）外的阴影",
       "box": [
         104,
         34,
@@ -370,7 +370,7 @@
       ],
       "items": [
         {
-          "label": "外半径、内半径与角度",
+          "label": "外半径（outer radius）、内半径与角度",
           "answer": "\\(1=1-\\cos\\theta\\) 给出 \\(\\theta=\\pm\\pi/2\\)。在右半平面 \\(1-\\cos\\theta\\le1\\)，圆为外边界、心形线为内边界。",
           "loc": [
             111,
@@ -393,7 +393,7 @@
           ]
         },
         {
-          "label": "阴影面积",
+          "label": "阴影面积（area of the shaded region）",
           "answer": "利用上下对称，\\(\\displaystyle A=\\int_0^{\\pi/2}[1-(1-\\cos\\theta)^2]\\,d\\theta\\)。积分 \\(2\\cos\\theta-\\cos^2\\theta\\) 得 \\(2-\\pi/4\\approx1.215\\)。",
           "loc": [
             110,

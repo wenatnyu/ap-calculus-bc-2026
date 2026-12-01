@@ -51,7 +51,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "积分判别 · 假设与结论",
+      "label": "积分判别（integral test） · 假设与结论",
       "box": [
         101,
         94,
@@ -89,7 +89,7 @@
             346,
             26
           ],
-          "answer": "积分与级数同时收敛或同时发散。它们的数值一般不同。",
+          "answer": "积分与级数同时收敛或同时发散（both converge or both diverge）。它们的数值一般不同。",
           "ink": "\\text{both converge or both diverge}"
         }
       ],
@@ -98,7 +98,7 @@
     },
     {
       "page": 1,
-      "label": "左右矩形 · 积分判别的依据",
+      "label": "左右矩形 · 积分判别（integral test）的依据",
       "box": [
         104,
         230,
@@ -107,7 +107,7 @@
       ],
       "items": [
         {
-          "label": "左图 · 左端点上界",
+          "label": "左图 · 左端点上界（upper bound from left endpoints）",
           "loc": [
             113,
             368,
@@ -129,14 +129,14 @@
           ]
         },
         {
-          "label": "右图 · 右端点下界",
+          "label": "右图 · 右端点下界（lower bound from right endpoints）",
           "loc": [
             340,
             368,
             207,
             102
           ],
-          "answer": "区间 \\([n-1,n]\\) 上有 \\(f(n)\\le f(x)\\)。若积分有限，正项级数的部分和单调有界，故收敛。",
+          "answer": "区间 \\([n-1,n]\\) 上有 \\(f(n)\\le f(x)\\)。若积分有限，正项级数（positive-term series）的部分和（partial sum）单调有界，故收敛。",
           "ink": "\\displaystyle\\sum_{n=2}^{N}f(n)\\le\\int_1^{N}f(x)\\,dx",
           "draw": [
             {
@@ -156,7 +156,7 @@
     },
     {
       "page": 1,
-      "label": "1–2 · 用反常积分判敛",
+      "label": "1–2 · 用反常积分（improper integral）判敛",
       "box": [
         105,
         571,
@@ -172,7 +172,7 @@
             214,
             85
           ],
-          "answer": "\\(f(x)=1/(x\\ln x)\\) 在 \\(x\\ge2\\) 上正、连续且递减，因为 \\(x\\ln x\\) 为正且递增。令 \\(u=\\ln x\\)，积分为 \\(\\lim_{b\\to\\infty}[\\ln(\\ln x)]_2^b=+\\infty\\)，故级数发散。",
+          "answer": "\\(f(x)=1/(x\\ln x)\\) 在 \\(x\\ge2\\) 上正、连续且递减（positive, continuous, and decreasing），因为 \\(x\\ln x\\) 为正且递增。令 \\(u=\\ln x\\)，积分为 \\(\\lim_{b\\to\\infty}[\\ln(\\ln x)]_2^b=+\\infty\\)，故级数发散。",
           "ink": "\\begin{gathered}\\int_2^b\\!\\dfrac{dx}{x\\ln x}=\\ln(\\ln b)-\\ln(\\ln2)\\\\\\longrightarrow+\\infty\\quad\\text{diverges}\\end{gathered}"
         },
         {

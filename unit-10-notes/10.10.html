@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "表 1 · 前八个有符号项",
+      "label": "表 1 · 前八个有符号项（signed terms）",
       "box": [
         105,
         81,
@@ -306,7 +306,7 @@
     },
     {
       "page": 1,
-      "label": "表 1 · 前八个部分和",
+      "label": "表 1 · 前八个部分和（partial sum）",
       "box": [
         106,
         119,
@@ -560,7 +560,7 @@
     },
     {
       "page": 1,
-      "label": "图像 · 奇偶部分和的夹逼",
+      "label": "图像 · 奇偶部分和（odd- and even-indexed partial sums）的夹逼",
       "box": [
         241,
         329,
@@ -626,14 +626,14 @@
           ]
         },
         {
-          "label": "奇数项部分和",
+          "label": "奇数项部分和（odd-indexed partial sums）",
           "loc": [
             269,
             350,
             132,
             142
           ],
-          "answer": "把 \\(n\\) 与相应的 \\(S_n\\) 配成点。奇数部分和从上方向总和靠近。",
+          "answer": "把 \\(n\\) 与相应的 \\(S_n\\) 配成点。奇数部分和（partial sum）从上方向总和靠近。",
           "draw": [
             {
               "type": "circle",
@@ -674,7 +674,7 @@
           ]
         },
         {
-          "label": "偶数项部分和",
+          "label": "偶数项部分和（even-indexed partial sums）",
           "loc": [
             269,
             350,
@@ -758,7 +758,7 @@
     },
     {
       "page": 1,
-      "label": "误差表 · 总和与部分和之差",
+      "label": "误差表 · 总和与部分和（partial sum）之差",
       "box": [
         106,
         506,
@@ -866,7 +866,7 @@
     },
     {
       "page": 1,
-      "label": "交错级数误差界",
+      "label": "交错级数误差界（alternating series error bound）",
       "box": [
         101,
         577,
@@ -875,14 +875,14 @@
       ],
       "items": [
         {
-          "label": "实际误差与余项",
+          "label": "实际误差（actual error）与余项",
           "loc": [
             182,
             623,
             219,
             38
           ],
-          "answer": "实际误差是余项 \\(R_n=S-S_n\\) 的绝对值。",
+          "answer": "实际误差是余项（remainder） \\(R_n=S-S_n\\) 的绝对值。",
           "ink": [
             {
               "box": [
@@ -905,7 +905,7 @@
           ]
         },
         {
-          "label": "下一项的项幅",
+          "label": "下一项的项幅（term magnitude）",
           "loc": [
             374,
             625,
@@ -921,7 +921,7 @@
     },
     {
       "page": 2,
-      "label": "1 · 反求截断项数",
+      "label": "1 · 反求截断项数（number of terms retained）",
       "box": [
         106,
         23,
@@ -937,7 +937,7 @@
             442,
             56
           ],
-          "answer": "保留前 \\(N\\) 项，第一个省略项的绝对值为 \\(1/(N+1)\\)。",
+          "answer": "保留前 \\(N\\) 项，第一个省略项（first omitted term）的绝对值为 \\(1/(N+1)\\)。",
           "ink": "\\displaystyle |R_N|\\le\\frac1{N+1}"
         },
         {
@@ -948,7 +948,7 @@
             442,
             56
           ],
-          "answer": "令下一项的上界本身严格小于 \\(10^{-3}\\)，得 \\(N+1>1000\\)。用这一准则，取 \\(1000\\) 项足够。这个上界并不等于实际误差。",
+          "answer": "令下一项的上界本身严格小于 \\(10^{-3}\\)，得 \\(N+1>1000\\)。用这一准则，取 \\(1000\\) 项足够。这个上界并不等于实际误差（actual error）。",
           "ink": "\\displaystyle \\frac1{N+1}\u003c10^{-3}\\quad\\Longrightarrow\\quad N\\ge1000"
         }
       ],
@@ -957,7 +957,7 @@
     },
     {
       "page": 2,
-      "label": "2 · 十项近似的误差上界",
+      "label": "2 · 十项近似的误差上界（upper bound on the error）",
       "box": [
         106,
         200,
@@ -973,7 +973,7 @@
             442,
             103
           ],
-          "answer": "项幅 \\(1/(5n+2)\\) 为正，递减至零。前十项之后的第一项是第十一项。",
+          "answer": "项幅（term magnitude） \\(1/(5n+2)\\) 为正，递减至零。前十项之后的第一项是第十一项。",
           "ink": "\\displaystyle |R_{10}|\\le |a_{11}|=\\frac1{5(11)+2}=\\frac1{57}"
         }
       ],
@@ -982,7 +982,7 @@
     },
     {
       "page": 2,
-      "label": "3 · 用五项给总和定区间",
+      "label": "3 · 用五项给总和定区间 · 余项（remainder）",
       "box": [
         106,
         382,
@@ -991,7 +991,7 @@
       ],
       "items": [
         {
-          "label": "部分和与界",
+          "label": "部分和（partial sum）与界",
           "loc": [
             111,
             432,
@@ -1018,7 +1018,7 @@
     },
     {
       "page": 2,
-      "label": "4 · 用首个遗漏项证明精度",
+      "label": "4 · 用首个遗漏项（first omitted term）证明精度",
       "box": [
         106,
         538,
@@ -1034,7 +1034,7 @@
             442,
             67
           ],
-          "answer": "代入 \\(x=1\\) 得到项幅递减到零的交错级数，近似值保留了 \\(n=0,1\\) 两项。",
+          "answer": "代入 \\(x=1\\) 得到项幅（term magnitude）递减到零的交错级数，近似值保留了 \\(n=0,1\\) 两项。",
           "ink": "\\displaystyle f(1)=1-\\frac1{3!}+\\frac1{5!}-\\cdots"
         },
         {
@@ -1045,7 +1045,7 @@
             442,
             67
           ],
-          "answer": "第一项省略项为 \\(1/5!\\)，由交错级数余项界直接得到所需的严格不等式。",
+          "answer": "第一项省略项为 \\(1/5!\\)，由交错级数余项界（alternating series remainder bound）直接得到所需的严格不等式。",
           "ink": "\\displaystyle \\left|f(1)-\\left(1-\\frac1{3!}\\right)\\right|\\le\\frac1{5!}=\\frac1{120}\u003c0.01"
         }
       ],

@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "Logistic population growth · 读 S 形曲线",
+      "label": "逻辑斯蒂增长（logistic growth）· 读 S 形曲线",
       "box": [
         106,
         88,
@@ -61,8 +61,8 @@
       ],
       "items": [
         {
-          "label": "图像 · 环境容纳量",
-          "answer": "对图中从下方增长的种群，\\(\\lim_{t\\to\\infty}y(t)=L\\)。曲线越接近水平渐近线 \\(y=L\\)，增长率越接近零。",
+          "label": "图像 · 环境容纳量（carrying capacity）",
+          "answer": "对图中从下方增长的种群，\\(\\lim_{t\\to\\infty}y(t)=L\\)。曲线越接近水平渐近线（horizontal asymptote） \\(y=L\\)，增长率越接近零。",
           "loc": [
             198,
             173,
@@ -84,7 +84,7 @@
           ]
         },
         {
-          "label": "图像 · 拐点与增长率",
+          "label": "图像 · 拐点（point of inflection）与增长率",
           "answer": "当 \\(0\u003cy\u003cL/2\\) 时，人口增长且增长率上升。当 \\(L/2\u003cy\u003cL\\) 时，人口仍然增长，但增长率下降。两者之间的拐点高度为 \\(L/2\\)。",
           "loc": [
             204,
@@ -138,7 +138,7 @@
     },
     {
       "page": 1,
-      "label": "Logistic differential equation · 两种形式",
+      "label": "逻辑斯蒂微分方程（logistic differential equation）· 两种形式",
       "box": [
         103,
         390,
@@ -148,7 +148,7 @@
       "items": [
         {
           "label": "标准形式",
-          "answer": "若 \\(k,L>0\\)，则 \\(dy/dt=ky(1-y/L)\\)。\\(L\\) 为环境容纳量，\\(k\\) 是低密度下的相对增长率极限。",
+          "answer": "若 \\(k,L>0\\)，则 \\(dy/dt=ky(1-y/L)\\)。\\(L\\) 为环境容纳量（carrying capacity），\\(k\\) 是低密度下的相对增长率极限。",
           "loc": [
             326,
             433,
@@ -158,8 +158,8 @@
           "ink": "ky\\left(1-\\frac yL\\right)"
         },
         {
-          "label": "因式分解形式",
-          "answer": "通分得 \\(dy/dt=(k/L)y(L-y)\\)。常数解为 \\(y=0\\) 和 \\(y=L\\)。",
+          "label": "因式分解形式（factored form）",
+          "answer": "通分得 \\(dy/dt=(k/L)y(L-y)\\)。常数解（constant solution）为 \\(y=0\\) 和 \\(y=L\\)。",
           "loc": [
             326,
             491,
@@ -174,7 +174,7 @@
     },
     {
       "page": 1,
-      "label": "1–2 · 极限值与拐点高度",
+      "label": "1–2 · 极限值（limiting value）与拐点高度",
       "box": [
         105,
         566,
@@ -183,7 +183,7 @@
       ],
       "items": [
         {
-          "label": "1 · 极限值与拐点",
+          "label": "1 · 极限值与拐点（point of inflection）",
           "answer": "由 \\(1-y/3\\) 得 \\(L=3\\)。因 \\(y^{\\prime}\\) 在 \\(y=L/2\\) 最大，拐点的纵坐标为 \\(3/2\\)。",
           "loc": [
             206,
@@ -248,7 +248,7 @@
     },
     {
       "page": 2,
-      "label": "3–4 · 环境容纳量与最大增长率",
+      "label": "3–4 · 环境容纳量（carrying capacity）与最大增长率",
       "box": [
         106,
         34,
@@ -322,7 +322,7 @@
     },
     {
       "page": 2,
-      "label": "通解 · 初始条件与参数",
+      "label": "通解（general solution） · 初始条件（initial condition）与参数",
       "box": [
         106,
         154,
@@ -332,7 +332,7 @@
       "items": [
         {
           "label": "通解中的常数",
-          "answer": "对 \\(0\u003cy\u003cL\\) 的增长解，分离变量得 \\([1/y+1/(L-y)]\\,dy=k\\,dt\\)。积分得 \\(\\ln(y/(L-y))=kt+C\\)，故 \\(y=L/(1+be^{-kt})\\)。给定正初值 \\(y(0)=y_0\\)，有 \\(b=(L-y_0)/y_0\\)。其中 \\(b=0\\) 给出 \\(y\\equiv L\\)，另有平衡解 \\(y\\equiv0\\)。",
+          "answer": "对 \\(0\u003cy\u003cL\\) 的增长解，分离变量（separation of variables）得 \\([1/y+1/(L-y)]\\,dy=k\\,dt\\)。积分得 \\(\\ln(y/(L-y))=kt+C\\)，故 \\(y=L/(1+be^{-kt})\\)。给定正初值 \\(y(0)=y_0\\)，有 \\(b=(L-y_0)/y_0\\)。其中 \\(b=0\\) 给出 \\(y\\equiv L\\)，另有平衡解 \\(y\\equiv0\\)。",
           "loc": [
             410,
             174,
@@ -347,7 +347,7 @@
     },
     {
       "page": 2,
-      "label": "5 · 用公园人数与入园速率建模",
+      "label": "5 · 用公园人数与入园速率（entry rate）建模",
       "box": [
         106,
         210,
@@ -411,8 +411,8 @@
       ],
       "items": [
         {
-          "label": "6 · 环境容纳量",
-          "answer": "因 \\(y^{\\prime}=\\frac45y-\\frac1{150}y^2=\\frac1{150}y(120-y)\\)，正平衡值为 \\(120\\)，即环境容纳量。",
+          "label": "6 · 环境容纳量（carrying capacity）",
+          "answer": "因 \\(y^{\\prime}=\\frac45y-\\frac1{150}y^2=\\frac1{150}y(120-y)\\)，正平衡值（equilibrium value）为 \\(120\\)，即环境容纳量。",
           "loc": [
             121,
             472,

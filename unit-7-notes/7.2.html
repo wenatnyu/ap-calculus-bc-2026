@@ -61,8 +61,8 @@
       "time": 30,
       "items": [
         {
-          "label": "1 · 通解",
-          "answer": "对 \\(\\dfrac{dy}{dx}=e^{2x}-2x^2\\) 逐项积分，得到 \\(y=\\dfrac12e^{2x}-\\dfrac23x^3+C\\)。",
+          "label": "1 · 通解（general solution）",
+          "answer": "对 \\(\\dfrac{dy}{dx}=e^{2x}-2x^2\\) 逐项积分（integration），得到 \\(y=\\dfrac12e^{2x}-\\dfrac23x^3+C\\)。",
           "loc": [
             118,
             182,
@@ -72,8 +72,8 @@
           "ink": "y=\\frac12e^{2x}-\\frac23x^3+C"
         },
         {
-          "label": "1 · 初值与特解",
-          "answer": "将 \\(y(0)=4\\) 代入，得到 \\(4=\\tfrac12+C\\)，所以 \\(C=\\tfrac72\\)。特解为 \\(y=\\frac12e^{2x}-\\frac23x^3+\\frac72\\)。",
+          "label": "1 · 初值（initial value）与特解",
+          "answer": "将 \\(y(0)=4\\) 代入，得到 \\(4=\\tfrac12+C\\)，所以 \\(C=\\tfrac72\\)。特解（particular solution）为 \\(y=\\frac12e^{2x}-\\frac23x^3+\\frac72\\)。",
           "loc": [
             118,
             221,
@@ -87,7 +87,7 @@
     },
     {
       "page": 1,
-      "label": "2 · Reading a slope as a derivative",
+      "label": "2 · 把斜率理解为导数（derivative）",
       "box": [
         105,
         263,
@@ -122,8 +122,8 @@
       "time": 330,
       "items": [
         {
-          "label": "3 · 用导数初值",
-          "answer": "展开 \\((1-2x)^2=1-4x+4x^2\\) 并积分，得 \\(y^{\\prime}=-x^{-1}+x-2x^2+\\frac43x^3+C_1\\)。用 \\(y^{\\prime}(1)=\\tfrac76\\)，得 \\(C_1=\\tfrac{11}{6}\\)。",
+          "label": "3 · 用导数初值（initial value of the derivative）",
+          "answer": "展开 \\((1-2x)^2=1-4x+4x^2\\) 并积分（integration），得 \\(y^{\\prime}=-x^{-1}+x-2x^2+\\frac43x^3+C_1\\)。用 \\(y^{\\prime}(1)=\\tfrac76\\)，得 \\(C_1=\\tfrac{11}{6}\\)。",
           "loc": [
             118,
             346,
@@ -133,8 +133,8 @@
           "ink": "y^{\\prime}=-\\frac1x+x-2x^2+\\frac43x^3+\\frac{11}{6}"
         },
         {
-          "label": "3 · 用函数初值",
-          "answer": "初值点在 \\(x>0\\)，故 \\(\\int-\\frac1x\\,dx=-\\ln x+C\\)。再积分得 \\(y=-\\ln x+\\frac12x^2-\\frac23x^3+\\frac13x^4+\\frac{11}{6}x+C_2\\)。代入 \\(y(1)=0\\) 得 \\(C_2=-2\\)。",
+          "label": "3 · 用函数初值（initial function value）",
+          "answer": "初值（initial value）点在 \\(x>0\\)，故 \\(\\int-\\frac1x\\,dx=-\\ln x+C\\)。再积分得 \\(y=-\\ln x+\\frac12x^2-\\frac23x^3+\\frac13x^4+\\frac{11}{6}x+C_2\\)。代入 \\(y(1)=0\\) 得 \\(C_2=-2\\)。",
           "loc": [
             118,
             385,
@@ -144,7 +144,7 @@
           "ink": "0=\\frac12-\\frac23+\\frac13+\\frac{11}{6}+C_2\\quad\\Longrightarrow\\quad C_2=-2"
         },
         {
-          "label": "3 · 特解",
+          "label": "3 · 特解（particular solution）",
           "answer": "代回得 \\(y=-\\ln x+\\frac12x^2-\\frac23x^3+\\frac13x^4+\\frac{11}{6}x-2\\)，所在区间为 \\(x>0\\)。",
           "loc": [
             118,
@@ -169,7 +169,7 @@
       "time": 660,
       "items": [
         {
-          "label": "正弦的导数",
+          "label": "正弦的导数（derivative of sine）",
           "answer": "\\(\\dfrac{d}{dx}\\sin x=\\cos x\\)。",
           "loc": [
             240,
@@ -180,7 +180,7 @@
           "ink": "\\cos x"
         },
         {
-          "label": "余弦的导数",
+          "label": "余弦的导数（derivative of cosine）",
           "answer": "\\(\\dfrac{d}{dx}\\cos x=-\\sin x\\)。",
           "loc": [
             461,
@@ -191,7 +191,7 @@
           "ink": "-\\sin x"
         },
         {
-          "label": "正弦的不定积分",
+          "label": "正弦（sine）的不定积分",
           "answer": "因 \\((-\\cos x)^{\\prime}=\\sin x\\)，故 \\(\\displaystyle\\int\\sin x\\,dx=-\\cos x+C\\)。",
           "loc": [
             231,
@@ -202,7 +202,7 @@
           "ink": "-\\cos x+C"
         },
         {
-          "label": "余弦的不定积分",
+          "label": "余弦（cosine）的不定积分",
           "answer": "因 \\((\\sin x)^{\\prime}=\\cos x\\)，故 \\(\\displaystyle\\int\\cos x\\,dx=\\sin x+C\\)。",
           "loc": [
             473,
@@ -217,7 +217,7 @@
     },
     {
       "page": 1,
-      "label": "4 · Verify a candidate solution",
+      "label": "4 · 验证候选解（verify a candidate solution）",
       "box": [
         105,
         571,
@@ -227,7 +227,7 @@
       "time": 690,
       "items": [
         {
-          "label": "4 · 二阶导数",
+          "label": "4 · 二阶导数（second derivative）",
           "answer": "对 \\(y=ke^{-4x}-2\\sin(5x)\\) 连续求导，得 \\(y^{\\prime}=-4ke^{-4x}-10\\cos(5x)\\) 和 \\(y^{\\prime\\prime}=16ke^{-4x}+50\\sin(5x)\\)。",
           "loc": [
             118,

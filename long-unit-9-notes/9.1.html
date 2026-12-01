@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "1(a) · 从图中逐格填写累积积分",
+      "label": "1(a) · 从图中逐格求累积函数（accumulation function）的值",
       "box": [
         113,
         80,
@@ -70,7 +70,7 @@
             23
           ],
           "ink": "0",
-          "answer": "积分的上下限相同，所以 \\(F(0)=\\int_0^0 f(t)\\,dt=0\\)。"
+          "answer": "积分的上下限（limits of integration）相同，所以 \\(F(0)=\\int_0^0 f(t)\\,dt=0\\)。"
         },
         {
           "label": "第二格 · F(1)",
@@ -128,7 +128,7 @@
             23
           ],
           "ink": "\\tfrac14",
-          "answer": "在 \\([2,3]\\) 上，图线在横轴下方。新增梯形的有向面积为 \\(-\\tfrac12(1+\\tfrac12)=-\\tfrac34\\)，所以 \\(F(3)=1-\\tfrac34=\\tfrac14\\)。视频口述把这块面积加成了正值。",
+          "answer": "在 \\([2,3]\\) 上，图线在横轴下方。新增梯形的有向面积（signed area）为 \\(-\\tfrac12(1+\\tfrac12)=-\\tfrac34\\)，所以 \\(F(3)=1-\\tfrac34=\\tfrac14\\)。视频口述把这块面积加成了正值。",
           "draw": [
             {
               "type": "path",
@@ -164,7 +164,7 @@
     },
     {
       "page": 1,
-      "label": "1(b) · 累积函数在哪里最小？",
+      "label": "1(b) · 累积函数（accumulation function）在哪里最小？",
       "box": [
         116,
         287,
@@ -182,10 +182,10 @@
             29
           ],
           "ink": "F\\nearrow\\ (0,\\tfrac32),\\qquad F\\searrow\\ (\\tfrac32,4)",
-          "answer": "\\(f\\) 在 \\(0\u003cx\u003c3/2\\) 为正，随上限增加，累积面积增加。此后 \\(f\u003c0\\) 直至 \\(x=4\\)，累积面积减少。"
+          "answer": "\\(f\\) 在 \\(0\u003cx\u003c3/2\\) 为正，随上限（upper limit）增加，累积面积增加。此后 \\(f\u003c0\\) 直至 \\(x=4\\)，累积面积减少。"
         },
         {
-          "label": "最小值及其位置",
+          "label": "最小值（minimum value）及其位置",
           "loc": [
             123,
             345,
@@ -193,7 +193,7 @@
             28
           ],
           "ink": "F(0)=F(4)=0",
-          "answer": "\\(F\\) 先增后减，只需比较两端。\\(F(0)=F(4)=0\\)，故 \\(x=0\\) 和 \\(x=4\\) 都是绝对最小值点。"
+          "answer": "\\(F\\) 先增后减，只需比较两端。\\(F(0)=F(4)=0\\)，故 \\(x=0\\) 和 \\(x=4\\) 都是绝对最小值点（points where the absolute minimum occurs）。"
         }
       ],
       "context": [
@@ -206,7 +206,7 @@
     },
     {
       "page": 1,
-      "label": "1(c) · 累积函数在哪里最大？",
+      "label": "1(c) · 累积函数（accumulation function）在哪里最大？",
       "box": [
         337,
         287,
@@ -216,7 +216,7 @@
       "time": 389,
       "items": [
         {
-          "label": "最大值点",
+          "label": "最大值点（point where the maximum occurs）",
           "loc": [
             347,
             311,
@@ -224,10 +224,10 @@
             28
           ],
           "ink": "x=\\tfrac32",
-          "answer": "在 \\(x=3/2\\) 处，\\(f\\) 从正变负，\\(F\\) 从增加转为减少。绝对最大值在 \\(x=3/2\\) 处取得。"
+          "answer": "在 \\(x=3/2\\) 处，\\(f\\) 从正变负，\\(F\\) 从增加转为减少。绝对最大值（absolute maximum）在 \\(x=3/2\\) 处取得。"
         },
         {
-          "label": "对应的最大值",
+          "label": "对应的最大值（maximum value）",
           "loc": [
             347,
             345,
@@ -248,7 +248,7 @@
     },
     {
       "page": 1,
-      "label": "1(d) · 用原函数写出定积分",
+      "label": "1(d) · 用原函数（antiderivative）写出定积分（definite integral）",
       "box": [
         115,
         385,
@@ -258,7 +258,7 @@
       "time": 416,
       "items": [
         {
-          "label": "代入上下限",
+          "label": "代入上下限（limits of integration）",
           "loc": [
             126,
             408,
@@ -266,7 +266,7 @@
             44
           ],
           "ink": "F(x)=\\int_0^x f(t)\\,dt=\\bigl[H(t)\\bigr]_0^x",
-          "answer": "取 \\(H^{\\prime}=f\\)，则由上一章的微积分基本定理，\\(F(x)=\\int_0^x f(t)\\,dt=[H(t)]_0^x\\)。"
+          "answer": "取 \\(H^{\\prime}=f\\)，则由上一章的微积分基本定理（Fundamental Theorem of Calculus），\\(F(x)=\\int_0^x f(t)\\,dt=[H(t)]_0^x\\)。"
         },
         {
           "label": "写成两个函数值之差",
@@ -284,7 +284,7 @@
     },
     {
       "page": 1,
-      "label": "1(e) · 再对上限求导",
+      "label": "1(e) · 再对上限（upper limit）求导",
       "box": [
         337,
         385,
@@ -305,7 +305,7 @@
           "answer": "\\(F^{\\prime}(x)=H^{\\prime}(x)-0\\)，因为 \\(H(0)\\) 是常数。"
         },
         {
-          "label": "还原被积函数",
+          "label": "还原被积函数（integrand）",
           "loc": [
             345,
             459,
@@ -320,7 +320,7 @@
     },
     {
       "page": 1,
-      "label": "定理框 · 上限是 x 或 g(x)",
+      "label": "定理框 · 上限（upper limit）是 x 或 g(x)",
       "box": [
         112,
         546,
@@ -349,14 +349,14 @@
             33
           ],
           "ink": "F^{\\prime}(x)=f\\bigl(g(x)\\bigr)\\,g^{\\prime}(x)",
-          "answer": "令 \\(A(u)=\\int_a^u f(t)\\,dt\\)，则 \\(A^{\\prime}(u)=f(u)\\)。对 \\(F(x)=A(g(x))\\) 应用链式法则，得 \\(F^{\\prime}(x)=f(g(x))\\,g^{\\prime}(x)\\)。"
+          "answer": "令 \\(A(u)=\\int_a^u f(t)\\,dt\\)，则 \\(A^{\\prime}(u)=f(u)\\)。对 \\(F(x)=A(g(x))\\) 应用链式法则（chain rule），得 \\(F^{\\prime}(x)=f(g(x))\\,g^{\\prime}(x)\\)。"
         }
       ],
       "slide": 6
     },
     {
       "page": 2,
-      "label": "第 1 题 · 上限为 x",
+      "label": "第 1 题 · 上限（upper limit）为 x",
       "box": [
         116,
         98,
@@ -374,7 +374,7 @@
             44
           ],
           "ink": "F^{\\prime}(x)=3x^2+4x",
-          "answer": "由基本定理，\\(F^{\\prime}(x)=3x^2+4x\\)，上限对 \\(x\\) 的导数为 \\(1\\)。"
+          "answer": "由基本定理（Fundamental Theorem of Calculus），\\(F^{\\prime}(x)=3x^2+4x\\)，上限对 \\(x\\) 的导数为 \\(1\\)。"
         }
       ],
       "context": [
@@ -387,7 +387,7 @@
     },
     {
       "page": 2,
-      "label": "第 2 题 · 上限为立方",
+      "label": "第 2 题 · 上限（upper limit）为立方",
       "box": [
         265,
         98,
@@ -405,7 +405,7 @@
             33
           ],
           "ink": "u=x^3,\\qquad u^{\\prime}=3x^2",
-          "answer": "取 \\(u=x^3\\)，则 \\(u^{\\prime}=3x^2\\)。这里 \\(f(u)=\\sin u\\)，固定下限 \\(\\pi/2\\) 对导数没有贡献。"
+          "answer": "取 \\(u=x^3\\)，则 \\(u^{\\prime}=3x^2\\)。这里 \\(f(u)=\\sin u\\)，固定下限（fixed lower limit） \\(\\pi/2\\) 对导数没有贡献。"
         },
         {
           "label": "导数",
@@ -429,7 +429,7 @@
     },
     {
       "page": 2,
-      "label": "第 3 题 · 上限为 4x",
+      "label": "第 3 题 · 上限（upper limit）为 4x",
       "box": [
         410,
         98,
@@ -439,7 +439,7 @@
       "time": 694,
       "items": [
         {
-          "label": "应用链式法则",
+          "label": "应用链式法则（chain rule）",
           "loc": [
             415,
             135,
@@ -470,7 +470,7 @@
       "time": 734,
       "items": [
         {
-          "label": "拆开并调转下限",
+          "label": "拆开并调转下限（lower limit）",
           "loc": [
             121,
             244,
@@ -481,7 +481,7 @@
           "answer": "在零点拆分，并将第一段调换方向，得 \\(F(x)=\\int_0^x5t\\,dt-\\int_0^{-x}5t\\,dt\\)。"
         },
         {
-          "label": "上下限各自的贡献",
+          "label": "上下限（limits of integration）各自的贡献",
           "loc": [
             121,
             294,
@@ -500,7 +500,7 @@
             27
           ],
           "ink": "F^{\\prime}(x)=0",
-          "answer": "两个贡献抵消，得 \\(F^{\\prime}(x)=0\\)。也可用奇函数的对称性验证，\\(5t\\) 在对称区间上的有向积分始终为零。"
+          "answer": "两个贡献抵消，得 \\(F^{\\prime}(x)=0\\)。也可用奇函数（odd function）的对称性验证，\\(5t\\) 在对称区间（symmetric interval）上的有向积分始终为零。"
         }
       ],
       "context": [
@@ -513,7 +513,7 @@
     },
     {
       "page": 2,
-      "label": "第 5 题 · 上下限分别为 3x 与 2x",
+      "label": "第 5 题 · 上下限（limits of integration）分别为 3x 与 2x",
       "box": [
         337,
         216,
@@ -550,10 +550,10 @@
               "tex": "L=2\\bigl((2x)^2-2x\\bigr)"
             }
           ],
-          "answer": "上限产生 \\(3(9x^2-3x)\\)，下限产生 \\(2(4x^2-2x)\\)。这里的系数 \\(3\\) 和 \\(2\\) 分别是两个界限的导数。"
+          "answer": "上限（upper limit）产生 \\(3(9x^2-3x)\\)，下限（lower limit）产生 \\(2(4x^2-2x)\\)。这里的系数 \\(3\\) 和 \\(2\\) 分别是两个界限的导数。"
         },
         {
-          "label": "上限项减下限项",
+          "label": "上限项（upper-limit term）减下限项",
           "loc": [
             343,
             302,
@@ -593,7 +593,7 @@
     },
     {
       "page": 2,
-      "label": "讲义总结 · 变上限与变下限",
+      "label": "讲义总结 · 变上限（variable upper limit）与变下限",
       "box": [
         30,
         387,

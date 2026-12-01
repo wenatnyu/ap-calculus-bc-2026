@@ -51,7 +51,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "Partial Fraction Decomposition",
+      "label": "部分分式分解（partial fraction decomposition）",
       "box": [
         104,
         88,
@@ -61,8 +61,8 @@
       "time": 25,
       "items": [
         {
-          "label": "一般式 · 分解为一次因子",
-          "answer": "当 \\(\\deg P\u003c\\deg Q\\) 且 \\(Q\\) 可分解为互不重复的一次因子时，每个分式的分母保留一个因子，分子是待定常数。",
+          "label": "一般式 · 分解为一次因子（linear factor）",
+          "answer": "当 \\(\\deg P\u003c\\deg Q\\) 且 \\(Q\\) 可分解为互不重复的一次因子（distinct linear factors）时，每个分式的分母（denominator）保留一个因子，分子是待定常数。",
           "loc": [
             201,
             317,
@@ -86,8 +86,8 @@
       "time": 175,
       "items": [
         {
-          "label": "1 · 求系数",
-          "answer": "设 \\(\\dfrac{1}{(x-1)(x+2)}=\\dfrac A{x-1}+\\dfrac B{x+2}\\)。清除分母后 \\(1=A(x+2)+B(x-1)\\)。代入 \\(x=1,-2\\)，分别得 \\(A=\\tfrac13,\\ B=-\\tfrac13\\)。",
+          "label": "1 · 求系数（solve for the coefficients）",
+          "answer": "设 \\(\\dfrac{1}{(x-1)(x+2)}=\\dfrac A{x-1}+\\dfrac B{x+2}\\)。清除分母（denominator）后 \\(1=A(x+2)+B(x-1)\\)。代入 \\(x=1,-2\\)，分别得 \\(A=\\tfrac13,\\ B=-\\tfrac13\\)。",
           "loc": [
             118,
             397,
@@ -97,7 +97,7 @@
           "ink": "1=A(x+2)+B(x-1)\\quad\\Longrightarrow\\quad A=\\tfrac13,\\ B=-\\tfrac13"
         },
         {
-          "label": "1 · 不定积分",
+          "label": "1 · 不定积分（indefinite integral）",
           "answer": "利用 \\(\\displaystyle\\int \\frac{dx}{x-a}=\\ln|x-a|+C\\)，原积分为 \\(\\frac13\\ln|x-1|-\\frac13\\ln|x+2|+C\\)。",
           "loc": [
             118,
@@ -122,8 +122,8 @@
       "time": 450,
       "items": [
         {
-          "label": "2 · 因式分解与设式",
-          "answer": "\\(x^3-3x^2-4x=x(x-4)(x+1)\\)。令三个分母依次为 \\(x,\\ x-4,\\ x+1\\)，分子为 \\(A,B,C\\)。",
+          "label": "2 · 因式分解（factorization）与设式",
+          "answer": "\\(x^3-3x^2-4x=x(x-4)(x+1)\\)。令三个分母（denominator）依次为 \\(x,\\ x-4,\\ x+1\\)，分子（numerator）为 \\(A,B,C\\)。",
           "loc": [
             117,
             559,
@@ -133,7 +133,7 @@
           "ink": "\\frac{2x^2-7}{x(x-4)(x+1)}=\\frac{A}{x}+\\frac{B}{x-4}+\\frac{C}{x+1}"
         },
         {
-          "label": "2 · 三个系数",
+          "label": "2 · 三个系数（three coefficients）",
           "answer": "清除分母得到 \\(2x^2-7=A(x-4)(x+1)+Bx(x+1)+Cx(x-4)\\)。代入 \\(x=0,4,-1\\) 依次得到 \\(A=\\tfrac74,\\ B=\\tfrac54,\\ C=-1\\)。",
           "loc": [
             117,
@@ -144,7 +144,7 @@
           "ink": "x=0,4,-1\\quad\\Longrightarrow\\quad A=\\tfrac74,\\ B=\\tfrac54,\\ C=-1"
         },
         {
-          "label": "2 · 不定积分",
+          "label": "2 · 不定积分（indefinite integral）",
           "answer": "逐项积分并合并积分常数，得 \\(\\dfrac74\\ln|x|+\\dfrac54\\ln|x-4|-\\ln|x+1|+C\\)。",
           "loc": [
             117,
