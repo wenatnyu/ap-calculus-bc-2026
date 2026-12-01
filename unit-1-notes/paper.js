@@ -1,10 +1,15 @@
 (() => {
   'use strict';
+  const controls = document.createElement('script');
+  controls.src = new URL('viewer-controls.js', document.currentScript.src).href;
+  document.head.append(controls);
   const { topic, groups, pages } = JSON.parse(document.getElementById('sheet-data').textContent);
   const byId = id => document.getElementById(id);
   const stage = byId('paper-stage');
   const picker = byId('question-picker');
   const dialog = byId('whole-sheet');
+  const answerList = byId('answer-list');
+  const toggleAllButton = byId('toggle-all');
   function pageNumber() { return groups[current].page || 1; }
   function pageBounds() { return [0, 0, 612, pages?.[pageNumber()] || 792]; }
   const opened = groups.map(() => new Set());
@@ -15,6 +20,14 @@
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
+  }
+
+  function actionIcon(control, icon, label) {
+    if (!control) return;
+    control.dataset.icon = icon;
+    control.title = label;
+    control.setAttribute('aria-label', label);
+    control.textContent = '';
   }
 
   function renderMath(tex, displayMode = false) {
@@ -102,7 +115,7 @@
     groups.forEach((group, g) => {
       if ((group.page || 1) !== pageNumber()) return;
       group.items.forEach((item, i) => {
-        const visible = (overview || g === current) && opened[g].has(i);
+        const visible = !answerList.hidden && (overview || g === current) && opened[g].has(i);
         if (!visible) {
           for (const mask of item.masks || []) {
             if (intersects(box, mask)) interior.append(position(element('span', 'paper-mask'), mask, box));
@@ -164,7 +177,7 @@
       const available = box === context ? height : roomBelowReference;
       return makeCrop(box, Math.max(.01, Math.min(4, width / box[2], available / box[3])));
     }));
-    if (dialog.open) {
+    if (dialog?.open) {
       const mapHeight = window.innerHeight * .98 - dialog.querySelector('.map-head').offsetHeight - 19;
       const mapScale = Math.min((window.innerWidth * .96 - 19) / 612, mapHeight / pageBounds()[3], 2);
       byId('map-stage').replaceChildren(makeCrop(pageBounds(), Math.max(.1, mapScale), true));
@@ -174,17 +187,26 @@
 
   function updateAnswers() {
     const answered = opened[current];
-    document.querySelectorAll('.answer-toggle').forEach((button, index) => {
+    answerList.querySelectorAll('.answer-toggle').forEach((button, index) => {
       const isOpen = answered.has(index);
+      const label = (isOpen ? '收起答案，' : '显示答案，') + groups[current].items[index].label;
+      button.setAttribute('aria-label', label);
+      button.title = label;
       button.setAttribute('aria-expanded', String(isOpen));
-      button.querySelector('.toggle-state').textContent = isOpen ? '收起 −' : '显示 +';
+      button.querySelector('.toggle-state').dataset.icon = isOpen ? 'minus' : 'plus';
       byId(button.getAttribute('aria-controls')).hidden = !isOpen;
     });
-    byId('toggle-all').textContent = answered.size === groups[current].items.length ? '全部收起' : '全部显示';
+    if (toggleAllButton) {
+      const count = groups[current].items.length;
+      const allOpen = answered.size === count;
+      actionIcon(toggleAllButton, allOpen ? 'collapse-all' : 'expand-all', allOpen ? '收起本组全部答案' : '显示本组全部答案');
+      toggleAllButton.hidden = answerList.hidden || count < 2;
+    }
     paint();
   }
 
   function toggleAll() {
+    if (answerList.hidden) return;
     const answered = opened[current];
     const count = groups[current].items.length;
     if (answered.size === count) answered.clear();
@@ -201,7 +223,9 @@
       body.id = id;
       button.type = 'button';
       button.setAttribute('aria-controls', id);
-      button.append(element('span', 'answer-label', item.label), element('span', 'toggle-state'));
+      const indicator = element('span', 'toggle-state');
+      indicator.setAttribute('aria-hidden', 'true');
+      button.append(element('span', 'answer-label', item.label), indicator);
       button.addEventListener('click', () => {
         const answered = opened[current];
         if (answered.has(index)) answered.delete(index);
@@ -212,8 +236,7 @@
       section.append(button, body);
       return section;
     });
-    byId('answer-list').replaceChildren(...entries);
-    byId('toggle-all').hidden = entries.length < 2;
+    answerList.replaceChildren(...entries);
     updateAnswers();
   }
 
@@ -238,18 +261,20 @@
     byId('previous').disabled = !current;
     byId('next').disabled = current === groups.length - 1;
     byId('progress').style.width = (current + 1) / groups.length * 100 + '%';
-    byId('lesson-link').href = topic + '-lesson.html?notes=' + (current + 1) + '#' + group.slide;
+    if (lessonLink) lessonLink.href = topic + '-lesson.html?notes=' + (current + 1) + '#' + group.slide;
     byId('video').href = byId('video').dataset.url + (Number.isInteger(group.time) ? '&t=' + group.time + 's' : '');
     byId('video').textContent = Number.isInteger(group.time) ? '本题视频 ↗' : '本节视频 ↗';
     if (pages) {
       const page = pageNumber();
       const pdf = byId('packet');
-      pdf.hash = 'page=' + page;
-      pdf.textContent = 'Packet · Notes p. ' + page + ' ↗';
+      if (pdf) {
+        pdf.hash = 'page=' + page;
+        pdf.textContent = 'Packet · Notes p. ' + page + ' ↗';
+      }
       document.querySelector('.paper-ref').textContent = 'FlippedMath · ' + topic + ' Notes · PDF 第 ' + page + ' 页';
-      document.querySelector('.map-head small').textContent = 'FlippedMath · ' + topic + ' Notes · p. ' + page;
+      if (dialog) dialog.querySelector('.map-head small').textContent = 'FlippedMath · ' + topic + ' Notes · p. ' + page;
     }
-    byId('map-title').textContent = group.label;
+    if (dialog) byId('map-title').textContent = group.label;
     document.querySelector('.sources').open = false;
     document.querySelector('.answer-panel').scrollTop = 0;
     stage.parentElement.scrollLeft = 0;
@@ -264,20 +289,47 @@
   picker.addEventListener('change', () => show(picker.selectedIndex));
   byId('next').addEventListener('click', () => show(current + 1));
   byId('previous').addEventListener('click', () => show(current - 1));
-  byId('toggle-all').addEventListener('click', toggleAll);
-  byId('zoom-question').addEventListener('click', event => {
+  const answerHeading = byId('answers-heading');
+  if (answerHeading) {
+    const answerKey = element('button');
+    answerKey.id = 'answer-key';
+    answerKey.type = 'button';
+    answerKey.setAttribute('aria-controls', answerList.id);
+    answerKey.setAttribute('aria-expanded', String(!answerList.hidden));
+    actionIcon(answerKey, 'answer-key', answerList.hidden ? '展开参考答案' : '收起参考答案');
+    answerHeading.setAttribute('aria-label', '参考答案');
+    answerHeading.replaceChildren(answerKey);
+    answerKey.addEventListener('click', () => {
+      answerList.hidden = !answerList.hidden;
+      answerKey.setAttribute('aria-expanded', String(!answerList.hidden));
+      actionIcon(answerKey, 'answer-key', answerList.hidden ? '展开参考答案' : '收起参考答案');
+      answerList.closest('.spread').classList.toggle('answers-collapsed', answerList.hidden);
+      updateAnswers();
+    });
+  }
+  toggleAllButton?.setAttribute('aria-controls', answerList.id);
+  toggleAllButton?.addEventListener('click', toggleAll);
+  const lessonLink = byId('lesson-link');
+  actionIcon(lessonLink, 'lesson', '本题讲解');
+  const zoom = byId('zoom-question');
+  actionIcon(zoom, 'zoom-in', '放大题面');
+  zoom?.addEventListener('click', event => {
     const enlarged = stage.parentElement.classList.toggle('enlarged');
-    event.currentTarget.textContent = enlarged ? '还原题面' : '放大题面';
+    actionIcon(event.currentTarget, enlarged ? 'zoom-out' : 'zoom-in', enlarged ? '还原题面' : '放大题面');
     event.currentTarget.setAttribute('aria-pressed', String(enlarged));
     paint();
   });
-  byId('locate').addEventListener('click', () => { dialog.showModal(); paint(); });
-  byId('dismiss').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { byId('map-stage').replaceChildren(); });
+  const locate = byId('locate');
+  const dismiss = byId('dismiss');
+  actionIcon(locate, 'locate', '整页定位');
+  actionIcon(dismiss, 'close', '关闭整页定位');
+  locate?.addEventListener('click', () => { dialog?.showModal(); paint(); });
+  dismiss?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog?.addEventListener('close', () => { byId('map-stage').replaceChildren(); });
   window.addEventListener('hashchange', () => show(groupFromHash(), false));
   document.addEventListener('keydown', event => {
-    if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (dialog?.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.closest('select,input,textarea,[contenteditable]')) return;
     if (event.key === ' ' && event.target.closest('summary,button,a')) return;
     const destinations = {ArrowRight: current+1, ArrowLeft: current-1, PageDown: current+1, PageUp: current-1, ' ': current+1, Home:0, End:groups.length-1};
@@ -292,15 +344,12 @@
     }
   });
   const fullscreen = byId('fullscreen');
-  fullscreen.hidden = !document.fullscreenEnabled;
-  fullscreen.addEventListener('click', async () => {
+  if (fullscreen) fullscreen.hidden = !document.fullscreenEnabled;
+  fullscreen?.addEventListener('click', async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch { fullscreen.hidden = !document.fullscreenEnabled; }
-  });
-  document.addEventListener('fullscreenchange', () => {
-    fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
   });
   let redraw = 0;
   function schedulePaint() {

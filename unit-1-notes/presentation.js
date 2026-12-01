@@ -1,4 +1,7 @@
 (() => {
+  const controls = document.createElement('script');
+  controls.src = new URL('viewer-controls.js', document.currentScript.src).href;
+  document.head.append(controls);
   const slides = [...document.querySelectorAll('.slide')];
   const stage = document.getElementById('stage');
   const picker = document.getElementById('pageChoice');
@@ -47,6 +50,30 @@
     if (updateUrl) location.replace('#' + (current + 1));
   }
 
+  for (const slide of slides) {
+    const panels = slide.querySelectorAll('details');
+    panels.forEach((panel, index) => {
+      const summary = panel.querySelector(':scope > summary');
+      if (!summary) return;
+      const generic = summary.textContent.trim() === '展开解题过程';
+      if (generic) {
+        summary.replaceChildren();
+        summary.lang = 'zh-CN';
+      } else {
+        // Keep the original question, including any typeset math, as its accessible name.
+        summary.dataset.hasLabel = '';
+      }
+      function updateReveal() {
+        const action = panel.open ? '收起解题过程' : '展开解题过程';
+        summary.dataset.icon = panel.open ? 'minus' : 'plus';
+        summary.title = index === 0 ? action + '（R）' : action;
+        if (generic) summary.setAttribute('aria-label', action);
+      }
+      updateReveal();
+      panel.addEventListener('toggle', updateReveal);
+    });
+  }
+
   picker.addEventListener('change', () => show(picker.selectedIndex));
   prev.addEventListener('click', () => show(current - 1));
   next.addEventListener('click', () => show(current + 1));
@@ -72,9 +99,6 @@
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch { fullscreen.hidden = !document.fullscreenEnabled; }
-  });
-  document.addEventListener('fullscreenchange', () => {
-    fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
   });
   show(pageFromUrl(), false);
 })();
