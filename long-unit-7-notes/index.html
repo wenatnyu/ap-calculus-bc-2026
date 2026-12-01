@@ -1,10 +1,35 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长课版 · Unit 7 · Approximation Methods · Notes</title><link rel="stylesheet" href="../unit-1-notes/presentation.css"></head>
-<body><main class="catalog"><a class="brand" href="../notes.html#long-worksheet-heading">← AP Calculus BC</a><header><p style="margin-top:2.3em;font-weight:650;color:var(--accent)">长课版 · Unit 7</p><h1 lang="en">Approximation Methods</h1><p>7.1–7.2 · FlippedMath Version #2 · 90 分钟长课讲义</p></header><nav class="catalog-list" aria-label="课节与复习资料"><a href="7.1.html"><b>7.1</b><span><strong lang="en">Rectangular Approximation</strong><small>左端点、右端点与中点矩形近似</small></span><span class="arrow" aria-hidden="true">→</span></a>
-<a href="7.2.html"><b>7.2</b><span><strong lang="en">Trapezoidal Approximation</strong><small>梯形近似与误差判断</small></span><span class="arrow" aria-hidden="true">→</span></a>
-<div class="catalog-review" id="unit-review" role="group" aria-labelledby="unit-review-title">
-  <strong id="unit-review-title">第 7、8 章联合复习</strong>
-  <a href="../long-unit-8-notes/sheets/review/review.pdf" target="_blank" rel="noopener">复习题 ↗</a>
-  <a href="../long-unit-8-notes/sheets/review/solutions.pdf" target="_blank" rel="noopener">参考答案 ↗</a>
-</div>
-</nav><a class="brand" href="../notes.html#long-worksheet-heading">返回 Notes 目录 →</a></main></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7faf8">
+  <title>长课版 · Unit 7 · Approximation Methods · Notes</title>
+  <link rel="stylesheet" href="../assets/chapter-directory.css">
+  <script defer src="../assets/chapter-directory.js"></script>
+</head>
+<body>
+<main class="directory" data-density="short" data-language="zh" style="--rows:3">
+  <header class="directory-top">
+    <a class="course-home" href="../index.html"><span class="integral-mark" aria-hidden="true">∫</span> AP Calculus BC</a>
+    <div class="top-actions"><button class="lang-switch" type="button" data-language aria-label="显示英文课名" aria-pressed="false">EN</button><a class="notes-home" href="../notes.html#long-worksheet-heading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h6l1.8 2h10.1v9H3z"/><path d="M3 7.5V5h6l2 2h8v2.5"/></svg>讲义目录</a></div>
+  </header>
+  <div class="directory-heading">
+    <div class="chapter-info">
+      <p class="edition"><span lang="en">UNIT 07</span><span class="edition-rule" aria-hidden="true"></span>长课版<span class="chapter-count">2 节 · 1 次复习</span></p>
+      <h1><span class="chapter-en" lang="en">Approximation Methods</span><span class="chapter-zh">面积近似法</span></h1>
+    </div>
+    <svg class="chapter-figure" viewBox="0 0 220 98" aria-hidden="true" focusable="false"><use href="../assets/chapter-diagrams.svg#rectangles"/></svg>
+  </div>
+  <nav class="catalog-list" aria-label="课节与复习资料">
+  <a class="lesson" href="7.1.html"><b class="number">7.1</b><span class="lesson-text"><strong class="title-en" lang="en">Rectangular Approximation</strong><small class="title-zh">左端点、右端点与中点矩形近似</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+  <a class="lesson" href="7.2.html"><b class="number">7.2</b><span class="lesson-text"><strong class="title-en" lang="en">Trapezoidal Approximation</strong><small class="title-zh">梯形近似与误差判断</small></span><span class="entry-arrow" aria-hidden="true">→</span></a>
+  <div class="catalog-review" id="unit-review" role="group" aria-labelledby="unit-review-title"><strong id="unit-review-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3.5-.8 6.2-.2 8.5 1.5 2.3-1.7 5-2.3 8.5-1.5v12c-3.5-.8-6.2-.2-8.5 1.5-2.3-1.7-5-2.3-8.5-1.5z"/><path d="M12 7v12"/></svg>第 7、8 章联合复习</strong><span class="review-links"><a href="../long-unit-8-notes/sheets/review/review.pdf" target="_blank" rel="noopener">复习题</a><a href="../long-unit-8-notes/sheets/review/solutions.pdf" target="_blank" rel="noopener">参考答案</a></span></div>
+  </nav>
+  <footer class="directory-footer">
+    <nav class="adjacent" aria-label="相邻章节"><a class="unit-link" href="../long-unit-6-notes/" aria-label="上一章 Unit 6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13.5 5.5-6.5 6.5 6.5 6.5"/></svg><span>Unit 6</span></a><a class="unit-link" href="../long-unit-8-notes/" aria-label="下一章 Unit 8"><span>Unit 8</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg></a></nav>
+    <div class="pagination" hidden><button type="button" data-prev aria-label="上一页"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13.5 5.5-6.5 6.5 6.5 6.5"/></svg></button><span data-page aria-live="polite"></span><button type="button" data-next aria-label="下一页"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg></button></div>
+  </footer>
+</main>
+</body>
+</html>

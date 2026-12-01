@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 98" fill="none">
+  <defs>
+    <style>
+      .axis, .guide, .curve, .secondary, .tangent, .field-stroke, .grid-ring, .boundary { fill: none; }
+      .axis { stroke: #93b4a5; stroke-width: 1; }
+      .guide { stroke: #83a899; stroke-width: 1; stroke-dasharray: 3 3; }
+      .curve { stroke: #176952; stroke-width: 2.35; stroke-linecap: round; stroke-linejoin: round; }
+      .secondary { stroke: #528a74; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+      .tangent { stroke: #477967; stroke-width: 1.35; stroke-dasharray: 5 3; }
+      .field-stroke { stroke: #83ac98; stroke-width: 1.1; stroke-linecap: round; }
+      .grid-ring { stroke: #a5c2b3; stroke-width: .8; }
+      .boundary { stroke: #70a68e; stroke-width: 1; }
+      .area { fill: #6ba98c; fill-opacity: .24; }
+      .area-strong { fill: #589778; fill-opacity: .48; }
+      .point { fill: #176952; }
+      .open-point { fill: #eaf4ed; stroke: #176952; stroke-width: 1.7; }
+      .variable { fill: #386b57; font: italic 13px Georgia, serif; }
+    </style>
+  </defs>
+
+  <!-- The approach value and the function value are distinct at the marked x. -->
+  <symbol id="limits" viewBox="0 0 220 98">
+    <path class="axis" d="M14 78H207 M36 88V9"/>
+    <path class="guide" d="M36 41H118 M118 78V21"/>
+    <path class="curve" d="M19 69C58 34 79 63 118 41S167 17 204 25"/>
+    <circle class="open-point" cx="118" cy="41" r="4.7"/>
+    <circle class="point" cx="118" cy="21" r="3.2"/>
+  </symbol>
+
+  <!-- The line has the slope of the quadratic Bezier curve at its midpoint. -->
+  <symbol id="tangent" viewBox="0 0 220 98">
+    <path class="axis" d="M15 78H208 M38 88V8"/>
+    <path class="tangent" d="M78 86.86L197 49.175"/>
+    <path class="curve" d="M20 82Q113 99 206 23.1"/>
+    <circle class="point" cx="113" cy="75.775" r="3.5"/>
+  </symbol>
+
+  <!-- Composition as two maps. Each plot includes its own input and output axes. -->
+  <symbol id="composite" viewBox="0 0 220 98">
+    <path class="axis" d="M13 72H91 M23 79V16 M128 72H207 M139 79V16"/>
+    <path class="curve" d="M23 72Q55 72 87 22 M139 72C160 72 181 72 202 22"/>
+    <path class="guide" d="M68 72V47.28H23 M170.14 72V65.96H139"/>
+    <circle class="point" cx="68" cy="47.28" r="3"/>
+    <circle class="point" cx="170.14" cy="65.96" r="3"/>
+    <path class="secondary" d="M98 49H119 M114 45L119 49L114 53"/>
+    <text class="variable" x="75" y="90">x</text>
+    <text class="variable" x="179" y="90">u</text>
+  </symbol>
+
+  <!-- A position-time trace with positions sampled at equal time intervals. -->
+  <symbol id="motion" viewBox="0 0 220 98">
+    <path class="axis" d="M14 78H206 M32 88V9"/>
+    <path class="guide" d="M48 78V62 M82 78V30 M116 78V24 M150 78V48 M184 78V65"/>
+    <path class="curve" d="M31 73C37 70 42 67 48 62S70 37 82 30S104 20 116 24S138 39 150 48S173 65 184 65S197 63 203 59"/>
+    <g class="point">
+      <circle cx="48" cy="62" r="2.9"/><circle cx="82" cy="30" r="2.9"/>
+      <circle cx="116" cy="24" r="2.9"/><circle cx="150" cy="48" r="2.9"/>
+      <circle cx="184" cy="65" r="2.9"/>
+    </g>
+  </symbol>
+
+  <symbol id="extrema" viewBox="0 0 220 98">
+    <path class="axis" d="M14 77H207 M33 88V8"/>
+    <path class="guide" d="M76 23V77 M151 65V77"/>
+    <path class="tangent" d="M56 23H96 M131 65H171"/>
+    <path class="curve" d="M20 65C43 58 50 23 76 23C103 23 123 65 151 65C174 65 187 39 202 16"/>
+    <circle class="point" cx="76" cy="23" r="3.3"/><circle class="point" cx="151" cy="65" r="3.3"/>
+  </symbol>
+
+  <symbol id="integral" viewBox="0 0 220 98">
+    <path class="axis" d="M14 78H207 M31 88V8"/>
+    <path class="area" d="M58 78V52C85 21 113 18 137 31S158 44 175 42V78Z"/>
+    <path class="boundary" d="M58 78V52 M175 78V42"/>
+    <path class="curve" d="M22 71C37 69 46 66 58 52C85 21 113 18 137 31S158 44 175 42C190 40 199 34 205 27"/>
+    <path class="axis" d="M58 78V82 M175 78V82"/>
+  </symbol>
+
+  <symbol id="area" viewBox="0 0 220 98">
+    <path class="axis" d="M16 82H208 M31 90V8"/>
+    <path class="area" d="M50 58Q113 -12 176 45L50 58Z"/>
+    <path class="secondary" d="M24 60.68L202 42.32"/>
+    <path class="curve" d="M33 79Q41 68 50 58Q113 -12 176 45Q188 56 201 72"/>
+    <circle class="point" cx="50" cy="58" r="2.8"/><circle class="point" cx="176" cy="45" r="2.8"/>
+  </symbol>
+
+  <!-- Partial sums s_n = 1 - 2^-n. -->
+  <symbol id="series" viewBox="0 0 220 98">
+    <path class="axis" d="M16 79H207 M32 87V9"/>
+    <path class="guide" d="M32 21H205"/>
+    <path class="boundary" d="M48 79V50 M68 79V35.5 M88 79V28.25 M108 79V24.625 M128 79V22.81 M148 79V21.91 M168 79V21.45 M188 79V21.23"/>
+    <g class="point">
+      <circle cx="48" cy="50" r="3.1"/><circle cx="68" cy="35.5" r="3.1"/>
+      <circle cx="88" cy="28.25" r="3.1"/><circle cx="108" cy="24.625" r="3.1"/>
+      <circle cx="128" cy="22.81" r="3.1"/><circle cx="148" cy="21.91" r="3.1"/>
+      <circle cx="168" cy="21.45" r="3.1"/><circle cx="188" cy="21.23" r="3.1"/>
+    </g>
+  </symbol>
+
+  <symbol id="circle" viewBox="0 0 220 98">
+    <path class="axis" d="M51 50H170 M106 94V5"/>
+    <circle class="secondary" cx="106" cy="50" r="39"/>
+    <path class="area" d="M106 50L133.58 22.42V50Z"/>
+    <path class="guide" d="M133.58 22.42V50"/>
+    <path class="curve" d="M106 50L133.58 22.42"/>
+    <path class="secondary" d="M120 50A14 14 0 0 0 115.90 40.10"/>
+    <circle class="point" cx="133.58" cy="22.42" r="3"/>
+  </symbol>
+
+  <!-- An implicit ellipse and its tangent at the upper right marked point. -->
+  <symbol id="implicit" viewBox="0 0 220 98">
+    <path class="axis" d="M20 53H202 M104 90V5"/>
+    <ellipse class="curve" cx="104" cy="53" rx="64" ry="33"/>
+    <path class="tangent" d="M121 18.32L187 43.85"/>
+    <circle class="point" cx="142.4" cy="26.6" r="3.1"/>
+  </symbol>
+
+  <!-- x^2 on [0,1], approximated by five right endpoint rectangles. -->
+  <symbol id="rectangles" viewBox="0 0 220 98">
+    <path class="axis" d="M15 80H211 M34 89V7"/>
+    <path class="area" d="M34 80V77.56H65V70.24H96V58.04H127V40.96H158V19H189V80Z"/>
+    <path class="boundary" d="M34 77.56H65V80 M65 77.56V70.24H96V80 M96 70.24V58.04H127V80 M127 58.04V40.96H158V80 M158 40.96V19H189V80"/>
+    <path class="curve" d="M34 80Q111.5 80 189 19"/>
+  </symbol>
+
+  <symbol id="accumulation" viewBox="0 0 220 98">
+    <path class="axis" d="M15 78H207 M32 87V8"/>
+    <path class="area" d="M46 78V60C71 55 81 32 109 28C130 25 144 35 158 38V78Z"/>
+    <path class="area-strong" d="M158 78V38C165 40 171 40 177 38V78Z"/>
+    <path class="boundary" d="M46 78V60 M158 78V38 M177 78V38"/>
+    <path class="curve" d="M21 62C31 62 39 61 46 60C71 55 81 32 109 28C130 25 144 35 158 38C165 40 171 40 177 38C189 34 197 27 203 16"/>
+  </symbol>
+
+  <!-- The reference line is the horizontal asymptote of exp(t). -->
+  <symbol id="exponential" viewBox="0 0 220 98">
+    <path class="axis" d="M15 79H205 M78 87V7"/>
+    <path class="curve" d="M19.0 77.5L22.0 77.4L25.0 77.3L28.0 77.2L31.0 77.1L34.0 77.0L37.0 76.9L40.0 76.7L43.0 76.6L46.0 76.4L49.0 76.3L52.0 76.1L55.0 75.9L58.0 75.7L61.0 75.5L64.0 75.3L67.0 75.0L70.0 74.8L73.0 74.5L76.0 74.2L79.0 73.9L82.0 73.6L85.0 73.3L88.0 72.9L91.0 72.5L94.0 72.1L97.0 71.7L100.0 71.2L103.0 70.7L106.0 70.2L109.0 69.6L112.0 69.0L115.0 68.4L118.0 67.7L121.0 67.0L124.0 66.2L127.0 65.4L130.0 64.5L133.0 63.6L136.0 62.6L139.0 61.6L142.0 60.4L145.0 59.3L148.0 58.0L151.0 56.7L154.0 55.2L157.0 53.7L160.0 52.1L163.0 50.4L166.0 48.6L169.0 46.6L172.0 44.6L175.0 42.4L178.0 40.0L181.0 37.5L184.0 34.9L187.0 32.1L190.0 29.1L193.0 25.9L196.0 22.5L199.0 18.9L202.0 15.1"/>
+    <circle class="point" cx="78" cy="74.0" r="2.8"/>
+  </symbol>
+
+  <!-- The direction at each segment and the solution belong to y' = 0.65 y. -->
+  <symbol id="field" viewBox="0 0 220 98">
+    <path class="axis" d="M13 80H207 M35 89V7"/>
+    <path class="field-stroke" d="M19.2 19.7L26.8 12.3 M36.2 19.7L43.8 12.3 M53.2 19.7L60.8 12.3 M70.2 19.7L77.8 12.3 M87.2 19.7L94.8 12.3 M104.2 19.7L111.8 12.3 M121.2 19.7L128.8 12.3 M138.2 19.7L145.8 12.3 M155.2 19.7L162.8 12.3 M172.2 19.7L179.8 12.3 M189.2 19.7L196.8 12.3"/>
+    <path class="field-stroke" d="M18.8 32.3L27.2 25.7 M35.8 32.3L44.2 25.7 M52.8 32.3L61.2 25.7 M69.8 32.3L78.2 25.7 M86.8 32.3L95.2 25.7 M103.8 32.3L112.2 25.7 M120.8 32.3L129.2 25.7 M137.8 32.3L146.2 25.7 M154.8 32.3L163.2 25.7 M171.8 32.3L180.2 25.7 M188.8 32.3L197.2 25.7"/>
+    <path class="field-stroke" d="M18.4 44.7L27.6 39.3 M35.4 44.7L44.6 39.3 M52.4 44.7L61.6 39.3 M69.4 44.7L78.6 39.3 M86.4 44.7L95.6 39.3 M103.4 44.7L112.6 39.3 M120.4 44.7L129.6 39.3 M137.4 44.7L146.6 39.3 M154.4 44.7L163.6 39.3 M171.4 44.7L180.6 39.3 M188.4 44.7L197.6 39.3"/>
+    <path class="field-stroke" d="M18.1 56.9L27.9 53.1 M35.1 56.9L44.9 53.1 M52.1 56.9L61.9 53.1 M69.1 56.9L78.9 53.1 M86.1 56.9L95.9 53.1 M103.1 56.9L112.9 53.1 M120.1 56.9L129.9 53.1 M137.1 56.9L146.9 53.1 M154.1 56.9L163.9 53.1 M171.1 56.9L180.9 53.1 M188.1 56.9L197.9 53.1"/>
+    <path class="field-stroke" d="M17.8 69.0L28.2 67.0 M34.8 69.0L45.2 67.0 M51.8 69.0L62.2 67.0 M68.8 69.0L79.2 67.0 M85.8 69.0L96.2 67.0 M102.8 69.0L113.2 67.0 M119.8 69.0L130.2 67.0 M136.8 69.0L147.2 67.0 M153.8 69.0L164.2 67.0 M170.8 69.0L181.2 67.0 M187.8 69.0L198.2 67.0"/>
+    <path class="field-stroke" d="M17.7 80.9L28.3 81.1 M34.7 80.9L45.3 81.1 M51.7 80.9L62.3 81.1 M68.7 80.9L79.3 81.1 M85.7 80.9L96.3 81.1 M102.7 80.9L113.3 81.1 M119.7 80.9L130.3 81.1 M136.7 80.9L147.3 81.1 M153.7 80.9L164.3 81.1 M170.7 80.9L181.3 81.1 M187.7 80.9L198.3 81.1"/>
+    <path class="curve" d="M19.0 75.3L22.0 75.1L25.0 74.9L28.0 74.6L31.0 74.4L34.0 74.1L37.0 73.8L40.0 73.5L43.0 73.2L46.0 72.9L49.0 72.5L52.0 72.2L55.0 71.8L58.0 71.4L61.0 71.0L64.0 70.6L67.0 70.2L70.0 69.7L73.0 69.2L76.0 68.7L79.0 68.1L82.0 67.6L85.0 67.0L88.0 66.4L91.0 65.7L94.0 65.0L97.0 64.3L100.0 63.6L103.0 62.8L106.0 62.0L109.0 61.1L112.0 60.2L115.0 59.3L118.0 58.3L121.0 57.3L124.0 56.2L127.0 55.1L130.0 53.9L133.0 52.7L136.0 51.4L139.0 50.0L142.0 48.6L145.0 47.1L148.0 45.5L151.0 43.9L154.0 42.2L157.0 40.4L160.0 38.5L163.0 36.5L166.0 34.4L169.0 32.3L172.0 30.0L175.0 27.6L178.0 25.1L181.0 22.5L184.0 19.8L187.0 16.9L190.0 13.9"/>
+    <circle class="point" cx="108" cy="61.4" r="3"/>
+  </symbol>
+
+  <!-- A three-petal rose r = cos(3 theta), drawn with equal axis scales. -->
+  <symbol id="polar" viewBox="0 0 220 98">
+    <path class="axis" d="M47 49H175 M108 93V6"/>
+    <circle class="grid-ring" cx="108" cy="49" r="21"/>
+    <circle class="grid-ring" cx="108" cy="49" r="42"/>
+    <path class="area" d="M150.0 49.0L149.8 47.6L149.1 46.3L148.0 45.1L146.5 43.9L144.5 43.0L142.3 42.2L139.6 41.6L136.7 41.3L133.5 41.3L130.1 41.5L126.5 42.0L122.8 42.8L119.1 44.0L115.3 45.4L111.6 47.1L108.0 49.0L104.5 51.2L101.2 53.6L98.1 56.1L95.2 58.8L92.7 61.6L90.5 64.4L88.6 67.2L87.0 70.0L85.8 72.7L85.0 75.3L84.5 77.6L84.4 79.8L84.6 81.7L85.1 83.3L85.9 84.5L87.0 85.4L88.3 85.9L89.8 85.9L91.4 85.6L93.2 84.8L95.0 83.7L96.8 82.1L98.6 80.1L100.3 77.7L101.9 74.9L103.4 71.9L104.8 68.5L105.9 64.9L106.8 61.1L107.5 57.2L107.9 53.1L108.0 49.0L107.9 44.9L107.5 40.8L106.8 36.9L105.9 33.1L104.8 29.5L103.4 26.1L101.9 23.1L100.3 20.3L98.6 17.9L96.8 15.9L95.0 14.3L93.2 13.2L91.4 12.4L89.8 12.1L88.3 12.1L87.0 12.6L85.9 13.5L85.1 14.7L84.6 16.3L84.4 18.2L84.5 20.4L85.0 22.7L85.8 25.3L87.0 28.0L88.6 30.8L90.5 33.6L92.7 36.4L95.2 39.2L98.1 41.9L101.2 44.4L104.5 46.8L108.0 49.0L111.6 50.9L115.3 52.6L119.1 54.0L122.8 55.2L126.5 56.0L130.1 56.5L133.5 56.7L136.7 56.7L139.6 56.4L142.3 55.8L144.5 55.0L146.5 54.1L148.0 52.9L149.1 51.7L149.8 50.4L150.0 49.0Z"/>
+    <path class="curve" d="M150.0 49.0L149.8 47.6L149.1 46.3L148.0 45.1L146.5 43.9L144.5 43.0L142.3 42.2L139.6 41.6L136.7 41.3L133.5 41.3L130.1 41.5L126.5 42.0L122.8 42.8L119.1 44.0L115.3 45.4L111.6 47.1L108.0 49.0L104.5 51.2L101.2 53.6L98.1 56.1L95.2 58.8L92.7 61.6L90.5 64.4L88.6 67.2L87.0 70.0L85.8 72.7L85.0 75.3L84.5 77.6L84.4 79.8L84.6 81.7L85.1 83.3L85.9 84.5L87.0 85.4L88.3 85.9L89.8 85.9L91.4 85.6L93.2 84.8L95.0 83.7L96.8 82.1L98.6 80.1L100.3 77.7L101.9 74.9L103.4 71.9L104.8 68.5L105.9 64.9L106.8 61.1L107.5 57.2L107.9 53.1L108.0 49.0L107.9 44.9L107.5 40.8L106.8 36.9L105.9 33.1L104.8 29.5L103.4 26.1L101.9 23.1L100.3 20.3L98.6 17.9L96.8 15.9L95.0 14.3L93.2 13.2L91.4 12.4L89.8 12.1L88.3 12.1L87.0 12.6L85.9 13.5L85.1 14.7L84.6 16.3L84.4 18.2L84.5 20.4L85.0 22.7L85.8 25.3L87.0 28.0L88.6 30.8L90.5 33.6L92.7 36.4L95.2 39.2L98.1 41.9L101.2 44.4L104.5 46.8L108.0 49.0L111.6 50.9L115.3 52.6L119.1 54.0L122.8 55.2L126.5 56.0L130.1 56.5L133.5 56.7L136.7 56.7L139.6 56.4L142.3 55.8L144.5 55.0L146.5 54.1L148.0 52.9L149.1 51.7L149.8 50.4L150.0 49.0Z"/>
+  </symbol>
+</svg>
