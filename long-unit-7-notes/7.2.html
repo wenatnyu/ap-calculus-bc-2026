@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "黎曼和 · 从矩形到求和符号",
+      "label": "黎曼和（Riemann sum）· 从矩形到求和符号",
       "box": [
         290,
         88,
@@ -69,7 +69,7 @@
             278,
             32
           ],
-          "answer": "等分宽度为 \\(\\Delta x=(b-a)/n\\)。例如，将 \\([1,3]\\) 四等分，在每段左端点取高。随着划分变细，对这条连续曲线的面积估计会趋于真实面积。",
+          "answer": "等分宽度为 \\(\\Delta x=(b-a)/n\\)。例如，将 \\([1,3]\\) 四等分，在每段左端点（left endpoint）取高。随着划分变细，对这条连续曲线的面积估计会趋于真实面积。",
           "ink": "\\Delta x=\\frac{b-a}{n}",
           "draw": [
             {
@@ -150,7 +150,7 @@
             278,
             37
           ],
-          "answer": "把第 \\(i\\) 段的取样点记作 \\(c_i\\)。宽乘高度为 \\(f(c_i)\\Delta x\\)；既可以取端点，也可以取中点。",
+          "answer": "把第 \\(i\\) 段的取样点（sample point）记作 \\(c_i\\)。宽乘高度为 \\(f(c_i)\\Delta x\\)；既可以取端点，也可以取中点。",
           "ink": "A_i=f(c_i)\\,\\Delta x,\\quad c_i\\in[x_{i-1},x_i]"
         },
         {
@@ -161,7 +161,7 @@
             278,
             48
           ],
-          "answer": "\\(S_n=\\sum_{i=1}^nf(c_i)\\,\\Delta x\\)。下标 \\(i\\) 从 \\(1\\) 到 \\(n\\)，每个子区间恰好贡献一项。若分段不等宽，第 \\(i\\) 项要使用 \\(\\Delta x_i=x_i-x_{i-1}\\)。",
+          "answer": "\\(S_n=\\sum_{i=1}^nf(c_i)\\,\\Delta x\\)。下标 \\(i\\) 从 \\(1\\) 到 \\(n\\)，每个子区间（subinterval）恰好贡献一项。若分段不等宽，第 \\(i\\) 项要使用 \\(\\Delta x_i=x_i-x_{i-1}\\)。",
           "ink": "S_n=\\sum_{i=1}^{n} f(c_i)\\,\\Delta x"
         }
       ],
@@ -175,7 +175,7 @@
     },
     {
       "page": 1,
-      "label": "定积分 · 极限、上下限与计算器",
+      "label": "定积分（definite integral）· 极限、上下限与计算器",
       "box": [
         131,
         275,
@@ -203,7 +203,7 @@
             153,
             46
           ],
-          "answer": "\\(a\\) 为下限，\\(b\\) 为上限，\\(f(x)\\) 为被积函数，\\(dx\\) 表示对 \\(x\\) 积分。图上涂色覆盖 \\(1\\le x\\le3\\)。",
+          "answer": "\\(a\\) 为下限（lower limit of integration），\\(b\\) 为上限（upper limit of integration），\\(f(x)\\) 为被积函数（integrand），\\(dx\\) 表示对 \\(x\\) 积分。图上涂色覆盖 \\(1\\le x\\le3\\)。",
           "ink": "\\begin{gathered}a=1,\\ b=3\\\\ f(x)=x^2+1\\end{gathered}"
         },
         {
@@ -228,7 +228,7 @@
     },
     {
       "page": 1,
-      "label": "梯形近似 · 2 等分",
+      "label": "梯形近似（trapezoidal approximation）· 2 等分",
       "box": [
         133,
         502,
@@ -292,7 +292,7 @@
           ]
         },
         {
-          "label": "梯形和",
+          "label": "梯形和（trapezoidal sum）",
           "loc": [
             137,
             689,
@@ -303,7 +303,7 @@
           "ink": "T_{2}=11"
         },
         {
-          "label": "与真实值比较",
+          "label": "与真实值（true value）比较",
           "loc": [
             136,
             713,
@@ -324,7 +324,7 @@
     },
     {
       "page": 1,
-      "label": "梯形近似 · 4 等分",
+      "label": "梯形近似（trapezoidal approximation）· 4 等分",
       "box": [
         289,
         502,
@@ -422,7 +422,7 @@
           ]
         },
         {
-          "label": "梯形和",
+          "label": "梯形和（trapezoidal sum）",
           "loc": [
             293,
             689,
@@ -433,7 +433,7 @@
           "ink": "T_{4}=\\tfrac{43}{4}=10.75"
         },
         {
-          "label": "与真实值比较",
+          "label": "与真实值（true value）比较",
           "loc": [
             292,
             713,
@@ -454,7 +454,7 @@
     },
     {
       "page": 1,
-      "label": "梯形近似 · 6 等分",
+      "label": "梯形近似（trapezoidal approximation）· 6 等分",
       "box": [
         445,
         502,
@@ -586,7 +586,7 @@
           ]
         },
         {
-          "label": "梯形和",
+          "label": "梯形和（trapezoidal sum）",
           "loc": [
             449,
             689,
@@ -597,7 +597,7 @@
           "ink": "T_{6}=\\tfrac{289}{27}\\approx10.704"
         },
         {
-          "label": "与真实值比较",
+          "label": "与真实值（true value）比较",
           "loc": [
             448,
             713,
@@ -618,7 +618,7 @@
     },
     {
       "page": 2,
-      "label": "抛物线 a · 三个梯形",
+      "label": "抛物线 a · 梯形法则（Trapezoid Rule）",
       "box": [
         145,
         66,
@@ -628,7 +628,7 @@
       "time": 1031,
       "items": [
         {
-          "label": "分点与图示",
+          "label": "等长子区间（equal subintervals）与分点",
           "loc": [
             149,
             86,
@@ -757,18 +757,18 @@
       "time": 1172,
       "items": [
         {
-          "label": "b · 估计方向",
+          "label": "b · 高估（overestimate）还是低估（underestimate）",
           "loc": [
             155,
             181,
             407,
             30
           ],
-          "answer": "抛物线凹向下，各段的弦在图像下方，因此梯形和是低估。",
+          "answer": "抛物线凹向下（concave down），各段的弦（chord）在图像下方，因此梯形和是低估。",
           "ink": "f^{\\prime\\prime}(x)=-2\u003c0,\\qquad T_3\u003c\\int_{-1}^{2}f(x)\\,dx"
         },
         {
-          "label": "c · 准确值与误差",
+          "label": "c · 准确值（exact value）与误差",
           "loc": [
             154,
             244,
@@ -789,7 +789,7 @@
     },
     {
       "page": 2,
-      "label": "顾客服务率 · 四段梯形和",
+      "label": "顾客服务率 · 四段梯形和（trapezoidal sum）",
       "box": [
         130,
         438,
@@ -806,7 +806,7 @@
             430,
             38
           ],
-          "answer": "四段时长为 \\(2,1,3,4\\) 小时，端点服务率的平均数依次为 \\(40.5,40,39,45\\) 人/小时。例如第一段的平均数为 \\((37+44)/2=40.5\\)。",
+          "answer": "四个子区间的宽度（subinterval widths）分别为 \\(2,1,3,4\\) 小时，端点服务率的平均数依次为 \\(40.5,40,39,45\\) 人/小时。例如第一段的平均数为 \\((37+44)/2=40.5\\)。",
           "ink": "\\Delta t_i:2,1,3,4\\qquad \\overline{R}_i:40.5,40,39,45"
         },
         {
@@ -831,7 +831,7 @@
     },
     {
       "page": 2,
-      "label": "顾客服务率 · 加上初始人数",
+      "label": "顾客服务率 · 加上初始人数（initial value）",
       "box": [
         130,
         598,
@@ -862,7 +862,7 @@
     },
     {
       "page": 2,
-      "label": "Notes 小结 · 梯形公式与凹向",
+      "label": "Notes 小结 · 梯形公式与凹向（concavity）",
       "box": [
         19,
         659,
@@ -890,7 +890,7 @@
             443,
             45
           ],
-          "answer": "若整段图像凹向上，弦在图像上方，梯形和高估或等于精确值。若图像凹向下，方向相反。",
+          "answer": "若整段图像凹向上（concave up），弦在图像上方，梯形和高估或等于精确值。若图像凹向下（concave down），方向相反。",
           "ink": "f^{\\prime\\prime}\\ge0\\ \\Rightarrow\\ T\\ge\\int_a^b f(x)\\,dx,\\quad f^{\\prime\\prime}\\le0\\ \\Rightarrow\\ T\\le\\int_a^b f(x)\\,dx"
         }
       ],
