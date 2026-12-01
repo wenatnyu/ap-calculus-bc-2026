@@ -51,7 +51,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "Recall 与第 1 题 · 代入和因式分解",
+      "label": "Recall 与第 1 题 · 代入和因式分解（factoring）",
       "box": [
         104,
         91,
@@ -79,7 +79,7 @@
             342,
             46
           ],
-          "answer": "直接代入给出 \\(0/0\\)。在 \\(x\\ne2\\) 时约去 \\(x-2\\)，所以极限等于 \\(-3\\)。",
+          "answer": "直接代入给出 \\(0/0\\)。在 \\(x\\ne2\\) 时约去 \\(x-2\\)，所以极限（limit）等于 \\(-3\\)。",
           "ink": "\\lim_{x\\to2}\\frac{(x-2)(x-5)}{x-2}=\\lim_{x\\to2}(x-5)=-3"
         }
       ],
@@ -87,7 +87,7 @@
     },
     {
       "page": 1,
-      "label": "洛必达法则 · 使用条件",
+      "label": "洛必达法则（L’Hôpital’s rule） · 使用条件",
       "box": [
         101,
         204,
@@ -104,7 +104,7 @@
             418,
             35
           ],
-          "answer": "右边仍然要取极限。若导数之比可以直接代入或据连续性求值，再做这一步。",
+          "answer": "右边仍然要取极限（limit）。若导数（derivative）之比可以直接代入或据连续性求值，再做这一步。",
           "ink": "\\displaystyle\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f^{\\prime}(x)}{g^{\\prime}(x)}"
         }
       ],
@@ -112,7 +112,7 @@
     },
     {
       "page": 1,
-      "label": "2–3 · 一次求导即可求值",
+      "label": "2–3 · 对不定式（indeterminate form）使用一次洛必达法则",
       "box": [
         106,
         324,
@@ -122,25 +122,25 @@
       "time": 176,
       "items": [
         {
-          "label": "2 · 有理函数",
+          "label": "2 · 有理函数（rational function）",
           "loc": [
             109,
             370,
             214,
             79
           ],
-          "answer": "原分子分母均趋于零。对分子、分母各自求导，分母在 2 处等于 \\(36-24+1=13\\)。",
+          "answer": "原分子分母（denominator）均趋于零。对分子、分母各自求导，分母在 2 处等于 \\(36-24+1=13\\)。",
           "ink": "\\displaystyle\\lim_{x\\to2}\\frac1{9x^2-12x+1}=\\frac1{13}"
         },
         {
-          "label": "3 · 三角极限",
+          "label": "3 · 三角极限（trigonometric limit）",
           "loc": [
             332,
             370,
             213,
             79
           ],
-          "answer": "角度用弧度表示。\\(\\sin(6x)\\) 对 \\(x\\) 的导数为 \\(6\\cos(6x)\\)。",
+          "answer": "角度用弧度表示。\\(\\sin(6x)\\) 对 \\(x\\) 的导数（derivative）为 \\(6\\cos(6x)\\)。",
           "ink": "\\displaystyle\\lim_{x\\to0}\\frac{6\\cos(6x)}{1}=6"
         }
       ],
@@ -148,7 +148,7 @@
     },
     {
       "page": 1,
-      "label": "4–5 · 连续使用洛必达法则",
+      "label": "4–5 · 连续使用洛必达法则（L’Hôpital’s rule）",
       "box": [
         106,
         482,
@@ -158,7 +158,7 @@
       "time": 334,
       "items": [
         {
-          "label": "4 · 三角极限",
+          "label": "4 · 三角极限（trigonometric limit）",
           "loc": [
             109,
             519,
@@ -169,14 +169,14 @@
           "ink": "\\lim_{x\\to0}\\frac{\\sin x}{2x}=\\lim_{x\\to0}\\frac{\\cos x}{2}=\\frac12"
         },
         {
-          "label": "5 · 指数与多项式",
+          "label": "5 · 指数与多项式（polynomial）",
           "loc": [
             332,
             519,
             213,
             73
           ],
-          "answer": "分子分母起初都趋向正无穷，第一次分别求导后仍是无穷比无穷，第二次求导后极限为零。",
+          "answer": "分子分母（denominator）起初都趋向正无穷，第一次分别求导后仍是无穷比无穷，第二次求导后极限（limit）为零。",
           "ink": "\\lim_{x\\to\\infty}\\frac{4x}{2e^{2x}}=\\lim_{x\\to\\infty}\\frac4{4e^{2x}}=0"
         }
       ],
@@ -184,7 +184,7 @@
     },
     {
       "page": 1,
-      "label": "6 · 对一个商求导",
+      "label": "6 · 对一个商求导 · 商法则（quotient rule）",
       "box": [
         105,
         619,
@@ -201,7 +201,7 @@
             382,
             54
           ],
-          "answer": "分子是分子导数乘原分母，再减原分子乘分母导数；分母是原分母的平方。",
+          "answer": "分子是分子导数乘原分母（denominator），再减原分子乘分母导数；分母是原分母的平方。",
           "ink": "\\frac{6x\\cos(6x)-\\sin(6x)}{x^2},\\quad x\\ne0"
         }
       ],

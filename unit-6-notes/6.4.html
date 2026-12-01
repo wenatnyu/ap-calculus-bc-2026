@@ -51,7 +51,7 @@
   },
   "groups": [
     {
-      "label": "Opening · A moving upper limit",
+      "label": "导入 · 变上限（variable upper limit）",
       "page": 1,
       "box": [
         105,
@@ -62,7 +62,7 @@
       "slide": 1,
       "items": [
         {
-          "label": "第一空 · 积分区间",
+          "label": "第一空 · 积分区间（interval of integration）",
           "answer": "起点 \\(a\\) 固定，把终点记作变量 \\(x\\)。题目的区间写为 \\([a,x]\\)。",
           "loc": [
             144,
@@ -74,8 +74,8 @@
           "ink": "[a,x]"
         },
         {
-          "label": "第二空 · 累积函数",
-          "answer": "以 \\(t\\) 作为积分变量，从 \\(a\\) 到 \\(x\\) 累积函数 \\(f\\) 的有向面积，得到 \\(\\displaystyle F(x)=\\int_a^x f(t)\\,dt\\)。",
+          "label": "第二空 · 累积函数（accumulation function）",
+          "answer": "以 \\(t\\) 作为积分变量（variable of integration），从 \\(a\\) 到 \\(x\\) 累积函数 \\(f\\) 的有向面积（signed area），得到 \\(\\displaystyle F(x)=\\int_a^x f(t)\\,dt\\)。",
           "loc": [
             326,
             182,
@@ -89,7 +89,7 @@
       "time": 30
     },
     {
-      "label": "1a · Complete the accumulation table",
+      "label": "1a · 填写累积函数（accumulation function）的数值表",
       "page": 1,
       "box": [
         105,
@@ -101,7 +101,7 @@
       "items": [
         {
           "label": "1a · F(0)",
-          "answer": "上下限同为 \\(0\\)，所以 \\(F(0)=0\\)。",
+          "answer": "上下限（limits of integration）同为 \\(0\\)，所以 \\(F(0)=0\\)。",
           "loc": [
             150,
             337,
@@ -113,7 +113,7 @@
         },
         {
           "label": "1a · F(1)",
-          "answer": "从 \\(0\\) 到 \\(1\\)，两端高度为 \\(3,2\\)，梯形面积为 \\(\\tfrac{3+2}{2}=\\tfrac52\\)。",
+          "answer": "从 \\(0\\) 到 \\(1\\)，两端高度为 \\(3,2\\)，梯形（trapezoid）面积为 \\(\\tfrac{3+2}{2}=\\tfrac52\\)。",
           "loc": [
             189,
             337,
@@ -223,7 +223,7 @@
         },
         {
           "label": "表格下方 · 名称",
-          "answer": "这种以变动上限记录有向面积的函数称为 accumulation function（累积函数）。",
+          "answer": "这种以变动上限（upper limit）记录有向面积（signed area）的函数称为 accumulation function（累积函数）。",
           "loc": [
             205,
             396,
@@ -238,7 +238,7 @@
       "time": 90
     },
     {
-      "label": "Fundamental Theorem of Calculus",
+      "label": "微积分基本定理（Fundamental Theorem of Calculus）",
       "page": 1,
       "box": [
         104,
@@ -249,8 +249,8 @@
       "slide": 3,
       "items": [
         {
-          "label": "定理框 · 对累积函数求导",
-          "answer": "当 \\(f\\) 连续时，\\(\\displaystyle \\frac{d}{dx}\\int_a^x f(t)\\,dt=f(x)\\)。累积量在 \\(x\\) 处的瞬时变化率就是当前的被积函数值。",
+          "label": "定理框 · 对累积函数（accumulation function）求导",
+          "answer": "当 \\(f\\) 连续时，\\(\\displaystyle \\frac{d}{dx}\\int_a^x f(t)\\,dt=f(x)\\)。累积量在 \\(x\\) 处的瞬时变化率（instantaneous rate of change）就是当前的被积函数值。",
           "loc": [
             365,
             473,
@@ -262,7 +262,7 @@
         },
         {
           "label": "下一行 · 运算的关系",
-          "answer": "这里填 inverses。从固定起点对连续函数积分，再对上限求导，就得到先前的被积函数 \\(f\\)。",
+          "answer": "这里填 inverses。从固定起点对连续函数积分，再对上限（upper limit）求导，就得到先前的被积函数（integrand） \\(f\\)。",
           "loc": [
             249,
             533,
@@ -274,7 +274,7 @@
         },
         {
           "label": "最后一空 · F 与 f 的关系",
-          "answer": "因为 \\(F^{\\prime}(x)=f(x)\\)，所以 \\(F\\) 是 \\(f\\) 的一个 antiderivative（原函数）。",
+          "answer": "因为 \\(F^{\\prime}(x)=f(x)\\)，所以 \\(F\\) 是 \\(f\\) 的一个 antiderivative（原函数（antiderivative））。",
           "loc": [
             192,
             561,
@@ -288,7 +288,7 @@
       "time": 255
     },
     {
-      "label": "Variations of the FTC",
+      "label": "微积分基本定理的变式 · 积分上下限（limits of integration）随变量变化",
       "page": 1,
       "box": [
         104,
@@ -299,8 +299,8 @@
       "slide": 4,
       "items": [
         {
-          "label": "第一行 · 上限变化",
-          "answer": "把上限 \\(g(x)\\) 代入 \\(f\\)，再乘上限的导数。这一步来自链式法则。",
+          "label": "第一行 · 上限（upper limit）变化",
+          "answer": "把上限 \\(g(x)\\) 代入 \\(f\\)，再乘上限的导数（derivative）。这一步来自链式法则（chain rule）。",
           "loc": [
             341,
             636,
@@ -312,7 +312,7 @@
         },
         {
           "label": "第二行 · 上下限都变化",
-          "answer": "上限的贡献减去下限的贡献。分别把 \\(g(x)\\) 和 \\(h(x)\\) 代入 \\(f\\)，并各自乘相应端点的导数。",
+          "answer": "上限的贡献减去下限（lower limit）的贡献。分别把 \\(g(x)\\) 和 \\(h(x)\\) 代入 \\(f\\)，并各自乘相应端点（endpoint）的导数。",
           "loc": [
             274,
             689,
@@ -326,7 +326,7 @@
       "time": 375
     },
     {
-      "label": "Find F′(x) · 1–3",
+      "label": "1–3 · 求 F′(x) · 对变上限（variable upper limit）积分求导",
       "page": 2,
       "box": [
         107,
@@ -337,8 +337,8 @@
       "slide": 5,
       "items": [
         {
-          "label": "1 · 上限 x",
-          "answer": "下限 \\(2\\) 固定，上限为 \\(x\\)。把 \\(t=x\\) 代入被积函数即可。因此 \\(F'(x)=3x^2+4x\\)。",
+          "label": "1 · 上限（upper limit） x",
+          "answer": "下限（lower limit） \\(2\\) 固定，上限为 \\(x\\)。把 \\(t=x\\) 代入被积函数（integrand）即可。因此 \\(F'(x)=3x^2+4x\\)。",
           "loc": [
             112,
             77,
@@ -362,7 +362,7 @@
         },
         {
           "label": "3 · 上限 4x",
-          "answer": "导数为 \\(h(4x)\\) 乘以上限的导数 \\(4\\)。因此 \\(F'(x)=4h(4x)\\)。",
+          "answer": "导数（derivative）为 \\(h(4x)\\) 乘以上限的导数 \\(4\\)。因此 \\(F'(x)=4h(4x)\\)。",
           "loc": [
             413,
             77,
@@ -376,7 +376,7 @@
       "time": 390
     },
     {
-      "label": "Find F′(x) · 4–5",
+      "label": "4–5 · 求 F′(x) · 对两端使用链式法则（chain rule）",
       "page": 2,
       "box": [
         107,
@@ -387,8 +387,8 @@
       "slide": 6,
       "items": [
         {
-          "label": "4 · 对称端点",
-          "answer": "上限 \\(x\\) 的贡献为 \\(5x\\)，下限 \\(-x\\) 的贡献为 \\(5(-x)(-1)=5x\\)。相减得到零。也可由奇函数在对称区间上的积分为零验证。",
+          "label": "4 · 对称端点（symmetric endpoints）",
+          "answer": "上限（upper limit） \\(x\\) 的贡献为 \\(5x\\)，下限（lower limit） \\(-x\\) 的贡献为 \\(5(-x)(-1)=5x\\)。相减得到零。也可由奇函数在对称区间上的积分为零验证。",
           "loc": [
             114,
             224,
@@ -418,7 +418,7 @@
           ]
         },
         {
-          "label": "5 · 上下限 3x 与 2x",
+          "label": "5 · 上下限（limits of integration） 3x 与 2x",
           "answer": "上限给出 \\(3[(3x)^2-3x]\\)，下限给出 \\(2[(2x)^2-2x]\\)。相减后得到 \\(19x^2-5x\\)。",
           "loc": [
             339,

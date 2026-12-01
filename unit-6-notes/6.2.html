@@ -52,7 +52,7 @@
   },
   "groups": [
     {
-      "label": "Opening · Left-endpoint approximation",
+      "label": "导入 · 左端点近似（left-endpoint approximation）",
       "page": 1,
       "box": [
         106,
@@ -63,7 +63,7 @@
       "items": [
         {
           "label": "等分区间 · 一般式",
-          "answer": "把 \\([2,6]\\) 等分为 \\(n\\) 段，每段宽 \\(\\Delta x=4/n\\)。每个矩形的高度取其左端点的函数值。",
+          "answer": "把 \\([2,6]\\) 等分为 \\(n\\) 段，每段宽 \\(\\Delta x=4/n\\)。每个矩形的高度取其左端点（left endpoint）的函数值。",
           "loc": [
             108,
             150,
@@ -73,7 +73,7 @@
           "ink": "\\Delta x=\\frac4n,\\quad L_n=\\frac4n\\sum_{i=0}^{n-1}g\\!\\left(2+\\frac{4i}{n}\\right)"
         },
         {
-          "label": "视频示范 · 四个左端点矩形",
+          "label": "视频示范 · 四个左端点矩形（left-endpoint rectangle）",
           "answer": "视频依次用 \\(n=1,4,8\\) 比较矩形，宽度为 \\(4,1,\\tfrac12\\)。图中画的是 \\(n=4\\)：每个底宽为 \\(1\\)，从图上估读左端点高度，\\(L_4\\approx 1(2+2.3+3.2+4.7)=12.2\\) 平方单位。",
           "loc": [
             108,
@@ -119,7 +119,7 @@
       "time": 20
     },
     {
-      "label": "Opening · Name of the method",
+      "label": "导入 · 用矩形面积和（sum of rectangle areas）命名近似方法",
       "page": 1,
       "box": [
         106,
@@ -130,7 +130,7 @@
       "items": [
         {
           "label": "术语填空",
-          "answer": "填 Riemann sum（黎曼和）。每项是“一个样本点的函数值乘以小区间的宽度”，然后将这些项相加。",
+          "answer": "填 Riemann sum（黎曼和（Riemann sum））。每项是“一个样本点的函数值乘以小区间的宽度”，然后将这些项相加。",
           "loc": [
             295,
             283,
@@ -144,7 +144,7 @@
       "time": 200
     },
     {
-      "label": "Left-Riemann sum",
+      "label": "左端点黎曼和（left Riemann sum）",
       "page": 1,
       "box": [
         114,
@@ -154,7 +154,7 @@
       ],
       "items": [
         {
-          "label": "左端点 · 三个矩形",
+          "label": "左端点（left endpoint） · 三个矩形",
           "answer": "\\(f(x)=4x-\\tfrac12x^2\\)。区间宽 \\(\\Delta x=(8-2)/3=2\\)。取左端点 \\(2,4,6\\)，高度为 \\(6,8,6\\)，得 \\(L_3=40\\) 平方单位。",
           "loc": [
             120,
@@ -199,7 +199,7 @@
       "time": 220
     },
     {
-      "label": "Right-Riemann sum",
+      "label": "右端点黎曼和（right Riemann sum）",
       "page": 1,
       "box": [
         339,
@@ -209,7 +209,7 @@
       ],
       "items": [
         {
-          "label": "右端点 · 三个矩形",
+          "label": "右端点（right endpoint） · 三个矩形",
           "answer": "取右端点 \\(4,6,8\\)，对应高度为 \\(8,6,0\\)。第三个矩形高度为零，对和的贡献也是零。三项相加得 \\(R_3=28\\) 平方单位。",
           "loc": [
             344,
@@ -247,7 +247,7 @@
       "time": 470
     },
     {
-      "label": "Midpoint-Riemann sum",
+      "label": "中点黎曼和（midpoint Riemann sum）",
       "page": 2,
       "box": [
         114,
@@ -257,8 +257,8 @@
       ],
       "items": [
         {
-          "label": "中点 · 三个矩形",
-          "answer": "沿用 \\(f(x)=4x-\\tfrac12x^2\\)。三个子区间的中点为 \\(3,5,7\\)，高度分别为 \\(7.5,7.5,3.5\\)。乘以公用底宽 \\(2\\) 得 \\(37\\) 平方单位。",
+          "label": "中点（midpoint） · 三个矩形",
+          "answer": "沿用 \\(f(x)=4x-\\tfrac12x^2\\)。三个子区间（subinterval）的中点为 \\(3,5,7\\)，高度分别为 \\(7.5,7.5,3.5\\)。乘以公用底宽 \\(2\\) 得 \\(37\\) 平方单位。",
           "loc": [
             119,
             280,
@@ -296,7 +296,7 @@
       "time": 520
     },
     {
-      "label": "Trapezoidal sum",
+      "label": "梯形和（trapezoidal sum）",
       "page": 2,
       "box": [
         338,
@@ -306,7 +306,7 @@
       ],
       "items": [
         {
-          "label": "梯形 · 三个子区间",
+          "label": "梯形（trapezoid） · 三个子区间",
           "answer": "沿用上一页的 \\(f(x)=4x-\\tfrac12x^2\\)。依次连接 \\((2,6),(4,8),(6,6),(8,0)\\)。三个梯形的面积为 \\(14,14,6\\)，合计 \\(34\\)。相同分割下也有 \\(T_3=\\tfrac12(40+28)=34\\)。",
           "loc": [
             342,
@@ -345,7 +345,7 @@
       "time": 750
     },
     {
-      "label": "Increasing function · Left and right",
+      "label": "递增函数（increasing function）· 左端点与右端点",
       "page": 2,
       "box": [
         106,
@@ -356,7 +356,7 @@
       "items": [
         {
           "label": "Left · 左端点",
-          "answer": "递增函数的左端点在每个小区间内取得最小函数值。对应矩形低于曲线，所以面积和为低估。",
+          "answer": "递增函数的左端点（left endpoint）在每个小区间内取得最小函数值。对应矩形低于曲线，所以面积和为低估（underestimate）。",
           "loc": [
             222,
             461,
@@ -390,7 +390,7 @@
         },
         {
           "label": "Right · 右端点",
-          "answer": "递增函数的右端点在每个小区间内取得最大函数值。对应矩形高于曲线，所以面积和为高估。",
+          "answer": "递增函数的右端点（right endpoint）在每个小区间内取得最大函数值。对应矩形高于曲线，所以面积和为高估（overestimate）。",
           "loc": [
             456,
             461,
@@ -434,7 +434,7 @@
       "time": 1020
     },
     {
-      "label": "Decreasing function · Left and right",
+      "label": "递减函数（decreasing function）· 左端点与右端点",
       "page": 2,
       "box": [
         106,
@@ -445,7 +445,7 @@
       "items": [
         {
           "label": "Left · 左端点",
-          "answer": "递减函数的左端点在每个小区间内取得最大函数值。对应矩形高于曲线，所以面积和为高估。",
+          "answer": "递减函数的左端点（left endpoint）在每个小区间内取得最大函数值。对应矩形高于曲线，所以面积和为高估（overestimate）。",
           "loc": [
             225,
             615,
@@ -486,7 +486,7 @@
         },
         {
           "label": "Right · 右端点",
-          "answer": "递减函数的右端点在每个小区间内取得最小函数值。对应矩形低于曲线，所以面积和为低估。",
+          "answer": "递减函数的右端点（right endpoint）在每个小区间内取得最小函数值。对应矩形低于曲线，所以面积和为低估（underestimate）。",
           "loc": [
             450,
             615,
@@ -523,7 +523,7 @@
       "time": 1080
     },
     {
-      "label": "Trapezoid estimation · Concavity",
+      "label": "梯形估计与凹凸性（concavity）",
       "page": 3,
       "box": [
         108,
@@ -534,7 +534,7 @@
       "items": [
         {
           "label": "Concave up · 凹向上",
-          "answer": "凹向上的函数在两端点连成的弦线下方。图中取 \\([2,4]\\) 作示意，梯形上边沿弦线，面积出现高估。",
+          "answer": "凹向上（concave up）的函数在两端点（endpoint）连成的弦线下方。图中取 \\([2,4]\\) 作示意，梯形上边沿弦线，面积出现高估。",
           "loc": [
             220,
             48,
@@ -554,7 +554,7 @@
         },
         {
           "label": "Concave down · 凹向下",
-          "answer": "凹向下时弦线低于曲线。图中取 \\([0,4]\\) 作示意，梯形近似给出低估值。",
+          "answer": "凹向下（concave down）时弦线低于曲线。图中取 \\([0,4]\\) 作示意，梯形（trapezoid）近似给出低估值。",
           "loc": [
             449,
             48,
@@ -578,7 +578,7 @@
       "time": 1110
     },
     {
-      "label": "Water table · Right-Riemann sum",
+      "label": "流量表 · 右端点黎曼和（right Riemann sum）",
       "page": 3,
       "box": [
         108,
@@ -588,8 +588,8 @@
       ],
       "items": [
         {
-          "label": "右端点 · 注水量",
-          "answer": "四段各宽 \\(3\\,\\mathrm{min}\\)，取 \\(t=3,6,9,12\\) 分钟的流率。得到 \\(3(13+18+23+27)=243\\) 加仑。",
+          "label": "右端点（right endpoint） · 注水量",
+          "answer": "四段各宽 \\(3\\,\\mathrm{min}\\)，取 \\(t=3,6,9,12\\) 分钟的流率（flow rate）。得到 \\(3(13+18+23+27)=243\\) 加仑。",
           "loc": [
             113,
             420,
@@ -600,7 +600,7 @@
         },
         {
           "label": "与真实值比较",
-          "answer": "\\(R(t)\\) 连续递增，右端点取到每段最高流率，矩形面积之和高估实际注水量。",
+          "answer": "\\(R(t)\\) 连续递增，右端点取到每段最高流率，矩形面积之和高估（overestimate）实际注水量。",
           "loc": [
             113,
             533,
@@ -620,7 +620,7 @@
       "time": 1170
     },
     {
-      "label": "Water table · Left-Riemann sum",
+      "label": "流量表 · 左端点黎曼和（left Riemann sum）",
       "page": 3,
       "box": [
         335,
@@ -630,8 +630,8 @@
       ],
       "items": [
         {
-          "label": "左端点 · 注水量",
-          "answer": "取 \\(t=0,3,6,9\\) 分钟的流率，四项公用底宽 \\(3\\) 分钟。左端点和为 \\(3(7+13+18+23)=183\\) 加仑。",
+          "label": "左端点（left endpoint） · 注水量",
+          "answer": "取 \\(t=0,3,6,9\\) 分钟的流率（flow rate），四项公用底宽 \\(3\\) 分钟。左端点和为 \\(3(7+13+18+23)=183\\) 加仑。",
           "loc": [
             340,
             420,
@@ -642,7 +642,7 @@
         },
         {
           "label": "与真实值比较",
-          "answer": "\\(R(t)\\) 递增，左端点取到每段最低流率。因此左端点和低估实际注水量。",
+          "answer": "\\(R(t)\\) 递增，左端点取到每段最低流率。因此左端点和低估（underestimate）实际注水量。",
           "loc": [
             340,
             533,
@@ -662,7 +662,7 @@
       "time": 1370
     },
     {
-      "label": "Water table · Midpoint-Riemann sum",
+      "label": "流量表 · 中点黎曼和（midpoint Riemann sum）",
       "page": 3,
       "box": [
         107,
@@ -672,7 +672,7 @@
       ],
       "items": [
         {
-          "label": "中点 · 两个子区间",
+          "label": "中点（midpoint） · 两个子区间",
           "answer": "这次把 \\([0,12]\\) 分成 \\([0,6]\\) 和 \\([6,12]\\)，每段宽为 \\(6\\)。中点是 \\(3\\) 和 \\(9\\)，所以 \\(M_2=6(13+23)=216\\) 加仑。",
           "loc": [
             113,
@@ -693,7 +693,7 @@
       "time": 1410
     },
     {
-      "label": "Water table · Trapezoidal sum",
+      "label": "流量表 · 梯形和（trapezoidal sum）",
       "page": 3,
       "box": [
         335,
@@ -703,8 +703,8 @@
       ],
       "items": [
         {
-          "label": "梯形 · 四个子区间",
-          "answer": "四个梯形底宽均为 \\(3\\) 分钟，两端流率的平均值分别为 \\(10,15.5,20.5,25\\)。合计 \\(3(10+15.5+20.5+25)=213\\) 加仑，也可用 \\((L_4+R_4)/2\\) 核对。",
+          "label": "梯形（trapezoid） · 四个子区间",
+          "answer": "四个梯形底宽均为 \\(3\\) 分钟，两端流率（flow rate）的平均值分别为 \\(10,15.5,20.5,25\\)。合计 \\(3(10+15.5+20.5+25)=213\\) 加仑，也可用 \\((L_4+R_4)/2\\) 核对。",
           "loc": [
             340,
             600,

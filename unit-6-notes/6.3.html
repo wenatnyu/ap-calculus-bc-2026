@@ -62,8 +62,8 @@
       "slide": 1,
       "items": [
         {
-          "label": "等分区间",
-          "answer": "把区间 \\([-1,6]\\) 等分为 \\(n\\) 段，每段宽 \\(\\Delta x=\\tfrac7n\\)。以右端点取样时，第 \\(k\\) 个取样点是 \\(x_k=-1+\\tfrac{7k}{n}\\)。",
+          "label": "等分区间（partition the interval equally）",
+          "answer": "把区间 \\([-1,6]\\) 等分为 \\(n\\) 段，每段宽 \\(\\Delta x=\\tfrac7n\\)。以右端点取样时，第 \\(k\\) 个取样点（sample point）是 \\(x_k=-1+\\tfrac{7k}{n}\\)。",
           "loc": [
             112,
             172,
@@ -93,8 +93,8 @@
           ]
         },
         {
-          "label": "在图上画四个右端点矩形",
-          "answer": "取 \\(n=4\\)，每段宽 \\(\\tfrac74\\)，用各段右端点的函数值作为高度。曲线在横轴下方时，矩形对净面积的贡献为负。",
+          "label": "在图上画四个右端点矩形（right-endpoint rectangles）",
+          "answer": "取 \\(n=4\\)，每段宽 \\(\\tfrac74\\)，用各段右端点的函数值（function value）作为高度。曲线在横轴下方时，矩形对净面积的贡献为负。",
           "loc": [
             337,
             133,
@@ -138,7 +138,7 @@
           ]
         },
         {
-          "label": "写出有向面积的极限",
+          "label": "写出有向面积（signed area）的极限",
           "answer": "有向面积为 \\(\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac7n f\\!\\left(-1+\\frac{7k}{n}\\right)\\)。若要求曲线与横轴之间的总几何面积，应把高度换为 \\(\\lvert f(x_k)\\rvert\\)。",
           "loc": [
             108,
@@ -154,7 +154,7 @@
       "time": 20
     },
     {
-      "label": "Subinterval width and the sum of rectangles",
+      "label": "每段宽度（subinterval width）与矩形面积和",
       "page": 1,
       "box": [
         105,
@@ -166,7 +166,7 @@
       "items": [
         {
           "label": "左栏 · 每段宽度",
-          "answer": "区间总长为 \\(b-a\\)。把它分成 \\(n\\) 个等宽小区间，得到 \\(\\Delta x=\\tfrac{b-a}{n}\\)。",
+          "answer": "区间总长为 \\(b-a\\)。把它分成 \\(n\\) 个等宽小区间（subinterval），得到 \\(\\Delta x=\\tfrac{b-a}{n}\\)。",
           "loc": [
             116,
             376,
@@ -189,7 +189,7 @@
           "ink": "\\Delta x\\longrightarrow0"
         },
         {
-          "label": "展开矩形面积之和",
+          "label": "展开矩形面积之和（sum of the rectangle areas）",
           "answer": "每个小矩形贡献“宽 × 有符号的高”。若各段宽分别为 \\(\\Delta x_k\\)，总和为 \\(\\sum_{k=1}^{n}\\Delta x_k f(x_k)\\)。",
           "loc": [
             111,
@@ -204,7 +204,7 @@
       "time": 120
     },
     {
-      "label": "Summation notation · Two forms",
+      "label": "求和记号（summation notation）· Two forms",
       "page": 1,
       "box": [
         103,
@@ -215,8 +215,8 @@
       "slide": 3,
       "items": [
         {
-          "label": "框内 · 补上求和项",
-          "answer": "右端点为 \\(a+k\\Delta x\\)。在原式的求和符号后写下小矩形的宽度与高度的乘积。",
+          "label": "框内 · 补上求和项（summand）",
+          "answer": "右端点（right endpoint）为 \\(a+k\\Delta x\\)。在原式的求和符号后写下小矩形的宽度与高度的乘积。",
           "loc": [
             292,
             557,
@@ -242,7 +242,7 @@
       "time": 200
     },
     {
-      "label": "Definite integral notation",
+      "label": "定积分记号（definite integral notation）",
       "page": 2,
       "box": [
         103,
@@ -254,7 +254,7 @@
       "items": [
         {
           "label": "第一行 · 等号右侧",
-          "answer": "连续函数的黎曼和极限等于定积分 \\(\\displaystyle\\int_a^b f(x)\\,dx\\)。",
+          "answer": "连续函数的黎曼和极限等于定积分（definite integral） \\(\\displaystyle\\int_a^b f(x)\\,dx\\)。",
           "loc": [
             397,
             68,
@@ -265,8 +265,8 @@
           "ink": "\\displaystyle\\int_a^bf(x)\\,dx"
         },
         {
-          "label": "第二行 · 有向面积的记号",
-          "answer": "下限 \\(a\\) 是起点，上限 \\(b\\) 是终点。被积函数为 \\(f(x)\\)，积分变量为 \\(x\\)。",
+          "label": "第二行 · 有向面积（signed area）的记号",
+          "answer": "下限（lower limit of integration） \\(a\\) 是起点，上限（upper limit of integration） \\(b\\) 是终点。被积函数为 \\(f(x)\\)，积分变量为 \\(x\\)。",
           "loc": [
             455,
             105,
@@ -291,7 +291,7 @@
       "slide": 5,
       "items": [
         {
-          "label": "1 · 右端点黎曼和",
+          "label": "1 · 右端点黎曼和（right Riemann sum）",
           "answer": "端点是 \\(2\\) 和 \\(6\\)，所以 \\(\\Delta x=4/n\\)，\\(x_k=2+4k/n\\)。代入 \\(f(x)=x^2-3\\)，把每一项乘以 \\(\\Delta x\\) 后求和并取极限。 \\(\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac4n\\left[\\left(2+\\frac{4k}{n}\\right)^2-3\\right]\\)。",
           "loc": [
             213,
@@ -317,7 +317,7 @@
       "slide": 6,
       "items": [
         {
-          "label": "2a · 从 0 积到 6",
+          "label": "2a · 从 0 积到 6 · 积分限（limits of integration）",
           "answer": "取 \\(\\Delta x=6/n\\)，\\(x_k=6k/n\\)。于是 \\((4+6k/n)^2=(4+x_k)^2\\)，积分区间是 \\([0,6]\\)。 \\(\\displaystyle\\int_0^6(4+x)^2\\,dx\\)。",
           "loc": [
             143,
@@ -330,7 +330,7 @@
         },
         {
           "label": "2b · 从 4 积到 10",
-          "answer": "也可把整个 \\(4+6k/n\\) 看作右端点。此时下限为 \\(4\\)，区间长为 \\(6\\)，上限为 \\(10\\)，被积函数为 \\(x^2\\)。 \\(\\displaystyle\\int_4^{10}x^2\\,dx\\)。",
+          "answer": "也可把整个 \\(4+6k/n\\) 看作右端点（right endpoint）。此时下限（lower limit of integration）为 \\(4\\)，区间长为 \\(6\\)，上限为 \\(10\\)，被积函数为 \\(x^2\\)。 \\(\\displaystyle\\int_4^{10}x^2\\,dx\\)。",
           "loc": [
             280,
             326,
@@ -342,7 +342,7 @@
         },
         {
           "label": "2c · 从 0 积到 1",
-          "answer": "若取 \\(\\Delta x=1/n\\)，则 \\(x_k=k/n\\)。把外面的 \\(6\\) 保留在被积函数里，得到 \\(\\displaystyle\\int_0^1 6(4+6x)^2\\,dx\\)。",
+          "answer": "若取 \\(\\Delta x=1/n\\)，则 \\(x_k=k/n\\)。把外面的 \\(6\\) 保留在被积函数（integrand）里，得到 \\(\\displaystyle\\int_0^1 6(4+6x)^2\\,dx\\)。",
           "loc": [
             415,
             326,
@@ -368,8 +368,8 @@
       "slide": 7,
       "items": [
         {
-          "label": "3 · 确定被积函数与区间",
-          "answer": "外面的 \\(2/n\\) 是宽度，各项分母为 \\(2k/n+3\\)。从 \\(a=0\\) 开始，右端点 \\(x_k=2k/n\\)，最后一个为 \\(2\\)。 \\(\\displaystyle\\int_0^2\\frac{1}{x+3}\\,dx\\)。",
+          "label": "3 · 确定被积函数（integrand）与区间",
+          "answer": "外面的 \\(2/n\\) 是宽度，各项分母为 \\(2k/n+3\\)。从 \\(a=0\\) 开始，右端点（right endpoint） \\(x_k=2k/n\\)，最后一个为 \\(2\\)。 \\(\\displaystyle\\int_0^2\\frac{1}{x+3}\\,dx\\)。",
           "loc": [
             132,
             482,
@@ -394,8 +394,8 @@
       "slide": 8,
       "items": [
         {
-          "label": "4 · 所近似的定积分",
-          "answer": "每段宽为 \\(1/10\\)，右端点依次为 \\(1/10,2/10,\\ldots,1\\)。因此该有限和近似 \\(\\displaystyle\\int_0^1\\cos x\\,dx\\)。",
+          "label": "4 · 所近似的定积分（definite integral）",
+          "answer": "每段宽为 \\(1/10\\)，右端点（right endpoint）依次为 \\(1/10,2/10,\\ldots,1\\)。因此该有限和近似 \\(\\displaystyle\\int_0^1\\cos x\\,dx\\)。",
           "loc": [
             132,
             583,

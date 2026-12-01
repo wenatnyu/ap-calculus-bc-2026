@@ -52,7 +52,7 @@
   "groups": [
     {
       "page": 1,
-      "label": "导入 · 放大图像的三次判断",
+      "label": "导入 · 放大图像的三次判断 · 局部线性（local linearity）",
       "box": [
         115,
         77,
@@ -92,14 +92,14 @@
             18
           ],
           "ink": "\\sin(2x)+0.001",
-          "answer": "\\(\\sin(2x)+0.001\\)。视频展示的真实曲线为 \\(y=\\sin(2x)+0.001\\)。放大原点附近时，它十分接近自己的切线。"
+          "answer": "\\(\\sin(2x)+0.001\\)。视频展示的真实曲线为 \\(y=\\sin(2x)+0.001\\)。放大原点附近时，它十分接近自己的切线（tangent line）。"
         }
       ],
       "slide": 1
     },
     {
       "page": 1,
-      "label": "可导性 · 哪些点没有有限导数？",
+      "label": "可导性（differentiability） · 哪些点没有有限导数？",
       "box": [
         110,
         214,
@@ -109,7 +109,7 @@
       "time": 180,
       "items": [
         {
-          "label": "局部线性",
+          "label": "局部线性（local linearity）",
           "loc": [
             159,
             272,
@@ -117,7 +117,7 @@
             20
           ],
           "ink": "\\text{local linearity}",
-          "answer": "\\(\\text{local linearity}\\)。可导函数在该点附近可由切线作一阶近似。"
+          "answer": "\\(\\text{local linearity}\\)。可导函数（differentiable function）在该点附近可由切线（tangent line）作一阶近似。"
         },
         {
           "label": "三种常见情形",
@@ -172,7 +172,7 @@
     },
     {
       "page": 1,
-      "label": "判断题 · 可导与连续",
+      "label": "判断题 · 可导性（differentiability）与连续性（continuity）",
       "box": [
         114,
         435,
@@ -182,7 +182,7 @@
       "time": 352,
       "items": [
         {
-          "label": "可导推出连续",
+          "label": "可导（differentiable）推出连续",
           "loc": [
             129,
             509,
@@ -193,7 +193,7 @@
           "answer": "\\(\\text{True}\\)。在一点可导必在该点连续。"
         },
         {
-          "label": "连续推出可导",
+          "label": "连续（continuous）推出可导",
           "loc": [
             352,
             509,
@@ -201,14 +201,14 @@
             27
           ],
           "ink": "\\text{False}:\\quad f(x)=|x|",
-          "answer": "\\(\\text{False}:\\quad f(x)=|x|\\)。绝对值函数在 \\(0\\) 连续，左右导数为 \\(-1,1\\)，所以在那里不可导。"
+          "answer": "\\(\\text{False}:\\quad f(x)=|x|\\)。绝对值函数在 \\(0\\) 连续，左右导数为 \\(-1,1\\)，所以在那里不可导（not differentiable）。"
         }
       ],
       "slide": 3
     },
     {
       "page": 1,
-      "label": "导数中值定理 · 平行的切线与割线",
+      "label": "导数中值定理（Mean Value Theorem） · 平行的切线与割线",
       "box": [
         110,
         551,
@@ -218,7 +218,7 @@
       "time": 420,
       "items": [
         {
-          "label": "区间与内点",
+          "label": "区间与内点（interior point）",
           "loc": [
             144,
             586,
@@ -245,7 +245,7 @@
               "tex": "c"
             }
           ],
-          "answer": "若 \\(f\\) 在 \\([a,b]\\) 上连续、在 \\((a,b)\\) 上可导，则至少存在一点 \\(c\\in(a,b)\\)。"
+          "answer": "若 \\(f\\) 在 \\([a,b]\\) 上连续（continuous）、在 \\((a,b)\\) 上可导（differentiable），则至少存在一点 \\(c\\in(a,b)\\)。"
         },
         {
           "label": "斜率相等",
@@ -256,7 +256,7 @@
             22
           ],
           "ink": "f^{\\prime}(c)=\\frac{f(b)-f(a)}{b-a}",
-          "answer": "\\(f^{\\prime}(c)=\\frac{f(b)-f(a)}{b-a}\\)。在 \\(c\\) 处，切线平行于连结两个端点的割线。",
+          "answer": "\\(f^{\\prime}(c)=\\frac{f(b)-f(a)}{b-a}\\)。在 \\(c\\) 处，切线（tangent line）平行于连结两个端点的割线（secant line）。",
           "draw": [
             {
               "type": "path",
@@ -292,7 +292,7 @@
     },
     {
       "page": 2,
-      "label": "第 1 题 · 求中值定理中的 c",
+      "label": "第 1 题 · 求中值定理（Mean Value Theorem）中的 c",
       "box": [
         114,
         80,
@@ -310,10 +310,10 @@
             33
           ],
           "ink": "\\frac{f(6)-f(4)}{6-4}=\\frac{-2-6}2=-4",
-          "answer": "\\(\\frac{f(6)-f(4)}{6-4}=\\frac{-2-6}2=-4\\)。多项式处处连续、可导。"
+          "answer": "\\(\\frac{f(6)-f(4)}{6-4}=\\frac{-2-6}2=-4\\)。多项式处处连续（continuous）、可导（differentiable）。"
         },
         {
-          "label": "解出内点",
+          "label": "解出内点（interior point）",
           "loc": [
             137,
             183,
@@ -328,7 +328,7 @@
     },
     {
       "page": 2,
-      "label": "第 2 题 · 计算器的数值导数",
+      "label": "第 2 题 · 计算器的数值导数（numerical derivative）",
       "box": [
         114,
         239,
@@ -353,7 +353,7 @@
     },
     {
       "page": 2,
-      "label": "原函数与导函数 · 根据斜率作图",
+      "label": "原函数（original function）与导函数 · 根据斜率作图",
       "box": [
         114,
         368,
@@ -402,7 +402,7 @@
           "answer": "\\(f\\) 在每一点的斜率等于 \\(f^{\\prime}\\) 在同一横坐标处的纵坐标。"
         },
         {
-          "label": "勾画导函数",
+          "label": "勾画导函数（derivative function）",
           "loc": [
             143,
             563,
@@ -438,7 +438,7 @@
       "time": 1135,
       "items": [
         {
-          "label": "局部线性近似",
+          "label": "局部线性近似（local linear approximation）",
           "loc": [
             127,
             697,
@@ -446,7 +446,7 @@
             12
           ],
           "ink": "f(a+h)\\approx f(a)+f^{\\prime}(a)h",
-          "answer": "\\(f(a+h)\\approx f(a)+f^{\\prime}(a)h\\)。当 \\(f\\) 在 \\(a\\) 可导且 \\(h\\) 很小时，可用切线近似函数，斜率为 \\(f^{\\prime}(a)\\)。"
+          "answer": "\\(f(a+h)\\approx f(a)+f^{\\prime}(a)h\\)。当 \\(f\\) 在 \\(a\\) 可导（differentiable）且 \\(h\\) 很小时，可用切线（tangent line）近似函数，斜率为 \\(f^{\\prime}(a)\\)。"
         }
       ],
       "slide": 8
