@@ -22,10 +22,10 @@
   if (returnPaper) setIcon(returnPaper, 'paper', '回到原题');
 
   const calculator = document.createElement('a');
-  calculator.href = '../classroom-calc/index.html';
+  calculator.href = 'https://mycalculatorpal.com/ti84-calculator/ti84/index.html';
   calculator.target = '_blank';
-  calculator.rel = 'noopener';
-  setIcon(calculator, 'calculator', '打开 TI84Calc 原版计算器（新标签页）');
+  calculator.rel = 'noopener noreferrer';
+  setIcon(calculator, 'calculator', '打开 MyCalculatorPal TI-84 Plus CE 计算器（新标签页）');
   sources.before(calculator);
   setIcon(sources.querySelector('summary'), 'resources', '配套资料');
 
