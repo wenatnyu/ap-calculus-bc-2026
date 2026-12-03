@@ -1,0 +1,9 @@
+.ti-expression { white-space: pre; font: inherit; line-height: 1.28; }
+.ti-radical { display: inline-flex; align-items: stretch; vertical-align: baseline; }
+.ti-hook { align-self: flex-end; font-family: Georgia, "Times New Roman", serif; font-size: 1.25em; line-height: .97; margin-right: -.055em; }
+.ti-radicand { border-top: .08em solid currentColor; padding: .01em .06em 0 .025em; line-height: 1.18; }
+.ti-root-index { font-size: .58em; margin-right: -.28em; align-self: flex-start; }
+.ti-power { display: inline-block; font-size: .71em; line-height: 1; vertical-align: .59em; }
+.ti-slot { opacity: .55; font-size: .8em; }
+.ti-insertion { display: inline-block; width: 0; height: .94em; vertical-align: -.07em; position: relative; }
+.ti-insertion::after { content: ""; position: absolute; inset: 0 auto 0 0; width: .1em; background: currentColor; }

@@ -30,7 +30,7 @@ The admin password is stored locally in the Git-ignored `private/visitor-admin-p
 
 - Random Question — 702 English-first prompts covering Topics 1.1–10.15 and the 2022 BC FRQs, with key Chinese hints and toggle answers.
 - Student Picker — six confirmed formal-name/WeChat-profile pairs with avatars, no-repeat rounds, and an attendance switch.
-- TI‑84 Calculator Lab — `calculator.html` is linked from the home header, Notes, and the Classroom menu. It includes AP keypad exercises and illustrated tutorials. The lab and Notes open the MyCalculatorPal TI-84 Plus CE keypad in a new tab. The previous classroom-calc/ bookmark redirects to the same keypad. The separate same-site `emulator/` needs an authorized local 4 MiB TI‑84 Plus CE ROM; TI's OS update package is not a full ROM. No firmware is bundled or uploaded.
+- TI‑84 Calculator Lab — `calculator.html` is linked from the home header, Notes, and the Classroom menu. It includes AP keypad exercises and illustrated tutorials. The lab and Notes open the same-site classroom calculator in a new tab at `classroom-calc/`. The classroom software supplies the TI-84-style keypad and calculus functions without a ROM. The lab also offers a self-contained offline HTML file for classroom computers. After editing the calculator or its local dependencies, run `python3 classroom-calc/build-offline.py` to refresh the download and browser offline cache. The chip button switches this keypad to the original system when the user selects an authorized local 4 MiB TI‑84 Plus CE ROM. The separate same-site `emulator/` can use the same file. The ROM stays in the browser for that session.
 
 ## Keyboard controls for class notes
 

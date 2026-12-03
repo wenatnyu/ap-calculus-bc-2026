@@ -113,6 +113,11 @@
       if (/^[a-z]$|^y\d$/.test(token)) {
         const key = Object.hasOwn(variables, token) ? token : token.toUpperCase();
         if (!Object.hasOwn(variables, key)) throw Error('Undefined variable');
+        if (/^y\d$/.test(token) && typeof variables[key] === 'function' && take('(')) {
+          const argument = sum();
+          expect(')');
+          return (x, budget) => variables[key](argument(x, budget));
+        }
         return x => typeof variables[key] === 'function' ? variables[key](x) : variables[key];
       }
       throw Error('Syntax error');
