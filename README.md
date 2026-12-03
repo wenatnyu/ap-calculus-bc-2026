@@ -32,6 +32,8 @@ The admin password is stored locally in the Git-ignored `private/visitor-admin-p
 - Student Picker — six confirmed formal-name/WeChat-profile pairs with avatars, no-repeat rounds, and an attendance switch.
 - TI‑84 Calculator Lab — `calculator.html` includes AP keypad exercises, illustrated tutorials, and the offline HTML download. The lab and both Notes editions open `classroom-calc/hardware.html?mode=hardware` in a new tab. On the first visit, select an authorized local 4 MiB TI‑84 Plus CE ROM and keep the remember option selected. Later visits in the same browser start the original system automatically. The chip button manages the saved ROM. Students can also choose classroom mode for immediate access to the calculus functions. To refresh the offline download and browser cache after editing the calculator or its dependencies, run `python3 classroom-calc/build-offline.py`. The separate `emulator/` supports manual ROM loading.
 
+For a hosted school edition, set `data-rom-src` on the root HTML element in `classroom-calc/index.html` to the approved firmware endpoint, then rebuild. The calculator fetches the image on each visit and runs it in memory. A cross-origin endpoint must allow credentialed requests from the course origin. The public site currently has no school endpoint configured.
+
 ## Keyboard controls for class notes
 
 - `←` / `→`, Page Up / Page Down: navigate

@@ -8,8 +8,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 vendor = root.parent / 'emulator' / 'vendor'
 document = (root / 'index.html').read_text(encoding='utf-8')
-hardware_page = document.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-mode="hardware">', 1)
-if hardware_page == document:
+hardware_page, count = re.subn(r'<html(?=\s|>)', '<html data-mode="hardware"', document, count=1)
+if count != 1:
     raise ValueError('Cannot mark the hardware entry.')
 (root / 'hardware.html').write_text(hardware_page, encoding='utf-8')
 scripts = []

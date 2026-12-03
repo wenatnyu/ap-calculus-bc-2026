@@ -1,4 +1,4 @@
-const revision = 'f545e088afec831c';
+const revision = '2b244753c87fc4a2';
 const prefix = 'classroom-calculator:' + self.registration.scope + ':';
 const cacheName = prefix + revision;
 const standalone = new URL('offline.html', self.registration.scope).href;

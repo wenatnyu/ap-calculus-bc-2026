@@ -2013,7 +2013,7 @@ DEALINGS IN THE SOFTWARE.
 
 </script>
 <script>
-/* CE hardware mode runs a ROM chosen locally by this browser. */
+/* CE hardware mode runs a personal ROM or the course's configured online image. */
 (() => {
   'use strict';
   const control = document.querySelector('#firmware');
@@ -2023,6 +2023,8 @@ DEALINGS IN THE SOFTWARE.
   const keypad = document.querySelector('#keypad');
   const bytesPerROM = 4 * 1024 * 1024;
   const frameMs = 1000 / 60;
+  // Only the deployed page configures the ROM endpoint. File copies stay offline.
+  const courseROM = /^https?:$/.test(location.protocol) && document.documentElement.dataset.romSrc?.trim();
 
   // The row/column values are hardware scan positions, not visual positions.
   const rows = [
@@ -2096,6 +2098,14 @@ DEALINGS IN THE SOFTWARE.
   const forget = dialog.querySelector('.firmware-forget');
   const reuse = dialog.querySelector('.firmware-use');
   const close = dialog.querySelector('.firmware-close');
+  if (courseROM) {
+    dialog.querySelector('h2 + p').textContent = '每次打开时从课程地址载入 ROM。也可以选择本地文件，仅在本次使用。';
+    remember.closest('label').hidden = true;
+    remember.checked = false;
+    reuse.textContent = '重新载入课程 ROM';
+    control.title = 'TI-84 Plus CE 真机设置';
+    control.setAttribute('aria-label', control.title);
+  }
   control.setAttribute('aria-haspopup','dialog');
   control.setAttribute('aria-controls',dialog.id);
   control.setAttribute('aria-pressed','false');
@@ -2255,7 +2265,7 @@ DEALINGS IN THE SOFTWARE.
 
   function updateSettings() {
     forget.hidden = !saved;
-    reuse.hidden = !saved || Boolean(machine);
+    reuse.hidden = !courseROM && (!saved || Boolean(machine));
     leave.hidden = !machine;
     close.textContent = machine ? '继续使用真机版' : '先用课堂模式';
   }
@@ -2330,7 +2340,7 @@ DEALINGS IN THE SOFTWARE.
     if (file.size !== bytesPerROM || /\.8[ec]u$/i.test(file.name)) {
       status.textContent = '请选择 4 MiB 的完整 CE ROM。系统升级包不能作为整机镜像。'; return;
     }
-    const persist = remember.checked;
+    const persist = !courseROM && remember.checked;
     status.textContent = persist ? '正在载入并保存到这个浏览器…' : '正在载入本地 ROM…';
     try {
       await bootROM(new Uint8Array(await file.arrayBuffer()), signal, persist);
@@ -2361,16 +2371,52 @@ DEALINGS IN THE SOFTWARE.
     }
   }
 
+  async function openCourseROM() {
+    const signal = startImport();
+    const loadingScreen = !dialog.open && !machine;
+    const clearLoading = () => { if (loadingScreen && !machine) overlay.hidden = true; };
+    if (loadingScreen) {
+      overlay.hidden = false;
+      message('正在载入课程 ROM…');
+      signal.addEventListener('abort', clearLoading, {once:true});
+    } else {
+      status.textContent = '正在载入课程 ROM…';
+    }
+    try {
+      const url = new URL(courseROM, document.baseURI);
+      if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.origin === location.origin)) {
+        throw new Error('Invalid ROM endpoint');
+      }
+      const response = await fetch(url, {
+        signal, cache:'no-store', credentials:'include', referrerPolicy:'no-referrer'
+      });
+      if (response.status === 401 || response.status === 403 ||
+          (response.ok && response.headers.get('Content-Type')?.includes('text/html'))) {
+        if (!signal.aborted) settings('未取得课程 ROM。请确认已登录学校入口，再重新载入。');
+        return;
+      }
+      if (!response.ok) throw new Error('ROM unavailable');
+      await bootROM(new Uint8Array(await response.arrayBuffer()), signal, false);
+    } catch {
+      if (!signal.aborted) settings('课程 ROM 暂时无法载入。可以重试、选择本地 ROM 或先用课堂模式。');
+    } finally {
+      signal.removeEventListener('abort', clearLoading);
+      if (!signal.aborted) clearLoading();
+    }
+  }
+
   control.addEventListener('click',async () => {
     const signal = startImport();
     settings('');
+    if (courseROM) return;
     try {
       const key = await storedROM('getKey', undefined, signal);
       if (!signal.aborted) { saved = key !== undefined; updateSettings(); }
     } catch { /* Manual imports remain available even with storage disabled. */ }
   });
-  reuse.onclick = () => openRemembered(true, null);
+  reuse.onclick = courseROM ? openCourseROM : () => openRemembered(true, null);
   forget.onclick = async () => {
+    if (courseROM) return;
     const signal = startImport();
     try {
       await storedROM('delete', undefined, signal);
@@ -2386,7 +2432,8 @@ DEALINGS IN THE SOFTWARE.
   dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
   dialog.addEventListener('close', requestFrame);
   const personalFile = location.protocol === 'file:' && document.getElementById('personal-firmware');
-  openRemembered(hardwareLink, personalFile);
+  if (courseROM) openCourseROM();
+  else openRemembered(hardwareLink, personalFile);
 
   function keypadButton(event) {
     return event.target.closest?.('button[data-key]');
