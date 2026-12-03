@@ -1,4 +1,4 @@
-/* Optional CE hardware mode. The default calculator never loads the WASM core. */
+/* CE hardware mode runs a ROM chosen locally by this browser. */
 (() => {
   'use strict';
   const control = document.querySelector('#firmware');
@@ -40,7 +40,10 @@
     '#firmware-settings::backdrop{background:#0006}',
     '#firmware-settings h2{margin:0 0 8px;font-size:19px}',
     '#firmware-settings p{margin:0 0 12px}',
-    '#firmware-settings input{box-sizing:border-box;width:100%;font:inherit;color:inherit}',
+    '#firmware-settings input[type=file]{box-sizing:border-box;width:100%;font:inherit;color:inherit}',
+    '#firmware-settings .firmware-remember{display:flex;align-items:center;gap:7px;margin:12px 0}',
+    '#firmware-settings .firmware-remember input{margin:0}',
+    '#firmware-settings .firmware-actions{flex-wrap:wrap}',
     '#firmware-settings .firmware-status{margin:10px 0 0;color:#334e63}',
     '#firmware-settings .firmware-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}',
     '#firmware-settings button{cursor:pointer;padding:5px 10px;border-radius:5px;border:1px solid #a8b6c1;background:#f8fafb;color:inherit;font:inherit}',
@@ -58,17 +61,34 @@
   const dialog = document.createElement('dialog');
   dialog.id = 'firmware-settings';
   dialog.setAttribute('aria-labelledby','firmware-heading');
-  dialog.innerHTML = '<h2 id="firmware-heading">原机系统</h2><p>选择获准用于模拟的 TI-84 Plus CE 完整 ROM（4 MiB）。文件只在本次打开的页面中使用，关闭后清除。</p><input type="file" accept=".rom,.bin,application/octet-stream" aria-label="选择本地 ROM"><p class="firmware-status" role="status"></p><div class="firmware-actions"><button type="button" class="firmware-leave" hidden>卸载并返回课堂模式</button><button type="button" class="firmware-close">关闭</button></div>';
+  dialog.innerHTML = `
+    <h2 id="firmware-heading">TI-84 Plus CE 真机版</h2>
+    <p>选择自己的 TI-84 Plus CE ROM（4 MiB）。文件只在本机读取。</p>
+    <label class="firmware-remember"><input id="remember-firmware" type="checkbox" checked>在这个浏览器记住 ROM，下次自动开机</label>
+    <input type="file" accept=".rom,.bin,application/octet-stream" aria-label="选择本地 ROM">
+    <p class="firmware-status" role="status"></p>
+    <div class="firmware-actions">
+      <button type="button" class="firmware-use" hidden>使用已记住的 ROM</button>
+      <button type="button" class="firmware-forget" hidden>清除已记住的 ROM</button>
+      <button type="button" class="firmware-leave" hidden>返回课堂模式</button>
+      <button type="button" class="firmware-close">先用课堂模式</button>
+    </div>`;
   document.body.append(dialog);
-  const input = dialog.querySelector('input');
+  const input = dialog.querySelector('input[type=file]');
+  const remember = dialog.querySelector('#remember-firmware');
   const status = dialog.querySelector('.firmware-status');
   const leave = dialog.querySelector('.firmware-leave');
+  const forget = dialog.querySelector('.firmware-forget');
+  const reuse = dialog.querySelector('.firmware-use');
+  const close = dialog.querySelector('.firmware-close');
   control.setAttribute('aria-haspopup','dialog');
   control.setAttribute('aria-controls',dialog.id);
   control.setAttribute('aria-pressed','false');
 
   let corePromise, machine, context, image, frameId = 0, previous = 0, elapsed = 0;
-  let frames = 0, sawLCD = false, error = false, importId = 0;
+  let frames = 0, sawLCD = false, error = false;
+  let currentImport = new AbortController();
+  let saved = false;
   const queue = [];
   const held = new Map();
   let active = null;
@@ -185,61 +205,174 @@
     frames = 0;
     status.textContent = '';
   }
-  input.addEventListener('change',async () => {
-    const file = input.files[0];
-    if (!file) return;
-    input.value = '';
-    const request = ++importId;
-    if (file.size !== bytesPerROM || /\.8[ec]u$/i.test(file.name)) {
-      status.textContent = '请选择 4 MiB 的完整 CE ROM。系统升级包不能作为整机镜像。'; return;
-    }
-    status.textContent = '正在检查本地系统文件…';
-    let candidate;
+  function startImport() {
+    currentImport.abort();
+    currentImport = new AbortController();
+    return currentImport.signal;
+  }
+
+  // Keep this calculator's firmware separate from the course's other browser data.
+  // Write and delete complete only when IndexedDB has committed the transaction.
+  function storedROM(action, value, signal) {
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open('ap-calculus-bc-2026.ti84ce', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('firmware');
+      open.onerror = () => reject(open.error);
+      let blocked = false;
+      open.onblocked = () => { blocked = true; reject(new Error('Storage busy')); };
+      open.onsuccess = () => {
+        const db = open.result;
+        if (blocked || signal?.aborted) { db.close(); reject(new Error('Cancelled')); return; }
+        let tx;
+        try {
+          tx = db.transaction('firmware', ['put','delete'].includes(action) ? 'readwrite' : 'readonly');
+          const store = tx.objectStore('firmware');
+          const request = action === 'put' ? store.put(value, 'rom') : store[action]('rom');
+          const abort = () => { try { tx.abort(); } catch {} };
+          signal?.addEventListener('abort', abort, {once:true});
+          const release = () => { signal?.removeEventListener('abort', abort); db.close(); };
+          tx.oncomplete = () => { release(); resolve(request.result); };
+          tx.onabort = () => { release(); reject(tx.error || new Error('Cancelled')); };
+        } catch (err) { db.close(); reject(err); }
+      };
+    });
+  }
+
+  function updateSettings() {
+    forget.hidden = !saved;
+    reuse.hidden = !saved || Boolean(machine);
+    leave.hidden = !machine;
+    close.textContent = machine ? '继续使用真机版' : '先用课堂模式';
+  }
+
+  function settings(text) {
+    stopFrames(); resetKeys(); updateSettings();
+    status.textContent = text;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function dismiss() {
+    currentImport.abort();
+    if (dialog.open) dialog.close();
+    requestFrame();
+  }
+
+  async function bootROM(bytes, signal, persist) {
+    if (signal.aborted) return;
+    if (!(bytes instanceof Uint8Array) || bytes.byteLength !== bytesPerROM ||
+        String.fromCharCode(...bytes.subarray(0,8)) === '**TIFL**' ||
+        bytes.every(v => v === bytes[0])) throw new Error('Invalid ROM');
+    const Core = await getCore();
+    if (signal.aborted) return;
+    context = canvas.getContext('2d',{alpha:false});
+    if (!context) throw new Error('Canvas unavailable');
+    let candidate = new Core();
+    let storageWarning = '';
     try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      if (request !== importId) return;
-      if (String.fromCharCode(...bytes.subarray(0,8)) === '**TIFL**' || bytes.every(v=>v===bytes[0])) {
-        status.textContent = '该文件不是可启动的完整 ROM。'; return;
-      }
-      const Core = await getCore();
-      if (request !== importId) return;
-      context = canvas.getContext('2d',{alpha:false});
-      if (!context) throw new Error('Canvas unavailable');
-      candidate = new Core();
       if (candidate.load_rom(bytes) !== 0) throw new Error('ROM rejected');
-      const newImage = context.createImageData(candidate.framebuffer_width(),candidate.framebuffer_height());
+      const newImage = context.createImageData(candidate.framebuffer_width(), candidate.framebuffer_height());
       candidate.power_on();
+      if (persist) {
+        try {
+          await storedROM('put', bytes, signal);
+          saved = true;
+        } catch {
+          storageWarning = '浏览器未能保存 ROM。本次可以使用，下次请重新选择。';
+        }
+      }
+      if (signal.aborted) return;
       unload();
       machine = candidate;
       candidate = null;
       image = newImage;
       canvas.width = image.width; canvas.height = image.height;
       control.setAttribute('aria-pressed','true');
-      leave.hidden = false;
       overlay.hidden = false;
       display.classList.add('hardware-running');
       message('正在启动原机系统…');
-      status.textContent = '当前系统仅保存在本页内存中。';
-      dialog.close();
-      // Focus the instrument instead of leaving keyboard input on the settings button.
-      const first = keypad.querySelector('[data-key="ON"]');
-      if (first) first.focus({preventScroll:true});
-      requestFrame();
-    } catch (err) {
-      if (candidate) candidate.free();
-      if (request !== importId) return;
-      status.textContent = (location.protocol === 'file:' && !document.getElementById('firmware-wasm'))
-        ? '直接打开本地网页时，请使用随课程提供的单文件离线版导入 ROM。'
-        : '无法加载系统。请检查文件是否为兼容的完整 CE ROM，并确认浏览器支持 WebAssembly。';
+      updateSettings();
+      if (storageWarning) {
+        settings(storageWarning);
+      } else {
+        if (dialog.open) dialog.close();
+        keypad.querySelector('[data-key="ON"]')?.focus({preventScroll:true});
+        requestFrame();
+      }
+    } finally { if (candidate) candidate.free(); }
+  }
+
+  function importError() {
+    return location.protocol === 'file:' && !document.getElementById('firmware-wasm')
+      ? '直接打开本地网页时，请使用课程提供的单文件离线版。'
+      : '无法启动这个文件。请选择完整的 TI-84 Plus CE ROM（4 MiB）。';
+  }
+
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) return;
+    input.value = '';
+    const signal = startImport();
+    if (file.size !== bytesPerROM || /\.8[ec]u$/i.test(file.name)) {
+      status.textContent = '请选择 4 MiB 的完整 CE ROM。系统升级包不能作为整机镜像。'; return;
     }
+    const persist = remember.checked;
+    status.textContent = persist ? '正在载入并保存到这个浏览器…' : '正在载入本地 ROM…';
+    try {
+      await bootROM(new Uint8Array(await file.arrayBuffer()), signal, persist);
+    } catch { if (!signal.aborted) settings(importError()); }
   });
-  control.addEventListener('click',() => {
-    if (!machine) status.textContent = '';
-    stopFrames(); resetKeys(); dialog.showModal();
+
+  const hardwareLink = new URL(location.href).searchParams.get('mode') === 'hardware' ||
+    location.hash === '#hardware' || document.documentElement.dataset.mode === 'hardware' ||
+    location.pathname.endsWith('/hardware.html');
+
+  async function openRemembered(promptIfMissing, personalFile) {
+    const signal = startImport();
+    try {
+      if (personalFile) {
+        await bootROM(readBytes(personalFile), signal, false);
+        return;
+      }
+      const bytes = await storedROM('get', undefined, signal);
+      if (signal.aborted) return;
+      saved = bytes !== undefined;
+      updateSettings();
+      if (saved) await bootROM(bytes, signal, false);
+      else if (promptIfMissing) settings('');
+    } catch {
+      if (signal.aborted) return;
+      if (saved || personalFile) settings(importError());
+      else if (promptIfMissing) settings('这个浏览器暂时无法读取已记住的 ROM，你仍可以选择文件。');
+    }
+  }
+
+  control.addEventListener('click',async () => {
+    const signal = startImport();
+    settings('');
+    try {
+      const key = await storedROM('getKey', undefined, signal);
+      if (!signal.aborted) { saved = key !== undefined; updateSettings(); }
+    } catch { /* Manual imports remain available even with storage disabled. */ }
   });
-  dialog.querySelector('.firmware-close').onclick = () => dialog.close();
-  leave.onclick = () => { ++importId; unload(); dialog.close(); };
-  dialog.addEventListener('close',() => { ++importId; requestFrame(); });
+  reuse.onclick = () => openRemembered(true, null);
+  forget.onclick = async () => {
+    const signal = startImport();
+    try {
+      await storedROM('delete', undefined, signal);
+      if (signal.aborted) return;
+      saved = false; updateSettings();
+      status.textContent = machine ? '已清除浏览器中的 ROM。本次已打开的真机版仍可使用。' : '已清除浏览器中的 ROM。';
+    } catch {
+      if (!signal.aborted) status.textContent = '浏览器未能清除 ROM，请重试。';
+    }
+  };
+  close.onclick = dismiss;
+  leave.onclick = () => { unload(); dismiss(); };
+  dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+  dialog.addEventListener('close', requestFrame);
+  const personalFile = location.protocol === 'file:' && document.getElementById('personal-firmware');
+  openRemembered(hardwareLink, personalFile);
+
   function keypadButton(event) {
     return event.target.closest?.('button[data-key]');
   }

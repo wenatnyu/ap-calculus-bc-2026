@@ -1,4 +1,4 @@
-"""Rebuild the single-file classroom calculator and stamp its service worker."""
+"""Build the hardware entry and single-file calculator, then stamp its service worker."""
 import base64
 import hashlib
 import re
@@ -8,6 +8,10 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 vendor = root.parent / 'emulator' / 'vendor'
 document = (root / 'index.html').read_text(encoding='utf-8')
+hardware_page = document.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-mode="hardware">', 1)
+if hardware_page == document:
+    raise ValueError('Cannot mark the hardware entry.')
+(root / 'hardware.html').write_text(hardware_page, encoding='utf-8')
 scripts = []
 
 

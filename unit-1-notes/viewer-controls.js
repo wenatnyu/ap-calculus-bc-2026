@@ -22,10 +22,10 @@
   if (returnPaper) setIcon(returnPaper, 'paper', '回到原题');
 
   const calculator = document.createElement('a');
-  calculator.href = '../classroom-calc/index.html';
+  calculator.href = '../classroom-calc/hardware.html?mode=hardware';
   calculator.target = '_blank';
   calculator.rel = 'noopener noreferrer';
-  setIcon(calculator, 'calculator', '打开本站课堂计算器（新标签页）');
+  setIcon(calculator, 'calculator', '打开 TI‑84 Plus CE 真机版（新标签页）');
   sources.before(calculator);
   setIcon(sources.querySelector('summary'), 'resources', '配套资料');
 

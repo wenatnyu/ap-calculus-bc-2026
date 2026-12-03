@@ -1,9 +1,9 @@
-const revision = 'b05b7dc8227ef79b';
+const revision = 'f545e088afec831c';
 const prefix = 'classroom-calculator:' + self.registration.scope + ':';
 const cacheName = prefix + revision;
 const standalone = new URL('offline.html', self.registration.scope).href;
 const directory = new URL(self.registration.scope).pathname;
-const pages = new Set([directory, directory + 'index.html', directory + 'offline.html']);
+const pages = new Set([directory, directory + 'index.html', directory + 'hardware.html', directory + 'offline.html']);
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

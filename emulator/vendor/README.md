@@ -17,8 +17,9 @@ Notices: [ti84ce](LICENSE-ti84ce.txt), [wasm-bindgen](LICENSE-wasm-bindgen.txt),
 and [console_error_panic_hook](LICENSE-console-error-panic-hook.txt).
 
 No TI firmware, upstream demo ROM, ROM download logic, CEmu build, or faceplate
-artwork is shipped. The site only accepts a user's local 4 MiB CE ROM image,
-keeps it in memory for the session, and does not send it anywhere. A file
+artwork is shipped. The classic emulator keeps a user's local 4 MiB CE ROM
+in memory for the session. The classroom calculator can remember the ROM
+in this browser for future lessons. Both run the selected image locally. A file
 passing the size and basic content checks does not guarantee it can boot.
 Serve this directory over HTTP(S) so the browser can load its same-origin
 ES module and WebAssembly file.
