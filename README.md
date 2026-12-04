@@ -30,9 +30,8 @@ The admin password is stored locally in the Git-ignored `private/visitor-admin-p
 
 - Random Question — 702 English-first prompts covering Topics 1.1–10.15 and the 2022 BC FRQs, with key Chinese hints and toggle answers.
 - Student Picker — six confirmed formal-name/WeChat-profile pairs with avatars, no-repeat rounds, and an attendance switch.
-- TI‑84 Calculator Lab — `calculator.html` includes AP keypad exercises, illustrated tutorials, and the offline HTML download. The lab and both Notes editions open `classroom-calc/hardware.html?mode=hardware` in a new tab. On the first visit, select an authorized local 4 MiB TI‑84 Plus CE ROM and keep the remember option selected. Later visits in the same browser start the original system automatically. The chip button manages the saved ROM. Students can also choose classroom mode for immediate access to the calculus functions. To refresh the offline download and browser cache after editing the calculator or its dependencies, run `python3 classroom-calc/build-offline.py`. The separate `emulator/` supports manual ROM loading.
-
-For a hosted school edition, set `data-rom-src` on the root HTML element in `classroom-calc/index.html` to the approved firmware endpoint, then rebuild. The calculator fetches the image on each visit and runs it in memory. A cross-origin endpoint must allow credentialed requests from the course origin. The public site currently has no school endpoint configured.
+- TI‑84 Calculator Lab — `calculator.html` includes AP keypad exercises, illustrated tutorials and a download of the offline classroom calculator. The lab and both Notes editions open `classroom-calc/launch.html` in a new tab. Students enter the class password to start the TI‑84 Plus CE on their current device. The server checks the password before returning the firmware. The online calculator reads it into memory for that visit. The offline classroom download contains the keypad and calculus functions. The separate `emulator/` accepts a user’s own local ROM.
+- Rebuild the calculator and its offline download after changes with `python3 classroom-calc/build-offline.py`.
 
 ## Keyboard controls for class notes
 

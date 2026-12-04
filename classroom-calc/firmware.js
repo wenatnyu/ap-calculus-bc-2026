@@ -9,7 +9,9 @@
   const bytesPerROM = 4 * 1024 * 1024;
   const frameMs = 1000 / 60;
   // Only the deployed page configures the ROM endpoint. File copies stay offline.
-  const courseROM = /^https?:$/.test(location.protocol) && document.documentElement.dataset.romSrc?.trim();
+  const hosted = /^https?:$/.test(location.protocol);
+  const accessEndpoint = hosted && document.documentElement.dataset.accessEndpoint?.trim();
+  const courseROM = hosted && document.documentElement.dataset.romSrc?.trim();
 
   // The row/column values are hardware scan positions, not visual positions.
   const rows = [
@@ -318,6 +320,7 @@
   }
 
   input.addEventListener('change', async () => {
+    if (accessEndpoint) return;
     const file = input.files[0];
     if (!file) return;
     input.value = '';
@@ -391,6 +394,7 @@
   }
 
   control.addEventListener('click',async () => {
+    if (accessEndpoint) return;
     const signal = startImport();
     settings('');
     if (courseROM) return;
@@ -399,9 +403,9 @@
       if (!signal.aborted) { saved = key !== undefined; updateSettings(); }
     } catch { /* Manual imports remain available even with storage disabled. */ }
   });
-  reuse.onclick = courseROM ? openCourseROM : () => openRemembered(true, null);
+  if (!accessEndpoint) reuse.onclick = courseROM ? openCourseROM : () => openRemembered(true, null);
   forget.onclick = async () => {
-    if (courseROM) return;
+    if (courseROM || accessEndpoint) return;
     const signal = startImport();
     try {
       await storedROM('delete', undefined, signal);
@@ -416,9 +420,21 @@
   leave.onclick = () => { unload(); dismiss(); };
   dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
   dialog.addEventListener('close', requestFrame);
-  const personalFile = location.protocol === 'file:' && document.getElementById('personal-firmware');
-  if (courseROM) openCourseROM();
-  else openRemembered(hardwareLink, personalFile);
+  if (accessEndpoint) {
+    control.hidden = true;
+    window.TI84ClassroomAccess(accessEndpoint, (bytes, signal) => bootROM(bytes, signal, false), () => {
+      unload();
+      canvas.width = 0;
+      corePromise = null;
+    });
+  } else {
+    const instrument = document.getElementById('instrument-viewport');
+    instrument.hidden = false;
+    instrument.inert = false;
+    const personalFile = location.protocol === 'file:' && document.getElementById('personal-firmware');
+    if (courseROM) openCourseROM();
+    else openRemembered(hardwareLink, personalFile);
+  }
 
   function keypadButton(event) {
     return event.target.closest?.('button[data-key]');

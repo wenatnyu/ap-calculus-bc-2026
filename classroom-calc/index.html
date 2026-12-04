@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-access-endpoint="https://ap-calculus-calculator.igcs0478-private-analytics.workers.dev/rom">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -12,11 +12,23 @@
   <script src="lcd-expression.js" defer></script>
   <script src="graph.js" defer></script>
   <script src="device.js" defer></script>
+  <script src="access.js" defer></script>
   <script src="firmware.js" defer></script>
   <script src="offline-register.js" defer></script>
 </head>
 <body>
-  <div id="instrument-viewport">
+  <section id="classroom-access" aria-labelledby="class-access-title" hidden>
+    <form id="class-access-form" method="post" aria-labelledby="class-access-title">
+      <svg class="access-symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.7"/><path d="M8.5 6.5h7M8.5 11h1m4 0h1m-6 3.5h1m4 0h1m-6 3.5h1m4 0h1"/></svg>
+      <h1 id="class-access-title">TI-84 Plus CE</h1>
+      <label for="class-password">课堂密码</label>
+      <input id="class-password" type="password" maxlength="128" required autocomplete="current-password" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="class-access-status">
+      <button type="submit">打开计算器</button>
+      <p id="class-access-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <noscript><p>请启用 JavaScript 以使用计算器。</p></noscript>
+  <div id="instrument-viewport" hidden inert>
     <main class="device" aria-label="TI-84 Plus CE 课堂计算器">
       <div class="device-controls" id="device-toolbar" role="group" aria-label="计算器设置">
         <button id="sound" type="button" aria-label="按键音" aria-pressed="true" title="按键音">
@@ -41,7 +53,6 @@
         <div id="screen" aria-live="polite" aria-atomic="false"></div>
       </section>
       <div id="keypad" aria-label="计算器按键" role="group"></div>
-      <noscript><p>请启用 JavaScript 以使用计算器。</p></noscript>
     </main>
   </div>
 </body>

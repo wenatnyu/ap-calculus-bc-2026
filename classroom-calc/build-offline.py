@@ -1,4 +1,4 @@
-"""Build the hardware entry and single-file calculator, then stamp its service worker."""
+"""Build the hosted calculator entries and a standalone HTML classroom edition."""
 import base64
 import hashlib
 import re
@@ -11,7 +11,6 @@ document = (root / 'index.html').read_text(encoding='utf-8')
 hardware_page, count = re.subn(r'<html(?=\s|>)', '<html data-mode="hardware"', document, count=1)
 if count != 1:
     raise ValueError('Cannot mark the hardware entry.')
-(root / 'hardware.html').write_text(hardware_page, encoding='utf-8')
 scripts = []
 
 
@@ -49,10 +48,13 @@ document = document.replace('</body>', '\n'.join(assets + scripts) + '\n</body>'
 payload = document.encode('utf-8')
 (root / 'offline.html').write_bytes(payload)
 revision = hashlib.sha256(payload).hexdigest()[:16]
-worker = root / 'sw.js'
-code = worker.read_text(encoding='utf-8')
-code, count = re.subn(r"^const revision = '[^']+';", f"const revision = '{revision}';", code, count=1)
-if count != 1:
-    raise ValueError('Missing service worker revision.')
-worker.write_text(code, encoding='utf-8')
-print(f'Built offline.html ({len(payload):,} bytes, {revision}).')
+# Changing the entry URL and versioning its local scripts lets existing class
+# devices go straight to the gate, even if an older site worker is installed.
+def version_asset(match):
+    return f'{match[1]}="{match[2]}?v={revision}"'
+
+
+hosted = re.sub(r'(src|href)="([^"]+\.(?:css|js))"', version_asset, hardware_page)
+for entry in ['launch.html', 'hardware.html']:
+    (root / entry).write_text(hosted, encoding='utf-8')
+print(f'Built calculator entries and offline.html ({len(payload):,} bytes, {revision}).')

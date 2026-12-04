@@ -1,0 +1,15 @@
+{
+  "name": "ap-calculus-calculator",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-05",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "rules": [
+    { "type": "Data", "globs": ["**/*.bin"], "fallthrough": true }
+  ],
+  "vars": { "COURSE_ORIGIN": "https://wenatnyu.github.io" },
+  "ratelimits": [
+    { "name": "LOGIN_LIMIT", "namespace_id": "26841", "simple": { "limit": 120, "period": 60 } }
+  ]
+}

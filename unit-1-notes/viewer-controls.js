@@ -22,7 +22,7 @@
   if (returnPaper) setIcon(returnPaper, 'paper', '回到原题');
 
   const calculator = document.createElement('a');
-  calculator.href = '../classroom-calc/hardware.html?mode=hardware';
+  calculator.href = '../classroom-calc/launch.html';
   calculator.target = '_blank';
   calculator.rel = 'noopener noreferrer';
   setIcon(calculator, 'calculator', '打开 TI‑84 Plus CE 真机版（新标签页）');
