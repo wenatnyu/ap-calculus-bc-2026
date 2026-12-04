@@ -6,7 +6,7 @@
   "preview_urls": false,
   "observability": { "enabled": false },
   "rules": [
-    { "type": "Data", "globs": ["**/*.bin"], "fallthrough": true }
+    { "type": "Data", "globs": ["**/*.bin.gz"], "fallthrough": true }
   ],
   "vars": { "COURSE_ORIGIN": "https://wenatnyu.github.io" },
   "ratelimits": [

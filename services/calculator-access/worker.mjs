@@ -1,12 +1,27 @@
-import firmware from './private/ti84ce.bin';
+import compressedFirmware from './private/ti84ce.bin.gz';
 
 const maxPasswordBytes = 256;
+const gzip = new DataView(compressedFirmware);
+const validImage = gzip.byteLength >= 18 && gzip.getUint16(0) === 0x1f8b && gzip.getUint8(2) === 8 &&
+  gzip.getUint32(gzip.byteLength - 4, true) === 4 * 1024 * 1024;
 const noStore = {
-  'Cache-Control': 'private, no-store',
+  'Cache-Control': 'private, no-store, no-transform',
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
-  'Vary': 'Origin'
+  'Vary': 'Origin, Accept-Encoding'
 };
+
+function acceptsGzip(request) {
+  const accepted = request.cf?.clientAcceptEncoding ?? request.headers.get('Accept-Encoding') ?? '';
+  let wildcard = false;
+  for (const entry of accepted.toLowerCase().split(',')) {
+    const [coding, weight] = entry.trim().split(/\s*;\s*q\s*=\s*/);
+    const allowed = weight === undefined || Number(weight) > 0;
+    if (coding === 'gzip') return allowed;
+    if (coding === '*') wildcard = allowed;
+  }
+  return wildcard;
+}
 
 async function readPassword(request) {
   if (!request.body || Number(request.headers.get('Content-Length')) > maxPasswordBytes) return null;
@@ -56,7 +71,7 @@ export default {
     }
     const type = request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
     if (type !== 'text/plain') return reply(415);
-    if (!env.CLASS_PASSWORD || firmware.byteLength !== 4 * 1024 * 1024) return reply(503);
+    if (!env.CLASS_PASSWORD || !validImage) return reply(503);
 
     // A class may share one school IP. Allow a full class to sign in together.
     const key = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -69,6 +84,11 @@ export default {
     if (!password?.length) return reply(400);
     if (!(await matchesSecret(password, env.CLASS_PASSWORD))) return reply(401);
     headers.set('Content-Type', 'application/octet-stream');
-    return reply(200, firmware);
+    if (acceptsGzip(request)) {
+      headers.set('Content-Encoding', 'gzip');
+      return new Response(compressedFirmware, {headers, encodeBody: 'manual'});
+    }
+    const decoded = new Response(compressedFirmware).body.pipeThrough(new DecompressionStream('gzip'));
+    return reply(200, decoded);
   }
 };
