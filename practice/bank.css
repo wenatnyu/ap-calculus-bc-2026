@@ -138,3 +138,84 @@ dialog{border:1px solid var(--line);box-shadow:0 18px 78px #14325432;border-radi
  .mobile-select select:first-child:not(:only-child){flex-basis:84px}
  .bar .sub{font-size:12px}
 }
+
+/* A single category bar, shared by the seven collections. */
+.heading{gap:clamp(12px,1.7vw,24px);padding-block:18px}
+.heading h1{flex:none}
+.heading h1 small{display:none}
+.views{flex:1;min-width:0}
+.views a{flex:auto;justify-content:center;gap:6px;padding:9px 5px;white-space:nowrap;line-height:1.4}
+.finder{width:clamp(225px,20vw,300px)}
+.companion{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 23px 14px;font-size:13px;color:var(--mute)}
+.companion a{display:inline-flex;align-items:center;gap:7px;border-radius:6px;background:#edf5fe;font-weight:560;color:var(--navy);padding:5px 10px}
+.companion a:hover{color:var(--blue);background:#deeefe}
+.companion a b{font-weight:650;color:var(--blue)}.companion svg{width:16px;height:16px}
+.book-tree .unit-btn{min-height:40px;font-size:14px;padding:8px 10px}
+.books select{min-width:0;max-width:min(100%,225px);text-overflow:ellipsis}
+.set-entry{min-height:98px;padding-block:14px}
+.set-entry .ref b{font-size:20px}
+.set-entry .chips a{display:inline-flex;align-items:center;gap:5px}
+.set-entry .chips svg{width:13px;height:13px}
+.set-entry .meta{margin-bottom:4px}
+.set-entry .meta span+span:before{content:"·";margin-right:9px;color:#88a2ba}
+.set-entry.packet-entry .info{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+.packet-entry .chips{grid-area:1 / 2 / 3 / 3;margin:0;gap:8px}
+.packet-entry .chips a{padding:8px 11px;color:var(--blue);font-weight:560}
+.packet-entry .ref small{font-weight:550}
+#sheet-page,#paper-pdf{height:36px;font-size:14px;color:#fff;background:#ffffff17;border:1px solid #ffffff29;border-radius:7px}
+#sheet-page option{color:var(--ink);background:white}
+#paper-pdf{display:inline-flex;gap:4px;align-items:center;padding:0 9px;font-weight:600}
+#paper-pdf svg{width:15px;height:15px}
+#paper-pdf:hover,#sheet-page:hover{background:#ffffff29}
+.collection-sheet.key-only img{max-width:305px}
+.collection-sheet{gap:6px}
+.canvas:not(.zoom) .collection-sheet img{max-width:var(--display-width,100%)}
+@media(min-width:861px) and (max-width:1190px){
+ .heading{gap:12px}.heading h1{font-size:24px}
+ .views a{font-size:14px;gap:4px;padding-inline:4px}
+ .views b{font-size:11px}.finder{width:210px}
+ .packet-entry .chips a{padding:7px}
+}
+@media(max-width:1050px){
+ .heading{display:grid;grid-template-columns:auto minmax(0,1fr);padding-block:12px;gap:10px}
+ .views{grid-column:1/-1;grid-row:2;width:100%}
+ .finder{width:min(100%,330px);min-width:0}.finder input{min-height:37px;padding-block:6px}
+ .companion{padding-inline:15px}
+ .set-entry.packet-entry .info{display:block}.packet-entry .chips{margin-top:7px}
+ .packet-entry .chips a{padding:5px 8px}
+}
+@media(max-width:720px){
+ .views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ .views a{font-size:13px;padding:8px 0;gap:4px}.views b{font-size:10px}
+ .views a:last-child{grid-column:span 2}
+ .set-entry .ref b{font-size:16px}.set-entry .ref{min-width:52px}
+ .set-entry .meta span+span:before{margin-right:5px}
+ .filters.books select{margin:0;flex:auto}
+ .companion{padding-bottom:11px;gap:6px}.companion a{font-size:12px;padding:5px 7px}
+ #sheet-page,#paper-pdf{font-size:12px;height:32px;min-height:32px;margin-right:3px;padding-inline:5px}
+ #paper-pdf svg{display:none}
+}
+@media(max-width:370px){
+ .views b{display:none}.finder{padding-inline:8px;gap:6px}
+ .finder input{font-size:14px}.companion span{display:none}
+ .set-entry .ref{min-width:45px}.set-entry .ref b{font-size:14px}
+}
+@media print{
+ #sheet-page,#paper-pdf{display:none!important}
+ .collection-sheet:not(.key-only) img{max-width:100%!important}
+}
+#reader{grid-template-columns:minmax(0,1fr)}
+#reader>*{min-width:0}
+#sheet-back,#sheet-forward{width:29px}
+#sheet-back svg,#sheet-forward svg{width:17px}
+.canvas:not(.zoom) .collection-sheet.key-only img{max-width:min(100%,305px)}
+@media(max-width:680px){
+ #paper-title{font-size:0}
+ #paper-title:before{content:attr(data-compact);font-size:15px}
+ #sheet-back,#sheet-forward{width:22px}
+ .packet .reader-width{gap:4px}
+}
+@media(max-width:460px){
+ #sheet-back,#sheet-forward{display:none}
+ .packet #paper-title:before{font-size:13px}
+}

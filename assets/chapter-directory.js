@@ -11,6 +11,24 @@
     practice.title = '本章习题';
     practice.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10M4 4v16h16v-8M10 15l1-4 8-8 3 3-8 8z"/></svg><span>本章习题</span>';
     directory.querySelector('.notes-home').before(practice);
+
+    // Keep the links to the original PDFs beside the interactive review.
+    const longCourse = Boolean(chapter[1]);
+    const group = longCourse ? 'long' : 'standard';
+    const chapterNumber = longCourse && chapter[2] === '8' ? '7' : chapter[2];
+    for (const row of directory.querySelectorAll('.catalog-review, .catalog-supplement')) {
+      const heading = row.querySelector('strong, .catalog-supplement > span');
+      if (!heading || (row.matches('.catalog-supplement') && chapter[2] !== '0')) continue;
+      const query = new URLSearchParams({c:row.id === 'semester-review' ? '6s' : chapterNumber});
+      if (!longCourse) query.set('part', row.id === 'mid-unit-review' ? '期中复习' : '章末复习');
+      const link = document.createElement('a');
+      link.href = '../practice/index.html#' + group + '?' + query;
+      link.className = 'review-reader';
+      link.title = longCourse ? '打开在线复习' : '打开在线复习与订正作业';
+      link.setAttribute('aria-label', heading.textContent.trim() + ' · ' + link.title);
+      link.append(...heading.childNodes);
+      heading.append(link);
+    }
   }
 
   const list = directory.querySelector('.catalog-list');

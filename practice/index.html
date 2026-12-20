@@ -7,6 +7,7 @@
 <title>习题库 · AP Calculus BC</title>
 <link rel="stylesheet" href="bank.css">
 <script defer src="data.js"></script>
+<script defer src="collection-data.js"></script>
 <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
 <script defer src="../unit-1-notes/math/katex.min.js"></script>
 <script defer src="../question-bank.js"></script>
@@ -45,10 +46,13 @@
 <main class="wrap">
   <div class="heading">
     <h1>习题库 <small>Practice</small></h1>
-    <nav class="views" aria-label="查题方式">
+    <nav class="views" aria-label="习题分类">
+      <a href="#standard" data-mode="standard"><b>01</b>标准版</a><a href="#long" data-mode="long"><b>02</b>长课版</a>
+      <a href="#barron" data-mode="barron"><b>03</b>Barron’s</a><a href="#white" data-mode="white"><b>04</b>小白书</a>
+      <a href="#workbook" data-mode="workbook"><b>05</b>单元练习</a>
       <a href="#years" data-mode="years"><b>06</b>历年真题</a><a href="#topics" data-mode="topics"><b>07</b>专项题库</a>
     </nav>
-    <label class="finder"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="搜年份、题号、知识点" aria-label="全库搜索年份、题号、知识点" autocomplete="off"></label>
+    <label class="finder"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="搜年份、题号、知识点" aria-label="在当前分类中搜索" autocomplete="off"></label>
   </div>
   <div class="workspace">
     <aside id="side" aria-label="题目导航"></aside>
@@ -65,6 +69,10 @@
     <button class="icon ghost" id="leave" title="返回题目列表 (Esc)" aria-label="返回题目列表"><svg><use href="#i-back"/></svg></button>
     <h1 id="paper-title" tabindex="-1"></h1>
     <div class="tools">
+      <button id="sheet-back" hidden aria-label="上一页" title="上一页 (↑)"><svg class="turn"><use href="#i-next"/></svg></button>
+      <select id="sheet-page" hidden aria-label="选择页码"></select>
+      <button id="sheet-forward" hidden aria-label="下一页" title="下一页 (↓)"><svg><use href="#i-next"/></svg></button>
+      <a id="paper-pdf" hidden target="_blank" rel="noopener" aria-label="打开当前整份 PDF" title="打开当前整份 PDF">PDF<svg><use href="#i-arrow"/></svg></a>
       <button id="fit" title="适合一屏或放大" aria-label="切换显示大小" aria-pressed="false"><svg><use href="#i-search"/></svg></button>
       <button id="print" title="打印当前显示的题目或答案" aria-label="打印当前显示内容"><svg><use href="#i-print"/></svg></button>
       <button id="full" title="全屏" aria-label="全屏"><svg><use href="#i-fit"/></svg></button>
