@@ -1,0 +1,53 @@
+.ftc-art {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: #113e69;
+  font: 500 14px/1.5 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ftc-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 212px;
+  margin: 0 auto;
+}
+.ftc-art text {
+  font: 17px "STIX Two Text", Georgia, "Times New Roman", serif;
+  fill: #113e69;
+}
+.ftc-art .ftc-var { font-style: italic; }
+.ftc-art .ftc-axis { fill: none; stroke: #6e89a3; stroke-width: 1.25; }
+.ftc-art .ftc-helper { fill: none; stroke: #658cb1; stroke-width: 1.4; stroke-dasharray: 4 4; }
+.ftc-art .ftc-curve { fill: none; stroke: #1d5ac2; stroke-width: 2.6; stroke-linecap: round; }
+.ftc-art .ftc-second { stroke: #6293bc; stroke-width: 2; }
+.ftc-art .ftc-bound { fill: none; stroke: #1d5ac2; stroke-width: 2; }
+.ftc-art .ftc-area { fill: #b6d9fa; }
+.ftc-art .ftc-change { fill: #f4b879; }
+.ftc-art .ftc-mobile-edge { stroke: #b15c15; stroke-width: 2; }
+.ftc-art .ftc-anchor { fill: #1d5ac2; stroke: #fff; stroke-width: 1.6; }
+.ftc-art .ftc-mobile-dot { fill: #b15c15; }
+.ftc-art .ftc-mobile-label { fill: #91430d; }
+.ftc-art figcaption { margin: 4px auto 0; padding: 0 4px; color: #365777; }
+.ftc-art .ftc-drag {
+  display: grid;
+  justify-items: stretch;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.ftc-art .ftc-drag output { font-size: 14px; color: #113e69; }
+.ftc-art .ftc-drag input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  accent-color: #1d5ac2;
+  cursor: ew-resize;
+}
+.ftc-art:has(.ftc-drag) svg { max-height: 188px; }
+@media (pointer: coarse) {
+  .ftc-art .ftc-drag input { height: 44px; }
+}

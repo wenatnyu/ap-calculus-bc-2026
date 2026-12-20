@@ -1,0 +1,276 @@
+/* This theme is loaded only by the two FTC packets and their teaching slides. */
+:root {
+  --paper: #edf5fb;
+  --ink: #102c4e;
+  --accent: #1d5ac2;
+  --muted: #45627f;
+  --line: #c4d7e8;
+  --soft: #e5f0ff;
+  --sea: #113e69;
+  --mist: #f4f9ff;
+}
+[data-ftc] { background: var(--paper); }
+[data-ftc] [hidden] { display:none !important; }
+[data-ftc] :is(a,button,select,summary,input):focus-visible {outline-color:#518fe8;outline-offset:2px}
+[data-ftc] .top {
+  background:var(--sea);color:white;min-width:0;
+  padding:9px clamp(14px,2.65vw,48px);border:0;
+}
+[data-ftc] .top .topic {border-color:#87a5c6;color:white;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+[data-ftc] .top [data-icon] {background:transparent;border:1px solid transparent;color:white}
+[data-ftc] .top [data-icon=back] {background:#d3f1ff;color:var(--sea)}
+[data-ftc] .top [data-icon]:hover,[data-ftc] .top details[open] summary[data-icon] {background:#315b86;color:white}
+[data-ftc] .top :focus-visible,.ftc-bar :focus-visible {outline-color:#baddff}
+[data-ftc] .sources nav {box-shadow:0 12px 28px #113e6924}
+[data-ftc] .answer-toggle:enabled:hover,[data-ftc] .workbench [data-icon]:hover:enabled,
+[data-ftc] .workbench #lesson-link:hover,[data-ftc] .slide summary[data-icon]:hover {color:var(--sea);background:var(--mist);border-color:var(--accent)}
+[data-ftc] .map-outline {border-color:var(--accent);background:#1d5ac210}
+[data-ftc] #whole-sheet {background:var(--mist)}
+[data-ftc] .controls #next[data-icon]:hover:enabled {background:var(--sea)}
+[data-ftc] .slide {background:white;min-height:100%;border-inline:1px solid var(--line)}
+[data-ftc] .slide .source-page {display:flex;align-items:center;justify-content:space-between;gap:8px}
+[data-ftc] .answer-body {color:var(--ink)}
+[data-ftc] .workbench {padding:clamp(12px,2.4vh,30px) clamp(16px,2.65vw,48px)}
+[data-ftc] .question-head h1 {font-size:clamp(26px,min(3.05vw,5vh),52px);line-height:1.2}
+[data-ftc] .sheet-board,[data-ftc] .answer-panel {border-radius:13px}
+[data-ftc] .answer-panel {padding:clamp(12px,1.3vw,24px);scrollbar-gutter:auto}
+[data-ftc] .answer-head {gap:6px;justify-content:flex-start;border-bottom:1px solid var(--line)}
+[data-ftc] .answer-head #lesson-link {margin-top:0}
+[data-ftc] .answer-head #toggle-all {margin-left:auto}
+[data-ftc] .spread:not(.answers-collapsed),[data-ftc] .spread.ftc-asking {
+  grid-template-columns:minmax(0,1fr) clamp(300px,28vw,440px);
+}
+[data-ftc] .spread.answers-collapsed:not(.ftc-asking) .answer-panel {padding:8px}
+[data-ftc] .spread.answers-collapsed:not(.ftc-asking) .answer-head {flex-direction:column}
+[data-ftc] .spread.answers-collapsed:not(.ftc-asking) .ftc-bubble {width:44px;padding:0;position:relative}
+.answers-collapsed:not(.ftc-asking) .ftc-bubble span {display:none}
+.answers-collapsed:not(.ftc-asking) .ftc-bubble b {position:absolute;right:-4px;top:-4px}
+[data-ftc] .spread.ftc-asking .answer-panel {display:block;align-self:stretch;overflow:auto}
+[data-ftc] .spread.ftc-asking .answer-head {padding-bottom:12px;border-bottom:1px solid var(--line)}
+[data-ftc] .spread.ftc-asking #answer-list,[data-ftc] .spread.ftc-asking #toggle-all {display:none}
+[data-ftc] .spread.ftc-asking #answer-key {background:white;border-color:var(--line);color:var(--accent)}
+.ftc-icon {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ftc-chapter,.ftc-bubble,.ftc-dialog button,.ftc-tray button,.ftc-quick button {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;
+  font-size:15px;line-height:1.4;font-weight:600;padding:7px 12px;
+  min-height:42px;min-width:42px;color:var(--accent);background:white;
+}
+.ftc-chapter,.ftc-bubble {flex:none;white-space:nowrap;font-size:14px;letter-spacing:0}
+.ftc-chapter {background:#ffffff12;color:white;border-color:#ffffff55;padding-inline:11px}
+.ftc-chapter b,.ftc-bubble b {
+  font-size:12px;display:grid;place-items:center;min-width:19px;height:19px;
+  background:var(--soft);color:var(--accent);border-radius:8px;font-variant-numeric:tabular-nums;
+}
+.ftc-chapter:enabled:hover {background:#315b86;border-color:#c4dcf3}
+.ftc-bubble {min-height:44px;gap:6px;background:var(--mist);padding:6px 10px}
+.ftc-bubble[aria-expanded=true],.ftc-bubble[aria-expanded=true]:enabled:hover {background:var(--accent);color:white;border-color:var(--accent)}
+.ftc-quick {text-align:left;color:var(--ink)}
+.ftc-mini {font-size:13px;color:var(--muted);font-weight:600;margin:14px 3px 0}
+.ftc-prompt {border-bottom:1px solid var(--line)}
+.ftc-row {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ftc-quick .ftc-disclose {border:0;color:var(--ink);flex:1;justify-content:flex-start;min-width:0;padding:15px 0;font-size:clamp(16px,1.15vw,20px);text-align:left}
+.ftc-disclose::before {content:'';display:block;flex:none;width:0;height:0;border-block:5px solid transparent;border-left:7px solid currentColor;margin:0 3px;color:var(--accent)}
+.ftc-disclose[aria-expanded=true]::before {transform:rotate(90deg)}
+.ftc-disclose[aria-expanded=true],.ftc-disclose:enabled:hover {color:var(--accent);background:transparent}
+.ftc-quick .ftc-start {min-width:40px;padding:0;border-color:transparent}
+.ftc-quick .katex {font-size:1.04em}
+.ftc-reply {color:#324f6b;font-size:clamp(16px,1.18vw,20px);line-height:1.76;padding:0 2px 10px 18px;overflow-wrap:anywhere}
+.ftc-quick .ftc-reply button {display:flex;width:fit-content;padding:5px 2px;border:0;font-size:14px;margin-top:5px;gap:2px}
+.ftc-quick .ftc-reply button svg {width:15px}
+.ftc-quick .ftc-all {margin-top:14px;font-size:14px;padding:5px 10px}
+
+/* Native dialogs keep the current problem and every revealed answer in place. */
+html:has(dialog[class^="ftc-"][open]) {overflow:hidden}
+.ftc-tray,.ftc-dialog {
+  padding:0;color:var(--ink);border:0;max-width:none;max-height:none;overscroll-behavior:contain;
+}
+.ftc-tray::backdrop,.ftc-dialog::backdrop {background:#071e38a6}
+.ftc-tray {margin:0 0 0 auto;width:min(440px,100vw);height:100%;padding:18px 22px}
+.ftc-tray>.ftc-row {border-bottom:1px solid var(--line);padding-bottom:13px;font-size:20px}
+.ftc-dialog {
+  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+  margin:0;background:var(--paper);overflow:hidden;
+}
+.ftc-dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.ftc-bar,.ftc-actions,.ftc-step-pick,.ftc-sequence {
+  display:flex;align-items:center;gap:9px;min-width:0;
+}
+.ftc-bar {background:var(--sea);padding:10px clamp(14px,2.65vw,48px);color:white}
+.ftc-bar button {color:white;background:transparent;border-color:transparent;white-space:nowrap;flex-shrink:0;padding-inline:10px}
+.ftc-bar .ftc-return {background:#d3f1ff;color:var(--sea)}
+.ftc-bar .ftc-switch {border-color:#ffffff66}
+.ftc-bar button:hover:enabled {color:white;background:#315b86;border-color:#95badf}
+.ftc-location {flex:1;font-size:16px;font-weight:600;margin-left:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ftc-dialog h1,.ftc-dialog h2,.ftc-dialog h3,.ftc-dialog p {margin:0}
+.ftc-dialog .katex {font-size:1.06em}
+.ftc-dialog .katex-display {margin:.35em 0}
+.ftc-dialog .katex-display>.katex {display:block;width:max-content;margin:auto;max-width:none}
+.ftc-formula {font-size:1.23em;color:var(--accent);overflow:auto;min-width:0;max-width:100%}
+.ftc-dialog h1 {font:600 clamp(27px,2.6vw,45px)/1.32 var(--serif);letter-spacing:-.018em;text-wrap:balance}
+.ftc-eyebrow,.ftc-step-label {font-size:clamp(14px,1.05vw,18px);color:var(--accent);font-weight:650;letter-spacing:.035em;margin-bottom:8px}
+.ftc-reading {
+  min-height:0;display:grid;grid-template-columns:clamp(230px,22vw,310px) minmax(0,1fr);
+  width:min(100%,1620px);justify-self:center;padding:clamp(12px,2vw,30px);
+}
+.ftc-toc,.ftc-article {min-width:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line)}
+.ftc-toc {border-radius:14px 0 0 14px;background:var(--mist);padding:clamp(12px,1.2vw,20px);border-right:0}
+.ftc-nav-head {font-size:20px;font-weight:670;display:flex;align-items:center;justify-content:space-between;padding:4px 8px 15px;border-bottom:1px solid var(--line)}
+.ftc-nav-head small {font-size:14px;color:var(--muted)}
+.ftc-toc h2 {font-weight:650;line-height:1.5;font-size:13px;color:var(--muted);margin:clamp(10px,2.45vh,25px) 8px 6px}
+.ftc-toc button {width:100%;font-size:clamp(15px,1.10vw,18px);background:transparent;border:0;justify-content:flex-start;text-align:left;color:var(--ink);gap:11px;padding:9px;min-height:44px;font-weight:500}
+.ftc-toc button small {font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ftc-toc button[aria-current=true] {color:var(--accent);font-weight:650;background:#daeaff}
+.ftc-toc button[aria-current=true] small {color:var(--accent)}
+.ftc-mobile-pick {display:none}
+.ftc-article {background:white;border-radius:0 14px 14px 0;scrollbar-gutter:stable}
+.ftc-doc {padding:clamp(22px,2.35vw,42px);margin:auto;max-width:1300px}
+.ftc-article .ftc-lead {font-size:clamp(17px,1.32vw,22px);line-height:1.8;color:#304f6f;margin:14px 0 23px;max-width:56em}
+.ftc-reading-body {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:clamp(18px,2.4vw,42px);align-items:start}
+.ftc-block {padding:17px 0 10px;border-top:1px solid var(--line)}
+.ftc-block h3 {display:flex;align-items:baseline;gap:10px;margin-bottom:6px;font-size:1.14em}
+.ftc-block h3>span:first-child {font-size:14px;letter-spacing:.04em;color:var(--accent);font-weight:600}
+.ftc-steps {font-size:clamp(16px,1.23vw,20px);line-height:1.74;min-width:0}
+.ftc-steps p {color:#233f5e}
+.ftc-note {border-left:3px solid var(--accent);background:var(--mist);padding:14px 18px;color:#294764;border-radius:0 8px 8px 0}
+.ftc-margin,.ftc-picture {min-width:0;border:1px solid #d3e3f2;border-radius:13px;background:var(--mist);padding:clamp(12px,1.4vw,23px)}
+.ftc-margin {position:sticky;top:22px;font-size:clamp(16px,1.4vw,22px)}
+.ftc-margin>.ftc-formula,.ftc-picture>.ftc-formula {color:var(--ink);margin-bottom:12px}
+.ftc-links {display:flex;flex-wrap:wrap;column-gap:18px;margin-top:18px;padding-top:10px;border-top:1px solid var(--line)}
+.ftc-links a {display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:600;font-size:14px;min-height:36px}
+.ftc-links a:hover {text-decoration:underline}
+.ftc-links .ftc-icon {width:15px;height:15px}
+.ftc-graphic {min-width:0}
+
+/* Projection keeps only the current step visible, with the source figure alongside. */
+.ftc-lecture {overflow:auto;min-height:0;padding:clamp(12px,2.5vh,36px) clamp(16px,2.65vw,48px);display:flex}
+.ftc-board {
+  width:100%;min-width:0;min-height:100%;height:fit-content;max-width:1850px;margin:0 auto;
+  padding:clamp(20px,min(4.6vh,3.5vw),65px);background:white;border:1px solid var(--line);border-radius:16px;
+  display:grid;grid-template-rows:auto auto 1fr;
+}
+.ftc-lecture h1 {font-size:clamp(28px,min(3.05vw,5.1vh),56px);padding-bottom:clamp(14px,2.3vh,32px);border-bottom:1px solid var(--line)}
+.ftc-demo {display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,80px);padding-top:clamp(16px,2.4vh,40px)}
+.ftc-explanation {min-width:0;font-size:clamp(18px,min(1.72vw,2.9vh),34px);line-height:1.68}
+.ftc-step-label {margin:0 0 4px}
+.ftc-explanation h2 {font-size:1.26em;line-height:1.35;margin-bottom:.42em;letter-spacing:-.01em}
+.ftc-explanation .ftc-formula {font-size:1.33em;margin-top:.6em}
+.ftc-explanation .katex-display>.katex {margin-left:0}
+.ftc-picture {font-size:clamp(18px,min(2.1vw,3.4vh),37px);padding:clamp(12px,min(2.5vh,2vw),32px)}
+.ftc-picture .ftc-art svg {max-height:clamp(136px,26vh,380px)}
+.ftc-picture .ftc-art figcaption,.ftc-picture .ftc-art output {font-size:clamp(15px,min(1.4vw,2.25vh),24px)}
+.ftc-picture .ftc-art .ftc-drag {max-width:100%}
+.ftc-actions {justify-content:space-between;border-top:1px solid var(--line);background:white;padding:10px clamp(14px,2.65vw,48px) max(10px,env(safe-area-inset-bottom));position:relative}
+.ftc-step-pick {position:absolute;left:50%;transform:translateX(-50%)}
+.ftc-step-pick button {border-radius:50%;min-width:38px;min-height:38px;padding:0}
+.ftc-step-pick button[aria-current=true] {background:var(--sea);color:white;border-color:var(--sea)}
+.ftc-sequence {font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.ftc-actions button {min-height:42px;padding:5px 10px}
+.ftc-actions .ftc-advance {background:var(--accent);border-color:var(--accent);color:white;min-width:121px;font-size:16px}
+.ftc-actions .ftc-advance:hover:enabled {background:var(--sea)}
+@media(min-width:781px) and (max-width:1060px) {
+  .ftc-reading-body {grid-template-columns:minmax(0,1fr)}
+  .ftc-margin {position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;grid-row:1;gap:5px 16px}
+  .ftc-margin .ftc-graphic {grid-column:2;grid-row:1/3}
+  .ftc-margin .ftc-links {margin:0;padding:0;flex-direction:column;border:none}
+  .ftc-article .ftc-lead {margin-bottom:14px}
+}
+@media(max-height:980px) and (min-width:781px) {
+  .ftc-board {padding-block:clamp(16px,2.8vh,28px)}
+  .ftc-picture {padding-block:1.8vh}
+  .ftc-picture>.ftc-formula {margin-bottom:4px}
+  .ftc-picture .katex-display {margin-block:.18em}
+}
+@media(max-height:700px) and (min-width:781px) {
+  .ftc-bar,.ftc-actions {padding-block:5px}
+  .ftc-lecture {padding-block:9px}
+  .ftc-board {padding:17px 26px}
+  .ftc-demo {padding-top:14px}
+  .ftc-lecture h1 {padding-bottom:12px}
+  .ftc-lecture .ftc-formula {margin-top:4px}
+  .ftc-margin {position:static}
+  .ftc-toc button {min-height:36px;padding-block:5px}
+}
+@media(max-height:610px) and (min-width:781px) {
+  .ftc-picture .ftc-art svg {max-height:20vh}
+  .ftc-explanation {font-size:16px}
+  .ftc-lecture h1 {font-size:25px}
+}
+@media(max-width:780px) {
+  [data-ftc] .top {padding:7px 10px;gap:4px}
+  [data-ftc] .workbench {padding:14px 12px}
+  [data-ftc] .question-head h1 {font-size:clamp(22px,4.8vw,31px)}
+  [data-ftc] .spread.answers-collapsed:not(.ftc-asking) .answer-head {flex-direction:row}
+  [data-ftc] .spread.ftc-asking .answer-panel {overflow:visible}
+  [data-ftc] .ftc-dialog button,[data-ftc] .ftc-quick button {min-height:44px}
+  .ftc-reading {display:flex;flex-direction:column;padding:10px;gap:9px}
+  .ftc-mobile-pick {display:block}
+  .ftc-mobile-pick select {width:100%;height:44px;text-overflow:ellipsis;font-size:16px;color:var(--accent)}
+  .ftc-toc {display:none}
+  .ftc-doc {padding:18px}
+  .ftc-article {border-radius:12px;flex:1;scrollbar-gutter:auto}
+  .ftc-reading-body {display:flex;flex-direction:column;gap:14px}
+  .ftc-steps,.ftc-margin {width:100%;position:static}
+  .ftc-margin {order:-1}
+  .ftc-article .ftc-lead {margin:8px 0 16px}
+  .ftc-block {padding-top:12px}
+  .ftc-bar {padding:6px 9px;gap:5px}
+  .ftc-bar button {font-size:14px;gap:5px}
+  .ftc-location {font-size:14px;margin-left:5px}
+  .ftc-location span {display:none}
+  .ftc-lecture {padding:10px}
+  .ftc-board {display:block;padding:17px}
+  .ftc-demo {display:flex;flex-direction:column;align-items:stretch;gap:12px;padding-top:15px}
+  .ftc-dialog h1 {font-size:clamp(22px,4.3vw,30px);padding-bottom:9px}
+  .ftc-explanation {font-size:17px}
+  .ftc-explanation .ftc-formula {font-size:1.18em;margin-top:6px}
+  .ftc-explanation .katex-display>.katex {margin:auto}
+  .ftc-picture .ftc-art svg {max-height:165px}
+  .ftc-actions {padding-inline:10px}
+}
+@media(max-width:640px) {
+  .ftc-chapter {gap:4px;padding-inline:9px}
+  .ftc-chapter span,.ftc-step-pick {display:none}
+  [data-ftc] .top .topic[data-lesson-number]::before {color:white}
+  .ftc-actions .ftc-advance {min-width:104px}
+  .ftc-location {font-size:13px}
+}
+@media(max-width:420px) {
+  [data-ftc] .top:has([data-icon]) {padding-inline:5px;gap:2px}
+  [data-ftc] .top .topic {padding-left:6px}
+  .ftc-location {visibility:hidden;margin:0}
+  [data-ftc] .ftc-chapter {width:44px;position:relative}
+  .ftc-chapter b {position:absolute;right:-2px;top:-3px;min-width:16px;height:16px;font-size:11px}
+  .ftc-doc,.ftc-board {padding:14px}
+  .ftc-reading .ftc-formula,.ftc-explanation .ftc-formula {font-size:1.1em}
+  .ftc-actions .ftc-sequence {gap:6px;font-size:14px}
+}
+@media(max-width:360px) {
+  [data-ftc] .top .topic[data-lesson-number] {display:none}
+  .ftc-bar button {padding-inline:7px}
+  .ftc-actions .ftc-sequence {gap:4px}
+}
+@media(max-width:780px) and (min-height:761px) and (max-height:850px) {
+  .ftc-lecture {padding-block:6px}
+  .ftc-board {padding-block:12px}
+  .ftc-demo {gap:7px;padding-top:10px}
+  .ftc-lecture .ftc-picture {padding-block:7px}
+}
+@media(max-width:780px) and (max-height:760px) {
+  .ftc-lecture {padding:5px}
+  .ftc-board {padding:10px 12px}
+  .ftc-lecture h1 {font-size:20px;line-height:1.24;padding-bottom:6px}
+  .ftc-lecture .ftc-eyebrow {margin-bottom:4px;font-size:13px}
+  .ftc-demo {gap:6px;padding-top:6px}
+  .ftc-step-label {font-size:13px;margin-bottom:2px}
+  .ftc-explanation {font-size:16px;line-height:1.53}
+  .ftc-explanation h2 {font-size:18px;margin-bottom:4px}
+  .ftc-lecture .ftc-formula {margin:3px 0}
+  .ftc-lecture .katex-display {margin:.2em 0}
+  .ftc-picture {font-size:16px;padding:5px}
+  .ftc-picture .ftc-art svg {max-height:120px}
+  .ftc-picture .ftc-art figcaption,.ftc-picture .ftc-art output {font-size:13px}
+  .ftc-actions {padding-block:5px max(5px,env(safe-area-inset-bottom))}
+}
+@media print {
+  .ftc-bubble,.ftc-chapter,.ftc-quick {display:none}
+}
