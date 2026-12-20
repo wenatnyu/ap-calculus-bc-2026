@@ -4,6 +4,51 @@ const $ = (s,root=document)=>root.querySelector(s);
 const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s));
 const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const svg = name=>`<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const calc=window.BCCalculator;
+function calcText(q){
+ if(q.packetOverride)return '本复习卷可用，原考试禁用';
+ if(q.paper==='s14-d'&&q.tool==='no')return '原书建议不用图形计算器';
+ if(q.tool==='unknown')return '未注明计算器要求';
+ if(q.tool==='science')return '仅限科学计算器，不能用图形计算器';
+ return calc.labels[q.tool];
+}
+function calcIcon(q,caption=''){
+ const tool=q.tool;
+ if(!tool)return '';
+ const text=calcText(q);
+ const name={no:'calc-no',unknown:'calc-unknown',science:'calc-science',yes:'calc'}[tool];
+ return `<span class="calc-mark" data-tool="${tool}" role="img" aria-label="${text}" title="${text}">${svg(name)}${caption?'<span>'+esc(caption)+'</span>':''}</span>`;
+}
+const shortRule={yes:'可用',no:'禁用',unknown:'未注明',science:'仅科学型'};
+function calcStatus(q){
+ if(q.packetOverride)return calcIcon(q,'本卷可用');
+ return calcIcon(q,q.paper==='s14-d'&&q.tool==='no'?'建议手算':shortRule[q.tool]);
+}
+function calcCounts(rows){
+ const counts={yes:0,no:0,science:0,unknown:0};
+ for(const q of rows){
+  if(q.pdf){for(const p of calc.problems(q))counts[p.tool]++}
+  else counts[q.tool]++;
+ }
+ return counts;
+}
+function calcFilter(rows,tool){
+ const counts=calcCounts(rows);
+ const keys=Object.keys(counts).filter(k=>counts[k]||k===tool||k==='yes'||k==='no');
+ const opts=keys.map(k=>{
+  const label=k==='yes'&&counts.science?'可用图形计算器':calc.labels[k];
+  return `<option value="${k}" ${k===tool?'selected':!counts[k]?'disabled':''}>${label} · ${counts[k]}</option>`;
+ }).join('');
+ const mark=tool?calcIcon({tool}):svg('calc');
+ return `<label class="calc-filter${tool?' active':''}" title="按计算器要求筛选">
+  ${mark}<span>${shortRule[tool]||'计算器'}</span>${svg('next')}
+  <select data-filter="tool" aria-label="计算器要求">${option('','全部计算器要求',tool)}${opts}</select></label>`;
+}
+function packetMarks(q){
+ const counts=calcCounts([q]);
+ return Object.entries(counts).filter(([k,n])=>n&&(!route.tool||route.tool===k))
+   .map(([tool,count])=>calcIcon({tool},String(count))).join('');
+}
 const {lessons,items,specific={}}=window.BC_PRACTICE;
 const {standard,long,equivalent,classItems,extra}=window.BC_TOPICS;
 const categories=['标准版复习','长课版复习','Barron’s 分章习题','小白书','BC 分单元练习册','历年真题','专项题库','模拟考试'];
@@ -38,11 +83,11 @@ for(const q of [...items,...classroom]){
  q.longTags=longKeys.filter(k=>matchLesson(q,k));
  const keywords=[...q.tags,...q.longTags].map(k=>[k,describe(k),lessons[k][0],lessons[k][1],extra[k]||''].join(' '));
  q.text=norm([q.title,q.id,q.edition||'',q.b?'Form B 备用卷':'',q.exercise?.question||'',q.exercise?.label||'',...keywords].join(' '));
+ q.tool=calc.rule(q);
  byId.set(q.id,q);
 }
 items.sort((a,b)=>b.year-a.year||Number(a.b)-Number(b.b)||a.kind.localeCompare(b.kind)||a.n-b.n);
 const years=[...new Set(items.map(x=>String(x.year)))];
-const yearCount=Object.fromEntries(years.map(y=>[y,items.filter(q=>q.year===Number(y)).length]));
 const inUnit=(q,u)=>(isLong(u)?q.longTags:q.tags).some(k=>unitOf(k)===u);
 const countFor=(source,k)=>source.filter(q=>k.includes('.')?matchLesson(q,k):inUnit(q,k)).length;
 // The two review courses keep their teaching order. The three books use
@@ -69,6 +114,7 @@ for(const q of window.BC_SETS){
  const keywords=[...q.tags,...q.longTags].map(k=>[k,describe(k),...lessons[k].slice(0,2),extra[k]||''].join(' '));
  q.text=norm([bookName(q.book),q.title,q.part,q.number,q.number?.startsWith('例')?'例题':'',q.source,q.edition,q.kind,q.after,q.kind==='订正'?'订正作业 corrective assignment':'',
    chapterTitle(q.book,q.unit),...keywords].join(' '));
+ q.tool=calc.rule(q);
  byId.set(q.id,q);
 }
 function matchesContext(q,from){
@@ -81,24 +127,24 @@ function matchesContext(q,from){
 function contextLinks(from){
  if(!from)return '';
  const links=[...books,'mock'].map((b,i)=>{
-  const matches=(b==='mock'?mock.items:sets[b]).filter(q=>matchesContext(q,from));
+  const matches=(b==='mock'?mock.items:sets[b]).filter(q=>matchesContext(q,from)&&calc.matches(q,route.tool));
   if(!matches.length)return '';
   const label=['标准版复习','长课版复习','Barron’s','小白书','单元练习','模拟考试'][i];
-  return `<a href="${url(b,{from})}">${label}<b>${matches.length}</b></a>`;
+  return `<a href="${url(b,{from,tool:route.tool})}">${label}<b>${matches.length}</b></a>`;
  }).join('');
  return links?`<div class="companion"><span>配套练习</span>${links}</div>`:'';
 }
 function bookRoute(mode,v){
  const text=v('q').slice(0,160);
  const validate=(key,field)=>sets[mode].some(q=>q[field]===v(key))?v(key):'';
- return {mode,c:validate('c','unit'),ver:validate('ver','edition'),part:validate('part','part'),kind:validate('kind','kind'),
+ return {mode,tool:calc.parse(v('tool')),c:validate('c','unit'),ver:validate('ver','edition'),part:validate('part','part'),kind:validate('kind','kind'),
   from:Object.hasOwn(lessons,v('from'))||Object.hasOwn(units,v('from'))?v('from'):'',
   item:v('item'),q:text,page:Math.max(1,parseInt(v('page'),10)||1),yr:/^(19|20)\d{2}$/.test(v('yr'))?v('yr'):''};
 }
 function bookResults(r,skip=''){
  return sets[r.mode].filter(q=>(!r.c||skip==='c'||q.unit===r.c)&&(!r.ver||skip==='ver'||q.edition===r.ver)&&
    (!r.part||skip==='part'||q.part===r.part)&&(!r.kind||skip==='kind'||q.kind===r.kind)&&(!r.yr||skip==='yr'||q.year===+r.yr)&&
-   matchesContext(q,r.from)&&(!r.q||find(q,r.q)));
+   calc.matches(q,r.tool)&&matchesContext(q,r.from)&&(!r.q||find(q,r.q)));
 }
 function bookIntro(){
  const r=route,b=r.mode,packet=packetMode(b),all=sets[b],countUnit=packet?'份':'题';
@@ -124,6 +170,7 @@ function bookIntro(){
   }
   sideKey=key;
  }
+ const total=packet&&r.tool?results.reduce((n,q)=>n+calc.problems(q,r.tool).length,0):0;
  const heading=r.c?`<strong>${chapterLabel(b,r.c)}</strong>　${esc(chapterTitle(b,r.c))}`:bookName(b);
  const subtitles={standard:'15 套复习及配套订正',long:'暑期预习至第 11 章',barron:'按原书题号排列',white:'修订版与旧版分列',workbook:'分单元模拟题与真题'};
  // Only collapse the type selector when the chapter itself has a single type.
@@ -152,9 +199,9 @@ function bookIntro(){
  const from=r.from,lesson=from.includes('.');
  const context=from?`<div class="companion"><a href="${url('topics',lesson?{lesson:from}:{unit:from})}">${svg('back')}${describe(from)}${lesson?' · '+esc(lessons[from][0]):' · '+units[from]}</a><span>${packet?'本章复习':'相关题目'}</span><a href="#${b}">查看全库</a></div>`:'';
  return `<div class="mobile-select">${select('c','章节',options)}</div>
- <div class="bar"><div><h2>${heading}</h2><p class="sub">${stats}${results.length} ${countUnit}</p></div><div class="bar-links">${links}</div></div>
+ <div class="bar"><div><h2>${heading}</h2><p class="sub">${stats}${results.length} ${countUnit}${total?' · '+total+' 题':''}</p></div><div class="bar-links">${links}</div></div>
  ${context}<div class="filters books"><div class="types" aria-label="题型">${kindButtons}</div>${ver}${sections}${yearsMenu}
- ${r.q||r.kind||r.part||r.yr||r.ver?'<button class="clear" data-clear>重置</button>':''}</div>`;
+ ${r.q||r.kind||r.part||r.yr||r.ver||r.tool?'<button class="clear" data-clear>重置</button>':''}</div>`;
 }
 function setRef(q){
  const chapter=chapterLabel(q.book,q.unit);
@@ -166,8 +213,8 @@ function setCard(q){
  const href=url(q.book,{...values(),item:q.id});
  const part=q.kind==='订正'?q.part.replace('复习','订正'):q.part;
  const title=packet?part+' · '+q.title:q.title;
- const total=window.BCReviewPages[q.id]?.reduce((sum,page)=>sum+(page?page.split(' ').length:0),0);
- const labels=packet?[q.after?'第 '+q.after+' 节后':'',q.q.length+' 页',total?total+' 题':'',q.note|| (q.a.length?'附答案':'')]:
+ const total=packet?calc.problems(q,route.tool).length:0;
+ const labels=packet?[q.after?'第 '+q.after+' 节后':'',q.q.length+' 页',total?(route.tool?'符合 ':'')+total+' 题':'',q.note|| (q.a.length?'附答案':'')]:
    [q.edition,q.part,q.source];
  const left=packet?chapter:(q.number||'').replace(/^第\s*(\d+)\s*题$/,'Q$1').replace(/\s+/g,'');
  const small=q.kind==='订正'?'订正':q.kind;
@@ -178,8 +225,8 @@ function setCard(q){
   (tags.length>2?`<button class="more" data-more="${q.id}">+${tags.length-2}</button>`:'');
  if(!packet&&!route.c)labels.unshift('第 '+Number(q.unit)+' 章');
  if(white)labels.push('学生册 p. '+q.pageQ);
- return `<article class="entry set-entry${packet?' packet-entry':''}"><div class="ref" data-type="${esc(q.kind)}"><b>${esc(left)}</b><small>${esc(small)}</small></div>
- <div class="info"><div class="meta">${labels.filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
+ return `<article class="entry set-entry${packet?' packet-entry':''}"><div class="ref" data-type="${esc(q.kind)}"><b>${esc(left)}</b><small>${esc(small)}</small>${calcIcon(q)}</div>
+ <div class="info"><div class="meta">${labels.filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('')}${packet?packetMarks(q):''}</div>
  <h3><a href="${esc(href)}" data-item="${q.id}" aria-label="${esc(setRef(q)+' · '+q.title)}">${esc(title)}</a></h3>
  ${chips?'<div class="chips">'+chips+'</div>':''}</div>${window.BCSketches.mini(q)}</article>`;
 }
@@ -224,9 +271,9 @@ function parse(){
  const ed=lesson||unit?edition(lesson||unit):v('ed')==='long'?'long':'standard';
  let kind=(mode==='years'?['FRQ','MCQ']:['FRQ','MCQ','class']).includes(v('kind'))?v('kind'):'';
  if(lesson&&!kind&&!countFor(items,lesson))kind='class';
- return {mode,lesson,unit:lesson?'':unit,year,ed,kind,form:['main','B'].includes(v('form'))?v('form'):'',page:Math.max(1,parseInt(v('page'),10)||1),q:search,focus:byId.has(v('focus'))?v('focus'):'',item:item?.id||''};
+ return {mode,tool:calc.parse(v('tool')),lesson,unit:lesson?'':unit,year,ed,kind,form:['main','B'].includes(v('form'))?v('form'):'',page:Math.max(1,parseInt(v('page'),10)||1),q:search,focus:byId.has(v('focus'))?v('focus'):'',item:item?.id||''};
 }
-const openYear=y=>url('years',{year:y});
+const openYear=(y,tool='')=>url('years',{year:y,tool});
 function find(q,txt){
  const words=txt.toLowerCase().trim().replace(/(\d{4})\s*(frq|mcq)/g,'$1 $2').replace(/(frq|mcq|q)\s*#?(\d{1,2})\b/g,'$1 $2').split(/[\s,，]+/).filter(Boolean);
  return words.every(word=>{
@@ -242,12 +289,11 @@ function find(q,txt){
   return q.text.includes(norm(word));
  });
 }
-function selection(){
- if(route.mode==='mock')return mock.results(route);
- if(books.includes(route.mode))return bookResults(route);
- const r=route;
+function selection(r=route){
+ if(r.mode==='mock')return mock.results(r);
+ if(books.includes(r.mode))return bookResults(r);
  const src=r.kind==='class'?classroom:items;
- return src.filter(q=>(!r.lesson||matchLesson(q,r.lesson))&&(!r.unit||inUnit(q,r.unit))&&
+ return src.filter(q=>calc.matches(q,r.tool)&&(!r.lesson||matchLesson(q,r.lesson))&&(!r.unit||inUnit(q,r.unit))&&
    (r.kind==='class'||r.year==='all'||q.year===Number(r.year))&&(!r.kind||r.kind==='class'||q.kind===r.kind)&&
    (!r.form||r.kind==='class'||q.b===(r.form==='B'))&&(!r.q||find(q,r.q)));
 }
@@ -260,15 +306,15 @@ function navigation(){
  const r=route, side=$('#side'), yearMode=r.mode==='years';
  const keys=r.ed==='long'?longKeys:stdKeys;
  const activeUnit=r.unit||unitOf(r.lesson);
- const src=r.kind==='class'?classroom:items;
+ const src=(r.kind==='class'?classroom:items).filter(q=>calc.matches(q,r.tool));
  let mobile='';
- const key=[r.mode,r.ed,r.year,r.unit,r.lesson,r.kind].join('-');
+ const key=[r.mode,r.ed,r.year,r.unit,r.lesson,r.kind,r.tool].join('-');
  if(yearMode){
   mobile=yearChoice();
   if(sideKey!==key){
-   const ylink=(y,t,n)=>`<a class="side-link" href="${openYear(y)}"${attr(r.year===y)}>${t}<small>${n}</small></a>`;
+   const ylink=(y,t,n)=>`<a class="side-link" href="${openYear(y,r.tool)}"${attr(r.year===y)}>${t}<small>${n}</small></a>`;
    side.innerHTML=`<div class="side-title">${svg('calendar')}考试年份<span>${years.length} 个年份</span></div><div class="year-grid">`+
-    ylink('all','全部年份',items.length)+years.map(y=>ylink(y,y,yearCount[y])).join('')+'</div>';
+    ylink('all','全部年份',src.length)+years.map(y=>ylink(y,y,src.filter(q=>q.year===+y).length)).join('')+'</div>';
   }
  }else{
   let options=option('','全部知识点',activeUnit), tree='';
@@ -277,18 +323,19 @@ function navigation(){
    if(edition(u)!==r.ed)continue;
    const open=u===activeUnit;
    const sectionKeys=keys.filter(k=>unitOf(k)===u);
-   const unitRoute=url('topics',{unit:u,kind});
+   const unitRoute=url('topics',{unit:u,kind,tool:r.tool});
    options+=`<optgroup label="${num(u)} · ${title}">`+option(u,'第 '+num(u)+' 章 · '+title,r.unit||r.lesson)+sectionKeys.map(k=>option(k,num(k)+' · '+lessons[k][0],r.lesson)).join('')+'</optgroup>';
    if(sideKey===key)continue;
    tree+=`<a class="unit-btn${open?' open':''}" href="${unitRoute}"${attr(r.unit===u)}><b>${pad(num(u))}</b>${title}<small>${countFor(src,u)}</small>${svg('next')}</a>`;
    if(open)tree+='<div class="lesson-branch">'+sectionKeys.map(k=>{
     const count=countFor(src,k);
-    const href=url('topics',{lesson:k,kind:!count?'class':kind});
-    return `<a class="lesson" href="${href}"${attr(r.lesson===k)}><b>${num(k)}</b>${esc(lessons[k][0])}<small>${count||'课内'}</small></a>`
+    const fallback=!count&&!countFor(items,k);
+    const href=url('topics',{lesson:k,kind:fallback?'class':kind,tool:r.tool});
+    return `<a class="lesson" href="${href}"${attr(r.lesson===k)}><b>${num(k)}</b>${esc(lessons[k][0])}<small>${fallback?'课内':count}</small></a>`
    }).join('')+'</div>';
   }
   mobile=chooseEd()+select('topic','章节或知识点',options);
-  if(sideKey!==key)side.innerHTML=`<div class="side-title">${svg('list')}按知识点${chooseEd()}</div><div class="tree"><a class="unit-btn" href="${url('topics',{ed:r.ed,kind})}"${attr(!activeUnit)}>全部知识点<small>${src.length}</small></a>${tree}</div>`;
+  if(sideKey!==key)side.innerHTML=`<div class="side-title">${svg('list')}按知识点${chooseEd()}</div><div class="tree"><a class="unit-btn" href="${url('topics',{ed:r.ed,kind,tool:r.tool})}"${attr(!activeUnit)}>全部知识点<small>${src.length}</small></a>${tree}</div>`;
  }
  if(key!==sideKey){
   const active=$('[aria-current]',side);
@@ -328,7 +375,7 @@ function intro(){
  return navigation()+`<div class="bar"><div><h2>${heading}</h2><p class="sub">${subtitle}</p></div><div class="bar-links">${links}</div></div>
  ${contextLinks(k||r.unit)}<div class="filters"><div class="types" aria-label="题型">${byType}</div>
  ${yearMode||isClass?'':yearChoice()}${withB?select('form','试卷',option('','全部卷别',r.form)+option('main','常规卷',r.form)+option('B','Form B',r.form)):''}
- ${r.q||r.form||(!yearMode&&r.year!=='all')?'<button class="clear" data-clear>重置</button>':''}</div>`;
+ ${r.q||r.form||r.tool||(!yearMode&&r.year!=='all')?'<button class="clear" data-clear>重置</button>':''}</div>`;
 }
 function reference(q){
  if(q.paper)return mock.reference(q);
@@ -354,7 +401,7 @@ function card(q){
    const active=lesson===t;
    return `<a href="${link}" ${active?'class="highlight" target="_blank" rel="noopener"':''} title="${active?'打开讲义':'按知识点查看'} · ${describe(t)}"><b>${isLong(t)?'长 ':''}${num(t)}</b>${esc(lessons[t][0])}</a>`
  }).join('');
- return `<article class="entry${route.focus===q.id?' pinned':''}"><div class="ref" data-type="${esc(q.kind)}"><b>${compact||q.exercise?'Q'+q.n:q.year}</b><small>${compact||q.exercise?sub:q.kind+' '+q.n}</small></div><div class="info">
+ return `<article class="entry${route.focus===q.id?' pinned':''}"><div class="ref" data-type="${esc(q.kind)}"><b>${compact||q.exercise?'Q'+q.n:q.year}</b><small>${compact||q.exercise?sub:q.kind+' '+q.n}</small>${calcIcon(q)}</div><div class="info">
  <div class="meta">${labels.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
  <h3><a href="${esc(href)}" data-item="${q.id}" aria-label="${esc(reference(q)+' · '+q.title)}">${esc(q.title)}</a></h3>
  ${summary?`<p class="topic-summary">${esc(summary)}</p>`:''}
@@ -406,6 +453,7 @@ function showPreview(){
  const body=$('#peek-body');
  body.innerHTML=blocks+(peekAnswer&&(q.derived||q.why)?`<div class="source">${esc(source)}</div>`:'');
  body.scrollTop=0;
+ $('#preview-rule').innerHTML=calcStatus(q);
  $('#preview-title').textContent=reference(q);
  $('#preview-title').title=source;
  const btn=$('#peek-answer');
@@ -472,6 +520,11 @@ function listing(){
  $('#content').classList.toggle('can-split',canSplit);
  r.page=Math.min(max,r.page);
  $('#listing').innerHTML=intro();
+ const filters=$('#listing .filters');
+ const control=calcFilter(r.tool?selection({...r,tool:''}):results,r.tool);
+ const clear=$('[data-clear]',filters);
+ if(clear)clear.insertAdjacentHTML('beforebegin',control);
+ else filters.insertAdjacentHTML('beforeend',control);
  $('#listing').scrollTop=0;
  if(canSplit)$('#listing .filters').insertAdjacentHTML('beforeend',`<button id="split-view" aria-label="右侧预览" title="切换右侧预览" aria-pressed="${sidePreview}">${svg('split')}</button>`);
  if(r.q&&(r.c||r.from||r.unit||r.lesson||r.kind||r.ver||r.yr||r.tool||r.part||r.form||r.year&&r.year!=='all')){
@@ -582,21 +635,39 @@ function questionBody(q,answer,files){
 const reviewIndex=$('#review-index'),indexToggle=$('#index-toggle');
 const roomForIndex=matchMedia('(min-width:960px) and (min-height:580px)');
 let indexOpen=roomForIndex.matches, indexedId='', selectedProblem=null;
+let reviewProblems=[];
 function reviewList(packet){
- const pages=window.BCReviewPages[packet.id];
- if(!pages)return '';
- return pages.map((tokens,page)=>{
-  if(!tokens)return '';
-  const buttons=tokens.split(' ').map((token,index)=>{
-   const [number,tag,title='']=token.split(':');
+ const filter=calcFilter(calc.problems(packet),route.tool);
+ return `<div class="review-filter">${filter}<small>${reviewProblems.length} 题</small></div>`+
+ packet.q.map((_,page)=>{
+  const problems=reviewProblems.filter(p=>p.page===page);
+  if(!problems.length)return '';
+  const buttons=problems.map(p=>{
+   const {index,number,tag,title}=p;
    const q={id:`${packet.id}-p${page+1}-${number}`,title,tags:[tag]};
    const label=tag==='0'?title:lessons[tag][0];
    const ref=number.replace(/^(\d{4})([ABQ])/, '$1 $2');
-   return `<button type="button" data-problem="${index}" data-sheet="${page}" title="第 ${page+1} 页 · ${esc(ref)} · ${esc(label)}">
-    <b>${esc(ref.padStart(2,'0'))}</b><span>${esc(label)}</span>${window.BCSketches.mini(q)}</button>`;
+   return `<button type="button" data-problem="${index}" data-sheet="${page}" title="第 ${page+1} 页 · ${esc(ref)} · ${esc(label)} · ${calcText(p)}">
+    <b>${esc(ref.padStart(2,'0'))}</b>${calcIcon(p)}<span>${esc(label)}</span>${window.BCSketches.mini(q)}</button>`;
   }).join('');
   return `<section data-group-page="${page}"><h2>第 ${page+1} 页</h2>${buttons}</section>`;
  }).join('');
+}
+reviewIndex.addEventListener('change',e=>{
+ if(e.target.dataset.filter!=='tool')return;
+ update({tool:e.target.value},true);
+ if(reviewIndex.hidden&&current?.pdf)showReviewIndex(true);
+ $('select',reviewIndex)?.focus({preventScroll:true});
+});
+// Keep original sheet numbers and answer offsets, even when only one
+// exercise on a page meets the filter. Solution pages remain continuous.
+function sheetNumbers(){
+ if(route.tool&&!answer)return unique(reviewProblems.map(p=>p.page));
+ return current[answer?'a':'q'].map((_,i)=>i);
+}
+function startSheet(page){
+ sheetPage=page;
+ selectedProblem=route.tool ? (reviewProblems.find(p=>p.page===page)?.index ?? null) : null;
 }
 function syncReviewIndex(){
  const enabled=!!window.BCReviewPages[current.id];
@@ -604,9 +675,10 @@ function syncReviewIndex(){
  reviewIndex.hidden=!enabled||!indexOpen;
  indexToggle.setAttribute('aria-expanded',String(!reviewIndex.hidden));
  if(reviewIndex.hidden)return;
- if(indexedId!==current.id){
+ const key=current.id+':'+route.tool;
+ if(indexedId!==key){
   reviewIndex.innerHTML=reviewList(current);
-  indexedId=current.id;
+  indexedId=key;
   reviewIndex.scrollTop=0;
  }
  const page=answer?questionPage:sheetPage;
@@ -641,8 +713,8 @@ reviewIndex.addEventListener('click',e=>{
  paint();
 });
 function switchPage(page){
- if(!answer)selectedProblem=null;
- sheetPage=page;
+ if(answer)sheetPage=page;
+ else startSheet(page);
  paint();
 }
 function paint(){
@@ -651,20 +723,31 @@ function paint(){
  let files=seq;
  const menu=$('#sheet-page'),pdf=$('#paper-pdf');
  const outline=q.pdf&&!answer&&q.pairs?.[sheetPage]===0;
- menu.hidden=!q.pdf||q[mode].length<2;
+ const pages=q.pdf?sheetNumbers():[];
+ menu.hidden=!q.pdf||pages.length<2;
  pdf.hidden=!q.pdf;
  $('#sheet-back').hidden=$('#sheet-forward').hidden=menu.hidden;
  $('#reader').classList.toggle('packet',!!q.pdf);
  if(q.pdf){
     sheetPage=Math.max(0,Math.min(sheetPage,seq.length-1));
     files=[seq[sheetPage]];
-    $('#sheet-back').disabled=sheetPage===0;
-    $('#sheet-forward').disabled=sheetPage===seq.length-1;
-    menu.innerHTML=seq.map((_,i)=>option(i,(i+1)+' / '+seq.length+' 页',sheetPage)).join('');
+    $('#sheet-back').disabled=sheetPage===pages[0];
+    $('#sheet-forward').disabled=sheetPage===pages.at(-1);
+    menu.innerHTML=pages.map(i=>option(i,(i+1)+' / '+seq.length+' 页',sheetPage)).join('');
     pdf.href=(answer?q.answers:q.pdf)+'#page='+(sheetPage+1);
  }
  const {blocks,source}=questionBody(q,answer,files);
- $('#sheets').innerHTML=blocks+'<div class="source">'+esc(source)+'</div>';
+ const onPage=reviewProblems.filter(p=>p.page===(answer?questionPage:sheetPage));
+ const chosen=onPage.find(p=>p.index===selectedProblem);
+ const pageRule=onPage.length&&onPage.every(p=>p.tool===onPage[0].tool)?onPage[0]:null;
+ const status=q.pdf?(chosen||pageRule):q;
+ $('#paper-rule').innerHTML=status?calcStatus(status):'';
+ const marked=route.tool?onPage:chosen?[chosen]:[];
+ const matches=marked.length&&!answer?
+  '<strong class="matches">第 '+marked.map(p=>esc(p.number)).join('、')+' 题 · '+calc.labels[marked[0].tool]+'</strong>':'';
+ const exception=onPage.find(p=>p.packetOverride);
+ const note=exception&&!answer?' · '+exception.number+' '+calcText(exception):'';
+ $('#sheets').innerHTML=blocks+'<div class="source">'+matches+esc(source+note)+'</div>';
  if(q.book)fitCollection();
  const reveal=$('#reveal');
  reveal.disabled=q.paper?!mock.answerable(q):!!q.book&&(!q.a.length||outline);
@@ -682,7 +765,9 @@ function read(){
  const index=results.indexOf(current);
  selectedProblem=null;
  if(!roomForIndex.matches)indexOpen=false;
- answer=false;zoom=false;sheetPage=0;questionPage=0;
+ answer=false;zoom=false;questionPage=0;
+ reviewProblems=calc.problems(current,route.tool);
+ startSheet(route.tool&&reviewProblems.length?reviewProblems[0].page:0);
  const label=reference(current);
  const compactLabel=current.paper?mock.fmt(current):current.book?[chapterLabel(current.book,current.unit),
    current.pdf?(current.kind==='订正'?current.part.replace('复习','订正'):current.part):current.number].join(' · '):label;
@@ -762,9 +847,9 @@ $('#sheets').addEventListener('load',fitCollection,true);
 window.addEventListener('resize',fitCollection);
 function stepSheet(dir){
  if(!current?.pdf)return;
- const n=sheetPage+dir;
- if(n<0||n>=current[answer?'a':'q'].length)return;
- switchPage(n);
+ const pages=sheetNumbers();
+ const n=pages.indexOf(sheetPage)+dir;
+ if(n>=0&&n<pages.length)switchPage(pages[n]);
 }
 $('#sheet-back').onclick=()=>stepSheet(-1);
 $('#sheet-forward').onclick=()=>stepSheet(1);
@@ -807,6 +892,7 @@ $('#query').oninput=e=>{
 $('#library').addEventListener('change',e=>{
  const key=e.target.dataset.filter, val=e.target.value;
  if(!key)return;
+ if(key==='tool'){update({tool:val,page:1,focus:''});return}
  if(key==='page'){update({page:Number(val)});return}
  if(route.mode==='mock'){mock.change(key,val);return}
  if(books.includes(route.mode)){
@@ -820,7 +906,7 @@ $('#library').addEventListener('change',e=>{
 });
 $('#library').addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- const link=e.target.closest('a,button');
+ const link=e.target.closest('a,button')||e.target.closest('.entry .calc-mark')?.closest('.entry').querySelector('[data-item]');
  if(!link)return;
  const d=link.dataset;
  if(link.id==='split-view'){
@@ -836,11 +922,11 @@ $('#library').addEventListener('click',e=>{
  else if(d.more)related(byId.get(d.more));
  else if('appendix' in d)appendix();
  else if(route.mode==='mock'&&mock.action(d))return;
- else if(books.includes(route.mode)&&'clear' in d)update({q:'',ver:'',part:'',yr:'',kind:'',page:1});
+ else if(books.includes(route.mode)&&'clear' in d)update({q:'',ver:'',part:'',yr:'',kind:'',tool:'',page:1});
  else if(books.includes(route.mode)&&'kind' in d)update({kind:d.kind,page:1});
  else if('kind' in d)update({kind:d.kind,form:['class','MCQ'].includes(d.kind)?'':route.form,year:d.kind==='class'?'all':route.year,page:1});
  else if(d.page)update({page:d.page});
- else if('clear' in d)update({page:1,kind:'',q:'',form:'',year:route.mode==='years'&&route.year!=='all'?route.year:'all'});
+ else if('clear' in d)update({page:1,kind:'',q:'',form:'',tool:'',year:route.mode==='years'&&route.year!=='all'?route.year:'all'});
 });
 window.addEventListener('keydown',e=>{
  if(drawer.open||$('#timed-exam').open||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
@@ -876,6 +962,6 @@ window.addEventListener('hashchange',()=>{
  render();
 });
 const mock=window.createBCMock({$,$$,esc,svg,url,byId,units,lessons,longKeys,toStd,describe,notes,norm,find,matchesContext,
- option,select,attr,iconLink,math,extra,update,fitSheet,state:()=>route});
+ option,select,attr,iconLink,math,extra,update,fitSheet,calc,calcIcon,calcText,state:()=>route});
 render();
 })();

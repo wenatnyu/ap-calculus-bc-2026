@@ -31,6 +31,7 @@
 <script defer src="sketch-integral.js"></script>
 <script defer src="sketch-bc.js"></script>
 <script defer src="review-index.js"></script>
+<script defer src="calculator-rules.js"></script>
 <script defer src="yearbook.js"></script>
 <script defer src="bank.js"></script>
 <link rel="stylesheet" href="mock.css">
@@ -38,6 +39,10 @@
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="2.5"/><path d="M8 7h8m-8 5h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol>
+<symbol id="i-calc-no" viewBox="0 0 24 24"><path d="M5 9v10.5A2.5 2.5 0 0 0 7.5 22H17M5.5 3A2.5 2.5 0 0 1 7.5 2H17a2.5 2.5 0 0 1 2.5 2.5V17M11 7h5m0 5h.2M8.5 17h.2m3.3 0h.2M2 2l20 20"/></symbol>
+<symbol id="i-calc-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 1 1 4.7 2.6c-1.3.75-1.7 1.25-1.7 2.4m0 3.2h.01"/></symbol>
+<symbol id="i-calc-science" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="2.5"/><path d="M15 9c0-3.4-6-3.4-6 0s6 2.4 6 6-6 3.6-6 0"/></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h.1m3.9 0h.1m3.9 0h.1"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></symbol>
 <symbol id="i-qa" viewBox="0 0 24 24"><path d="M20 14a4 4 0 0 1-4 4H9l-5 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4Z"/><path d="M10 8a2 2 0 1 1 3 1.75c-.6.35-1 .6-1 1.25m0 3h.01"/></symbol>
@@ -85,6 +90,7 @@
         </div>
         <section id="preview" aria-label="题目预览" hidden>
           <div class="preview-tools"><button id="back-to-index" title="返回题目列表" aria-label="返回题目列表"><svg><use href="#i-back"/></svg></button>
+            <span id="preview-rule"></span>
             <strong id="preview-title" aria-live="polite"></strong>
             <button id="size" aria-label="调整正文字号" title="调整正文字号">A<span>A</span></button>
             <button id="facsimile">原卷</button>
@@ -106,6 +112,7 @@
   <header class="mast"><div class="reader-width">
     <button class="icon ghost" id="leave" title="返回题目列表 (Esc)" aria-label="返回题目列表"><svg><use href="#i-back"/></svg></button>
     <button class="icon" id="index-toggle" hidden title="题号索引" aria-label="题号索引" aria-controls="review-index" aria-expanded="false"><svg><use href="#i-list"/></svg></button>
+    <span id="paper-rule"></span>
     <h1 id="paper-title" tabindex="-1"></h1>
     <div class="tools">
       <button id="sheet-back" hidden aria-label="上一页" title="上一页 (↑)"><svg class="turn"><use href="#i-next"/></svg></button>

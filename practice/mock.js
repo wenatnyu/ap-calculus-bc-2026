@@ -1,7 +1,7 @@
 'use strict';
 // Each book keeps its printed section boundaries, numbering and time limits.
 window.createBCMock = function({$,$$,esc,svg,url,byId,units,lessons,longKeys,toStd,describe,notes,norm,find,matchesContext,
- option,select,attr,iconLink,math,extra,update,fitSheet,state}){
+ option,select,attr,iconLink,math,extra,update,fitSheet,calc,calcIcon,calcText,state}){
  const papers=window.BC_MOCKS;
  const byPaper=new Map(papers.map(p=>[p.id,p]));
  const items=papers.flatMap(p=>p.items);
@@ -9,7 +9,6 @@ window.createBCMock = function({$,$$,esc,svg,url,byId,units,lessons,longKeys,toS
  const groupLabels={full:'整卷模考',mcq:'原创选择题',diagnostic:'诊断测验'};
  const secId=q=>q.kind+q.part;
  const secLabel=q=>q.part?`${q.kind} ${q.part}`:(q.kind==='MCQ'?'选择题':'简答题');
- const calcText=q=>!q.part?'按题目要求':q.calc?'可用计算器':'不用计算器';
  const fmt=q=>`${secLabel(q)} · Q${q.number}`;
  const answerable=q=>!!(q.a.length||q.why);
  for(const p of papers){
@@ -20,6 +19,7 @@ window.createBCMock = function({$,$$,esc,svg,url,byId,units,lessons,longKeys,toS
   });
   for(const q of p.items){
    q.book='mock';q.paper=p.id;q.n=Number(q.number);
+   q.tool=calc.rule(q);
    q.year=Number(p.group.match(/\d{4}/)?.[0])||0;
    q.longTags=longKeys.filter(k=>toStd(k).some(s=>q.tags.includes(s)));
    const terms=[...q.tags,...q.longTags].map(k=>[k,describe(k),...lessons[k].slice(0,2),extra[k]||''].join(' '));
@@ -33,18 +33,18 @@ window.createBCMock = function({$,$$,esc,svg,url,byId,units,lessons,longKeys,toS
    from:Object.hasOwn(lessons,from)||Object.hasOwn(units,from)?from:'',
    kind:['MCQ','FRQ'].includes(v('kind'))?v('kind'):'',
    part:['A','B'].includes(v('part'))?v('part'):'',
-   tool:['yes','no'].includes(v('tool'))?v('tool'):'',
+   tool:calc.parse(v('tool')),
    page:Math.max(1,parseInt(v('page'),10)||1)};
  }
  const overview=r=>!r.c&&!r.q&&!r.from&&!r.kind&&!r.part&&!r.tool;
  function results(r){
   return (r.c?byPaper.get(r.c).items:items).filter(q=>
     (!r.kind||r.kind===q.kind)&&(!r.part||r.part===q.part)&&
-    (!r.tool||(q.part&&q.calc===(r.tool==='yes')))&&matchesContext(q,r.from)&&(!r.q||find(q,r.q.replace(/\b5\s+steps?\b/ig,'5steps'))));
+    calc.matches(q,r.tool)&&matchesContext(q,r.from)&&(!r.q||find(q,r.q.replace(/\b5\s+steps?\b/ig,'5steps'))));
  }
  function paperSelection(r,c){
   const exam=byPaper.get(c)?.type!=='diagnostic';
-  return {c,from:r.from,q:r.q,kind:r.kind,part:exam?r.part:'',tool:exam?r.tool:''};
+  return {c,from:r.from,q:r.q,kind:r.kind,part:exam?r.part:'',tool:r.tool};
  }
  function nav(r){
   const dest=c=>url('mock',paperSelection(r,c));
@@ -55,7 +55,7 @@ window.createBCMock = function({$,$$,esc,svg,url,byId,units,lessons,longKeys,toS
    const diagnostic=p.type==='diagnostic',group=diagnostic?groupLabels.diagnostic:p.group;
    const prefix=lastGroup===group?'':`<div class="years-head">${esc(group)}</div>`;
    lastGroup=group;
-   const count=r.from?p.items.filter(q=>matchesContext(q,r.from)).length:p.items.length;
+   const count=p.items.filter(q=>matchesContext(q,r.from)&&calc.matches(q,r.tool)).length;
    options+=option(p.id,name(p),r.c);
    return prefix+`<a class="unit-btn" href="${dest(p.id)}"${attr(p.id===r.c)}>${diagnostic?esc(p.group.replace('5 Steps · ',''))+' 版':esc(p.name)}<small>${count}</small></a>`;
   }).join('');
@@ -95,7 +95,7 @@ window.createBCMock = function({$,$$,esc,svg,url,byId,units,lessons,longKeys,toS
     chosen?.id==='xdf'?'另附本站推导解答':''].filter(Boolean).join('　·　');
   let html=(home?'':nav(r))+`<div class="bar"><div><h2>${headline}</h2><p class="sub">${sub}</p></div>
    <div class="bar-links">${chosen?downloads(chosen):''}</div></div>`;
-  if(home)return html;
+  if(home)return html+'<div class="filters mock-filters"></div>';
   const lesson=from.includes('.');
   if(from)html+=`<div class="companion"><a href="${url('topics',lesson?{lesson:from}:{unit:from})}">${svg('back')}${describe(from)} · ${esc(lesson?lessons[from][0]:units[from])}</a><a href="${url('mock',{c:r.c})}">查看整卷目录</a></div>`;
   if(chosen&&!from){
@@ -111,8 +111,7 @@ window.createBCMock = function({$,$$,esc,svg,url,byId,units,lessons,longKeys,toS
   const available=results({...r,kind:''});
   const filters=kinds.map(([k,t])=>`<button data-kind="${k}" class="${r.kind===k?'active':''}" aria-pressed="${r.kind===k}" ${k&&r.kind!==k&&!available.some(q=>q.kind===k)?'disabled':''}>${t}</button>`).join('');
   const part=select('part','试卷分部',option('','全部分部',r.part)+['A','B'].map(t=>option(t,'Part '+t,r.part)).join(''));
-  const calc=select('tool','计算器规则',option('','计算器规则',r.tool)+option('yes','可用计算器',r.tool)+option('no','不用计算器',r.tool));
-  return html+`<div class="filters mock-filters"><div class="types">${filters}</div>${chosen?.type==='diagnostic'?'':part+calc}
+  return html+`<div class="filters mock-filters"><div class="types">${filters}</div>${chosen?.type==='diagnostic'?'':part}
    ${r.q||r.kind||r.tool||r.part?'<button class="clear" data-clear>重置</button>':''}</div>`;
  }
  const reference=q=>byPaper.get(q.paper).short+' · '+fmt(q);
@@ -120,8 +119,8 @@ window.createBCMock = function({$,$$,esc,svg,url,byId,units,lessons,longKeys,toS
   const heading=byPaper.get(q.paper),link=url('mock',{...r,item:q.id});
   const keys=r.from.startsWith('L')&&q.longTags.length?q.longTags:q.tags;
   const chips=keys.slice(0,2).map(k=>iconLink(notes(k),`${k.startsWith('L')?'长 ':''}${k.replace(/^L/,'')} ${lessons[k][0]}`)).join('');
-  const meta=[r.c?'':heading.short,calcText(q),q.caution?'附说明':''].filter(Boolean).join('　·　');
-  return `<article class="entry set-entry"><div class="ref" data-type="${esc(q.kind)}"><b>Q${esc(q.number)}</b><small>${secLabel(q)}</small></div>
+  const meta=[r.c?'':heading.short,q.caution?'附说明':''].filter(Boolean).join('　·　');
+  return `<article class="entry set-entry"><div class="ref" data-type="${esc(q.kind)}"><b>Q${esc(q.number)}</b><small>${secLabel(q)}</small>${calcIcon(q)}</div>
   <div class="info"><div class="meta">${esc(meta)}</div><h3><a href="${esc(link)}" data-item="${q.id}" aria-label="${esc(reference(q)+' · '+q.title)}">${esc(q.title)}</a></h3>
   <div class="chips">${chips}${keys.length>2?`<button class="more" data-more="${q.id}">+${keys.length-2}</button>`:''}</div></div>
   ${window.BCSketches.mini(q)}</article>`;
@@ -226,7 +225,7 @@ window.createBCMock = function({$,$$,esc,svg,url,byId,units,lessons,longKeys,toS
     const marker=!done?(val||'–'):({correct:'✓',wrong:'×',miss:'–',manual:'自评'})[css];
     return `<button class="${css}" data-pos="${j}" aria-label="第 ${x.number} 题 · ${marker}">${esc(x.number)}<small>${marker}</small></button>`;
   }).join('');
-  const badge=`${secLabel(first)} · ${calcText(first)}`;
+  const badge=`${secLabel(first)} · ${calcIcon(first)} ${calcText(first)}`;
   let main='',bottom='';
   if(screen==='intro'||screen==='restart'){
    main=`<section class="exam-box"><p>${title(paper)}</p><h2>${badge}</h2>

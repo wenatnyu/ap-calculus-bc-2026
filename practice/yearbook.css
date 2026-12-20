@@ -84,7 +84,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink)}
 #library[data-mode=years] .bar>div:not(.year-control,#plaque){display:none}
 #library[data-mode=years] #listing{position:relative;padding-block:clamp(15px,3.25dvh,40px)}
 #library[data-mode=years] .bar{justify-content:space-between}
-#library[data-mode=years] .fixed-kind{position:absolute;right:7px;top:7px;opacity:.62}
+#library[data-mode=years] .fixed-kind{flex:1 0 100%;justify-content:space-between}
 #library.one-type .ref small{display:none}
 #library.one-type .ref{width:38px;align-self:center}
 #library.one-type .ref b{font-size:25px;color:var(--mute)}
@@ -287,7 +287,6 @@ html,body{margin:0;background:var(--paper);color:var(--ink)}
  #library[data-mode=years] .year-control small{font-size:11px}
  #library.one-type .ref{width:28px}
  #library .entry .ref{width:47px}
- #library .single-paper .filters.fixed-kind{display:none}
  #library #peek-body.print-page{display:block}
  #library #peek-notes .chips{flex-wrap:wrap}
 }
@@ -513,8 +512,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink)}
  #review-index h2{font:500 13px/1.4 var(--body);color:var(--mute);padding:14px 0;margin-inline:22px;border-bottom:1px solid var(--line)}
  #review-index .current h2{color:var(--blue);border-color:var(--blue)}
  #review-index button{
-  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
-  padding:9px 22px;gap:14px;width:100%;text-align:left;font:600 15px/1.4 var(--roman)
+  display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;
+  padding:9px 18px;gap:9px;width:100%;text-align:left;font:600 15px/1.4 var(--roman)
  }
  #review-index b{font:italic 19px/1.2 var(--roman);color:var(--mute);min-width:22px}
  #review-index .mini svg{width:clamp(62px,5.2vw,86px)}
@@ -550,4 +549,53 @@ html,body{margin:0;background:var(--paper);color:var(--ink)}
 @media(max-width:420px){
  #timed-exam .exam-id .mini svg{width:41px}
  #timed-exam .exam-id{font-size:12px}
+}
+
+/* The calculator mark stays with the number in either reading layout. */
+.calc-mark,.calc-filter{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:middle}
+.calc-mark{font:500 12px/1.25 var(--body);color:#206553;flex:none}
+.calc-mark[data-tool=no]{color:var(--blue)}
+.calc-mark[data-tool=unknown]{color:var(--mute)}
+.calc-mark[data-tool=science]{color:#73541f}
+.calc-mark svg,#library .preview-tools .calc-mark svg{width:17px;height:17px;stroke-width:1.8}
+#library .entry .ref .calc-mark{display:flex;width:fit-content;margin-top:2px}
+#library .entry .ref .calc-mark svg{width:16px;height:16px}
+#library .entry .calc-mark{position:relative;z-index:1;cursor:pointer}
+#library .entry .meta .calc-mark{margin-left:5px;gap:2px}
+#library .meta .calc-mark:before{display:none}
+#preview-rule,#paper-rule{display:flex;align-items:center;flex:none}
+#paper-rule:empty{display:none}
+#preview-rule .calc-mark,#paper-rule .calc-mark{gap:5px}
+.calc-filter{
+ position:relative;flex:none;color:var(--slate);height:27px;font:500 12px/1 var(--body);
+ border-radius:3px;box-shadow:inset 0 0 0 1px var(--line);padding:0 6px;gap:4px
+}
+.calc-filter>svg{height:16px;width:16px}
+.calc-filter>svg:last-of-type{width:12px;height:12px;transform:rotate(90deg)}
+.calc-filter:is(.active,:hover){background:var(--light);color:var(--blue)}
+.calc-filter:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+#library .filters .calc-filter select,#review-index .calc-filter select{
+ position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;
+ max-width:none;margin:0;opacity:0;cursor:pointer
+}
+#library .filters:has(.calc-filter){row-gap:5px}
+#library .filters.fixed-kind .clear{margin-right:auto}
+#library .filters #split-view{margin-left:auto}
+#library[data-mode=years] .split #listing:has(.fixed-kind){padding-block:clamp(10px,1.6dvh,20px);row-gap:3px}
+#review-index .review-filter{
+ position:sticky;top:-4px;z-index:1;display:flex;align-items:center;justify-content:space-between;
+ padding:10px 18px;border-bottom:1px solid var(--line);background:var(--paper);color:var(--mute)
+}
+#review-index section,#review-index button,#review-index h2{scroll-margin-top:54px}
+#reader .matches{color:var(--blue);font-weight:600;margin-right:1em}
+@media(max-width:959px),(max-height:579px){
+ .calc-filter{height:31px}
+ #library[data-mode=years] #listing:has(.fixed-kind){padding-block:10px;row-gap:4px}
+ #library .preview-tools #preview-rule .calc-mark span,#reader.packet #paper-rule .calc-mark span{display:none}
+}
+@media(max-width:420px){
+ #reader.packet #paper-rule{display:none}
+ #library .preview-tools{gap:8px}
+ #library .filters.books .calc-filter{margin-block:1px}
+ #review-index button{padding-inline:14px}
 }
