@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#113e69">
+<meta name="theme-color" content="#f7f4eb">
 <title>习题库 · AP Calculus BC</title>
 <link rel="stylesheet" href="bank.css">
 <script defer src="data.js"></script>
@@ -25,12 +25,24 @@
 <script defer src="topics.js"></script>
 <script defer src="mock-data.js"></script>
 <script defer src="mock.js"></script>
+<script defer src="frq-2026.js"></script>
+<script defer src="sketches.js"></script>
+<script defer src="sketch-differential.js"></script>
+<script defer src="sketch-integral.js"></script>
+<script defer src="sketch-bc.js"></script>
+<script defer src="review-index.js"></script>
+<script defer src="yearbook.js"></script>
 <script defer src="bank.js"></script>
 <link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="yearbook.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
-<symbol id="i-index" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h.1m3.9 0h.1m3.9 0h.1"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></symbol>
+<symbol id="i-qa" viewBox="0 0 24 24"><path d="M20 14a4 4 0 0 1-4 4H9l-5 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4Z"/><path d="M10 8a2 2 0 1 1 3 1.75c-.6.35-1 .6-1 1.25m0 3h.01"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6.5 9h2m-2 4h2"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-8 2 8-8M10 20H4v-6m8-2-8 8"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></symbol>
@@ -43,27 +55,49 @@
 </svg>
 <div id="library">
 <header class="mast"><div class="wrap">
-  <a class="brand" href="../index.html"><span>∫</span>AP Calculus BC</a>
-  <nav><a href="../notes.html">讲义目录</a><a href="../inquiries.html">数学问答</a><button id="catalog-open" aria-haspopup="dialog"><svg><use href="#i-index"/></svg>全部分类</button></nav>
+  <a class="brand" href="../index.html"><span aria-hidden="true">∫</span>AP Calculus BC</a>
+  <h1>习题库</h1>
+  <label class="finder" id="finder"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="搜年份、题号、知识点" aria-label="在当前分类中搜索" autocomplete="off" maxlength="160"><kbd>/</kbd></label>
+  <nav aria-label="课程链接">
+    <button id="find-open" title="搜索" aria-label="搜索" aria-controls="finder" aria-expanded="false"><svg><use href="#i-search"/></svg></button>
+    <a href="../notes.html" aria-label="讲义目录" title="讲义目录"><svg><use href="#i-book"/></svg><span>讲义目录</span></a>
+    <a href="../inquiries.html" aria-label="数学问答" title="数学问答"><svg><use href="#i-qa"/></svg><span>数学问答</span></a>
+  </nav>
 </div></header>
-<main class="wrap">
+<main>
   <div class="heading">
-    <h1>习题库 <small>Practice</small></h1>
-    <nav class="views" aria-label="习题分类">
-      <a href="#standard" data-mode="standard"><b>01</b>标准版</a><a href="#long" data-mode="long"><b>02</b>长课版</a>
+    <nav class="views wrap" aria-label="习题分类">
+      <a href="#standard" data-mode="standard"><b>01</b>标准版<span>复习</span></a><a href="#long" data-mode="long"><b>02</b>长课版<span>复习</span></a>
       <a href="#barron" data-mode="barron"><b>03</b>Barron’s</a><a href="#white" data-mode="white"><b>04</b>小白书</a>
       <a href="#workbook" data-mode="workbook"><b>05</b>单元练习</a>
       <a href="#years" data-mode="years"><b>06</b>历年真题</a><a href="#topics" data-mode="topics"><b>07</b>专项题库</a>
       <a href="#mock" data-mode="mock"><b>08</b>模拟考试</a>
     </nav>
-    <label class="finder"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="搜年份、题号、知识点" aria-label="在当前分类中搜索" autocomplete="off"></label>
   </div>
-  <div class="workspace">
+  <div class="workspace wrap"><button class="veil" aria-label="关闭索引"></button>
     <aside id="side" aria-label="题目导航"></aside>
     <section id="content" aria-label="题目列表">
       <div id="listing"></div>
-      <div id="rows"></div>
-      <div id="paging"></div>
+      <div class="results">
+        <div id="list-panel">
+          <div id="rows"></div>
+          <div id="paging"></div>
+        </div>
+        <section id="preview" aria-label="题目预览" hidden>
+          <div class="preview-tools"><button id="back-to-index" title="返回题目列表" aria-label="返回题目列表"><svg><use href="#i-back"/></svg></button>
+            <strong id="preview-title" aria-live="polite"></strong>
+            <button id="size" aria-label="调整正文字号" title="调整正文字号">A<span>A</span></button>
+            <button id="facsimile">原卷</button>
+            <button id="peek-answer" aria-pressed="false"></button>
+            <button id="peek-open" title="打开完整阅读页" aria-label="打开完整阅读页"><svg><use href="#i-expand"/></svg>放大</button>
+          </div>
+          <div id="peek-body" tabindex="0" aria-label="题面和答案"></div>
+          <div id="peek-notes">
+            <button id="peek-teach" aria-haspopup="dialog"><svg><use href="#i-book"/></svg>关联讲义</button>
+            <div class="chips"></div>
+          </div>
+        </section>
+      </div>
     </section>
   </div>
 </main>
@@ -71,6 +105,7 @@
 <div id="reader" hidden>
   <header class="mast"><div class="reader-width">
     <button class="icon ghost" id="leave" title="返回题目列表 (Esc)" aria-label="返回题目列表"><svg><use href="#i-back"/></svg></button>
+    <button class="icon" id="index-toggle" hidden title="题号索引" aria-label="题号索引" aria-controls="review-index" aria-expanded="false"><svg><use href="#i-list"/></svg></button>
     <h1 id="paper-title" tabindex="-1"></h1>
     <div class="tools">
       <button id="sheet-back" hidden aria-label="上一页" title="上一页 (↑)"><svg class="turn"><use href="#i-next"/></svg></button>
@@ -82,6 +117,7 @@
       <button id="full" title="全屏" aria-label="全屏"><svg><use href="#i-fit"/></svg></button>
     </div>
   </div></header>
+  <aside id="review-index" aria-label="题号索引" hidden></aside>
   <main class="canvas" tabindex="0" aria-label="试题阅读区"><div id="sheets"></div></main>
   <footer><div class="reader-width">
     <button id="teach" title="关联讲义" aria-label="关联讲义" aria-haspopup="dialog"><svg><use href="#i-book"/></svg><span>关联讲义</span></button>
