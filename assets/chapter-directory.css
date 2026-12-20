@@ -181,3 +181,12 @@ h1 { margin:0; }
   .directory .title-en,.directory .title-zh {display:block!important;}
   .directory .short-cn {display:none!important;}
 }
+@media(max-width:560px){
+  .practice-home span{display:none}
+  .practice-home{padding:5px}
+  .practice-home svg{width:18px;height:18px}
+}
+@media(max-width:390px){
+  .directory-top .top-actions{gap:5px}
+  .directory-top .course-home{font-size:14px;gap:5px}
+}

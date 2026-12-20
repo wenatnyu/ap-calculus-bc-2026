@@ -2,6 +2,17 @@
   const directory = document.querySelector('.directory');
   if (!directory) return;
 
+  const chapter = location.pathname.match(/\/(long-)?unit-(\d+)-notes\//);
+  if (chapter) {
+    const practice = document.createElement('a');
+    practice.href = '../practice/index.html#topics?unit=' + (chapter[1] ? 'L' : '') + chapter[2];
+    practice.className = 'notes-home practice-home';
+    practice.setAttribute('aria-label', '本章习题');
+    practice.title = '本章习题';
+    practice.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10M4 4v16h16v-8M10 15l1-4 8-8 3 3-8 8z"/></svg><span>本章习题</span>';
+    directory.querySelector('.notes-home').before(practice);
+  }
+
   const list = directory.querySelector('.catalog-list');
   const entries = Array.from(list.children);
   const pager = directory.querySelector('.pagination');

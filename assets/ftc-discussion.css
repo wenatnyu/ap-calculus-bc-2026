@@ -340,3 +340,11 @@ html:has(dialog[class^="ftc-"][open]) {overflow:hidden}
 @media print {
   .ftc-bubble,.ftc-chapter,.ftc-quick {display:none}
 }
+body[data-edition] .top [data-icon="practice"] {
+  --icon-path:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 4h10M4 4v16h16v-8M10 15l1-4 8-8 3 3-8 8z'/%3E%3C/svg%3E");
+}
+@media(max-width:540px){
+  body[data-edition] .top:has([data-icon=practice]) {gap:2px;padding-inline:5px}
+  body[data-edition] .top:has([data-icon=practice]) :is([data-icon],.ftc-bubble,.ftc-chapter) {width:clamp(32px,9.25vw,43px);height:40px;min-width:0;min-height:40px}
+  body[data-edition] .top:has([data-icon=practice]) .spacer {min-width:0}
+}

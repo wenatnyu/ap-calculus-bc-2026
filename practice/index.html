@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#113e69">
+<title>习题库 · AP Calculus BC</title>
+<link rel="stylesheet" href="bank.css">
+<script defer src="data.js"></script>
+<link rel="stylesheet" href="../unit-1-notes/math/katex.css">
+<script defer src="../unit-1-notes/math/katex.min.js"></script>
+<script defer src="../question-bank.js"></script>
+<script defer src="../question-bank-2.2-2.5.js"></script>
+<script defer src="../question-bank-2.6-2.10.js"></script>
+<script defer src="../question-bank-unit3.js"></script>
+<script defer src="../question-bank-unit4.js"></script>
+<script defer src="../question-bank-unit5a.js"></script>
+<script defer src="../question-bank-unit5b.js"></script>
+<script defer src="../question-bank-unit6.js"></script>
+<script defer src="../question-bank-unit7.js"></script>
+<script defer src="../question-bank-unit8.js"></script>
+<script defer src="../question-bank-unit9.js"></script>
+<script defer src="../question-bank-unit10.js"></script>
+<script defer src="topics.js"></script>
+<script defer src="bank.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="i-index" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<div id="library">
+<header class="mast"><div class="wrap">
+  <a class="brand" href="../index.html"><span>∫</span>AP Calculus BC</a>
+  <nav><a href="../notes.html">讲义目录</a><a href="../inquiries.html">数学问答</a><button id="catalog-open" aria-haspopup="dialog"><svg><use href="#i-index"/></svg>全部分类</button></nav>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <h1>习题库 <small>Practice</small></h1>
+    <nav class="views" aria-label="查题方式">
+      <a href="#years" data-mode="years"><b>06</b>历年真题</a><a href="#topics" data-mode="topics"><b>07</b>专项题库</a>
+    </nav>
+    <label class="finder"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="搜年份、题号、知识点" aria-label="全库搜索年份、题号、知识点" autocomplete="off"></label>
+  </div>
+  <div class="workspace">
+    <aside id="side" aria-label="题目导航"></aside>
+    <section id="content" aria-label="题目列表">
+      <div id="listing"></div>
+      <div id="rows"></div>
+      <div id="paging"></div>
+    </section>
+  </div>
+</main>
+</div>
+<div id="reader" hidden>
+  <header class="mast"><div class="reader-width">
+    <button class="icon ghost" id="leave" title="返回题目列表 (Esc)" aria-label="返回题目列表"><svg><use href="#i-back"/></svg></button>
+    <h1 id="paper-title" tabindex="-1"></h1>
+    <div class="tools">
+      <button id="fit" title="适合一屏或放大" aria-label="切换显示大小" aria-pressed="false"><svg><use href="#i-search"/></svg></button>
+      <button id="print" title="打印当前显示的题目或答案" aria-label="打印当前显示内容"><svg><use href="#i-print"/></svg></button>
+      <button id="full" title="全屏" aria-label="全屏"><svg><use href="#i-fit"/></svg></button>
+    </div>
+  </div></header>
+  <main class="canvas" tabindex="0" aria-label="试题阅读区"><div id="sheets"></div></main>
+  <footer><div class="reader-width">
+    <button id="teach" title="关联讲义" aria-label="关联讲义" aria-haspopup="dialog"><svg><use href="#i-book"/></svg><span>关联讲义</span></button>
+    <button id="reveal" class="primary"></button>
+    <div class="move">
+      <button class="icon" id="prev" title="上一题 (←)" aria-label="上一题"><svg class="turn"><use href="#i-next"/></svg></button>
+      <span id="counter" aria-live="polite"></span>
+      <button class="icon primary" id="next" title="下一题 (→)" aria-label="下一题"><svg><use href="#i-next"/></svg></button>
+    </div>
+  </div></footer>
+</div>
+<dialog id="drawer" aria-labelledby="drawer-title"><div class="drawer-head"><h2 id="drawer-title"></h2><button id="close" class="icon" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div><div id="drawer-content"></div></dialog>
+<noscript>请启用 JavaScript 后浏览题库。</noscript>
+</body></html>

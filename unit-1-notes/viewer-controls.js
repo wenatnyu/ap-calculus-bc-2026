@@ -15,7 +15,7 @@
   const destination = back.textContent.trim().replace(/^←\s*/, '').replace(/Unit (\d+)/, '第 $1 单元');
   setIcon(back, 'back', '返回' + destination + '目录');
   topic.title = topic.textContent.trim();
-  const lessonNumber = topic.title.match(/\d+\.\d+/);
+  const lessonNumber = location.pathname.match(/\d+\.\d+(?=(?:-lesson)?\.html$)/) || topic.title.match(/\d+\.\d+/);
   if (lessonNumber) topic.dataset.lessonNumber = lessonNumber[0];
 
   const returnPaper = header.querySelector('.return-paper');
@@ -50,6 +50,16 @@
   const paper = document.body.classList.contains('paper-viewer');
   const long = location.pathname.includes('/long-unit-');
   const edition = (long ? '长课版 ' : '标准版 ') + topic.dataset.lessonNumber;
+  // A separate tab preserves the projected slide and its answer state.
+  if (lessonNumber) {
+    const practice = document.createElement('a');
+    const section = (long ? 'L' : '') + lessonNumber[0];
+    practice.href = '../practice/index.html#topics?lesson=' + section;
+    practice.target = '_blank';
+    practice.rel = 'noopener';
+    setIcon(practice, 'practice', '本节习题 · ' + edition + '（新标签页）');
+    calculator.before(practice);
+  }
   const picker = $(paper ? '#question-picker' : '#pageChoice');
   document.body.dataset.edition = long ? 'long' : 'standard';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#113e69');
