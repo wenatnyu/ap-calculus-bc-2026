@@ -61,6 +61,42 @@
   let group, related, current, step = 1;
   let mode = '', launchContext = false;
   let toggled = false;
+
+  // Keep one set of controls. On a phone the navigation stays in thumb reach.
+  const wide = matchMedia('(min-width:781px)');
+  const bar = $('.top');
+  const navigation = $('.controls');
+  const title = paper ? $('#group-title') : create('span', 'ftc-lesson-title');
+  const titleHome = title.parentElement;
+  const jump = create('div', 'ftc-jump');
+  const locate = $('#locate');
+  const anchor = document.createComment('compact navigation');
+  const pickerHome = document.createComment('question picker');
+  navigation.before(anchor);
+  picker.before(pickerHome);
+  bar.querySelector('.topic').dataset.edition = edition;
+  if (!paper) {
+    title.textContent = '本题讲解';
+    chapter.before(bubble);
+  }
+  function arrange() {
+    if (wide.matches) {
+      bar.querySelector(':scope > .spacer').before(navigation);
+      picker.before(jump);
+      jump.append(title, picker);
+      if (paper) navigation.after(locate);
+    } else {
+      anchor.after(navigation);
+      pickerHome.after(picker);
+      if (paper) {
+        titleHome.append(title);
+        $('.question-tools').append(locate);
+      }
+      jump.remove();
+    }
+  }
+  arrange();
+  wide.addEventListener('change', arrange);
   if (paper) {
     $('.answer-head h2').after($('#lesson-link'), bubble);
     $('.answer-head').after(quick);
@@ -70,6 +106,25 @@
       if (!$('#answer-list').hidden) event.stopImmediatePropagation();
       sidebar(false);
     }, true);
+    // Restore the pre-projection layout without hiding any revealed math.
+    let restorePanel = false;
+    function expandPaper() {
+      if (!wide.matches || modal.open || toggled || $('#answer-list').hidden) return;
+      restorePanel = true;
+      $('#answer-key').click();
+    }
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement) expandPaper();
+      else if (restorePanel) {
+        restorePanel = false;
+        if ($('#answer-list').hidden && !toggled) $('#answer-key').click();
+      }
+    });
+    // A browser can decline fullscreen. Still use the width available in the tab.
+    document.addEventListener('fullscreenerror', () => {
+      expandPaper();
+      restorePanel = false;
+    });
   } else {
     const tray = create('dialog', 'ftc-tray');
     tray.setAttribute('aria-label', '本题追问');
@@ -95,7 +150,7 @@
     group = picker.selectedIndex + 1;
     related = groups[group] || [];
     sidebar(false);
-    if (!paper) $('.slide:not([hidden]) .source-page').append(bubble);
+    picker.title = '切换题目 · ' + picker.selectedOptions[0].textContent;
     bubble.hidden = !related.length;
     bubble.innerHTML = icon('chat') + '<span>追问</span><b>' + related.length + '</b>';
     bubble.title = '本题追问 · ' + related.length + ' 个问题';

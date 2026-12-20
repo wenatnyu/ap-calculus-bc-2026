@@ -9,12 +9,12 @@
   <link rel="stylesheet" href="../unit-1-notes/math/katex.css">
   <link rel="stylesheet" href="../unit-1-notes/paper.css">
   <script defer src="../unit-1-notes/math/katex.min.js"></script>
-  <script defer src="../unit-1-notes/paper.js?v=multi-page"></script>
-  <link rel="stylesheet" href="../assets/ftc-discussion.css">
+  <script defer src="../unit-1-notes/paper.js?v=wide-1"></script>
+  <link rel="stylesheet" href="../assets/ftc-discussion.css?v=wide-1">
   <link rel="stylesheet" href="../assets/ftc-illustrations.css">
   <script defer src="../assets/ftc-inquiries.js"></script>
   <script defer src="../assets/ftc-illustrations.js"></script>
-  <script defer src="../assets/ftc-discussion.js"></script>
+  <script defer src="../assets/ftc-discussion.js?v=wide-1"></script>
 </head>
 <body data-ftc="standard" class="paper-viewer">
   <header class="top">
@@ -25,11 +25,11 @@
   </header>
   <main class="workbench">
     <div class="question-head">
-      <div><p class="paper-ref">FlippedMath · 6.4 Notes · PDF 第 1 页</p><h1 id="group-title"></h1></div>
+      <div><h1 id="group-title"></h1></div>
       <div class="question-tools"><button id="zoom-question" type="button" aria-pressed="false" aria-controls="paper-stage">放大题面</button><button id="locate" aria-haspopup="dialog">整页定位</button></div>
     </div>
     <div class="spread">
-      <figure class="sheet-board"><div id="paper-stage"></div></figure>
+      <figure class="sheet-board"><div id="paper-stage" data-projectable></div></figure>
       <aside class="answer-panel" aria-labelledby="answers-heading">
         <div class="answer-head"><h2 id="answers-heading">参考答案</h2><button id="toggle-all" type="button">全部显示</button></div>
         <div id="answer-list"></div>
@@ -37,12 +37,12 @@
       </aside>
     </div>
   </main>
-  <footer class="controls">
+  <nav class="controls" aria-label="题目导航">
     <div id="progress"></div>
     <label for="question-picker" class="picker-label">讲义题目</label>
     <select id="question-picker" aria-label="按原讲义题号跳转"></select><span class="spacer"></span>
     <button id="previous" aria-label="上一组题目">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="下一组题目">→</button>
-  </footer>
+  </nav>
   <dialog id="whole-sheet" aria-labelledby="map-title">
     <div class="map-head"><div><small>FlippedMath · 6.4 Notes · p. 1</small><h2 id="map-title">整页定位</h2></div><button id="dismiss" autofocus>关闭</button></div>
     <div id="map-stage"></div>

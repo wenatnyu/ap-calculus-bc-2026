@@ -6,6 +6,8 @@
   const { topic, groups, pages } = JSON.parse(document.getElementById('sheet-data').textContent);
   const byId = id => document.getElementById(id);
   const stage = byId('paper-stage');
+  // A wide projection layout can hide the answer sidebar independently of the ink.
+  const projectable = stage.hasAttribute('data-projectable');
   const picker = byId('question-picker');
   const dialog = byId('whole-sheet');
   const answerList = byId('answer-list');
@@ -115,7 +117,7 @@
     groups.forEach((group, g) => {
       if ((group.page || 1) !== pageNumber()) return;
       group.items.forEach((item, i) => {
-        const visible = !answerList.hidden && (overview || g === current) && opened[g].has(i);
+        const visible = (projectable || !answerList.hidden) && (overview || g === current) && opened[g].has(i);
         if (!visible) {
           for (const mask of item.masks || []) {
             if (intersects(box, mask)) interior.append(position(element('span', 'paper-mask'), mask, box));
@@ -162,8 +164,10 @@
     const sum = values => values.reduce((a, b) => a + b, 0);
     const stack = Math.min(width / Math.max(...widths), (height - gap * (boxes.length - 1)) / sum(heights));
     const side = Math.min((width - gap * (boxes.length - 1)) / sum(widths), height / Math.max(...heights));
-    const horizontal = !phone && boxes.length > 1 && side > stack;
-    const scale = Math.max(0.01, Math.min(4, horizontal ? side : stack));
+    const maxScale = projectable && !phone ? 6 : 4;
+    const caption = projectable && groups[current].context?.[3] <= 20;
+    const horizontal = !phone && !caption && boxes.length > 1 && side > stack;
+    const scale = Math.max(0.01, Math.min(maxScale, horizontal ? side : stack));
     stage.style.flexDirection = horizontal ? 'row' : 'column';
     // Keep reference material and its question in worksheet reading order.
     if (boxes.length > 1) boxes.sort((a, b) => horizontal ? a[0] - b[0] : a[1] - b[1]);
@@ -201,13 +205,13 @@
       const allOpen = answered.size === count;
       actionIcon(toggleAllButton, allOpen ? 'collapse-all' : 'expand-all', allOpen ? '收起本组全部答案' : '显示本组全部答案');
       toggleAllButton.setAttribute('aria-expanded', String(allOpen));
-      toggleAllButton.hidden = answerList.hidden || count < 2;
+      toggleAllButton.hidden = projectable ? false : answerList.hidden || count < 2;
     }
     paint();
   }
 
   function toggleAll() {
-    if (answerList.hidden) return;
+    if (answerList.hidden && !projectable) return;
     const answered = opened[current];
     const count = groups[current].items.length;
     if (answered.size === count) answered.clear();
@@ -276,7 +280,8 @@
         pdf.hash = 'page=' + page;
         pdf.textContent = 'Packet · Notes p. ' + page + ' ↗';
       }
-      document.querySelector('.paper-ref').textContent = 'FlippedMath · ' + topic + ' Notes · PDF 第 ' + page + ' 页';
+      const reference = document.querySelector('.paper-ref');
+      if (reference) reference.textContent = 'FlippedMath · ' + topic + ' Notes · PDF 第 ' + page + ' 页';
       if (dialog) dialog.querySelector('.map-head small').textContent = 'FlippedMath · ' + topic + ' Notes · p. ' + page;
     }
     if (dialog) byId('map-title').textContent = group.label;
@@ -301,13 +306,14 @@
     answerKey.type = 'button';
     answerKey.setAttribute('aria-controls', answerList.id);
     answerKey.setAttribute('aria-expanded', String(!answerList.hidden));
-    actionIcon(answerKey, 'answer-key', answerList.hidden ? '展开参考答案' : '收起参考答案');
+    const keyLabel = () => (answerList.hidden ? '展开' : '收起') + (projectable ? '答案栏' : '参考答案');
+    actionIcon(answerKey, 'answer-key', keyLabel());
     answerHeading.setAttribute('aria-label', '参考答案');
     answerHeading.replaceChildren(answerKey);
     answerKey.addEventListener('click', () => {
       answerList.hidden = !answerList.hidden;
       answerKey.setAttribute('aria-expanded', String(!answerList.hidden));
-      actionIcon(answerKey, 'answer-key', answerList.hidden ? '展开参考答案' : '收起参考答案');
+      actionIcon(answerKey, 'answer-key', keyLabel());
       answerList.closest('.spread').classList.toggle('answers-collapsed', answerList.hidden);
       updateAnswers();
     });
