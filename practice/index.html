@@ -23,7 +23,10 @@
 <script defer src="../question-bank-unit9.js"></script>
 <script defer src="../question-bank-unit10.js"></script>
 <script defer src="topics.js"></script>
+<script defer src="mock-data.js"></script>
+<script defer src="mock.js"></script>
 <script defer src="bank.js"></script>
+<link rel="stylesheet" href="mock.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -51,6 +54,7 @@
       <a href="#barron" data-mode="barron"><b>03</b>Barron’s</a><a href="#white" data-mode="white"><b>04</b>小白书</a>
       <a href="#workbook" data-mode="workbook"><b>05</b>单元练习</a>
       <a href="#years" data-mode="years"><b>06</b>历年真题</a><a href="#topics" data-mode="topics"><b>07</b>专项题库</a>
+      <a href="#mock" data-mode="mock"><b>08</b>模拟考试</a>
     </nav>
     <label class="finder"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="搜年份、题号、知识点" aria-label="在当前分类中搜索" autocomplete="off"></label>
   </div>
@@ -90,5 +94,6 @@
   </div></footer>
 </div>
 <dialog id="drawer" aria-labelledby="drawer-title"><div class="drawer-head"><h2 id="drawer-title"></h2><button id="close" class="icon" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div><div id="drawer-content"></div></dialog>
+<dialog id="timed-exam" aria-labelledby="exam-title"></dialog>
 <noscript>请启用 JavaScript 后浏览题库。</noscript>
 </body></html>
