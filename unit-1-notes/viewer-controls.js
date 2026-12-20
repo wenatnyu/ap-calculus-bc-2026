@@ -43,4 +43,98 @@
   }
   updateFullscreenIcon();
   document.addEventListener('fullscreenchange', updateFullscreenIcon);
+
+  // One toolbar serves the original worksheets and the companion lesson decks.
+  const $ = selector => document.querySelector(selector);
+  const create = (tag, className) => Object.assign(document.createElement(tag), {className});
+  const paper = document.body.classList.contains('paper-viewer');
+  const long = location.pathname.includes('/long-unit-');
+  const edition = (long ? '长课版 ' : '标准版 ') + topic.dataset.lessonNumber;
+  const picker = $(paper ? '#question-picker' : '#pageChoice');
+  document.body.dataset.edition = long ? 'long' : 'standard';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#113e69');
+  // Keep one set of controls. On a phone the navigation stays in thumb reach.
+  const wide = matchMedia('(min-width:781px)');
+  const navigation = $('.controls');
+  const title = paper ? $('#group-title') : create('span', 'ftc-lesson-title');
+  const titleHome = title.parentElement;
+  const jump = create('div', 'ftc-jump');
+  const locate = $('#locate');
+  const anchor = document.createComment('compact navigation');
+  const pickerHome = document.createComment('question picker');
+  navigation.before(anchor);
+  picker.before(pickerHome);
+  header.querySelector('.topic').dataset.edition = edition;
+  if (!paper) {
+    title.textContent = '本题讲解';
+  }
+  function arrange() {
+    if (wide.matches) {
+      header.querySelector(':scope > .spacer').before(navigation);
+      picker.before(jump);
+      jump.append(title, picker);
+      if (paper) navigation.after(locate);
+    } else {
+      anchor.after(navigation);
+      pickerHome.after(picker);
+      if (paper) {
+        titleHome.append(title);
+        $('.question-tools').append(locate);
+      }
+      jump.remove();
+    }
+  }
+  arrange();
+  wide.addEventListener('change', arrange);
+
+  function describePicker() {
+    picker.title = '切换题目 · ' + picker.selectedOptions[0].textContent;
+  }
+  describePicker();
+  new MutationObserver(describePicker).observe($('#counter'), {childList:true});
+  if (paper) {
+    $('.answer-head h2').after($('#lesson-link'));
+    // Restore the pre-projection layout without hiding any revealed math.
+    let restorePanel = false;
+    function expandPaper() {
+      if (!wide.matches || $('.ftc-dialog[open],.ftc-asking') || $('#answer-list').hidden) return;
+      restorePanel = true;
+      $('#answer-key').click();
+    }
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement) expandPaper();
+      else if (restorePanel) {
+        restorePanel = false;
+        if ($('#answer-list').hidden && !$('.ftc-asking')) $('#answer-key').click();
+      }
+    });
+    // A browser can decline fullscreen. Still use the width available in the tab.
+    document.addEventListener('fullscreenerror', () => {
+      expandPaper();
+      restorePanel = false;
+    });
+  }
+
+  // Load only the relevant follow-ups. Navigation and answer controls work
+  // independently, including when the question collections are offline.
+  const key = document.body.dataset.edition + '/' + topic.dataset.lessonNumber;
+  const map = document.createElement('script');
+  map.src = '../assets/inquiry-map.js?v=course-1';
+  map.onload = async () => {
+    const course = window.calculusInquiries;
+    const groups = course.lessons[key];
+    if (!groups) return;
+    const ids = [...new Set(Object.values(groups).flat())].sort((a,b) => a-b);
+    try {
+      await course.load(ids);
+      await course.script('assets/ftc-discussion.js');
+    } catch {
+      // A failed network request should not block access to the directory.
+      const fallback = document.createElement('a');
+      fallback.href = '../inquiries.html';
+      fallback.textContent = '数学问答';
+      sources.querySelector('nav').append(fallback);
+    }
+  };
+  document.head.append(map);
 })();

@@ -1,0 +1,41 @@
+.page-width {max-width:1240px}
+.page-title {padding-block:14px}
+#find {max-width:100%;width:300px;font:inherit;color:var(--ink);line-height:1.4;padding:9px 13px;border:1px solid var(--line);border-radius:8px}
+#find:focus-visible,#topics button:focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+.library {display:grid;grid-template-columns:clamp(245px,23vw,290px) 1fr;gap:20px;align-items:start;padding-bottom:25px}
+#topics,.group {background:white;border:1px solid var(--line);border-radius:12px}
+#topics {position:sticky;top:14px;display:grid;gap:2px;padding:8px}
+#topics button {font:inherit;font-size:15px;background:transparent;cursor:pointer;border:none;border-radius:6px;color:var(--ink);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+#topics button small {font-variant-numeric:tabular-nums;opacity:.85}
+#topics button:hover {background:var(--paper)}
+#topics button[aria-pressed=true] {background:var(--band);color:white}
+#questions {min-width:0}
+.group {overflow:hidden}
+.group + .group {margin-top:16px}
+.group h2 {padding:14px 20px;background:#f5faff;font-size:1.1rem;font-weight:650;color:var(--band)}
+.entry {display:grid;align-items:center;grid-template-columns:24px 1fr auto;border-top:1px solid #dce7f3;padding:9px 20px;gap:12px}
+.entry,.entry a {min-width:0;line-height:1.55}
+.entry small {color:var(--accent);font-variant-numeric:tabular-nums;font-weight:650}
+.entry a {display:block;padding-block:7px;text-wrap:pretty}
+.entry a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.entry .katex {font-size:1.08em}
+.versions {display:flex;gap:8px;align-items:center}
+.versions a {color:var(--accent);font-size:13px;background:var(--tint);white-space:nowrap;border-radius:6px;padding:6px 9px;font-weight:550}
+#feedback {color:var(--muted);text-align:center}
+@media(max-width:990px) {
+  .library {display:block}
+  #topics {position:static;display:flex;flex-wrap:wrap;margin-bottom:12px;gap:4px}
+  #topics button {font-size:14px;padding:10px}
+}
+@media(max-width:680px) {
+  .page-title {flex-wrap:wrap}
+  #find {width:100%;flex:1;min-width:170px}
+  .entry {grid-template-columns:22px minmax(0,1fr);gap:2px 8px;padding:6px 12px 12px;align-items:baseline}
+  .versions {grid-column:2}
+  .versions a {padding:8px 10px}
+  .group h2 {padding:12px}
+  #topics {padding:4px;gap:1px}
+  #topics button {font-size:13px;padding:9px 6px}
+  #topics small {display:none}
+}
+[hidden] {display:none!important}

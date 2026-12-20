@@ -1,5 +1,5 @@
-// Shared by the two FTC lessons. IDs match the course-wide inquiry catalogue.
-window.ftcInquiries = [
+// Shared across both editions. IDs match the course-wide inquiry catalogue.
+window.ftcInquiries.push(
   {
     id: 12,
     title: String.raw`积分下限为什么写成 \(a\)，不直接写成 \(0\)？`,
@@ -216,4 +216,4 @@ window.ftcInquiries = [
     ],
     note: String.raw`代入上限求函数值时，无须乘 \(g'(x)\)。对结果求导时，链式法则才带来这个因子。本例中 \(F'(x)=2x(2+x^2)\)。`
   }
-];
+);

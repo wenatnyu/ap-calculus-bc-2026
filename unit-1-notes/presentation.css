@@ -1,11 +1,15 @@
+@import url('../assets/ftc-discussion.css?v=course-1');
+@import url('../assets/ftc-illustrations.css?v=course-1');
 :root {
   color-scheme: light;
-  --ink: #192d29;
-  --accent: #116452;
-  --soft: #edf5f0;
-  --muted: #536760;
-  --line: #ccdad0;
-  --paper: #fffefb;
+  --paper: #edf5fb;
+  --ink: #102c4e;
+  --accent: #1d5ac2;
+  --muted: #45627f;
+  --line: #c4d7e8;
+  --soft: #e5f0ff;
+  --sea: #113e69;
+  --mist: #f4f9ff;
   --serif: Georgia, 'Songti SC', 'Times New Roman', serif;
   font: 16px/1.45 'Avenir Next', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
   color: var(--ink);
@@ -19,7 +23,7 @@ button, select, summary { cursor: pointer; }
 button:hover:enabled, .button:hover, select:hover { border-color: var(--accent); background: var(--soft); }
 button:disabled { opacity: .35; cursor: default; }
 a { color: var(--accent); text-underline-offset: .2em; }
-a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible { outline: 3px solid #2c927e; outline-offset: 3px; }
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible { outline: 3px solid #1d5ac2; outline-offset: 3px; }
 .viewer { display: grid; grid-template-rows: auto minmax(0,1fr) auto; height: 100vh; height: 100dvh; }
 .top,.controls { padding: 9px clamp(14px,4vw,64px); display: flex; align-items: center; gap: 14px; background: #fff; }
 .top { border-bottom: 1px solid var(--line); }
@@ -62,7 +66,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible 
 #pageChoice { max-width: min(53vw, 440px); text-overflow: ellipsis; }
 #counter { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 15px; }
 #next { background: var(--accent); color:white; border-color:var(--accent); }
-#next:hover:enabled { background:#104d41; }
+#next:hover:enabled { background:#113e69; }
 .visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); }
 .catalog { max-width: 1050px; padding: clamp(30px,6vw,88px) clamp(20px,5vw,65px); margin:auto; }
 .catalog h1 { font-size:clamp(48px,7vw,88px); margin:.12em 0 .18em; }
@@ -98,7 +102,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible 
  .formula-pair { align-items:start; flex-direction:column; }
  .formula-pair .katex-display { margin:.27em 0; }
 }
-.slide kbd { font:.76em/1.4 ui-monospace,monospace; border:1px solid #bbc9c2; padding:.06em .32em; border-radius:4px; background:#f6f8f4; }
+.slide kbd { font:.76em/1.4 ui-monospace,monospace; border:1px solid #bbc9c2; padding:.06em .32em; border-radius:4px; background:#f4f9ff; }
 
 /* The paper and lesson viewers share the same icon vocabulary. Inline masks also work offline. */
 [data-icon="back"] { --icon-path: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4m7-7-7 7 7 7'/%3E%3C/svg%3E"); }
@@ -156,8 +160,8 @@ details[open] > summary:is([data-icon="plus"], [data-icon="minus"])::before {
 }
 :is(a,button,summary)[data-icon]:is(:hover,:focus-visible):not(:disabled),
 details[open].sources > summary[data-icon] {
-  color: #104d41;
-  border-color: #86ae9a;
+  color: #113e69;
+  border-color: #a6c6ed;
   background: var(--soft);
 }
 :is(a,button,summary)[data-icon][hidden] { display: none; }
@@ -167,7 +171,7 @@ summary[data-icon]::-webkit-details-marker { display: none; }
 .top .back[data-icon] { margin-right: 5px; }
 .top .topic { min-width: 0; }
 .top .sources summary[data-icon] { padding: 0; }
-.controls #next[data-icon]:hover:enabled { background: #104d41; color: #fff; }
+.controls #next[data-icon]:hover:enabled { background: #113e69; color: #fff; }
 @media (max-width: 780px) {
   .top:has([data-icon]) { padding-inline: 12px; gap: 5px; }
   .top .topic { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

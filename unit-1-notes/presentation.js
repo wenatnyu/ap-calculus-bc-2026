@@ -1,7 +1,8 @@
 (() => {
   const controls = document.createElement('script');
-  controls.src = new URL('viewer-controls.js', document.currentScript.src).href;
+  controls.src = new URL('viewer-controls.js?v=course-1', document.currentScript.src).href;
   document.head.append(controls);
+  document.querySelectorAll('.slide .source-page').forEach(line => line.remove());
   const slides = [...document.querySelectorAll('.slide')];
   const stage = document.getElementById('stage');
   const picker = document.getElementById('pageChoice');
@@ -14,6 +15,24 @@
   const returnLink = document.querySelector('.return-paper');
   const group = new URLSearchParams(location.search).get('notes');
   if (returnLink && /^[1-9]\d*$/.test(group)) returnLink.hash = 'q-' + group;
+
+  // Keep the large projection type unless an expanded solution needs more space.
+  let fitFrame;
+  function fitSlide() {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = requestAnimationFrame(() => {
+      const slide = slides[current];
+      delete slide.dataset.fit;
+      if (matchMedia('(max-width:780px)').matches) return;
+      for (const fit of ['compact', 'dense']) {
+        if (stage.scrollHeight <= stage.clientHeight + 1) break;
+        slide.dataset.fit = fit;
+      }
+    });
+  }
+  new ResizeObserver(fitSlide).observe(stage);
+  document.fonts.addEventListener('loadingdone', fitSlide);
+  stage.addEventListener('toggle', fitSlide, true);
 
   function pageFromUrl() {
     const requested = Number(location.hash.slice(1));
@@ -46,6 +65,7 @@
     next.disabled = current === slides.length - 1;
     document.getElementById('progress').style.width = ((current + 1) / slides.length * 100) + '%';
     stage.scrollTop = 0;
+    fitSlide();
     sources.open = false;
     if (updateUrl) location.replace('#' + (current + 1));
   }

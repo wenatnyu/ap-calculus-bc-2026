@@ -1,23 +1,19 @@
 // The two editions share the same articles, but group the original packet differently.
 (() => {
   'use strict';
-  const long = document.body.dataset.ftc === 'long';
+  const course = window.calculusInquiries;
   const paper = document.body.classList.contains('paper-viewer');
-  const edition = long ? '长课版 9.1' : '标准版 6.4';
-  const articles = new Map(window.ftcInquiries.map(item => [item.id, item]));
-  const ids = Array.from(articles.keys());
-  const sections = [[12, '定理与记号'], [16, '第 2 题 · 正弦积分'], [19, '变式与拓展']];
-  const groups = long ? {
-    1: [12, 13, 14], 4: [14, 20], 5: [12, 15], 6: [12, 13, 14, 15, 19, 20],
-    7: [13, 15], 8: [16, 17, 18], 9: [15, 20], 10: [15], 11: [15], 12: [15, 20]
-  } : {
-    1: [12, 13], 2: [12, 14], 3: [12, 13, 14], 4: [15, 19, 20], 5: [16, 17, 18], 6: [15]
-  };
+  const {edition, lessonNumber} = document.querySelector('.top .topic').dataset;
+  const key = document.body.dataset.edition + '/' + lessonNumber;
+  const groups = course.lessons[key];
+  const ids = [...new Set(Object.values(groups).flat())].sort((a,b) => a-b);
+  const articles = new Map(window.ftcInquiries.filter(q => ids.includes(q.id)).map(q => [q.id,q]));
+  const fullFTC = key === 'long/9.1' || key === 'standard/6.4';
+  const sections = fullFTC ? [
+    {label:'定理与记号',ids:[12,13,14,15]}, {label:'第 2 题 · 正弦积分',ids:[16,17,18]},
+    {label:'变式与拓展',ids:[19,20]}
+  ] : course.sections.map(({label, ids:all}) => ({label, ids:all.filter(id => ids.includes(id))})).filter(s => s.ids.length);
   const isExample = id => id >= 16 && id <= 18;
-  function sourceGroup(id, isLong) {
-    if (isExample(id)) return isLong ? 8 : 5;
-    return isLong ? 6 : id <= 14 ? 3 : 4;
-  }
 
   const paths = {
     chat: 'M20 11a8 8 0 0 1-8 8H8l-5 3 1.3-6A8.5 8.5 0 1 1 20 11Z',
@@ -42,10 +38,10 @@
   const number = n => String(n).padStart(2, '0');
   const chapter = create('button', 'ftc-chapter');
   chapter.type = 'button';
-  chapter.title = '本节问答 · 9 个问题';
+  chapter.title = '本节问答 · ' + ids.length + ' 个问题';
   chapter.setAttribute('aria-label', chapter.title);
-  chapter.innerHTML = icon('book') + '<span>本节问答</span><b>9</b>';
-  $('.top .spacer').after(chapter);
+  chapter.innerHTML = icon('book') + '<span>本节问答</span><b>' + ids.length + '</b>';
+  $('.top > .spacer').after(chapter);
 
   const modal = create('dialog', 'ftc-dialog');
   modal.id = 'ftc-dialog';
@@ -62,43 +58,8 @@
   let mode = '', launchContext = false;
   let toggled = false;
 
-  // Keep one set of controls. On a phone the navigation stays in thumb reach.
-  const wide = matchMedia('(min-width:781px)');
-  const bar = $('.top');
-  const navigation = $('.controls');
-  const title = paper ? $('#group-title') : create('span', 'ftc-lesson-title');
-  const titleHome = title.parentElement;
-  const jump = create('div', 'ftc-jump');
-  const locate = $('#locate');
-  const anchor = document.createComment('compact navigation');
-  const pickerHome = document.createComment('question picker');
-  navigation.before(anchor);
-  picker.before(pickerHome);
-  bar.querySelector('.topic').dataset.edition = edition;
-  if (!paper) {
-    title.textContent = '本题讲解';
-    chapter.before(bubble);
-  }
-  function arrange() {
-    if (wide.matches) {
-      bar.querySelector(':scope > .spacer').before(navigation);
-      picker.before(jump);
-      jump.append(title, picker);
-      if (paper) navigation.after(locate);
-    } else {
-      anchor.after(navigation);
-      pickerHome.after(picker);
-      if (paper) {
-        titleHome.append(title);
-        $('.question-tools').append(locate);
-      }
-      jump.remove();
-    }
-  }
-  arrange();
-  wide.addEventListener('change', arrange);
   if (paper) {
-    $('.answer-head h2').after($('#lesson-link'), bubble);
+    $('#lesson-link').after(bubble);
     $('.answer-head').after(quick);
     // The original answer list and ink remain mounted while the side panel is open.
     $('#answer-key').addEventListener('click', event => {
@@ -106,26 +67,8 @@
       if (!$('#answer-list').hidden) event.stopImmediatePropagation();
       sidebar(false);
     }, true);
-    // Restore the pre-projection layout without hiding any revealed math.
-    let restorePanel = false;
-    function expandPaper() {
-      if (!wide.matches || modal.open || toggled || $('#answer-list').hidden) return;
-      restorePanel = true;
-      $('#answer-key').click();
-    }
-    document.addEventListener('fullscreenchange', () => {
-      if (document.fullscreenElement) expandPaper();
-      else if (restorePanel) {
-        restorePanel = false;
-        if ($('#answer-list').hidden && !toggled) $('#answer-key').click();
-      }
-    });
-    // A browser can decline fullscreen. Still use the width available in the tab.
-    document.addEventListener('fullscreenerror', () => {
-      expandPaper();
-      restorePanel = false;
-    });
   } else {
+    chapter.before(bubble);
     const tray = create('dialog', 'ftc-tray');
     tray.setAttribute('aria-label', '本题追问');
     tray.innerHTML = '<div class="ftc-row"><b>本题追问</b><button type="button" aria-label="关闭追问">' + icon('close') + '</button></div>';
@@ -150,12 +93,11 @@
     group = picker.selectedIndex + 1;
     related = groups[group] || [];
     sidebar(false);
-    picker.title = '切换题目 · ' + picker.selectedOptions[0].textContent;
     bubble.hidden = !related.length;
     bubble.innerHTML = icon('chat') + '<span>追问</span><b>' + related.length + '</b>';
     bubble.title = '本题追问 · ' + related.length + ' 个问题';
     bubble.setAttribute('aria-label', bubble.title);
-    const caption = !long && group === 5 ? '<div class="ftc-mini">第 2 题 · 正弦积分</div>' : '';
+    const caption = key === 'standard/6.4' && group === 5 ? '<div class="ftc-mini">第 2 题 · 正弦积分</div>' : '';
     quick.innerHTML = caption + related.map(id => {
       const q = articles.get(id);
       return '<div class="ftc-prompt"><div class="ftc-row">' +
@@ -165,12 +107,12 @@
         '<div class="ftc-reply" id="ftc-reply-' + id + '" hidden>' + inline(q.brief) +
         '<button data-read="' + id + '">完整讲解 ' + icon('next') + '</button></div></div>';
     }).join('');
-    quick.insertAdjacentHTML('beforeend', '<button class="ftc-all" data-read="' + (related[0] || 12) + '">' + icon('book') + '本节全部问答</button>');
+    quick.insertAdjacentHTML('beforeend', '<button class="ftc-all" data-read="' + (related[0] || ids[0]) + '">' + icon('book') + '本节全部问答</button>');
   }
   bubble.addEventListener('click', () => sidebar(!toggled));
   chapter.addEventListener('click', () => {
     const active = toggled ? quick.querySelector('[aria-expanded="true"]') : null;
-    openPanel('read', Number(active?.dataset.q) || related[0] || 12);
+    openPanel('read', Number(active?.dataset?.q) || related[0] || ids[0]);
   });
   quick.addEventListener('click', event => {
     const btn = event.target.closest('button');
@@ -193,29 +135,40 @@
   updateGroup();
 
   function art(target, n) {
-    if (window.ftcIllustration) target.append(window.ftcIllustration(current, n));
+    const draw = window.inquiryArt?.[current];
+    target.append(draw ? draw(n) : window.ftcIllustration(current, n));
   }
-  function sourceLink(isLong) {
-    const place = sourceGroup(current, isLong);
-    const link = (isLong ? '../long-unit-9-notes/9.1.html' : '../unit-6-notes/6.4.html') + '#q-' + place;
-    const text = (isLong ? '长课版 9.1' : '标准版 6.4') + (isExample(current) ? ' · 第 2 题' : ' · 定理框');
-    return '<a target="_blank" rel="noopener" href="' + link + '">' + text + icon('external') + '</a>';
+  function sourceLinks(q) {
+    const pages = course.targets[q.id];
+    const links = ['long','standard'].map(edition => pages.find(p => p.edition === edition))
+      .filter(Boolean).map(p => ({
+        href:'../' + p.path + '#q-' + p.group, label:p.label + ' · 第 ' + p.group + ' 屏'
+      }));
+    return links.map(({href,label}) =>
+      '<a target="_blank" rel="noopener" href="' + href + '">' + label + icon('external') + '</a>').join('');
+  }
+  function linkedNote(note) {
+    return inline(note).replace(/追问 (\d+)/g, (label, id) => {
+      const pages = course.targets[id];
+      if (!pages) return label;
+      const page = pages.find(p => p.edition === document.body.dataset.edition) || pages[0];
+      return '<a href="../' + page.path + '?ask=' + id + '#q-' + page.group + '">' + label + '</a>';
+    });
   }
   function head() {
     const reading = mode === 'read';
     return '<header class="ftc-bar">' +
       '<button data-do="back" class="ftc-return">' + icon('back') + (paper ? '返回原题' : '返回讲解') + '</button>' +
-      '<div class="ftc-location">' + edition + '<span> · 微积分基本定理</span></div>' +
+      '<div class="ftc-location">' + edition + '</div>' +
       '<button class="ftc-switch" data-do="swap">' + (reading ? icon('projector') + '课堂投影' : icon('book') + '本节问答') + '</button>' +
       (document.fullscreenEnabled ? '<button data-do="full" aria-label="全屏"></button>' : '') + '</header>';
   }
-  const entryHeader = (id, q) => '<div class="ftc-eyebrow">追问 ' + id + '　·　' +
-    (id < 16 ? '定理与记号' : isExample(id) ? '第 2 题 · 正弦积分' : '变式与拓展') +
+  const entryHeader = (id, q) => '<div class="ftc-eyebrow">追问 ' + number(id) + '　·　' +
+    sections.find(section => section.ids.includes(id)).label +
     '</div><h1 id="ftc-title">' + inline(q.title) + '</h1>';
 
   function readView(q) {
-    const menu = sections.map(([first, label], i) => {
-      const list = ids.filter(id => id >= first && id < (sections[i+1]?.[0] || Infinity));
+    const menu = sections.map(({label, ids:list}) => {
       return '<h2>' + label + '</h2>' + list.map(id =>
         '<button data-id="' + id + '" aria-current="' + (current === id) + '"><small>' + id + '</small><span>' +
         inline(articles.get(id).short) + '</span></button>').join('');
@@ -223,12 +176,12 @@
     const blocks = q.steps.map((part, i) =>
       '<section class="ftc-block"><h3><span>' + number(i+1) + '</span>' + inline(part.title) +
       '</h3><p>' + inline(part.text) + '</p>' + equation(part.math) + '</section>').join('');
-    return '<div class="ftc-reading"><nav class="ftc-toc" aria-label="本节问答"><div class="ftc-nav-head">本节问答 <small>09</small></div>' +
-      menu + '</nav><div class="ftc-mobile-pick"><select aria-label="切换本节问题"></select></div>' +
+    return '<div class="ftc-reading"><nav class="ftc-toc" aria-label="本节问答"><div class="ftc-nav-head">本节问答 <small>' + number(ids.length) + '</small></div>' +
+      menu + '<a class="ftc-index" href="../inquiries.html">全部数学问答 ' + icon('next') + '</a></nav><div class="ftc-mobile-pick"><select aria-label="切换本节问题"></select></div>' +
       '<article class="ftc-article"><div class="ftc-doc">' + entryHeader(current,q) +
       '<p class="ftc-lead">' + inline(q.brief) + '</p><div class="ftc-reading-body"><div class="ftc-steps">' + blocks +
-      '<aside class="ftc-note">' + inline(q.note) + '</aside></div><div class="ftc-margin">' + diagramHeading() +
-      '<div class="ftc-graphic"></div><div class="ftc-links">' + sourceLink(true) + sourceLink(false) +
+      '<aside class="ftc-note">' + linkedNote(q.note) + '</aside></div><div class="ftc-margin">' + diagramHeading() +
+      '<div class="ftc-graphic"></div><div class="ftc-links">' + sourceLinks(q) +
       '</div></div></div></div></article></div>';
   }
   function diagramHeading() {
@@ -263,7 +216,7 @@
       graphic.replaceChildren();
       art(graphic, step);
       const slider = graphic.querySelector('input[type="range"]');
-      if (slider) slider.oninput = () => { slider.dataset.adjusted = 'true'; };
+      slider?.addEventListener('input', () => { slider.dataset.adjusted = 'true'; });
     }
     modal.querySelectorAll('[data-step]').forEach(btn => btn.setAttribute('aria-current', String(+btn.dataset.step === step)));
     $('.ftc-advance').innerHTML = step === q.steps.length ? icon('reset') + '重新推导' : '下一步' + icon('next');
@@ -285,14 +238,15 @@
     else {
       art($('.ftc-graphic'), 3);
       const select = $('.ftc-mobile-pick select');
-      for (const [id,item] of articles) {
-        const label = item.short.replace(/\\[()]/g, '').replace(/\\,/g,' ');
+      for (const id of ids) {
+        const item = articles.get(id);
+        const label = item.short.replace(/\\[()]/g, '').replace(/\\,/g,' ').replace('Y_1','Y₁');
         select.add(new Option(id + '　' + label, String(id), false, id === current));
       }
     }
   }
 
-  // Use a single history entry for the whole discussion so Back never steps through nine articles.
+  // Use a single history entry for the whole discussion so Back never steps through individual articles.
   function saveRoute(push) {
     if (location.protocol === 'file:') return;
     const url = new URL(location.href);
