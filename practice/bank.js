@@ -126,7 +126,13 @@ function bookIntro(){
  }
  const heading=r.c?`<strong>${chapterLabel(b,r.c)}</strong>　${esc(chapterTitle(b,r.c))}`:bookName(b);
  const subtitles={standard:'15 套复习及配套订正',long:'暑期预习至第 11 章',barron:'按原书题号排列',white:'修订版与旧版分列',workbook:'分单元模拟题与真题'};
- const stats=r.c?bookName(b):subtitles[b];
+ // Only collapse the type selector when the chapter itself has a single type.
+ // A search or an active filter should never remove the way back to other types.
+ const chapterKinds=r.c&&!packet?unique(all.filter(q=>q.unit===r.c).map(q=>q.kind)):[];
+ const chapterKind=chapterKinds.length===1?chapterKinds[0]:'';
+ const stats=r.c&&!packet
+   ? `<span class="book-name">${bookName(b)}　·　</span>${chapterKind?`<span class="chapter-kind">${esc(chapterKind)} · </span>`:''}`
+   : (r.c?bookName(b):subtitles[b])+'　·　';
  const ver=b==='white'?select('ver','小白书版本',option('','两版合看',r.ver)+['修订版','旧版'].map(v=>option(v,v,r.ver)).join('')):'';
  const types=unique(all.map(q=>q.kind));
  const filtered=bookResults(r,'kind');
@@ -146,7 +152,7 @@ function bookIntro(){
  const from=r.from,lesson=from.includes('.');
  const context=from?`<div class="companion"><a href="${url('topics',lesson?{lesson:from}:{unit:from})}">${svg('back')}${describe(from)}${lesson?' · '+esc(lessons[from][0]):' · '+units[from]}</a><span>${packet?'本章复习':'相关题目'}</span><a href="#${b}">查看全库</a></div>`:'';
  return `<div class="mobile-select">${select('c','章节',options)}</div>
- <div class="bar"><div><h2>${heading}</h2><p class="sub">${stats}　·　${results.length} ${countUnit}</p></div><div class="bar-links">${links}</div></div>
+ <div class="bar"><div><h2>${heading}</h2><p class="sub">${stats}${results.length} ${countUnit}</p></div><div class="bar-links">${links}</div></div>
  ${context}<div class="filters books"><div class="types" aria-label="题型">${kindButtons}</div>${ver}${sections}${yearsMenu}
  ${r.q||r.kind||r.part||r.yr||r.ver?'<button class="clear" data-clear>重置</button>':''}</div>`;
 }

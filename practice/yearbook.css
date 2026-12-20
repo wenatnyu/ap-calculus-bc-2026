@@ -6,7 +6,7 @@
  --paper:#f7f4eb;--canvas:#fffefa;--ink:#231f1b;--slate:#423d35;--mute:#70695f;--quiet:#746e65;
  --line:#d1cabe;--rule:#ded9cf;--soft:#f4f0e6;--light:#eee7d8;--blue:#97321f;--deep:#832914;--tint:var(--light);--navy:#352921;--teal:var(--blue);--mint:var(--light);--violet:var(--slate);
  --head:64px;--pad:clamp(24px,3.2vw,68px);--gap:0;
- --col:39%;--edge:clamp(25px,3vw,60px);
+ --col:35%;--edge:clamp(25px,3vw,60px);
 }
 html,body{margin:0;background:var(--paper);color:var(--ink)}
 #library{display:grid;grid-template-rows:var(--head) minmax(0,1fr);height:100dvh;isolation:isolate}
@@ -32,7 +32,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink)}
 #library .views a[aria-current]:after{display:block;inset-inline:0;bottom:0;height:2px;border-radius:0}
 #library .workspace{grid-area:2/1;width:100%;height:100%;max-height:none;min-height:0;display:block;padding:0;margin:0;position:relative;min-width:0}
 #library #content{background:var(--paper);border:0;box-shadow:none;border-radius:0;height:100%;width:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
-#library #content.split{grid-template-columns:minmax(367px,var(--col)) minmax(0,1fr)}
+#library #content.split{grid-template-columns:minmax(344px,var(--col)) minmax(0,1fr)}
 #library .results{display:contents}
 #library #listing{grid-area:1/1;padding:20px var(--pad);gap:8px;max-height:min(36dvh,320px);min-height:0;overflow:auto;border-color:var(--line)}
 #library #list-panel{grid-area:2/1;display:flex;flex-direction:column}
@@ -137,7 +137,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink)}
 :root #plaque{display:block}
 #plaque svg{width:clamp(128px,12vw,205px);height:clamp(72px,11.7dvh,138px);stroke-width:.48;color:var(--blue)}
 @media(min-width:960px) and (max-width:1250px){
- :root{--pad:24px;--edge:22px;--col:39%}
+ :root{--pad:24px;--edge:22px}
  #library .mast .brand{font-size:21px}
  #library .views{gap:15px}
  #library .views a{font-size:13px}
@@ -371,6 +371,35 @@ html,body{margin:0;background:var(--paper);color:var(--ink)}
 #library .bar-links:empty{display:none}
 #library .split .bar:has(.bar-links:not(:empty)){flex-wrap:wrap}
 #library .split .bar-links{margin-left:0}
+#library .chapter-kind{display:none}
+/* In split view, keep the room for long question titles by trimming the gutters. */
+@media(min-width:960px) and (min-height:580px){
+ #library #content.split{--pad:clamp(16px,1.85vw,38px)}
+ #library .split #preview{--pad:clamp(22px,2.45vw,50px)}
+ #library .split #listing{gap:6px 10px}
+ #library .split .bar:has(>.index-button){column-gap:10px}
+ #library .split .bar-links{margin-left:auto}
+ #library .split .filters.books{flex:1 1 100%}
+ #library .split .filters.books #split-view{margin-left:auto}
+ #library .split .book-name{display:none}
+ #library .split .chapter-kind{display:inline}
+ #library .split:has(.chapter-kind) .types:has([data-kind=""].active),
+ #library .split:has(.chapter-kind) .entry .ref small{display:none}
+ #library:not(.one-type) .split .entry{gap:clamp(7px,.8vw,13px);padding-block:8px}
+ #library .split .entry h3{text-wrap:balance}
+ #library:not(.one-type) .split .entry .ref{width:42px;min-width:42px}
+ #library[data-mode=white] .split .entry .ref{width:52px;min-width:52px}
+ #library[data-mode=barron] .split:has(.chapter-kind) .entry .ref b{font-size:18px}
+ #library .split .entry .mini svg{width:clamp(54px,5.1vw,92px)}
+}
+@media(min-width:960px) and (max-width:1279px) and (min-height:580px){
+ #library .split .bar:has(.bar-links:not(:empty)){
+  flex-basis:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;row-gap:2px
+ }
+ #library .split .bar:has(.bar-links:not(:empty))>div:not(.bar-links){grid-column:1/-1}
+ #library .split .bar-links{grid-area:1/2}
+ #library .split .bar h2{font-size:16px}
+}
 #library .side-title{border-color:var(--line)}
 #library .lesson:hover,#library .unit-btn:hover,#library .side-link:hover{background:var(--soft)}
 #library .unit-btn[aria-current],#library .side-link[aria-current]{background:var(--light);color:var(--blue)}
