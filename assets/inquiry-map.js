@@ -32,12 +32,14 @@
     27: ['long/10.2#3', 'long/3.4#1', 'standard/6.9#1', 'standard/3.1#2'],
     28: ['long/10.2#7', 'standard/6.9#3', 'standard/6.14#1'],
     29: ['long/10.2#6', 'long/9.2#2', 'standard/6.14#1'],
-    30: ['long/10.2#6', 'standard/6.9#3', 'standard/6.14#1']
+    30: ['long/10.2#6', 'standard/6.9#3', 'standard/6.14#1'],
+    31: ['long/11.4#5', 'standard/8.8#3', 'long/11.3#2', 'standard/8.11#2',
+         'long/11.4#1', 'standard/8.7#2', 'standard/8.12#4']
   };
   const categories = [
     [1, '计算器与图像'], [3, '连续性、导数与中值定理'], [9, '梯形近似与原函数'],
     [12, '微积分基本定理与累积函数'], [21, '积分中值定理与反常积分'],
-    [23, '斜率场与微分方程'], [27, '换元与三角积分']
+    [23, '斜率场与微分方程'], [27, '换元与三角积分'], [31, '截面与体积']
   ];
   const sections = categories.map(([first, label], i) => ({
     label, ids: Object.keys(locations).map(Number).filter(n => n >= first && n < (categories[i+1]?.[0] || Infinity))

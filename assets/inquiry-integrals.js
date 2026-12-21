@@ -1,4 +1,4 @@
-// Questions 21–30. The same discussion can be opened from multiple packets.
+// Questions 21–31. The same discussion can be opened from multiple packets.
 window.ftcInquiries.push(
   {
     id: 21,
@@ -239,6 +239,30 @@ window.ftcInquiries.push(
       }
     ],
     note: String.raw`别忘了把前两步的 \(u\) 分别换回 \(\tan x\) 与 \(\sec x\)。若 \(m\) 偶、\(n\) 奇，可用 \(\tan^2x=\sec^2x-1\) 化为正割奇次幂，再用分部积分降幂。若 \(n=0\)，可用 \(\tan^2x=\sec^2x-1\) 逐次降低正切幂次。`
+  },
+  {
+    id: 31,
+    title: '生活中什么时候需要用截面求体积？',
+    short: '杯子要用多少陶瓷？隧道要挖多少岩石？',
+    brief: String.raw`陶瓷杯的厚度可能随高度变化，隧道的宽度也可能沿途变化。先在每个横截面（cross section）上圈出要计算的部分。把截面积 \(A(x)\) 乘以薄片厚度，再沿切片方向累加，就得到体积 \(V=\int_a^b A(x)\,dx\)。`,
+    steps: [
+      {
+        title: '一只杯子要用多少陶瓷？',
+        text: String.raw`把高 \(H\) 的单层陶瓷杯水平切开。杯壁截面是两个同心圆之间的圆环（washer），外、内半径分别为 \(R(y)\)、\(r(y)\)。算陶瓷用量时要扣掉内腔。实心杯底没有空腔，取 \(r(y)=0\)。`,
+        math: String.raw`V=\pi\int_0^H\!\big[R(y)^2-r(y)^2\big]\,dy`
+      },
+      {
+        title: '隧道挖一小段，要挖走多少岩石？',
+        text: String.raw`在一条直隧道中，垂直于前进方向取截面。假设截面是半圆（semicircle），路面宽 \(s(x)\) 就是直径。前进一小段 \(\Delta x\)，挖走的岩石体积约为 \(A(x)\,\Delta x\)。`,
+        math: String.raw`A(x)=\frac12\pi\left(\frac{s(x)}2\right)^2=\frac{\pi}{8}s(x)^2`
+      },
+      {
+        title: '整条隧道逐渐变宽，怎么算？',
+        text: String.raw`隧道长 \(100\) 米，宽度从 \(6\) 米线性增加到 \(10\) 米。距入口 \(x\) 米处，\(s(x)=6+0.04x\)。把各处的半圆面积沿隧道长度积分，得到开挖量。`,
+        math: String.raw`\begin{aligned}V&=\frac{\pi}{8}\int_0^{100}(6+0.04x)^2\,dx\\&=\frac{2450\pi}{3}\,\mathrm{m}^3\approx 2566\,\mathrm{m}^3\end{aligned}`
+      }
+    ],
+    note: String.raw`遇到形状不规则的隧道，可以每隔几米实测一次截面积。用相邻两处面积的平均值乘以间距，再把各段相加，就是梯形法（trapezoidal rule）估算的开挖量。`
   }
 );
 
@@ -496,5 +520,41 @@ window.ftcInquiries.push(
     label(84,158,step===2?'u² − 1':'1 + u²','ftc-var',21);
     label(262,158,step===3?'−du':'du','ftc-var ftc-mobile-label',21);
     return ['正割留一对，剩余的正割平方改用正切。','正切和正割各留一个，剩余的正切平方改用正割。','余割平方对应余切微分的相反数。'][step-1];
+  });
+
+  window.inquiryArt[31] = diagram(({svg,path,label},step) => {
+    if (step === 1) {
+      // A vertical section of a single-wall cup and a horizontal slice through its wall.
+      path('M28 20H41L55 125H125L139 20H152L136 141H44Z','ftc-area ftc-bound');
+      path('M90 10V148','ftc-helper');
+      path('M34 68H47V75H35ZM133 68H146L145 75H132Z','ftc-change ftc-mobile-edge');
+      path('M148 72H201m-5 -4 5 4 -5 4','ftc-axis');
+      label(90,96,'内腔','',15);
+      label(90,163,'实心杯底','',15);
+      svg.append(element('circle',{cx:276,cy:73,r:60,class:'ftc-change ftc-mobile-edge'}));
+      svg.append(element('circle',{cx:276,cy:73,r:46,fill:'white',class:'ftc-mobile-edge'}));
+      path('M276 27V73H336','ftc-bound');
+      label(265,51,'r','ftc-var',20);
+      label(300,94,'R','ftc-var',20);
+      label(276,163,'杯壁横截面','ftc-mobile-label',15);
+      return '橙色圆环是这一层用到的陶瓷，白色内腔不计入用料。';
+    }
+    if (step === 2) {
+      path('M76 121A108 108 0 0 1 292 121Z','ftc-area ftc-bound');
+      path('M184 121V13M172 121V109H184','ftc-axis ftc-mobile-edge');
+      path('M76 132V144M292 132V144M76 138H292','ftc-axis');
+      label(221,73,'s(x) / 2','ftc-var ftc-mobile-label',21);
+      label(184,163,'s(x)','ftc-var',21);
+      return '半圆的直径等于路面宽度，高度只有宽度的一半。';
+    }
+    [6,8,10].forEach((width,i) => {
+      const center = [52,158,288][i], r = width*6.5;
+      path('M'+(center-r)+' 111a'+r+' '+r+' 0 0 1 '+2*r+' 0Z','ftc-area ftc-bound');
+      path('M'+(center-r)+' 111h'+2*r,'ftc-axis ftc-mobile-edge');
+      label(center,96,width+' m','ftc-mobile-label',16);
+      label(center,140,['入口','50 m 处','出口'][i],'',15);
+      label(center,99-r,(width*width/8)+'π m²','',16);
+    });
+    return '宽度每增加 2 米，半圆的面积分别增加 3.5π 和 4.5π 平方米。';
   });
 })();
