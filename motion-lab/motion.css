@@ -1,0 +1,152 @@
+#road {
+  display: block;
+  width: 100%;
+  height: 53px;
+}
+#track {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+#road text {
+  font:
+    14px KaTeX_Main,
+    serif;
+  fill: #416264;
+}
+#road .hub {
+  font:
+    13px 'PingFang SC',
+    sans-serif;
+}
+#road #whereLabel {
+  font-weight: bold;
+  fill: var(--warm);
+}
+#track[hidden] {
+  display: none;
+}
+.drawing .ghost {
+  stroke: #b2534b;
+  stroke-width: 1.8px;
+  stroke-dasharray: 4 4;
+}
+#accumulation .curve {
+  opacity: 0.42;
+}
+#accumulation .past {
+  stroke: var(--violet);
+  stroke-width: 3px;
+}
+#marks button.turn {
+  color: var(--warm);
+}
+#marks button.turn[aria-pressed='true'] {
+  border-color: #d7a98b;
+  background: #fff1df;
+}
+#marks button {
+  padding-inline: clamp(5px, 0.6vw, 12px);
+}
+#marks .katex {
+  font-size: 1em;
+}
+#slope {
+  white-space: nowrap;
+}
+#bounds {
+  color: var(--blue);
+}
+#controls .slider output {
+  width: 6em;
+}
+#controls .slider label {
+  width: 3.4em;
+}
+#chapters {
+  gap: clamp(16px, 2vw, 42px);
+}
+#bounds,
+#total {
+  font-size: clamp(15px, 1.25vw, 24px);
+}
+@media (max-width: 1160px) {
+  #marks button {
+    padding-inline: 5px;
+    font-size: 14px;
+    min-width: 30px;
+  }
+}
+@media (max-width: 660px) {
+  #chapters button span {
+    display: none;
+  }
+  #chapters button {
+    font-size: 16px;
+  }
+  #marks button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+  #scene .charts {
+    gap: 3px;
+  }
+  #road {
+    height: 49px;
+  }
+  #road .hub,
+  #road text {
+    font-size: 12px;
+  }
+  #bounds,
+  #total {
+    font-size: 14px;
+  }
+  #stage {
+    min-height: 595px;
+  }
+}
+@media (max-width: 520px) {
+  #controls .modebar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #slope {
+    flex: 1;
+    text-align: right;
+    justify-content: flex-end;
+  }
+  #marks {
+    gap: 4px;
+  }
+  #marks:has(button:nth-child(6)) {
+    width: 100%;
+  }
+  #marks button {
+    flex: 1;
+  }
+  #bounds,
+  #total {
+    font-size: 13px;
+  }
+  #scene .title h1 {
+    font-size: clamp(16px, 4.4vw, 21px);
+  }
+}
+@media (max-height: 630px) and (min-width: 901px) {
+  #scene {
+    padding-top: 8px;
+  }
+  #road {
+    height: 38px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #track {
+    display: none;
+  }
+}
+@media (max-height: 595px) and (orientation: portrait) {
+  body.focus #track {
+    display: none;
+  }
+}

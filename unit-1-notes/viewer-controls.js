@@ -64,6 +64,22 @@
   document.body.dataset.edition = long ? 'long' : 'standard';
   const key = document.body.dataset.edition + '/' + topic.dataset.lessonNumber;
   const labs = {
+    trig: {
+      name: '原函数实验室', demo: '导数与原函数演示',
+      lessons: ['long/9.2', 'standard/6.8']
+    },
+    average: {
+      name: '平均值实验室', demo: '平均值与变化率演示',
+      lessons: ['long/9.3', 'standard/8.1']
+    },
+    motion: {
+      name: '运动实验室', demo: '运动与净变化演示',
+      lessons: ['long/9.4', 'standard/8.2']
+    },
+    change: {
+      name: '净变化实验室', demo: '变化率与总量演示',
+      lessons: ['standard/8.3']
+    },
     ftc: {
       name: 'FTC 实验室', demo: '累积与导数演示',
       lessons: ['long/9.1', 'standard/6.4']
@@ -81,7 +97,24 @@
     }
   };
   const labType = Object.keys(labs).find(id => labs[id].lessons.includes(key));
+  const heightParts = ['2(a) · 平均高度', '2(b) · 平均速度'];
+  const rateParts = ['3(a) · r 的平均值', '3(b) · r 的平均变化率'];
   const labParts = {
+    'long/9.3/6': heightParts,
+    'long/9.3/7': rateParts,
+    'standard/6.8/3': ['第 1 题 · 指数函数', '第 2 题 · 初值'],
+    'standard/6.8/4': ['第 3 题 · 对数形式', '第 4 题 · 初值'],
+    'standard/6.8/6': ['第 5 题 · 正切', '第 6 题 · 初值'],
+    'standard/6.8/8': ['第 7 题 · 反正弦', '第 8 题 · 反正割'],
+    'standard/6.8/9': ['第 9 题 · 分式改写', '第 10 题 · 幂函数改写'],
+    'standard/8.1/3': ['第 1 题 · 平均高度', '第 1 题 · 求中值点'],
+    'standard/8.1/4': heightParts,
+    'standard/8.1/5': rateParts,
+    'standard/8.2/2': ['2(a) · 10 分钟后', '2(b) · 15 分钟后'],
+    'standard/8.2/3': ['2(c) · 两家距离', '2(d) · 总路程'],
+    'standard/8.2/5': ['3(a) · 从 0 秒出发', '3(b) · 从 1 秒出发'],
+    'standard/8.3/4': ['3(a) · 积分的含义', '3(b) · 左端点估计', '3(c) · 8 小时后的水量'],
+    'standard/8.3/5': ['4(a) · 水量净变化', '4(b) · 精确值'],
     'standard/6.4/5': ['第 1 题 · 上限 x', '第 2 题 · 上限 x³', '第 3 题 · 上限 4x'],
     'standard/6.4/6': ['第 4 题 · 对称端点', '第 5 题 · 2x 到 3x'],
     'standard/8.7/4': ['3a · 垂直于 x 轴', '3b · 垂直于 y 轴'],
@@ -128,7 +161,11 @@
       lab.replaceChildren(link);
       return;
     }
+    // Hash and slide state can both update the counter for the same group.
+    // Keep its menu (and the teacher's current focus) intact on the second update.
+    if (lab.firstElementChild?.dataset.route === route) return;
     const menu = document.createElement('details');
+    menu.dataset.route = route;
     menu.name = 'viewer-tools';
     const summary = document.createElement('summary');
     setIcon(summary, labType, name + ' · 选择小题');

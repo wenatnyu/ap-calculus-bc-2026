@@ -1,0 +1,219 @@
+#questions {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+#questions button {
+  height: 37px;
+}
+#questions button:first-child {
+  font-size: 13px;
+}
+#questions button:nth-child(4),
+#questions button:nth-child(7) {
+  border-left-color: #90ad9c;
+}
+#chapters {
+  gap: clamp(12px, 2.5vw, 48px);
+}
+#status {
+  color: var(--warm);
+  font-weight: 500;
+  font-size: clamp(15px, 1.2vw, 22px);
+}
+#bounds,
+#total,
+#numbers strong {
+  font-family: KaTeX_Main, 'Songti SC', serif;
+}
+#bounds {
+  color: var(--blue);
+}
+#numbers .entry .net {
+  color: var(--violet);
+}
+#settings .row label {
+  white-space: nowrap;
+}
+#settings output {
+  width: 2.2em;
+}
+#settings small {
+  line-height: 1.5;
+}
+#observations {
+  display: grid;
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+}
+#observations span {
+  font-family: KaTeX_Math, serif;
+  font-style: italic;
+}
+#observations button {
+  min-height: 31px;
+  font-size: clamp(13px, 1.07vw, 20px);
+  font-family: KaTeX_Main, serif;
+  letter-spacing: -0.01em;
+  border: 1px solid var(--line);
+  background: #fcfbf7;
+  border-radius: 5px;
+}
+#observations .reading {
+  background: #f0f5f1;
+  border: 1px solid transparent;
+}
+#observations button[aria-pressed='true'] {
+  background: #d4ebe3;
+  border: 1px solid #87b6a9;
+}
+#solution p {
+  font-size: 0.9em;
+  line-height: 1.5;
+  white-space: normal;
+}
+.drawing line {
+  stroke-width: 1.05;
+}
+.drawing .cursor {
+  stroke: var(--orange);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+.drawing .direction {
+  stroke: var(--orange);
+  stroke-width: 2.4;
+}
+.drawing .threshold {
+  stroke: #a18449;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.drawing .goal {
+  fill: #806536;
+  font-size: 14px;
+}
+.drawing .future {
+  stroke: #9991be;
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+.drawing .outline {
+  stroke: #427c87;
+  stroke-width: 1.7;
+}
+.drawing .pale {
+  fill: #3d99bf;
+  fill-opacity: 0.25;
+}
+.drawing .sample {
+  fill: #176a9d;
+}
+.drawing .volume,
+.drawing .positive {
+  font-size: clamp(14px, 1.22vw, 21px);
+  fill: #135759;
+  stroke-width: 0;
+}
+.drawing .positive {
+  fill: var(--violet);
+}
+.drawing .stem {
+  stroke: #c7d7da;
+  stroke-width: 4.6;
+  stroke-linecap: round;
+}
+.drawing .delta {
+  stroke: var(--teal);
+  stroke-width: 4.5;
+}
+.drawing .bar {
+  stroke: var(--violet);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+@media (max-width: 1110px) {
+  #scene #modes button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  #questions button,
+  #questions button:first-child {
+    font-size: 13px;
+  }
+}
+@media (max-width: 660px) {
+  #chapters {
+    gap: 12px;
+  }
+  #chapters button span {
+    font-size: 12px;
+  }
+  #scene #modes button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  #status {
+    font-size: 13px;
+  }
+  .drawing .volume,
+  .drawing .positive,
+  .drawing .goal {
+    font-size: 12px;
+  }
+  .legend {
+    font-size: 15px;
+  }
+}
+@media (max-width: 515px) {
+  #chapters button span {
+    display: none;
+  }
+  #chapters {
+    gap: 16px;
+  }
+}
+@media (max-width: 374px) {
+  #questions {
+    gap: 3px;
+  }
+  #status {
+    font-size: 12px;
+  }
+  #observations {
+    gap: 3px;
+  }
+  #observations button {
+    font-size: 12px;
+  }
+  #scene #modes button {
+    padding-inline: 5px;
+  }
+  .legend {
+    font-size: 14px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #scene .scenehead {
+    flex-direction: row;
+  }
+  body.focus #title {
+    font-size: 16px;
+  }
+}
+@media (min-width: 901px) {
+  body.focus #status {
+    font-size: clamp(19px, 1.6vw, 30px);
+  }
+}
+#settings {
+  grid-template-columns: minmax(0, 1fr);
+}
+#settings .row input {
+  width: 0;
+  flex: 1 1 60px;
+}
+#settings .row output {
+  flex: none;
+}

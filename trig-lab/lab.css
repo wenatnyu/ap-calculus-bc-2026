@@ -1,0 +1,110 @@
+#questions button {
+  font-size: 14px;
+  min-width: 0;
+}
+#questions button[aria-label^='反三角'] {
+  flex: 1.7;
+}
+#questions button[aria-label^='小结'],
+#questions button[aria-label^='积分'],
+#questions button[aria-label^='换元'],
+#questions button[aria-label^='导数'] {
+  flex: 1.25;
+}
+#settings .picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+#settings .picker:has(button:nth-child(2):last-child),
+#settings .picker:has(button:nth-child(4):last-child) {
+  grid-template-columns: repeat(2, 1fr);
+}
+#settings .picker button {
+  height: 32px;
+  border: 1px solid var(--line);
+  font-family: KaTeX_Main, 'PingFang SC', serif;
+  font-size: 16px;
+}
+#settings .row #solve {
+  flex: none;
+  padding: 6px 14px;
+  color: var(--teal);
+}
+.drawing .boundary {
+  stroke: #9b8575;
+  stroke-width: 1.45;
+  stroke-dasharray: 4 4;
+}
+.drawing .inactive {
+  opacity: 0.57;
+}
+.drawing .target {
+  stroke-width: 2.5;
+  stroke: var(--teal);
+  fill: none;
+}
+#principle .eq:first-child {
+  font-size: 1.08em;
+}
+#controls .slider label {
+  width: 4.25em;
+}
+#marks button {
+  font-size: 15px;
+}
+#marks {
+  min-width: 0;
+}
+#slope {
+  flex: none;
+}
+#slope:empty {
+  display: none;
+}
+#settings .row {
+  display: flex;
+}
+#stepRow .slider output {
+  color: #0b7193;
+}
+@media (max-width: 660px) {
+  #marks button {
+    font-size: 13px;
+    min-width: 22px;
+  }
+  #controls .slider label {
+    width: 3.6em;
+  }
+  #slope {
+    font-size: 14px;
+  }
+}
+@media (max-width: 389px) {
+  #marks button {
+    font-size: 12px;
+    min-width: 20px;
+    padding-inline: 3px;
+  }
+  #slope {
+    font-size: 12px;
+  }
+  #marks {
+    gap: 2px;
+  }
+  #questions button {
+    font-size: 12px;
+  }
+  #controls .slider output {
+    font-size: 12px;
+  }
+}
+
+#settings .picker button .katex {
+  font-size: 0.89em;
+}
+@media (max-width: 390px) {
+  #settings .picker button .katex {
+    font-size: 0.75em;
+  }
+}
