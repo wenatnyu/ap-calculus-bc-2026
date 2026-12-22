@@ -58,8 +58,11 @@ export default {
     const headers = new Headers(noStore);
     const reply = (status, body = null) => new Response(body, {status, headers});
     if (new URL(request.url).pathname !== '/rom') return reply(404);
-    if (request.headers.get('Origin') !== env.COURSE_ORIGIN || !env.COURSE_ORIGIN) return reply(403);
-    headers.set('Access-Control-Allow-Origin', env.COURSE_ORIGIN);
+    const origin = request.headers.get('Origin');
+    if (!origin || (origin !== env.COURSE_ORIGIN && origin !== env.COURSE_MIRROR_ORIGIN)) {
+      return reply(403);
+    }
+    headers.set('Access-Control-Allow-Origin', origin);
     if (request.method === 'OPTIONS') {
       headers.set('Access-Control-Allow-Methods', 'POST');
       headers.set('Access-Control-Allow-Headers', 'Content-Type');

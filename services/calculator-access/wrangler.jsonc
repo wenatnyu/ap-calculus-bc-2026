@@ -8,7 +8,10 @@
   "rules": [
     { "type": "Data", "globs": ["**/*.bin.gz"], "fallthrough": true }
   ],
-  "vars": { "COURSE_ORIGIN": "https://wenatnyu.github.io" },
+  "vars": {
+    "COURSE_ORIGIN": "https://wenatnyu.github.io",
+    "COURSE_MIRROR_ORIGIN": "https://wayne-calculus-course.pages.dev"
+  },
   "ratelimits": [
     { "name": "LOGIN_LIMIT", "namespace_id": "26841", "simple": { "limit": 120, "period": 60 } }
   ]
