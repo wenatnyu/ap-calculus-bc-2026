@@ -63,13 +63,27 @@
   const picker = $(paper ? '#question-picker' : '#pageChoice');
   document.body.dataset.edition = long ? 'long' : 'standard';
   const key = document.body.dataset.edition + '/' + topic.dataset.lessonNumber;
-  const areaLessons = ['long/11.1', 'standard/8.4', 'standard/8.5', 'standard/8.6'];
-  const volumeLessons = [
-    'long/11.2', 'long/11.3', 'long/11.4',
-    'standard/8.7', 'standard/8.8', 'standard/8.9', 'standard/8.10', 'standard/8.11', 'standard/8.12'
-  ];
-  const labType = areaLessons.includes(key) ? 'area' : volumeLessons.includes(key) ? 'volume' : null;
-  const volumeParts = {
+  const labs = {
+    ftc: {
+      name: 'FTC 实验室', demo: '累积与导数演示',
+      lessons: ['long/9.1', 'standard/6.4']
+    },
+    area: {
+      name: '面积实验室', demo: '面积演示',
+      lessons: ['long/11.1', 'standard/8.4', 'standard/8.5', 'standard/8.6']
+    },
+    volume: {
+      name: '体积实验室', demo: '立体演示',
+      lessons: [
+        'long/11.2', 'long/11.3', 'long/11.4',
+        'standard/8.7', 'standard/8.8', 'standard/8.9', 'standard/8.10', 'standard/8.11', 'standard/8.12'
+      ]
+    }
+  };
+  const labType = Object.keys(labs).find(id => labs[id].lessons.includes(key));
+  const labParts = {
+    'standard/6.4/5': ['第 1 题 · 上限 x', '第 2 题 · 上限 x³', '第 3 题 · 上限 4x'],
+    'standard/6.4/6': ['第 4 题 · 对称端点', '第 5 题 · 2x 到 3x'],
     'standard/8.7/4': ['3a · 垂直于 x 轴', '3b · 垂直于 y 轴'],
     'standard/8.8/2': ['等边三角形', '等腰直角三角形'],
     'standard/8.8/4': ['a · 等边三角形', 'b · 等腰直角三角形', 'c · 半圆']
@@ -79,10 +93,10 @@
   }
   let lab;
   if (labType) {
-    lab = create('div', labType + '-tool');
+    lab = create('div', 'lab-tool ' + labType + '-tool');
     $('[data-icon="practice"]').before(lab);
   }
-  if (labType === 'volume' && Object.keys(volumeParts).some(route => route.startsWith(key + '/'))) {
+  if (lab && Object.keys(labParts).some(route => route.startsWith(key + '/'))) {
     sources.name = 'viewer-tools';
     document.addEventListener('click', event => {
       if (!lab.contains(event.target) || event.target.closest('a')) lab.querySelector('details')?.removeAttribute('open');
@@ -100,7 +114,8 @@
     const group = paper ? picker.value : $('.slide:not([hidden])').dataset.question;
     const route = key + '/' + group;
     const href = '../' + labType + '-lab/#' + route;
-    const parts = volumeParts[route];
+    const parts = labParts[route];
+    const {name, demo} = labs[labType];
     if (!parts) {
       // Keep focus and the existing icon when moving between single-model groups.
       const current = lab.querySelector(':scope > a');
@@ -109,18 +124,16 @@
         return;
       }
       const link = labLink(href);
-      setIcon(link, labType, labType === 'area'
-        ? '面积实验室 · 打开本题面积演示（新标签页）'
-        : '体积实验室 · 打开本题立体演示（新标签页）');
+      setIcon(link, labType, name + ' · 打开本题' + demo + '（新标签页）');
       lab.replaceChildren(link);
       return;
     }
     const menu = document.createElement('details');
     menu.name = 'viewer-tools';
     const summary = document.createElement('summary');
-    setIcon(summary, 'volume', '体积实验室 · 选择小题');
+    setIcon(summary, labType, name + ' · 选择小题');
     const choices = document.createElement('nav');
-    choices.setAttribute('aria-label', '选择立体演示');
+    choices.setAttribute('aria-label', '选择' + demo);
     parts.forEach((part, i) => {
       const link = labLink(href + '/' + 'abc'[i]);
       link.textContent = part;

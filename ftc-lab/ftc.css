@@ -1,0 +1,679 @@
+body {
+  --blue: #186497;
+  --orange: #c15417;
+  --negative: #ac393a;
+  --gain: #047665;
+}
+#chapters {
+  gap: clamp(16px, 3.2vw, 64px);
+}
+#chapters button span {
+  display: inline;
+}
+#scene {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 2vh, 27px) var(--pad) 6px;
+}
+#scene .scenehead {
+  position: static;
+  align-items: center;
+  margin-bottom: clamp(6px, 1.4vh, 22px);
+}
+#title {
+  font-size: clamp(22px, 2vw, 36px);
+  letter-spacing: 0.015em;
+}
+#num,
+#back {
+  pointer-events: auto;
+  text-decoration: none;
+}
+#num:hover,
+#back:hover {
+  text-decoration: underline;
+}
+#back {
+  font-size: 14px;
+  color: var(--teal);
+}
+#scene #modes button {
+  padding-inline: clamp(8px, 0.9vw, 21px);
+  font-size: clamp(13px, 1.03vw, 19px);
+}
+.charts {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  min-height: 0;
+  gap: 7px;
+}
+.charts section {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.charts section + section {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.legend,
+.legend .name,
+#slope,
+#marks,
+#settings .row,
+.subrow {
+  display: flex;
+  align-items: center;
+}
+.legend {
+  gap: 8px;
+  justify-content: space-between;
+  min-height: 32px;
+  font-size: clamp(16px, 1.27vw, 24px);
+}
+.legend .name {
+  color: var(--blue);
+  gap: 9px;
+}
+section + section .name,
+#total {
+  color: var(--violet);
+}
+.legend .key,
+#slope:before {
+  content: '';
+  display: inline-block;
+  height: 3px;
+  width: 23px;
+  background: currentColor;
+  border-radius: 6px;
+}
+#bounds,
+#total,
+#slope {
+  white-space: nowrap;
+  font:
+    500 clamp(17px, 1.4vw, 27px) KaTeX_Main,
+    serif;
+}
+#bounds {
+  font-size: clamp(16px, 1.23vw, 23px);
+}
+#bounds .hi,
+#numbers .hi {
+  color: var(--warm);
+}
+#bounds .lo,
+#numbers .lo {
+  color: var(--teal);
+}
+#bounds span + span {
+  margin-left: 1em;
+}
+.drawing {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.drawing svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.drawing text {
+  font:
+    clamp(13px, 1vw, 18px) KaTeX_Main,
+    serif;
+  fill: #53646a;
+  paint-order: stroke;
+  stroke: #fcfbf7;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.drawing .variable {
+  font-family: KaTeX_Math, serif;
+  font-style: italic;
+  font-size: 17px;
+}
+.drawing path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.drawing .grid {
+  stroke: #dfe5e2;
+}
+.drawing .axis {
+  stroke: #819493;
+  stroke-width: 1.1;
+}
+.drawing .curve {
+  stroke: var(--blue);
+  stroke-width: 2.7;
+}
+#accumulation .curve {
+  stroke: var(--violet);
+}
+.drawing .gain {
+  fill: #38a893;
+  fill-opacity: 0.35;
+}
+.drawing .loss {
+  fill: #e97467;
+  fill-opacity: 0.38;
+}
+.drawing .increment,
+.drawing .retreat {
+  fill: #ec8d2a;
+  fill-opacity: 0.64;
+}
+.drawing .retreat {
+  fill: #23a7a0;
+}
+.drawing .plus,
+.drawing .minus {
+  fill: var(--gain);
+  font-size: 19px;
+  stroke-width: 0;
+  font-weight: bold;
+}
+.drawing .minus {
+  fill: var(--negative);
+}
+.drawing .secant,
+.drawing .primitive {
+  stroke: #2274ac;
+  stroke-width: 2.4;
+  stroke-dasharray: 7 5;
+}
+.drawing .tangent {
+  stroke: var(--orange);
+  stroke-width: 2.4;
+}
+.drawing .change {
+  stroke: #316c9f;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+.drawing .upper {
+  color: var(--orange);
+}
+.drawing .fixed {
+  color: #55646a;
+}
+.drawing .lower {
+  color: var(--teal);
+}
+.drawing .second {
+  color: #2775b2;
+}
+.drawing .guide,
+.drawing .height,
+.drawing .velocity {
+  stroke: currentColor;
+  stroke-width: 2.3;
+}
+.drawing .guide {
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+  opacity: 0.75;
+}
+.drawing .velocity {
+  stroke-width: 2.8;
+}
+.drawing circle {
+  fill: currentColor;
+  stroke: #fffefa;
+  stroke-width: 1.8;
+}
+.drawing circle.anchor {
+  fill: #fffefa;
+  stroke: var(--violet);
+}
+#controls {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  padding-block: clamp(10px, 1.8vh, 24px);
+}
+#slope {
+  color: var(--warm);
+  gap: 9px;
+}
+#marks {
+  gap: clamp(4px, 0.45vw, 10px);
+}
+#marks button {
+  min-width: clamp(38px, 3vw, 59px);
+  padding-inline: 7px;
+  height: 33px;
+  color: #325860;
+  font-size: clamp(15px, 1.2vw, 22px);
+  font-family: KaTeX_Main, serif;
+  border: 1px solid var(--line);
+}
+#marks button[aria-pressed='true'],
+#settings button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--teal);
+  border-color: #91b9b1;
+}
+.slider label {
+  width: 3.5em;
+}
+.slider output {
+  width: 5.6em;
+}
+#where {
+  --c: var(--orange);
+}
+#step {
+  --c: var(--blue);
+}
+#stepRow #shrinkBtn {
+  background: #e4f0fa;
+  color: var(--blue);
+}
+#stepValue {
+  color: var(--blue);
+}
+#questions {
+  display: flex;
+  flex-direction: column;
+}
+#questions .subrow {
+  gap: 5px;
+}
+#questions button {
+  height: 35px;
+  flex: 1;
+  font-size: 15px;
+  border-radius: 6px;
+}
+#settings:empty {
+  display: none;
+}
+#settings {
+  display: grid;
+  gap: 10px;
+  font-size: clamp(14px, 1.08vw, 20px);
+}
+#settings .row {
+  gap: 6px;
+  justify-content: space-between;
+}
+#settings .row button {
+  padding: 6px 7px;
+  border: 1px solid var(--line);
+  font-size: 0.92em;
+  flex: 1;
+}
+#settings .row input {
+  min-width: 50px;
+}
+#settings output {
+  width: 3.3em;
+  text-align: right;
+  color: var(--teal);
+}
+#settings small {
+  font-size: 0.94em;
+  color: #53676b;
+  line-height: 1.5;
+}
+#cells {
+  display: grid;
+  gap: 3px;
+  align-items: center;
+}
+#cells > span {
+  font:
+    italic 16px KaTeX_Main,
+    serif;
+  color: var(--mute);
+}
+#cells button {
+  font-size: 16px;
+  font-family: KaTeX_Main, serif;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  color: var(--teal);
+}
+#cells .answerCell {
+  min-height: 43px;
+  border: 0;
+  background: #f1f4ef;
+}
+#derive {
+  gap: clamp(7px, 1.65vh, 18px);
+  grid-template-columns: minmax(0, 1fr);
+}
+#caption {
+  font-weight: 600;
+  font-size: clamp(16px, 1.21vw, 21px);
+}
+#principle,
+#numbers,
+#solution {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+#numbers {
+  color: var(--ink);
+  font-size: 0.97em;
+  font-family: KaTeX_Main, serif;
+}
+#numbers .entry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+  white-space: nowrap;
+}
+#numbers .entry span {
+  font:
+    500 0.83em 'Helvetica Neue',
+    'PingFang SC',
+    sans-serif;
+  color: var(--mute);
+}
+#numbers .entry strong {
+  font-weight: 500;
+}
+#numbers .entry strong.gain {
+  color: var(--gain);
+}
+#numbers .entry strong.loss {
+  color: var(--negative);
+}
+#numbers .entry strong.line {
+  color: var(--blue);
+}
+#numbers .entry:last-child {
+  border-top: 1px dashed #d3d8d6;
+  padding-top: 6px;
+}
+#principle,
+#solution .eq:last-child {
+  color: var(--teal);
+}
+#hint {
+  line-height: 1.65;
+}
+.eq {
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.answer {
+  margin-top: auto;
+}
+#solution {
+  gap: 10px;
+}
+@media (max-height: 750px) and (min-width: 901px) {
+  aside {
+    padding-block: 14px;
+    gap: 10px;
+  }
+  #questions button {
+    height: 30px;
+  }
+  #derive {
+    gap: 8px;
+    padding-top: 10px;
+  }
+  #scene .scenehead {
+    margin-bottom: 4px;
+  }
+  #hint {
+    font-size: 14px;
+  }
+  #settings {
+    gap: 5px;
+  }
+}
+@media (max-width: 1160px) {
+  #title {
+    font-size: 21px;
+  }
+  #scene #modes button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  #scene .scenehead .tools {
+    gap: 1px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1055px) {
+  #scene .title {
+    max-width: 240px;
+  }
+  #title {
+    font-size: 19px;
+  }
+  #scene .tools button[data-icon] {
+    width: 29px;
+  }
+  #scene #modes button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 900px) {
+  aside {
+    display: flex;
+    overflow: visible;
+  }
+  #derive {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  #stage {
+    min-height: 565px;
+  }
+  .answer {
+    margin-top: 0;
+  }
+}
+@media (max-width: 660px) {
+  #chapters button span {
+    font-size: 12px;
+  }
+  #chapters {
+    gap: 14px;
+  }
+  #scene .scenehead {
+    align-items: stretch;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  #scene .title {
+    gap: 8px;
+  }
+  #scene {
+    padding-top: 10px;
+  }
+  #scene .tools {
+    gap: 2px;
+  }
+  #scene #modes {
+    margin-right: auto;
+  }
+  #stage {
+    height: 78dvh;
+    min-height: 540px;
+  }
+  #controls {
+    gap: 7px;
+  }
+  #marks {
+    gap: 3px;
+  }
+  #marks button {
+    padding: 0 4px;
+    min-width: 28px;
+    height: 30px;
+    font-size: 14px;
+  }
+  #slope {
+    font-size: 16px;
+  }
+  #slope:before,
+  .legend .key {
+    display: none;
+  }
+  .drawing text {
+    font-size: 12px;
+  }
+  .legend {
+    font-size: 14px;
+    min-height: 25px;
+  }
+  #bounds,
+  #total {
+    font-size: 14px;
+  }
+  #bounds span + span {
+    margin-left: 0.6em;
+  }
+  #scene .title h1 {
+    font-size: clamp(16px, 4.75vw, 20px);
+  }
+  .charts {
+    gap: 3px;
+  }
+  .charts section + section {
+    padding-top: 3px;
+  }
+  .slider label {
+    width: 3.1em;
+  }
+  .slider output {
+    width: 4.5em;
+  }
+}
+@media (max-width: 389px) {
+  #scene #modes button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #scene .tools button[data-icon] {
+    width: 28px;
+  }
+  #marks button {
+    font-size: 13px;
+    min-width: 24px;
+    padding: 0 3px;
+  }
+  #slope {
+    font-size: 14px;
+  }
+  .legend {
+    font-size: 13px;
+  }
+  #bounds,
+  #total {
+    font-size: 13px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #stage {
+    height: calc(100dvh - var(--head));
+  }
+  body.focus #scene {
+    padding-block: 3px;
+  }
+  body.focus .scenehead {
+    flex-direction: row;
+    align-items: center;
+  }
+  body.focus #title {
+    font-size: 16px;
+  }
+  body.focus #num,
+  body.focus .modebar {
+    display: none;
+  }
+  body.focus .legend {
+    font-size: 13px;
+    min-height: 20px;
+  }
+  body.focus #controls {
+    padding-block: 3px;
+    gap: 2px;
+  }
+  body.focus #stepRow {
+    grid-column: auto;
+  }
+  body.focus #controls:has(#stepRow:not([hidden])) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Keep math typesetting scoped to the scrollable handout. */
+aside,
+.answer,
+#solution {
+  position: relative;
+}
+@media (min-width: 901px) {
+  body {
+    overflow: hidden;
+  }
+}
+.charts section + section .legend .name {
+  color: var(--violet);
+}
+.legend .name {
+  min-width: 0;
+  white-space: nowrap;
+}
+#principle .eq + .eq {
+  color: #4b5d6c;
+  font-size: 0.91em;
+}
+#numbers .entry strong {
+  font-variant-numeric: tabular-nums;
+}
+#cells .answerCell {
+  font-size: 17px;
+}
+@media (max-width: 440px) {
+  #bounds span + span {
+    margin-left: 0.35em;
+  }
+  #numbers .entry {
+    font-size: 0.94em;
+  }
+  #marks button .katex {
+    font-size: 1em;
+  }
+  .slider output {
+    width: 5.2em;
+  }
+}
+
+@media (min-width: 901px) {
+  body.focus .legend {
+    font-size: clamp(20px, 1.65vw, 30px);
+  }
+  body.focus .drawing text {
+    font-size: clamp(15px, 1.2vw, 20px);
+  }
+  body.focus #total,
+  body.focus #bounds,
+  body.focus #slope {
+    font-size: clamp(19px, 1.65vw, 30px);
+  }
+  body.focus #controls {
+    font-size: 18px;
+  }
+}
