@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const controls = document.createElement('script');
-  controls.src = new URL('viewer-controls.js?v=bc10-labs-1', document.currentScript.src).href;
+  controls.src = new URL('viewer-controls.js?v=bc456-labs-1', document.currentScript.src).href;
   document.head.append(controls);
   const { topic, groups, pages } = JSON.parse(document.getElementById('sheet-data').textContent);
   const byId = id => document.getElementById(id);

@@ -64,6 +64,39 @@
   document.body.dataset.edition = long ? 'long' : 'standard';
   const key = document.body.dataset.edition + '/' + topic.dataset.lessonNumber;
   const labs = {
+    integral: {
+      name: '积分实验室', demo: '积分与累积演示',
+      lessons: [
+        'long/7.1', 'long/7.2', 'long/8.1', 'long/8.2', 'long/8.3',
+        'standard/6.1', 'standard/6.2', 'standard/6.3', 'standard/6.5', 'standard/6.6',
+        'standard/6.7', 'standard/6.13'
+      ]
+    },
+    analysis: {
+      name: '导数与函数分析实验室', demo: '导数与函数分析演示',
+      lessons: [
+        'long/2.1', 'long/2.2', 'long/2.3', 'long/5.1', 'long/5.2',
+        'long/5.3', 'standard/2.1', 'standard/2.2', 'standard/2.3', 'standard/2.4',
+        'standard/5.1', 'standard/5.2', 'standard/5.3', 'standard/5.4', 'standard/5.5',
+        'standard/5.6', 'standard/5.7', 'standard/5.8', 'standard/5.9'
+      ]
+    },
+    limit: {
+      name: '极限与连续实验室', demo: '极限与连续演示',
+      lessons: [
+        'long/1.1', 'long/1.2', 'long/1.3', 'long/1.4', 'standard/1.1',
+        'standard/1.2', 'standard/1.3', 'standard/1.4', 'standard/1.5', 'standard/1.6',
+        'standard/1.7', 'standard/1.8', 'standard/1.9', 'standard/1.10', 'standard/1.11',
+        'standard/1.12', 'standard/1.13', 'standard/1.14', 'standard/1.15', 'standard/1.16'
+      ]
+    },
+    applied: {
+      name: '导数应用实验室', demo: '导数应用演示',
+      lessons: [
+        'long/6.1', 'long/6.2', 'long/6.3', 'standard/3.2', 'standard/4.4',
+        'standard/4.5', 'standard/5.10', 'standard/5.11', 'standard/5.12'
+      ]
+    },
     sequence: {
       name: '数列与级数实验室', demo: '数列与部分和演示',
       lessons: ['standard/10.1', 'standard/10.2', 'standard/10.3', 'standard/10.4', 'standard/10.5']
@@ -148,6 +181,8 @@
   const heightParts = ['2(a) · 平均高度', '2(b) · 平均速度'];
   const rateParts = ['3(a) · r 的平均值', '3(b) · r 的平均变化率'];
   const labParts = {
+    'standard/3.2/8': ['第 4 题 · 水平切线', '第 5 题 · 竖直切线'],
+    'standard/5.11/4': ['3(a) · 最右位置', '3(b) · 最大速率'],
     'standard/10.1/1': ['回顾 · 前五项', '数列 · 项与下标'],
     'standard/10.2/5': ['第 1 题 · 等比级数', '第 2 题 · 等比级数'],
     'standard/10.3/3': ['第 1 题 · 有理式', '第 2 题 · 等比项'],

@@ -1,0 +1,299 @@
+#lessons,
+#settings:not(:empty),
+#questions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+#questions {
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+}
+#settings:not(:empty) {
+  grid-template-columns: repeat(auto-fit, minmax(3.4em, 1fr));
+}
+#lessons button,
+#settings button {
+  padding: 5px 1px;
+  font-size: clamp(13px, 1.04vw, 17px);
+  border: 1px solid var(--line);
+  height: 34px;
+}
+#lessons button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--teal);
+  border-color: #91b9b1;
+}
+#questions button {
+  font-size: clamp(14px, 1.1vw, 17px);
+  height: 34px;
+}
+#bounds span + span {
+  margin-left: 0;
+}
+#bounds,
+#total,
+#slope {
+  font-variant-numeric: tabular-nums;
+}
+#bounds,
+#total {
+  font-size: clamp(15px, 1.36vw, 24px);
+}
+#legend {
+  padding-top: 2px;
+}
+#charts {
+  overflow: hidden;
+}
+#charts .legend .name {
+  font-size: clamp(15px, 1.38vw, 24px);
+}
+#charts.side .legend {
+  gap: 1px;
+}
+#charts.side .legend .name {
+  min-height: 34px;
+}
+#charts.side #bounds,
+#charts.side #total {
+  font-size: clamp(16px, 1.31vw, 23px);
+}
+#charts.split:not(.side) {
+  grid-template-rows: 1fr 1fr;
+}
+#charts.split:not(.side) .legend {
+  min-height: 30px;
+}
+#charts.split:not(.side) .legend .name {
+  flex: 1;
+  min-width: 0;
+}
+#charts .legend .name span,
+#charts .legend .name i {
+  flex-shrink: 0;
+}
+#plot .touch,
+#accumulation .touch {
+  stroke: var(--orange);
+  stroke-width: 2.4;
+}
+.drawing .quadratic {
+  stroke: var(--teal);
+  stroke-width: 2.1;
+  stroke-dasharray: 6 5;
+}
+.drawing .underCurve {
+  stroke: #8daabe;
+  stroke-width: 2.5;
+}
+.drawing .faint {
+  stroke: #ebefea;
+  stroke-width: 1;
+}
+.drawing .markguide {
+  stroke: #b8c6bf;
+  stroke-dasharray: 4 4;
+}
+.drawing .road,
+.drawing .post {
+  stroke: #bbc6c2;
+  stroke-width: 5;
+}
+.drawing .post {
+  stroke: #657678;
+}
+.drawing .rim,
+.drawing .sheet,
+.drawing .water,
+.drawing .surface,
+.drawing .bottom,
+.drawing .frontface,
+.drawing .backface,
+.drawing .band,
+.drawing .edge,
+.drawing .cut,
+.drawing .solid,
+.drawing .rod {
+  stroke: var(--blue);
+  stroke-width: 1.6;
+}
+.drawing .rim {
+  stroke: #8aa1aa;
+}
+.drawing .rod {
+  stroke-width: 3;
+}
+.drawing .sheet {
+  fill: #dcebf1;
+}
+.drawing .water {
+  fill: #8ec4de;
+  fill-opacity: 0.72;
+}
+.drawing .surface {
+  fill: #abdfe6;
+}
+.drawing .bottom {
+  fill: #6999b2;
+}
+.drawing .frontface {
+  fill: #d5e9ed;
+  fill-opacity: 0.92;
+}
+.drawing .backface {
+  fill: #afd0df;
+}
+.drawing .band {
+  fill: #86beaa;
+  stroke: var(--teal);
+}
+.drawing .edge,
+.drawing .cut,
+.drawing .solid {
+  fill: #ffd1ab;
+  stroke: var(--orange);
+}
+.drawing .solid {
+  fill: var(--orange);
+}
+.drawing .cut {
+  fill-opacity: 0.44;
+  stroke-dasharray: 5 4;
+}
+.drawing .dim,
+.drawing .hot {
+  font-size: clamp(14px, 1.3vw, 23px);
+  fill: var(--ink);
+  stroke-width: 4px;
+}
+.drawing .hot {
+  fill: var(--orange);
+}
+#plot {
+  cursor: grab;
+}
+#plot:active {
+  cursor: grabbing;
+}
+#controls .slider output {
+  width: 6em;
+}
+#marks {
+  flex-wrap: wrap;
+}
+#slope {
+  font-size: clamp(16px, 1.34vw, 24px);
+}
+@media (max-width: 1160px) {
+  #chapters {
+    gap: 16px;
+  }
+  #scene .scenehead #title {
+    font-size: 18px;
+  }
+  #marks button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  #chapters button {
+    font-size: 16px;
+  }
+}
+@media (max-width: 740px) {
+  #chapters button {
+    font-size: 14px;
+  }
+  #chapters {
+    gap: 12px;
+  }
+}
+@media (max-width: 660px) {
+  #scene .scenehead #title {
+    font-size: clamp(15px, 4.3vw, 18px);
+  }
+  #stage {
+    min-height: 600px;
+    height: 84dvh;
+  }
+  #legend {
+    font-size: 12px;
+  }
+  #slope {
+    font-size: 14px;
+  }
+  #marks button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #bounds,
+  #total,
+  .drawing .dim,
+  .drawing .hot {
+    font-size: 14px;
+  }
+  #chapters {
+    gap: 10px;
+  }
+  #chapters button {
+    font-size: 14px;
+  }
+  #controls .slider output {
+    width: 5.6em;
+  }
+  .drawing text {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 450px) {
+  #controls .modebar {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  #slope {
+    margin-left: auto;
+  }
+  #chapters button {
+    font-size: 13px;
+  }
+  #chapters {
+    gap: 7px;
+  }
+  #controls .slider label {
+    width: 2.8em;
+  }
+}
+@media (max-width: 360px) {
+  #chapters button {
+    font-size: 12px;
+  }
+  #chapters {
+    gap: 5px;
+  }
+  #scene .title #num {
+    font-size: 10px;
+  }
+  #scene .scenehead #title {
+    font-size: 14px;
+  }
+  #marks button {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #slope {
+    display: none;
+  }
+  body.focus #charts.side .legend .name {
+    min-height: 18px;
+    font-size: 13px;
+  }
+  body.focus #charts.side .legend {
+    flex-direction: row;
+    align-items: center;
+  }
+  body.focus #charts.side #bounds,
+  body.focus #charts.side #total {
+    font-size: 12px;
+  }
+}

@@ -1,9 +1,23 @@
 (() => {
   const controls = document.createElement('script');
-  controls.src = new URL('viewer-controls.js?v=bc10-labs-1', document.currentScript.src).href;
+  controls.src = new URL('viewer-controls.js?v=bc456-labs-1', document.currentScript.src).href;
   document.head.append(controls);
   document.querySelectorAll('.slide .source-page').forEach(line => line.remove());
   const slides = [...document.querySelectorAll('.slide')];
+  // The five original decks predate data-question. A worksheet group can span several slides.
+  const earlyDeck = location.pathname.match(/\/unit-1-notes\/(1\.[1-5])-lesson\.html$/);
+  if (earlyDeck) {
+    const questions = {
+      '1.1': [1, 2, 2, 3, 4, 5, 6],
+      '1.2': [1, 2, 3, 4, 5, 6, 7, 8],
+      '1.3': [1, 2, 3, 4, 5, 6, 6],
+      '1.4': [1, 2, 3, 4, 4, 5, 5],
+      '1.5': [1, 1, 2, 3, 4, 5, 6, 6]
+    }[earlyDeck[1]];
+    slides.forEach((slide, i) => {
+      if (!slide.dataset.question && questions[i]) slide.dataset.question = questions[i];
+    });
+  }
   const stage = document.getElementById('stage');
   const picker = document.getElementById('pageChoice');
   const counter = document.getElementById('counter');

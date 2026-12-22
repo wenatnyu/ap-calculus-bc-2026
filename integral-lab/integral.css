@@ -1,0 +1,444 @@
+#charts {
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+}
+#charts.split {
+  grid-template-rows: 1fr 1fr;
+}
+#charts .legend .name {
+  min-width: 0;
+}
+#charts .legend .name .katex {
+  white-space: nowrap;
+}
+#charts .legend #bounds,
+#charts .legend #total {
+  flex-shrink: 0;
+}
+#charts .legend #bounds {
+  color: var(--teal);
+}
+#charts .legend #total {
+  color: var(--warm);
+}
+#legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 21px;
+  min-height: 34px;
+  flex-wrap: wrap;
+  font-size: clamp(14px, 1.1vw, 19px);
+  color: var(--mute);
+  padding-block: 6px;
+}
+#legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#legend span:before {
+  content: '';
+  height: 3px;
+  width: 20px;
+  background: var(--tone);
+  border-radius: 2px;
+}
+#legend .tone:before {
+  height: 11px;
+  width: 11px;
+  background: #49b89f;
+}
+#slope:before {
+  display: none;
+}
+#marks button {
+  padding-inline: 11px;
+  font:
+    500 clamp(14px, 1.08vw, 18px) 'PingFang SC',
+    sans-serif;
+}
+#marks button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+#numbers strong {
+  color: var(--teal);
+}
+#numbers .entry:last-child strong {
+  color: var(--warm);
+}
+#derive {
+  gap: clamp(7px, 1.35vh, 16px);
+}
+#solution {
+  padding-top: 5px;
+}
+#questions .subrow button {
+  font-size: clamp(13px, 1.05vw, 17px);
+}
+#caption {
+  font-size: clamp(16px, 1.25vw, 22px);
+}
+#scene .scenehead {
+  margin-bottom: 6px;
+}
+#controls .slider label {
+  width: 4.2em;
+}
+#controls .slider output {
+  width: 4.8em;
+}
+@media (min-width: 901px) and (max-width: 1160px) {
+  #scene #title {
+    font-size: 18px;
+  }
+  #scene .tools #modes button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #scene .tools button[data-icon] {
+    width: 30px;
+  }
+  #marks button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  #legend {
+    font-size: 13px;
+    gap: 6px 12px;
+  }
+}
+@media (max-width: 660px) {
+  #scene .title h1 {
+    font-size: clamp(15px, 4.35vw, 19px);
+  }
+  #scene .title #num {
+    font-size: 12px;
+  }
+  #legend {
+    gap: 4px 9px;
+    min-height: 25px;
+    font-size: 12px;
+  }
+  #legend span {
+    gap: 3px;
+  }
+  #legend span:before {
+    width: 13px;
+  }
+  #marks button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #slope {
+    font-size: 14px;
+  }
+  #chapters button {
+    gap: 4px;
+  }
+}
+@media (max-width: 420px) {
+  #chapters button:not([aria-pressed='true']) span {
+    display: none;
+  }
+  #marks button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  #slope {
+    font-size: 13px;
+  }
+  #legend {
+    font-size: 11px;
+  }
+  #scene .tools #modes button {
+    padding-inline: 6px;
+  }
+  .modebar {
+    gap: 3px;
+  }
+  .legend {
+    gap: 4px;
+  }
+  .legend #bounds,
+  .legend #total {
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  #chapters button span {
+    display: none;
+  }
+  #marks button {
+    padding-inline: 3px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #stage {
+    min-height: 0;
+  }
+  body.focus #scene .scenehead {
+    margin-bottom: 2px;
+  }
+  body.focus #legend {
+    display: none;
+  }
+  body.focus .modebar {
+    display: flex;
+  }
+  body.focus #marks button {
+    height: 22px;
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  body.focus #controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  body.focus .slider {
+    flex: 1;
+  }
+  body.focus #slope {
+    font-size: 13px;
+  }
+}
+
+#chapters {
+  gap: clamp(10px, 2vw, 34px);
+}
+#chapter {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--teal);
+  font: inherit;
+  font-size: clamp(14px, 1.11vw, 19px);
+  padding: 6px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+}
+#questions .subrow {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+#settings .row button {
+  min-width: 0;
+}
+#settings .row output {
+  width: 4em;
+}
+#settings .row input {
+  flex: 1;
+}
+#marks {
+  flex-wrap: wrap;
+}
+#slope {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#solution {
+  font-size: clamp(14px, 1.07vw, 19px);
+  line-height: 1.75;
+}
+#solution .katex {
+  max-width: 100%;
+  display: inline-block;
+  vertical-align: middle;
+  overflow: auto hidden;
+  padding: 4px 0;
+}
+#solution .katex .katex-html {
+  white-space: normal;
+}
+#solution .katex .base {
+  white-space: nowrap;
+}
+#charts .drawing .probe {
+  stroke: var(--orange);
+  stroke-width: 1.45;
+  stroke-dasharray: 4 4;
+}
+#charts .drawing .cell {
+  stroke-width: 1.25;
+}
+#charts .drawing .cell.regular {
+  stroke: #128774;
+  fill: #40ac94;
+  fill-opacity: 0.2;
+}
+#charts .drawing .cell.active {
+  stroke: #c75417;
+  fill: #ec8d2a;
+  stroke-width: 2;
+  fill-opacity: 0.34;
+}
+#charts .drawing .cell.muted {
+  stroke: #b8c5bf;
+  fill: #eff1ed;
+  stroke-dasharray: 4 5;
+  fill-opacity: 0.5;
+}
+#charts .drawing .errorBand {
+  fill: #d9875a;
+  fill-opacity: 0.42;
+}
+#charts .drawing .pivot {
+  color: var(--teal);
+}
+#charts .drawing .pick {
+  color: var(--orange);
+}
+#charts .drawing .tag {
+  fill: var(--orange);
+  font-size: 16px;
+  font-weight: 600;
+}
+#charts .drawing .dataPoint {
+  color: var(--blue);
+}
+#charts .drawing .dataLabel {
+  fill: var(--blue);
+  font-size: 16px;
+  font-weight: 600;
+}
+#charts .drawing .boundary {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+#charts .drawing .heightNow {
+  stroke: var(--orange);
+  stroke-width: 2.5;
+}
+#charts .drawing .oriented {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+#charts .drawing .openEnd {
+  fill: #fffefa;
+  stroke: var(--blue);
+}
+#charts .drawing .folded {
+  stroke: var(--teal);
+  stroke-dasharray: 4 4;
+  stroke-width: 2.1;
+}
+#charts .drawing .aux {
+  stroke: #92a1a2;
+  stroke-dasharray: 6 5;
+  stroke-width: 1.8;
+}
+#charts .drawing .target {
+  fill: transparent;
+  stroke: var(--teal);
+  stroke-width: 2.2;
+}
+#charts .drawing .divider {
+  stroke: var(--teal);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 5;
+}
+#charts .drawing .dividerPoint {
+  color: var(--teal);
+}
+#charts .drawing .limitLine {
+  stroke: var(--orange);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+#charts .drawing .asymptote {
+  stroke: var(--negative);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 4;
+}
+#charts .drawing .minusCurve {
+  stroke: var(--negative);
+  stroke-width: 2.7;
+}
+#charts .drawing .negativeDot {
+  color: var(--negative);
+}
+@media (max-width: 1100px) {
+  #chapters {
+    gap: 12px;
+  }
+  #scene .title h1 {
+    font-size: 18px;
+  }
+  #scene #modes button {
+    padding-inline: 6px;
+  }
+  #controls #marks button {
+    min-width: 29px;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 680px) {
+  #chapter {
+    flex: 1;
+    font-size: 13px;
+    max-width: 185px;
+  }
+  #chapters {
+    gap: 10px;
+  }
+  #scene .title h1 {
+    font-size: clamp(15px, 4vw, 19px);
+  }
+  #controls .modebar {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #controls #marks button {
+    min-width: 25px;
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  #slope {
+    margin-left: auto;
+  }
+  #marks {
+    gap: 3px;
+  }
+}
+@media (max-width: 370px) {
+  #chapters button {
+    font-size: 13px;
+  }
+  #controls #marks button {
+    font-size: 12px;
+    min-width: 23px;
+    padding-inline: 4px;
+  }
+  #settings .row button {
+    padding: 6px 3px;
+  }
+}
+
+#solution > div {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#chapters {
+  min-width: 0;
+}
+@media (max-width: 415px) {
+  header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #chapters {
+    width: 100%;
+  }
+  #chapter {
+    padding-inline: 4px;
+  }
+}
+@media (min-width: 416px) and (max-width: 660px) {
+  header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
