@@ -1,0 +1,377 @@
+#chapters {
+  gap: clamp(12px, 2vw, 38px);
+}
+#charts {
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+}
+#scene .scenehead {
+  margin-bottom: 7px;
+}
+#scene .title {
+  min-width: 0;
+}
+#plot {
+  cursor: crosshair;
+}
+#plot:active {
+  cursor: grabbing;
+}
+#plot .field path {
+  stroke-width: 1.9;
+}
+#plot .field .p0 {
+  stroke: #437881;
+}
+#plot .field .p1 {
+  stroke: #63758c;
+}
+#plot .field .p2 {
+  stroke: #10846f;
+}
+#plot .field {
+  opacity: 0.67;
+}
+#plot .field.main {
+  opacity: 0.94;
+}
+#plot .field.muted {
+  opacity: 0.3;
+}
+#plot .field.coarse path {
+  stroke-width: 2.8;
+}
+#plot .field .p3 {
+  stroke: var(--violet);
+  stroke-width: 2;
+  opacity: 0.86;
+}
+#plot .curve,
+#plot .approx {
+  stroke-width: 3.3;
+}
+#plot .family {
+  stroke: #138778;
+  stroke-width: 1.9;
+  opacity: 0.65;
+}
+#plot .sibling,
+#plot .trial {
+  stroke: var(--violet);
+  stroke-width: 2.8;
+}
+#plot .other {
+  color: var(--violet);
+}
+#plot .tag {
+  font:
+    italic bold 18px KaTeX_Math,
+    serif;
+  fill: var(--ink);
+  stroke-width: 5;
+}
+#plot .approx,
+#plot .next {
+  stroke: var(--orange);
+}
+#plot .error {
+  stroke: var(--violet);
+  stroke-width: 2.3;
+}
+#plot .next {
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+#plot .level {
+  stroke: var(--teal);
+  stroke-dasharray: 7 5;
+  stroke-width: 2.2;
+}
+#plot .forbidden {
+  stroke: #ac393a;
+  stroke-dasharray: 4 5;
+  stroke-width: 1.8;
+}
+#plot .excluded {
+  stroke: #ac393a;
+  stroke-width: 2.5;
+  fill: #fffefa;
+}
+#plot .tangent {
+  stroke-width: 2.8;
+}
+#bounds {
+  color: var(--teal);
+}
+#legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 22px;
+  min-height: 35px;
+  font-size: clamp(14px, 1.12vw, 20px);
+  color: var(--mute);
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+#legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#legend span:before {
+  content: '';
+  height: 3px;
+  width: 18px;
+  border-radius: 4px;
+  background: var(--key);
+}
+#marks button {
+  font:
+    500 clamp(14px, 1.08vw, 20px) 'PingFang SC',
+    sans-serif;
+  padding-inline: 12px;
+}
+#marks button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+#slope:before {
+  display: none;
+}
+#controls .slider label {
+  width: 4.5em;
+}
+#settings {
+  gap: 3px;
+}
+#settings input {
+  height: 30px;
+}
+#settings .row label {
+  min-width: 5em;
+}
+#trial {
+  color: var(--violet);
+  text-align: center;
+  font-size: 1.05em;
+}
+#compare {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+#derive {
+  gap: clamp(6px, 1.23vh, 16px);
+}
+#hint {
+  line-height: 1.62;
+}
+#solution p {
+  font:
+    500 0.86em/1.6 'PingFang SC',
+    sans-serif;
+  color: var(--mute);
+  white-space: normal;
+}
+#solution {
+  padding-block: 4px;
+}
+#table {
+  overflow-y: auto;
+  max-height: clamp(90px, 20vh, 235px);
+  scrollbar-width: thin;
+}
+#table table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+  font:
+    500 clamp(14px, 1.16vw, 20px) KaTeX_Main,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+#table th {
+  position: sticky;
+  top: 0;
+  background: #fffefa;
+  font-weight: 500;
+  color: var(--mute);
+}
+#table td,
+#table th {
+  padding: 3px 0;
+}
+#table td {
+  border-top: 1px solid var(--line);
+}
+#table tr.current {
+  background: #e4f1ed;
+  color: #086961;
+}
+#table tbody tr {
+  cursor: pointer;
+}
+#table tbody tr:hover {
+  background: #f0eee4;
+}
+#questions .subrow {
+  gap: 4px;
+}
+#questions .subrow button {
+  font-size: 14px;
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  #scene .scenehead #title {
+    font-size: 18px;
+  }
+  #scene .tools button[data-icon] {
+    width: 30px;
+  }
+  #scene #modes button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #marks button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 920px) {
+  #chapters button span {
+    display: none;
+  }
+  #chapters button[data-topic='10.1'] span {
+    display: inline;
+    font-size: 13px;
+  }
+}
+@media (max-width: 660px) {
+  #chapters {
+    gap: 14px;
+  }
+  #legend {
+    font-size: 12px;
+    gap: 8px 13px;
+    min-height: 25px;
+    padding: 5px 0;
+  }
+  #legend span {
+    gap: 3px;
+  }
+  #legend span:before {
+    width: 14px;
+  }
+  #marks button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  #slope {
+    font-size: 15px;
+  }
+  #bounds {
+    font-size: 14px;
+  }
+  #scene .title h1 {
+    font-size: clamp(16px, 4.48vw, 19px);
+  }
+  #scene .title {
+    flex-wrap: wrap;
+  }
+  #scene .scenehead {
+    margin-bottom: 3px;
+  }
+  #table {
+    max-height: 250px;
+  }
+}
+@media (max-width: 470px) {
+  #chapters button[data-topic='10.1'] span {
+    display: none;
+  }
+  #marks button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 390px) {
+  #legend {
+    font-size: 11px;
+    gap: 5px 7px;
+  }
+  #chapters {
+    gap: 10px;
+  }
+  .modebar {
+    gap: 3px;
+  }
+  #slope,
+  #bounds {
+    font-size: 13px;
+  }
+  .legend {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #marks button {
+    padding-inline: 4px;
+  }
+  #questions .subrow button {
+    font-size: 13px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #legend {
+    display: none;
+  }
+  body.focus .modebar {
+    display: flex;
+    grid-column: auto;
+  }
+  body.focus #marks button {
+    height: 22px;
+  }
+  body.focus .modebar,
+  .focus #slope {
+    font-size: 13px;
+  }
+  body.focus #controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  body.focus .slider {
+    flex: 1;
+  }
+  body.focus #scene .scenehead {
+    margin-bottom: 2px;
+  }
+  body.focus #scene,
+  body.focus #stage {
+    min-height: 0;
+  }
+}
+#scaleBtn {
+  font:
+    600 14px KaTeX_Main,
+    serif;
+  width: 38px;
+  height: 36px;
+}
+#scaleBtn[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--teal);
+}
+#modes button {
+  transition: none;
+}
+@media (max-width: 1120px) {
+  #scaleBtn {
+    width: 32px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 660px) {
+  #scaleBtn {
+    height: 30px;
+  }
+}

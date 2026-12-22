@@ -1,0 +1,236 @@
+#chapters {
+  gap: clamp(15px, 2.1vw, 45px);
+}
+#charts {
+  min-width: 0;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+#scene .scenehead {
+  margin-bottom: 6px;
+}
+#image .curve {
+  stroke: var(--violet);
+}
+.drawing .direction {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+.drawing .component {
+  stroke: var(--violet);
+  stroke-dasharray: 5 5;
+  stroke-width: 2;
+}
+.drawing .split {
+  fill: var(--violet);
+  fill-opacity: 0.22;
+}
+#legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.6vw, 30px);
+  color: var(--mute);
+  font-size: clamp(14px, 1.12vw, 21px);
+  padding: 4px 0;
+}
+#legend .key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#legend .key::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #40ab94;
+}
+#legend .neg::before {
+  background: #e97467;
+}
+#legend .line::before {
+  background: var(--orange);
+  width: 20px;
+  height: 3px;
+}
+#legendMath {
+  font-size: 1.12em;
+  color: var(--teal);
+  white-space: nowrap;
+  min-width: 0;
+}
+#ratio {
+  font:
+    500 1.12em KaTeX_Main,
+    serif;
+  color: var(--warm);
+  white-space: nowrap;
+}
+@media (max-width: 500px) {
+  #legend:has(#ratio) .line {
+    display: none;
+  }
+}
+#bounds {
+  color: var(--blue);
+}
+#marks button {
+  font-family: inherit;
+  font-size: clamp(14px, 1.05vw, 19px);
+  padding-inline: 12px;
+}
+#marks button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#slope:before {
+  display: none;
+}
+#where {
+  --c: var(--orange);
+}
+#controls .slider label {
+  width: 3.8em;
+}
+#settings {
+  gap: 3px;
+}
+#settings .row output {
+  width: 5em;
+}
+#settings input {
+  height: 29px;
+}
+#questions .subrow {
+  gap: 4px;
+}
+#questions button {
+  font-size: clamp(13px, 1vw, 19px);
+}
+#derive {
+  gap: clamp(6px, 1.35vh, 16px);
+}
+#principle {
+  gap: 6px;
+}
+#principle .eq:last-child {
+  color: var(--violet);
+}
+#numbers .entry strong {
+  color: var(--teal);
+}
+#numbers .entry:last-child strong {
+  color: var(--warm);
+}
+#solution {
+  padding-block: 3px 8px;
+}
+@media (max-width: 1055px) {
+  #chapters {
+    gap: 14px;
+  }
+  #chapters button {
+    font-size: 17px;
+    gap: 5px;
+  }
+  #chapters button span {
+    font-size: 13px;
+  }
+  #scene .scenehead #title {
+    font-size: 18px;
+  }
+}
+@media (max-width: 730px) {
+  #chapters {
+    gap: 16px;
+  }
+  #chapters button span {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  #scene .title h1 {
+    font-size: clamp(15px, 4.3vw, 19px);
+  }
+  #legend {
+    font-size: 12px;
+    gap: 12px;
+    min-height: 25px;
+    padding: 4px 0;
+  }
+  #legend .key {
+    gap: 4px;
+  }
+  #legend .key:before {
+    width: 10px;
+    height: 10px;
+  }
+  #marks button {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  #scene .scenehead {
+    margin-bottom: 4px;
+  }
+  #scene .tools {
+    height: 33px;
+  }
+  #bounds,
+  #total {
+    font-size: 14px;
+  }
+}
+@media (max-width: 400px) {
+  #marks button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #legend {
+    font-size: 11px;
+    gap: 9px;
+  }
+  #slope,
+  #bounds,
+  #total {
+    font-size: 13px;
+  }
+  #chapters {
+    gap: 15px;
+  }
+  #questions button {
+    font-size: 12px;
+  }
+  .modebar {
+    gap: 4px;
+  }
+  .legend {
+    gap: 5px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  body.focus #legend {
+    display: none;
+  }
+  body.focus .modebar {
+    display: flex;
+  }
+  body.focus #marks button {
+    height: 23px;
+  }
+  body.focus #controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+  }
+  body.focus .slider {
+    flex: 1;
+  }
+  body.focus #scene .scenehead {
+    margin-bottom: 1px;
+  }
+  body.focus #stage {
+    min-height: 300px;
+  }
+}

@@ -1,0 +1,256 @@
+#plot {
+  cursor: crosshair;
+}
+#plot .field {
+  stroke: #76918c;
+  stroke-opacity: 0.47;
+  stroke-width: 1.6;
+}
+#plot .field.strong {
+  stroke: #32607b;
+  stroke-opacity: 0.84;
+  stroke-width: 2.15;
+}
+#plot .field.light {
+  stroke-opacity: 0.22;
+}
+#plot .member {
+  stroke: #789dba;
+  stroke-width: 1.6;
+  stroke-opacity: 0.62;
+}
+#plot .curve {
+  stroke-width: 3.5;
+}
+#plot .pole,
+#plot .boundary {
+  stroke: #a2443d;
+  stroke-dasharray: 5 5;
+  stroke-width: 1.65;
+}
+#plot .boundary {
+  stroke: #408478;
+}
+#plot .forbidden {
+  stroke: #be6653;
+  stroke-dasharray: 3 6;
+  stroke-width: 2;
+}
+#plot .danger {
+  font-family: inherit;
+  font-size: 14px;
+  fill: var(--negative);
+}
+#plot .domain {
+  stroke: var(--teal);
+  stroke-width: 2.7;
+}
+#plot .open {
+  fill: #fffefa;
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+#plot .equilibrium {
+  stroke: #558474;
+  stroke-width: 1.8;
+  stroke-dasharray: 7 4;
+}
+#plot .other {
+  stroke: var(--violet);
+  stroke-width: 2.3;
+  stroke-dasharray: 7 5;
+}
+#plot .initial {
+  color: var(--teal);
+  cursor: grab;
+}
+#plot .initial:active {
+  cursor: grabbing;
+}
+#plot .point-label {
+  font:
+    600 clamp(14px, 1.25vw, 21px) KaTeX_Main,
+    serif;
+  fill: var(--teal);
+  stroke-width: 5px;
+}
+#plot .probe {
+  color: var(--orange);
+}
+#domain {
+  color: var(--teal);
+  white-space: nowrap;
+}
+#legend {
+  display: flex;
+  justify-content: center;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  min-height: 34px;
+  align-items: center;
+  color: var(--mute);
+  font-size: clamp(14px, 1.08vw, 20px);
+  padding: 6px 0;
+}
+#legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#legend span:before {
+  content: '';
+  width: 20px;
+  border-top: 3px solid var(--tone);
+}
+#legend .dashed:before {
+  border-top-style: dashed;
+}
+#legend .point:before {
+  width: 10px;
+  height: 10px;
+  background: var(--teal);
+  border: 0;
+  border-radius: 100%;
+}
+#marks button {
+  font:
+    500 clamp(14px, 1.1vw, 20px) 'PingFang SC',
+    sans-serif;
+  padding-inline: 12px;
+}
+#slope:before {
+  display: none;
+}
+#settings {
+  gap: 3px;
+}
+#settings input {
+  height: 30px;
+}
+#numbers strong {
+  color: var(--teal);
+}
+#numbers .entry:last-child strong {
+  color: var(--warm);
+}
+#derive {
+  gap: clamp(8px, 1.4vh, 18px);
+}
+#chapters {
+  gap: clamp(12px, 2vw, 44px);
+}
+#chapters button {
+  gap: 5px;
+}
+#solution {
+  padding-top: 4px;
+}
+@media (min-width: 901px) and (max-width: 1099px) {
+  #marks button {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  #title {
+    font-size: 18px;
+  }
+}
+@media (max-width: 800px) {
+  #chapters button:not([aria-pressed='true']) span {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  #chapters button span {
+    font-size: 11px;
+  }
+  #marks button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  #legend {
+    gap: 4px 10px;
+    font-size: 12px;
+    min-height: 26px;
+  }
+  #legend span {
+    gap: 4px;
+  }
+  #legend span:before {
+    width: 13px;
+  }
+  #slope {
+    font-size: 14px;
+  }
+  .legend {
+    font-size: 14px;
+  }
+  #scene .title h1 {
+    font-size: clamp(15px, 4.6vw, 20px);
+  }
+  #plot .danger {
+    font-size: 12px;
+  }
+  #controls .slider label {
+    width: 3.2em;
+  }
+}
+@media (max-width: 429px) {
+  #marks button {
+    padding-inline: 3px;
+  }
+  #marks {
+    gap: 3px;
+  }
+  .modebar {
+    gap: 4px;
+  }
+  #slope {
+    font-size: 13px;
+  }
+  #anchor {
+    display: none;
+  }
+  #legend {
+    font-size: 11px;
+  }
+  #chapters button span {
+    display: none;
+  }
+  #chapters {
+    gap: 18px;
+  }
+  #domain {
+    font-size: 12px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #legend {
+    display: none;
+  }
+  body.focus #scene .scenehead {
+    margin-bottom: 2px;
+  }
+  body.focus #controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  body.focus #controls .modebar {
+    display: flex;
+  }
+  body.focus #controls .slider {
+    flex: 1;
+    min-width: 180px;
+  }
+  body.focus #marks button {
+    height: 22px;
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  body.focus #slope {
+    font-size: 13px;
+  }
+  body.focus #anchor {
+    display: none;
+  }
+}

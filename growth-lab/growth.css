@@ -1,0 +1,265 @@
+#scene .scenehead {
+  margin-bottom: 7px;
+}
+#charts {
+  min-width: 0;
+}
+#bounds,
+#total {
+  font:
+    500 clamp(15px, 1.25vw, 23px) KaTeX_Main,
+    serif;
+}
+#bounds {
+  color: var(--blue);
+}
+#accumulation .curve {
+  stroke: var(--violet);
+}
+.drawing .capacity,
+.drawing .peak {
+  stroke: var(--teal);
+  stroke-dasharray: 7 5;
+  stroke-width: 1.65;
+}
+.drawing .peak {
+  stroke-dasharray: 3 5;
+  opacity: 0.65;
+}
+.drawing .peak-dot {
+  color: var(--teal);
+}
+.drawing .lmark {
+  font:
+    italic bold 16px KaTeX_Math,
+    serif;
+  fill: var(--teal);
+  stroke-width: 5px;
+}
+.drawing .data-point {
+  fill: #fffefa;
+  stroke: var(--teal);
+  stroke-width: 2.5;
+}
+.drawing .guide {
+  stroke-width: 2;
+}
+.drawing .tangent {
+  stroke-width: 2.8;
+}
+#legend {
+  display: flex;
+  align-items: center;
+  gap: 8px 22px;
+  justify-content: center;
+  padding: 7px 0;
+  color: var(--mute);
+  font-size: clamp(14px, 1.1vw, 19px);
+}
+#legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#legend span:before {
+  content: '';
+  width: 18px;
+  height: 3px;
+  background: var(--tone);
+  border-radius: 4px;
+}
+#slope:before {
+  display: none;
+}
+#marks button {
+  font:
+    500 clamp(14px, 1.1vw, 19px) 'PingFang SC',
+    sans-serif;
+  padding-inline: 9px;
+}
+#marks button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#settings {
+  gap: 3px;
+}
+#settings output {
+  width: 4.8em;
+}
+#settings label {
+  width: 4em;
+}
+#settings input {
+  width: 0;
+}
+#settings i {
+  font:
+    italic 1.1em KaTeX_Math,
+    serif;
+}
+#numbers .entry strong {
+  color: var(--teal);
+}
+#numbers .entry:last-child strong {
+  color: var(--warm);
+}
+#derive {
+  gap: clamp(7px, 1.25vh, 14px);
+}
+#solution {
+  padding-top: 6px;
+}
+#controls .slider output {
+  width: 6em;
+}
+#hint {
+  line-height: 1.58;
+}
+@media (max-width: 1000px) and (min-width: 901px) {
+  #scene .scenehead #title {
+    font-size: 18px;
+  }
+  #scene .tools button[data-icon] {
+    width: 30px;
+  }
+  #scene #modes button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #marks button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 660px) {
+  #legend {
+    gap: 6px 13px;
+    padding: 5px 0;
+    font-size: 12px;
+  }
+  #legend span {
+    gap: 4px;
+  }
+  #legend span:before {
+    width: 11px;
+  }
+  #bounds,
+  #total {
+    font-size: 14px;
+  }
+  #scene .title h1 {
+    font-size: clamp(16px, 4.5vw, 19px);
+  }
+  #marks button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #slope {
+    font-size: 15px;
+  }
+  #chapters button {
+    gap: 4px;
+  }
+  .drawing .lmark {
+    font-size: 13px;
+  }
+  .drawing .tangent {
+    stroke-width: 2;
+  }
+  #scene .legend {
+    min-height: 29px;
+  }
+}
+@media (max-width: 470px) {
+  #marks button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #slope {
+    font-size: 13px;
+  }
+  .modebar {
+    gap: 3px;
+  }
+}
+@media (max-width: 389px) {
+  #marks button {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+  #legend {
+    font-size: 11px;
+    gap: 5px 8px;
+  }
+  #slope,
+  #bounds,
+  #total {
+    font-size: 12px;
+  }
+  #chapters {
+    gap: 10px;
+  }
+  .legend {
+    gap: 5px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #legend {
+    display: none;
+  }
+  body.focus #scene .scenehead {
+    margin-bottom: 2px;
+  }
+  body.focus #scene .legend {
+    min-height: 20px;
+  }
+  body.focus #scene .legend .katex {
+    font-size: 0.95em;
+  }
+}
+@media (min-width: 901px) and (max-height: 539px) {
+  body:not(.focus) {
+    min-height: 404px;
+    overflow-y: auto;
+  }
+  #stage #scene {
+    padding-block: 4px;
+  }
+  #stage #scene .scenehead {
+    margin-bottom: 2px;
+  }
+  #stage #scene #num {
+    display: none;
+  }
+  #stage #scene h1 {
+    font-size: 17px;
+  }
+  #stage #scene .legend {
+    min-height: 21px;
+    font-size: 13px;
+  }
+  #stage #legend {
+    display: none;
+  }
+  #stage #controls {
+    display: flex;
+    gap: 12px;
+    padding-block: 5px;
+  }
+  #stage .modebar {
+    gap: 3px;
+  }
+  #stage #slope {
+    display: none;
+  }
+  #stage #marks button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #stage .slider {
+    flex: 1;
+    gap: 6px;
+    font-size: 13px;
+  }
+}

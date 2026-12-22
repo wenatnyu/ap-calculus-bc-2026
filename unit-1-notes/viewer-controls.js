@@ -64,6 +64,22 @@
   document.body.dataset.edition = long ? 'long' : 'standard';
   const key = document.body.dataset.edition + '/' + topic.dataset.lessonNumber;
   const labs = {
+    field: {
+      name: '斜率场与欧拉法实验室', demo: '斜率场与欧拉法演示',
+      lessons: ['long/10.1', 'standard/7.3', 'standard/7.4', 'standard/7.5']
+    },
+    substitution: {
+      name: '换元积分实验室', demo: '换元积分演示',
+      lessons: ['long/10.2', 'long/10.3', 'standard/6.9']
+    },
+    separation: {
+      name: '分离变量实验室', demo: '分离变量与初值演示',
+      lessons: ['long/10.4', 'standard/7.6', 'standard/7.7']
+    },
+    growth: {
+      name: '增长实验室', demo: '增长模型演示',
+      lessons: ['standard/7.8', 'standard/7.9']
+    },
     trig: {
       name: '原函数实验室', demo: '导数与原函数演示',
       lessons: ['long/9.2', 'standard/6.8']
@@ -100,6 +116,20 @@
   const heightParts = ['2(a) · 平均高度', '2(b) · 平均速度'];
   const rateParts = ['3(a) · r 的平均值', '3(b) · r 的平均变化率'];
   const labParts = {
+    'long/10.2/1': ['左 · 线性内函数', '右 · 三次内函数'],
+    'long/10.2/2': ['左 · 一次根式', '右 · 根式的平方'],
+    'long/10.2/4': ['左 · 指数与正弦', '中 · 余弦', '右 · 余切'],
+    'long/10.2/5': ['左 · 分式换元', '中 · 直接拆项', '右 · 对数化简'],
+    'long/10.4/7': ['(a) · 描出特解', '(b) · 求特解'],
+    'standard/6.9/2': ['第 1 题 · 线性', '第 2 题 · 三次', '第 3 题 · 根式'],
+    'standard/6.9/3': ['第 4 题 · 指数', '第 5 题 · 余切'],
+    'standard/6.9/4': ['第 6 题 · 改写分子', '第 7 题 · 反正弦'],
+    'standard/6.9/5': ['第 8 题 · 三次式', '第 9 题 · 正弦'],
+    'standard/7.4/1': ['1(a) · 初值 A', '1(b) · 初值 B'],
+    'standard/7.8/2': ['第 1 题 · 动物体重', '第 2 题 · 细菌数量'],
+    'standard/7.8/4': ['第 3 题 · 指数增长', '第 4 题 · 指数衰减'],
+    'standard/7.9/3': ['第 1 题 · 标准式', '第 2 题 · 因式分解式'],
+    'standard/7.9/4': ['第 3 题 · 标准式', '第 4 题 · 因式分解式'],
     'long/9.3/6': heightParts,
     'long/9.3/7': rateParts,
     'standard/6.8/3': ['第 1 题 · 指数函数', '第 2 题 · 初值'],
