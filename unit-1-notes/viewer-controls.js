@@ -64,6 +64,22 @@
   document.body.dataset.edition = long ? 'long' : 'standard';
   const key = document.body.dataset.edition + '/' + topic.dataset.lessonNumber;
   const labs = {
+    sequence: {
+      name: '数列与级数实验室', demo: '数列与部分和演示',
+      lessons: ['standard/10.1', 'standard/10.2', 'standard/10.3', 'standard/10.4', 'standard/10.5']
+    },
+    convergence: {
+      name: '级数判别实验室', demo: '收敛判别与误差演示',
+      lessons: ['standard/10.6', 'standard/10.7', 'standard/10.8', 'standard/10.9', 'standard/10.10']
+    },
+    taylor: {
+      name: '泰勒近似实验室', demo: '泰勒近似与误差界演示',
+      lessons: ['standard/10.11', 'standard/10.12']
+    },
+    power: {
+      name: '幂级数实验室', demo: '幂级数与收敛区间演示',
+      lessons: ['standard/10.13', 'standard/10.14', 'standard/10.15']
+    },
     arc: {
       name: '弧长实验室', demo: '弧长与折线逼近演示',
       lessons: ['standard/8.13', 'standard/9.3']
@@ -132,6 +148,14 @@
   const heightParts = ['2(a) · 平均高度', '2(b) · 平均速度'];
   const rateParts = ['3(a) · r 的平均值', '3(b) · r 的平均变化率'];
   const labParts = {
+    'standard/10.1/1': ['回顾 · 前五项', '数列 · 项与下标'],
+    'standard/10.2/5': ['第 1 题 · 等比级数', '第 2 题 · 等比级数'],
+    'standard/10.3/3': ['第 1 题 · 有理式', '第 2 题 · 等比项'],
+    'standard/10.3/4': ['第 3 题 · 调和级数', '第 4 题 · 指数式'],
+    'standard/10.4/3': ['第 1 题 · 对数分母', '第 2 题 · 平方分母'],
+    'standard/10.5/3': ['第 1 题 · 立方', '第 2 题 · 平方根'],
+    'standard/10.5/4': ['第 3 题 · 指数差', '第 4 题 · 指数和', '第 5 题 · 常数项'],
+    'standard/10.14/2': ['第 1 题 · 指数函数', '第 2 题 · 正弦函数'],
     'standard/9.7/3': ['第 1 题 · 坐标转换', '第 2 题 · 坐标转换', '第 3 题 · 坐标转换'],
     'long/10.2/1': ['左 · 线性内函数', '右 · 三次内函数'],
     'long/10.2/2': ['左 · 一次根式', '右 · 根式的平方'],

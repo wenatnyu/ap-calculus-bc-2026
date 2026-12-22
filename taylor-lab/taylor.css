@@ -1,0 +1,361 @@
+#charts {
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+}
+#charts.split {
+  grid-template-rows: 1fr 1fr;
+}
+#charts .legend .name {
+  min-width: 0;
+}
+#charts .legend .name .katex {
+  white-space: nowrap;
+}
+#charts .legend #bounds,
+#charts .legend #total {
+  flex-shrink: 0;
+}
+#charts .legend #bounds {
+  color: var(--teal);
+}
+#charts .legend #total {
+  color: var(--warm);
+}
+#legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 21px;
+  min-height: 34px;
+  flex-wrap: wrap;
+  font-size: clamp(14px, 1.1vw, 19px);
+  color: var(--mute);
+  padding-block: 6px;
+}
+#legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#legend span:before {
+  content: '';
+  height: 3px;
+  width: 20px;
+  background: var(--tone);
+  border-radius: 2px;
+}
+#legend .tone:before {
+  height: 11px;
+  width: 11px;
+  background: #49b89f;
+}
+#slope:before {
+  display: none;
+}
+#marks button {
+  padding-inline: 11px;
+  font:
+    500 clamp(14px, 1.08vw, 18px) 'PingFang SC',
+    sans-serif;
+}
+#marks button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+#numbers strong {
+  color: var(--teal);
+}
+#numbers .entry:last-child strong {
+  color: var(--warm);
+}
+#derive {
+  gap: clamp(7px, 1.35vh, 16px);
+}
+#solution {
+  padding-top: 5px;
+}
+#questions .subrow button {
+  font-size: clamp(13px, 1.05vw, 17px);
+}
+#caption {
+  font-size: clamp(16px, 1.25vw, 22px);
+}
+#scene .scenehead {
+  margin-bottom: 6px;
+}
+#controls .slider label {
+  width: 4.2em;
+}
+#controls .slider output {
+  width: 4.8em;
+}
+@media (min-width: 901px) and (max-width: 1160px) {
+  #scene #title {
+    font-size: 18px;
+  }
+  #scene .tools #modes button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #scene .tools button[data-icon] {
+    width: 30px;
+  }
+  #marks button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  #legend {
+    font-size: 13px;
+    gap: 6px 12px;
+  }
+}
+@media (max-width: 660px) {
+  #scene .title h1 {
+    font-size: clamp(15px, 4.35vw, 19px);
+  }
+  #scene .title #num {
+    font-size: 12px;
+  }
+  #legend {
+    gap: 4px 9px;
+    min-height: 25px;
+    font-size: 12px;
+  }
+  #legend span {
+    gap: 3px;
+  }
+  #legend span:before {
+    width: 13px;
+  }
+  #marks button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #slope {
+    font-size: 14px;
+  }
+  #chapters button {
+    gap: 4px;
+  }
+}
+@media (max-width: 420px) {
+  #chapters button:not([aria-pressed='true']) span {
+    display: none;
+  }
+  #marks button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  #slope {
+    font-size: 13px;
+  }
+  #legend {
+    font-size: 11px;
+  }
+  #scene .tools #modes button {
+    padding-inline: 6px;
+  }
+  .modebar {
+    gap: 3px;
+  }
+  .legend {
+    gap: 4px;
+  }
+  .legend #bounds,
+  .legend #total {
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  #chapters button span {
+    display: none;
+  }
+  #marks button {
+    padding-inline: 3px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #stage {
+    min-height: 0;
+  }
+  body.focus #scene .scenehead {
+    margin-bottom: 2px;
+  }
+  body.focus #legend {
+    display: none;
+  }
+  body.focus .modebar {
+    display: flex;
+  }
+  body.focus #marks button {
+    height: 22px;
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  body.focus #controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  body.focus .slider {
+    flex: 1;
+  }
+  body.focus #slope {
+    font-size: 13px;
+  }
+}
+
+#charts.split {
+  grid-template-rows: 1.18fr 1fr;
+}
+#charts section + section .legend .name {
+  color: var(--violet);
+}
+#charts .drawing .model {
+  stroke: var(--teal);
+  stroke-width: 2.7;
+  stroke-dasharray: 7 5;
+}
+#charts .drawing .limit {
+  stroke: var(--orange);
+  stroke-width: 2.15;
+  stroke-dasharray: 6 4;
+}
+#charts .drawing .probe {
+  stroke: var(--orange);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 4;
+}
+#charts .drawing .gap {
+  stroke: var(--orange);
+  stroke-width: 3.5;
+}
+#charts .drawing .fill {
+  fill: #137e70;
+  fill-opacity: 0.1;
+}
+#charts .drawing .region {
+  fill: #e6ae5c;
+  fill-opacity: 0.21;
+}
+#charts .drawing .ticks {
+  stroke: var(--teal);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+#charts .drawing .mainpoint {
+  color: var(--blue);
+}
+#charts .drawing .pick {
+  color: var(--orange);
+}
+#charts .drawing .pivot {
+  color: var(--teal);
+}
+#charts .drawing .focusbar {
+  fill: var(--orange);
+}
+#charts .drawing .bar {
+  fill: #9fc4be;
+}
+#charts .drawing .chosen {
+  fill: var(--orange);
+  font-weight: 700;
+}
+#charts .drawing .cap {
+  fill: var(--teal);
+  font-family: KaTeX_Math, serif;
+  font-size: 16px;
+}
+#charts .drawing .end {
+  fill: var(--orange);
+  font-size: 15px;
+}
+#questions .subrow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 6px;
+}
+#questions .subrow.short {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#settings:has(#orderRow[hidden]) {
+  display: none;
+}
+#marks button {
+  padding-inline: 9px;
+}
+#marks .sign {
+  font-family: KaTeX_Main, serif;
+  font-size: 19px;
+}
+#marks output {
+  font-family: KaTeX_Main, serif;
+  min-width: 3em;
+  text-align: center;
+}
+#numbers .entry strong {
+  font-size: 0.95em;
+}
+#slope {
+  font-variant-numeric: tabular-nums;
+}
+#slope sup,
+#numbers sup {
+  font-size: 0.7em;
+}
+#numbers .entry strong.good {
+  color: var(--teal);
+}
+#numbers .entry strong.high {
+  color: var(--negative);
+}
+@media (max-width: 660px) {
+  #marks button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+  #marks output {
+    font-size: 14px;
+  }
+  #chapters {
+    gap: 10px;
+  }
+}
+@media (max-width: 500px) {
+  .modebar {
+    flex-wrap: wrap;
+    gap: 5px 9px;
+  }
+  #marks button {
+    padding-inline: 4px;
+  }
+  #slope {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  #chapters button:not([aria-pressed='true']) span {
+    display: none;
+  }
+  #numbers .entry strong {
+    font-size: 0.93em;
+  }
+  #questions .subrow button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  #chapters button span {
+    display: none;
+  }
+  #legend {
+    font-size: 11px;
+    gap: 4px 6px;
+  }
+  #marks .sign {
+    font-size: 15px;
+  }
+}
+#charts .drawing .violet {
+  color: var(--violet);
+}
