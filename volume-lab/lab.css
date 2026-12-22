@@ -1012,3 +1012,28 @@ kbd {
     font-size: 16px;
   }
 }
+
+#compactChapter {
+  display: none;
+}
+@media (max-width: 1500px) {
+  #lessons:has(button:nth-child(5)) button span {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .chapters:has(#lessons button:nth-child(5)) #lessons {
+    display: none;
+  }
+  #lessons:has(button:nth-child(5)) + #compactChapter {
+    display: block;
+    min-width: 0;
+    max-width: clamp(112px, 34vw, 160px);
+    color: var(--teal);
+    border: 1px solid var(--line);
+    background: #fffefa;
+    border-radius: 7px;
+    font-size: 12px;
+    padding: 5px 2px;
+  }
+}

@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import { lessons, resolveLesson } from './models.js';
+import { lessons, resolveLesson } from './models.js?v=area-disc-1';
 const $ = (id) => document.getElementById(id),
   all = (s) => [...document.querySelectorAll(s)];
 const { PI, cos, sin, sqrt, abs, min, max, round, hypot } = Math,
@@ -83,14 +83,35 @@ function thumbnail(example) {
 function setNavigation() {
   const edition = chapter.edition;
   $('edition').value = edition;
-  $('lessons').innerHTML = Object.entries(lessons)
+  const tabs = Object.entries(lessons)
     .filter(([, s]) => s.edition === edition)
+    .sort(([a], [b]) => Number(a.split('.')[1]) - Number(b.split('.')[1]));
+  if (edition === 'long') tabs.unshift(['11.1', { name: '曲线间面积' }]);
+  $('lessons').innerHTML = tabs
     .map(
       ([id, s]) =>
         `<button data-unit="${id}" aria-label="${id} ${s.name}" aria-pressed="${id === unit}">${id}<span>${s.name}</span></button>`
     )
     .join('');
-  all('[data-unit]').forEach((e) => (e.onclick = () => openLesson(e.dataset.unit)));
+  function switchTab(id) {
+    if (id === '11.1') location.href = '../area-lab/#long/11.1/4';
+    else openLesson(id);
+  }
+  all('[data-unit]').forEach((e) => (e.onclick = () => switchTab(e.dataset.unit)));
+  const select = $('compactChapter');
+  const compactNames = {
+    8.7: '方形与矩形',
+    8.8: '三角与半圆',
+    8.9: '圆盘 · 轴',
+    '8.10': '圆盘 · 移轴',
+    8.11: '圆环 · 轴',
+    8.12: '圆环 · 移轴',
+  };
+  select.innerHTML = tabs
+    .map(([id, s]) => `<option value="${id}">${id} ${compactNames[id] || s.name}</option>`)
+    .join('');
+  select.value = unit;
+  select.onchange = () => switchTab(select.value);
   $('questions').style.gridTemplateColumns = 'repeat(' + chapter.examples.length + ',minmax(0,1fr))';
   $('questions').innerHTML = chapter.examples
     .map(
@@ -118,7 +139,8 @@ function fillLesson(caption, route) {
   $('title').textContent = q.title;
   $('en').textContent = q.en;
   document.title = edition + ' ' + unit + ' · ' + label + ' · ' + q.title + ' | 体积实验室';
-  $('caseBtn').title = washer ? '用圆环计算杯壁用料' : '用半圆截面估算开挖量';
+  $('caseBtn').title =
+    shape === 'disc' ? '用圆盘计算杯中水量' : washer ? '用圆环计算杯壁用料' : '用半圆截面估算开挖量';
   setNavigation();
   $('modes').innerHTML = (
     washer
@@ -134,9 +156,13 @@ function fillLesson(caption, route) {
   $('hint').textContent = q.hint;
   const power = q.power === 1 ? '' : '^2';
   let integrand;
-  if (washer) {
+  if (shape === 'disc') {
+    math('length', 'R(' + variable + ')=' + q.R);
+    math('area', 'A(' + variable + ')=\\pi R(' + variable + ')^2');
+    integrand = '\\left(' + q.R + '\\right)^2';
+  } else if (washer) {
     math('length', 'R=' + q.R + ',\\quad r=' + q.r);
-    integrand = shape === 'disc' ? 'R^2' : '\\left(R^2-r^2\\right)';
+    integrand = '\\left(R^2-r^2\\right)';
     math('area', 'A(' + variable + ')=\\pi ' + integrand);
   } else {
     const extra =
@@ -159,7 +185,7 @@ function fillLesson(caption, route) {
       integrand +
       '\\,d' +
       variable,
-    result
+    ...(q.setupOnly ? [] : [result])
   );
   $('solution').hidden = true;
   $('reveal').setAttribute('aria-expanded', 'false');
@@ -184,7 +210,7 @@ function updateMath() {
   math(
     'numbers',
     (washer
-      ? 'R=' + outer(v).toFixed(3) + ',\\;r=' + inner(v).toFixed(3)
+      ? 'R=' + outer(v).toFixed(3) + (shape === 'disc' ? '' : ',\\;r=' + inner(v).toFixed(3))
       : 's=' + span(v).toFixed(3) + (shape === 'rect' ? ',\\;h=' + q.height(span(v)).toFixed(2) : '')) +
       '\\quad A=' +
       area(v).toFixed(4)
@@ -203,7 +229,7 @@ function updateMath() {
 let gx, gy;
 function graph() {
   const [x0, x1, y0, y1] = q.range,
-    sx = q.region === 'lens' ? 206 : 244;
+    sx = q.region === 'lens' ? 206 : !vert && axis < 0 ? 224 : 244;
   gx = (x) => 170 - sx / 2 + (sx * (x - x0)) / (x1 - x0);
   gy = (y) => 192 - (181 * (y - y0)) / (y1 - y0);
   const map = (v, w) => (vert ? [gx(w), gy(v)] : [gx(v), gy(w)]),
@@ -249,7 +275,7 @@ function graph() {
   label(gx(x1) + 12, gy(0) + 4, 'x');
   label(gx(0) - 9, gy(0) + 15, '0', muted, 'end', 13);
   path(hi, highColor, 2.35);
-  path(lo, lowColor, 2.35);
+  if (shape !== 'disc') path(lo, lowColor, 2.35);
   if (washer) {
     path(
       vert
@@ -266,10 +292,22 @@ function graph() {
       'none',
       'stroke-dasharray="6 5"'
     );
-    if (axis > 0) label(gx(x0) - 6, gy(axis) + 5, 'y = ' + axis, red, 'end');
-    if (axis < 0) label(gx(axis) - 8, gy(3), 'x = −1', red, 'end');
+    if (axis !== 0) {
+      const value = String(axis).replace('-', '−');
+      if (vert) label(gx(axis) - 8, gy((y0 + 3 * y1) / 4), 'x = ' + value, red, 'end');
+      else label(gx(x0) - 4, gy(axis) + 5, 'y = ' + value, red, 'end');
+    }
   }
-  if (q.region === 'side') {
+  if (q.region === 'disc') {
+    for (const v of [a, b]) {
+      if (outer(v) > 0) path([map(v, axis), map(v, upper(v))], highColor, 1.8);
+      if (!v) continue;
+      const tick = String(v).replace('-', '−');
+      if (vert) label(gx(0) - 9, gy(v) + 4, tick, muted, 'end', 13);
+      else label(gx(v), gy(0) + 16, tick, muted, 'middle', 13);
+    }
+    label(gx(q.label[0]), gy(q.label[1]), q.curve, highColor);
+  } else if (q.region === 'side') {
     label(gx(0.22), gy(3.85), 'y = 2x + 1', green);
     label(gx(1.48) + 5, gy(2.6), 'y = x² + 1', blue, 'start');
     label(gx(0) - 8, gy(1) + 3, '1', muted, 'end', 13);
@@ -455,7 +493,9 @@ function camera() {
     r = -1e3,
     d = 1e3,
     u = -1e3;
-  for (const p of points) {
+  // Zoom to the drawing in base mode. Keep a fixed scale for the sweep and moving disc.
+  const framing = shape === 'disc' && mode === 0 ? guide : points;
+  for (const p of framing) {
     const x = p.dot(screenU),
       y = p.dot(screenV);
     l = min(l, x);
@@ -540,14 +580,30 @@ function drawFloor() {
     }
     line(c, [V(0, y0), V(0, y1)], '#869d9f', 1.4);
     label(c, V(0, y1), q.translated ? 'Y' : 'y', '#496673', -4, -12);
-  }
-  if (washer && view !== 'end') {
-    line(c, [axisPt(a - (b - a) * 0.17), axisPt(b + (b - a) * 0.17)], '#b04349', 2, null, [7, 5]);
+    if (q.region === 'disc') {
+      // Offset axes can put the grid beneath the heading and view controls.
+      const limit = min(height * 0.4, width < 670 ? 112 : max(145, height * 0.22));
+      const fade = c.createLinearGradient(0, 0, 0, limit);
+      fade.addColorStop(0.78, 'transparent');
+      fade.addColorStop(1, '#000');
+      c.save();
+      c.globalCompositeOperation = 'destination-in';
+      c.fillStyle = fade;
+      c.fillRect(0, 0, width, height);
+      c.restore();
+    }
   }
   if (view !== 'end' && (!washer || mode !== 2 || amount < 360)) {
     line(c, guide, '#348475a3', 1, '#90cbb65c', [], true);
-    line(c, guide.slice(0, 161), sign < 0 ? blue : teal, 2.3);
+    if (shape === 'disc') {
+      for (const v of [a, b]) {
+        if (outer(v) > 0) line(c, [axisPt(v), pt(v, upper(v))], blue, 1.8);
+      }
+    } else line(c, guide.slice(0, 161), sign < 0 ? blue : teal, 2.3);
     line(c, guide.slice(161), sign < 0 ? teal : blue, 2.3);
+  }
+  if (washer && view !== 'end') {
+    line(c, [axisPt(a - (b - a) * 0.17), axisPt(b + (b - a) * 0.17)], '#b04349', 2, null, [7, 5]);
   }
 }
 function clearMesh() {
@@ -617,12 +673,17 @@ function solidMesh() {
           N = max(2, Math.ceil((angle / 360) * (renderer ? 112 : 42)));
         const swept = (func) => vals.map((v) => steps(N, (j) => circ(v, func(v), theta * j)));
         strip(swept(outer), '#4e98d1');
-        if (shape !== 'disc') strip(swept(inner), '#4dab97');
-        if (shape === 'disc' && p1 === 1)
-          strip(
-            steps(N, (j) => [axisPt(b), circ(b, outer(b), theta * j)]),
-            '#6cadd6'
-          );
+        if (shape === 'disc') {
+          // Cap each original nonzero endpoint. The moving cut has a distinct orange face.
+          for (const t of [p0, p1]) {
+            const v = at(t);
+            if ((t === 0 || t === 1) && outer(v) > 0)
+              strip(
+                steps(N, (j) => [axisPt(v), circ(v, outer(v), theta * j)]),
+                '#6cadd6'
+              );
+          }
+        } else strip(swept(inner), '#4dab97');
         if (angle < 360)
           for (let t of [0, theta])
             strip(
@@ -733,30 +794,31 @@ function washerOverlay(v) {
         blue,
         1.8
       );
-      line(
-        c,
-        steps(100, (t) => circ(at(t * t), inner(at(t * t)), theta)),
-        teal,
-        1.8
-      );
+      if (shape !== 'disc')
+        line(
+          c,
+          steps(100, (t) => circ(at(t * t), inner(at(t * t)), theta)),
+          teal,
+          1.8
+        );
       line(c, [circ(v, r, theta), circ(v, R, theta)], warm, 3.3);
     }
     return;
   }
   const out = steps(120, (t) => circ(v, R, t * tau)),
-    inside = steps(120, (t) => circ(v, r, t * tau));
+    inside = r ? steps(120, (t) => circ(v, r, t * tau)) : [];
   line(c, [...out, ...inside.slice().reverse()], null, 0, 'rgba(255,182,101,.92)', [], true);
   line(c, out, blue, 2.8);
-  line(c, inside, teal, 2.8);
+  if (r) line(c, inside, teal, 2.8);
   const outerAngle = -PI * 0.24,
     innerAngle = -PI * 0.78;
   const e1 = circ(v, R, outerAngle),
     e2 = circ(v, r, innerAngle);
   line(c, [center, e1], blue, 2.5);
-  line(c, [center, e2], teal, 2.5);
+  if (r) line(c, [center, e2], teal, 2.5);
   dot(c, center, '#994242', 3.7);
   dot(c, e1, blue, 3.5);
-  dot(c, e2, teal, 3.5);
+  if (r) dot(c, e2, teal, 3.5);
   if (R * scale > 50) label(c, e1, 'R', blue, 0, -15);
   if (r * scale > 26) label(c, e2, 'r', teal, 0, -14);
 }
@@ -821,6 +883,18 @@ function cameraPreset(which = 'home') {
   } else if (q.id === 'rectY') {
     az = -0.56;
     el = 0.43;
+  } else if (q.id === 'discCone') {
+    az = 2.08;
+    el = 0.7;
+  } else if (q.id === 'discHalfArch') {
+    az = 2.55;
+    el = 0.73;
+  } else if (q.id === 'discExp') {
+    az = 4.48;
+    el = 1.18;
+  } else if (q.id === 'discParabola' || q.id === 'discShiftExp' || q.id === 'discFrustum') {
+    az = 4.32;
+    el = 1.05;
   } else {
     az = washer ? (vert ? 1.13 : sign < 0 ? 0.48 : 3.74) : vert ? -0.89 : 0.89;
     el = washer ? (vert ? 0.64 : sign < 0 ? 0.68 : 0.79) : 0.55;
@@ -887,7 +961,9 @@ $('edition').onchange = () => {
       return;
     }
   }
-  openLesson($('edition').value === 'long' ? (washer ? '11.3' : '11.4') : washer ? '8.12' : '8.7');
+  const long = $('edition').value === 'long';
+  if (shape === 'disc') openLesson(long ? '11.2' : axis === 0 ? '8.9' : '8.10');
+  else openLesson(long ? (washer ? '11.3' : '11.4') : washer ? '8.12' : '8.7');
 };
 
 function setMode(i) {
@@ -1148,12 +1224,34 @@ document.fonts.ready.then(() => {
 });
 requestAnimationFrame(tick);
 
-let ceramic = false;
+let ceramic = false,
+  water = false;
 const slider = $('parameter');
-function contextExample(cup) {
+function contextExample(cup, liquid = false) {
   ceramic = cup;
+  water = liquid;
+  press($('water'), water);
   press($('cup'), cup);
-  press($('tunnel'), !cup);
+  press($('tunnel'), !cup && !water);
+  if (water) {
+    $('caseTitle').textContent = '这个杯子能装多少水？';
+    $('caseText').innerHTML =
+      '杯高 10 cm，实心杯底厚 1 cm。从杯子外底向上量，在高度 ' +
+      tex('y') +
+      ' 处，内半径为 ' +
+      tex('r(y)=2.6+0.1y') +
+      ' cm。拖动水面，观察水量变化。';
+    $('example').setAttribute('aria-label', '杯内水面高度及对应的圆盘截面');
+    $('pName').textContent = '水面高度';
+    slider.min = 1;
+    slider.max = 10;
+    slider.step = 0.1;
+    slider.value = 7;
+    $('think').innerHTML =
+      '水从 ' + tex('y=1') + ' 开始累积。把水面拖到杯口，再切换到「杯壁」，看同一高度的截面有什么区别。';
+    caseDraw();
+    return;
+  }
   $('caseTitle').textContent = cup ? '做一个杯子要用多少陶瓷？' : '一条隧道要挖走多少土石？';
   $('caseText').innerHTML = cup
     ? '单层杯高 10 cm，距底部 ' +
@@ -1187,11 +1285,26 @@ function contextExample(cup) {
 function caseDraw() {
   const v = +slider.value;
   slider.style.setProperty('--pct', (100 * v) / +slider.max + '%');
-  $('pOut').textContent = v + (ceramic ? ' cm' : ' m');
+  $('pOut').textContent = v + (ceramic || water ? ' cm' : ' m');
   let svg = '',
     info = '',
     equation = '';
-  if (ceramic) {
+  if (water) {
+    const r = 2.6 + 0.1 * v,
+      y = 143 - 12.5 * v,
+      half = 12.5 * r;
+    const volume = (PI * (v - 1) * (r * r + 2.7 * r + 2.7 * 2.7)) / 3;
+    svg = `<path d="M46 18h5l11.25 112.5h67.5L141 18h5l-12.5 125h-75Z" fill="#86c6b9" stroke="#106f64" stroke-width="1.8"/>
+     <path d="M${96 - half} ${y}H${96 + half}L129.75 130.5H62.25Z" fill="#a8d7ed"/>
+     <path d="M96 12V150" stroke="#6d8d8f" stroke-dasharray="4 5"/>
+     <path d="M${96 - half} ${y}H${96 + half}" stroke="#cd5716" stroke-width="4"/>
+     <path d="M${96 + half + 5} ${y}H189L228 81h25" fill="none" stroke="#c35618" stroke-width="1.6" stroke-dasharray="4 4"/>
+     <circle cx="335" cy="81" r="${r * 17}" fill="#a8d7ed" stroke="#196f94" stroke-width="2"/>
+     <path d="M335 81h${r * 17}" stroke="#cd5716" stroke-width="2"/>
+     <text x="361" y="71">r</text><circle cx="335" cy="81" r="2.8" fill="#172a36"/>`;
+    info = `r=${fmt(r, 2)},\\quad A=\\pi r^2\\approx ${(PI * r * r).toFixed(2)}\\,\\mathrm{cm}^2`;
+    equation = `V=\\pi\\int_{1}^{${v}}r(y)^2\\,dy\\approx ${volume.toFixed(1)}\\,\\mathrm{mL}`;
+  } else if (ceramic) {
     let R = 3 + 0.1 * v,
       r = v < 1 ? 0 : R - 0.4,
       y = 143 - 12.5 * v;
@@ -1232,9 +1345,10 @@ function caseDraw() {
 }
 slider.oninput = caseDraw;
 $('caseBtn').onclick = () => {
-  contextExample(washer);
+  contextExample(washer && shape !== 'disc', shape === 'disc');
   $('caseBox').showModal();
 };
 $('caseClose').onclick = () => $('caseBox').close();
+$('water').onclick = () => contextExample(false, true);
 $('cup').onclick = () => contextExample(true);
 $('tunnel').onclick = () => contextExample(false);

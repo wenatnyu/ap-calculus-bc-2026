@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#faf9f4" />
     <title>体积实验室 · AP Calculus BC</title>
     <link rel="stylesheet" href="../unit-1-notes/math/katex.css" />
-    <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="lab.css?v=area-disc-1" />
   </head>
   <body>
     <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -51,6 +51,7 @@
           ><svg aria-hidden="true"><use href="#chev" /></svg>
         </div>
         <nav id="lessons" aria-label="选择章节"></nav>
+        <select id="compactChapter" aria-label="选择章节"></select>
       </div>
       <div class="actions">
         <button id="helpBtn" data-icon="help" title="操作说明与快捷键"></button
@@ -151,7 +152,8 @@
     <dialog id="caseBox">
       <div class="qhead">
         <div class="seg">
-          <button id="cup">圆环　陶瓷杯</button><button id="tunnel">半圆　隧道</button>
+          <button id="water">杯中水</button><button id="cup">杯壁</button
+          ><button id="tunnel">隧道</button>
         </div>
         <button id="caseClose" data-icon="x" title="关闭"></button>
       </div>
@@ -182,10 +184,10 @@
       </p>
       <p>
         <b>旋转体</b
-        >　从底面开始播放旋转。蓝色外壁与绿色内壁之间是实体，点击「剖开」看完整圆环。公式按旋转一整圈计算。
+        >　从底面开始播放旋转。点击「剖开」观察截面。实心截面是圆盘，有孔的截面是圆环。公式按旋转一整圈计算。
       </p>
       <p>
-        「看截面」会沿积分方向观察单个截面。「剖开」只保留截面一侧的实体。点击「体积积分」展示积分及结果。
+        「看截面」会沿积分方向观察单个截面。「剖开」只保留截面一侧的实体。点击「体积积分」查看列式。只要求列式的题会保留积分形式。
       </p>
       <div class="keys">
         <span><kbd>空格</kbd> 生成 / 暂停</span><span><kbd>M</kbd> 移动截面</span
@@ -196,6 +198,6 @@
       <small>Three.js + KaTeX　·　FlippedMath · 标准版和长课版</small>
     </dialog>
     <script src="../unit-1-notes/math/katex.min.js"></script>
-    <script type="module" src="lab.js"></script>
+    <script type="module" src="lab.js?v=area-disc-1"></script>
   </body>
 </html>

@@ -1,0 +1,329 @@
+#scene {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 2vh, 29px) var(--pad) 8px;
+}
+#scene .scenehead {
+  position: static;
+  align-items: flex-start;
+}
+#scene #en {
+  margin-bottom: 2px;
+}
+#direction i {
+  font-family: KaTeX_Math, Georgia, serif;
+  font-size: 1.2em;
+  margin-left: 7px;
+}
+#canvas {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+#plot {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#plot text {
+  font:
+    clamp(13px, 1.15vw, 19px) KaTeX_Main,
+    Georgia,
+    serif;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fbfbf6;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  fill: #4a6068;
+}
+#plot text.axis {
+  font-family: KaTeX_Math, serif;
+  font-style: italic;
+  font-size: clamp(16px, 1.4vw, 24px);
+}
+#plot text.mark {
+  fill: var(--warm);
+  font-weight: 600;
+}
+#plot .grid {
+  stroke: #d9e3df;
+  stroke-width: 1;
+}
+#plot .guide {
+  stroke: #8b9fa2;
+  stroke-width: 1.25;
+}
+#plot .boundary {
+  stroke: #71908c;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+#plot .curve {
+  stroke-width: clamp(2.4px, 0.23vw, 4px);
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#plot .probe {
+  stroke: #cc5718;
+  stroke-linecap: round;
+}
+#plot .guide,
+#plot .grid,
+#plot .boundary {
+  fill: none;
+}
+#ribbon {
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#live {
+  font-size: clamp(14px, 1.2vw, 20px);
+  color: var(--warm);
+  font-variant-numeric: tabular-nums;
+}
+#bisect,
+#toVolume {
+  padding: 6px 9px;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--teal);
+  border-radius: 6px;
+  background: var(--tint);
+}
+#bisect:hover,
+#toVolume:hover {
+  background: #d6eae4;
+}
+#toVolume {
+  white-space: nowrap;
+}
+#questions button {
+  height: 64px;
+  gap: 6px;
+}
+#questions svg {
+  width: 37px;
+  height: 24px;
+  stroke-width: 1.6;
+}
+#definitions {
+  display: grid;
+  gap: 10px;
+  padding: clamp(9px, 1.8vh, 20px) 0;
+  font-size: clamp(17px, 1.43vw, 25px);
+}
+#definitions .key {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+#definitions .key:before {
+  content: '';
+  background: currentColor;
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  flex: none;
+}
+#definitions .bound:before {
+  background: transparent;
+  border-top: 2px dashed;
+  height: 0;
+}
+#definitions .note {
+  color: var(--mute);
+  font-size: 0.85em;
+}
+#derive h3 {
+  font-size: clamp(15px, 1.24vw, 20px);
+  margin: 0;
+  line-height: 1.5;
+}
+#rule small {
+  font: italic 15px var(--serif);
+  font-weight: 400;
+  margin-left: 10px;
+  color: var(--mute);
+}
+#measure {
+  color: var(--teal);
+  font-size: 1.05em;
+  min-height: 1.85em;
+  display: grid;
+  align-items: center;
+}
+#values {
+  color: var(--warm);
+  font-size: 0.88em;
+}
+#parts {
+  display: flex;
+  gap: 6px;
+}
+#parts button {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  background: #f5f5ef;
+  min-height: 36px;
+  font-size: clamp(13px, 1vw, 18px);
+  padding: 5px;
+}
+#parts button[aria-pressed='true'] {
+  color: #075f58;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px #a4c8ba;
+}
+#solution,
+#definitions,
+#definitions .eq,
+#measure,
+#values,
+#derive,
+#parts,
+#parts .eq,
+.eq {
+  min-width: 0;
+}
+.eq {
+  white-space: nowrap;
+  max-width: 100%;
+}
+.answer {
+  margin-top: auto;
+}
+#solution {
+  gap: 9px;
+}
+#solution .result {
+  color: var(--teal);
+}
+#solution .current {
+  color: var(--warm);
+}
+#solution .detail {
+  font-size: 0.85em;
+  color: var(--mute);
+}
+#hint {
+  line-height: 1.65;
+}
+body.focus #stage {
+  max-width: none;
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  #scene #en {
+    display: none;
+  }
+  #questions button {
+    height: 54px;
+  }
+  #definitions {
+    padding: 6px 0;
+    gap: 6px;
+  }
+  #derive {
+    gap: 9px;
+  }
+  #solution {
+    gap: 5px;
+  }
+}
+@media (max-width: 900px) {
+  aside {
+    display: flex;
+    overflow: visible;
+    gap: 16px;
+  }
+  #definitions {
+    padding-block: 4px;
+  }
+  .answer {
+    margin-top: 0;
+  }
+}
+@media (max-width: 660px) {
+  #controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #scene {
+    padding-top: 11px;
+  }
+  #scene .scenehead {
+    align-items: stretch;
+  }
+  #scene .title {
+    gap: 9px;
+    min-height: 25px;
+  }
+  #scene h1 {
+    font-size: clamp(16px, 4.6vw, 21px);
+  }
+  #ribbon {
+    min-height: 30px;
+  }
+  #bisect,
+  #toVolume {
+    font-size: 13px;
+  }
+  #ribbon #live {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  #modes button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  #sum {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  #questions {
+    gap: 4px;
+  }
+  #questions button {
+    font-size: 13px;
+  }
+  #questions svg {
+    width: 29px;
+  }
+  .slider output {
+    width: 5.9em;
+  }
+}
+@media (max-width: 360px) {
+  #modes button {
+    padding-inline: 5px;
+  }
+  #ribbon #live {
+    font-size: 11px;
+  }
+  #sum {
+    font-size: 11px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  body.focus #scene {
+    padding-block: 4px;
+  }
+  body.focus #ribbon {
+    min-height: 26px;
+  }
+  body.focus #scene .scenehead {
+    align-items: center;
+  }
+  body.focus h1 {
+    font-size: 18px;
+  }
+}
