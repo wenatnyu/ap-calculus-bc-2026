@@ -1,0 +1,336 @@
+#scene .scenehead {
+  margin-bottom: 7px;
+}
+#charts {
+  min-width: 0;
+}
+#bounds {
+  font:
+    500 clamp(15px, 1.25vw, 23px) KaTeX_Main,
+    serif;
+}
+#bounds {
+  color: var(--blue);
+}
+:is(#legend, #components) {
+  display: flex;
+  align-items: center;
+  gap: 8px 22px;
+  justify-content: center;
+  padding: 7px 0;
+  color: var(--mute);
+  font-size: clamp(14px, 1.1vw, 19px);
+}
+:is(#legend, #components) span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+:is(#legend, #components) span:before {
+  content: '';
+  width: 18px;
+  height: 3px;
+  background: var(--tone);
+  border-radius: 4px;
+}
+#slope:before {
+  display: none;
+}
+#marks button {
+  font:
+    500 clamp(14px, 1.1vw, 19px) 'PingFang SC',
+    sans-serif;
+  padding-inline: 9px;
+}
+#settings {
+  gap: 3px;
+}
+#settings output {
+  width: 4.8em;
+}
+#settings label {
+  width: 4em;
+}
+#settings input {
+  width: 0;
+}
+#numbers .entry strong {
+  color: var(--teal);
+}
+#numbers .entry:last-child strong {
+  color: var(--warm);
+}
+#derive {
+  gap: clamp(7px, 1.25vh, 14px);
+}
+#solution {
+  padding-top: 6px;
+}
+#controls .slider output {
+  width: 6em;
+}
+#hint {
+  line-height: 1.58;
+}
+@media (max-width: 1000px) and (min-width: 901px) {
+  #scene .scenehead #title {
+    font-size: 18px;
+  }
+  #scene .tools button[data-icon] {
+    width: 30px;
+  }
+  #scene #modes button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #marks button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 660px) {
+  :is(#legend, #components) {
+    gap: 6px 13px;
+    padding: 5px 0;
+    font-size: 12px;
+  }
+  :is(#legend, #components) span {
+    gap: 4px;
+  }
+  :is(#legend, #components) span:before {
+    width: 11px;
+  }
+  #bounds {
+    font-size: 14px;
+  }
+  #scene .title h1 {
+    font-size: clamp(16px, 4.5vw, 19px);
+  }
+  #marks button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #slope {
+    font-size: 15px;
+  }
+  #chapters button {
+    gap: 4px;
+  }
+  #scene .legend {
+    min-height: 29px;
+  }
+}
+@media (max-width: 470px) {
+  #marks button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #slope {
+    font-size: 13px;
+  }
+  .modebar {
+    gap: 3px;
+  }
+}
+@media (max-width: 389px) {
+  #marks button {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+  :is(#legend, #components) {
+    font-size: 11px;
+    gap: 5px 8px;
+  }
+  #slope,
+  #bounds {
+    font-size: 12px;
+  }
+  #chapters {
+    gap: 10px;
+  }
+  .legend {
+    gap: 5px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus :is(#legend, #components) {
+    display: none;
+  }
+  body.focus #scene .scenehead {
+    margin-bottom: 2px;
+  }
+  body.focus #scene .legend {
+    min-height: 20px;
+  }
+  body.focus #scene .legend .katex {
+    font-size: 0.95em;
+  }
+}
+@media (min-width: 901px) and (max-height: 539px) {
+  body:not(.focus) {
+    min-height: 404px;
+    overflow-y: auto;
+  }
+  #stage #scene {
+    padding-block: 4px;
+  }
+  #stage #scene .scenehead {
+    margin-bottom: 2px;
+  }
+  #stage #scene #num {
+    display: none;
+  }
+  #stage #scene h1 {
+    font-size: 17px;
+  }
+  #stage #scene .legend {
+    min-height: 21px;
+    font-size: 13px;
+  }
+  #stage :is(#legend, #components) {
+    display: none;
+  }
+  #stage #controls {
+    display: flex;
+    gap: 12px;
+    padding-block: 5px;
+  }
+  #stage .modebar {
+    gap: 3px;
+  }
+  #stage #slope {
+    display: none;
+  }
+  #stage #marks button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #stage .slider {
+    flex: 1;
+    gap: 6px;
+    font-size: 13px;
+  }
+}
+
+#charts {
+  grid-template-rows: minmax(0, 1fr);
+}
+#charts.split {
+  grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+#charts.split.side {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+#charts.side #secondary {
+  border: 0;
+  border-left: 1px solid var(--line);
+  padding: 0 0 0 8px;
+}
+:is(#legend, #components) {
+  flex-wrap: wrap;
+}
+#components {
+  padding-block: 1px;
+}
+#plot {
+  cursor: crosshair;
+}
+.drawing .route {
+  stroke: #9bbbd1;
+  stroke-width: 2.4;
+}
+.drawing .path {
+  stroke: var(--blue);
+  stroke-width: 3.2;
+}
+.drawing .radius,
+.drawing .vx,
+.drawing .marker {
+  stroke: var(--teal);
+  stroke-width: 2.4;
+}
+.drawing .vy,
+.drawing .displacement,
+.drawing .acc {
+  stroke: var(--violet);
+  stroke-width: 2.4;
+}
+.drawing .vel,
+.drawing .tangentLine {
+  stroke: var(--orange);
+  stroke-width: 2.4;
+}
+.drawing .ghost {
+  stroke: #87979d;
+  stroke-width: 1.9;
+}
+.drawing .indicator {
+  stroke: var(--orange);
+  stroke-dasharray: 4 3;
+  stroke-width: 2;
+}
+.drawing .dash {
+  stroke-dasharray: 6 4;
+}
+.drawing .stem,
+.drawing .tip {
+  stroke-width: 3.1;
+}
+.drawing .tip {
+  stroke-dasharray: none;
+}
+.drawing .shade.fill0 {
+  fill: #42b8a4;
+  fill-opacity: 0.3;
+}
+.drawing .shade.fill1 {
+  fill: var(--violet);
+  fill-opacity: 0.19;
+}
+.drawing .particle,
+.drawing .drag,
+.drawing .tag {
+  fill: var(--blue);
+}
+.drawing .drag {
+  cursor: grab;
+}
+.drawing .target {
+  fill: white;
+  stroke: var(--teal);
+}
+.drawing .hot {
+  fill: var(--orange);
+}
+.drawing .origin,
+.drawing .vx-dot,
+.drawing .label-x {
+  fill: var(--teal);
+}
+.drawing .vy-dot,
+.drawing .label-y {
+  fill: var(--violet);
+}
+.drawing text:is(.label-x, .label-y, .tag) {
+  font-size: clamp(14px, 1.3vw, 24px);
+}
+#settings #variants button {
+  padding-inline: 3px;
+}
+@media (max-width: 660px) {
+  #chapters button[aria-pressed='false'] span {
+    display: none;
+  }
+  #components {
+    gap: 10px;
+  }
+}
+@media (max-width: 660px) and (orientation: portrait) {
+  #stage {
+    min-height: clamp(495px, 100dvh - var(--head), 540px);
+  }
+  #helpBtn {
+    display: inline-flex;
+  }
+}

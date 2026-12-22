@@ -64,6 +64,22 @@
   document.body.dataset.edition = long ? 'long' : 'standard';
   const key = document.body.dataset.edition + '/' + topic.dataset.lessonNumber;
   const labs = {
+    arc: {
+      name: '弧长实验室', demo: '弧长与折线逼近演示',
+      lessons: ['standard/8.13', 'standard/9.3']
+    },
+    parametric: {
+      name: '参数方程实验室', demo: '参数曲线与切线演示',
+      lessons: ['standard/9.1', 'standard/9.2']
+    },
+    vector: {
+      name: '向量运动实验室', demo: '向量与平面运动演示',
+      lessons: ['standard/9.4', 'standard/9.5', 'standard/9.6']
+    },
+    polar: {
+      name: '极坐标实验室', demo: '极坐标与面积演示',
+      lessons: ['standard/9.7', 'standard/9.8', 'standard/9.9']
+    },
     field: {
       name: '斜率场与欧拉法实验室', demo: '斜率场与欧拉法演示',
       lessons: ['long/10.1', 'standard/7.3', 'standard/7.4', 'standard/7.5']
@@ -116,6 +132,7 @@
   const heightParts = ['2(a) · 平均高度', '2(b) · 平均速度'];
   const rateParts = ['3(a) · r 的平均值', '3(b) · r 的平均变化率'];
   const labParts = {
+    'standard/9.7/3': ['第 1 题 · 坐标转换', '第 2 题 · 坐标转换', '第 3 题 · 坐标转换'],
     'long/10.2/1': ['左 · 线性内函数', '右 · 三次内函数'],
     'long/10.2/2': ['左 · 一次根式', '右 · 根式的平方'],
     'long/10.2/4': ['左 · 指数与正弦', '中 · 余弦', '右 · 余切'],

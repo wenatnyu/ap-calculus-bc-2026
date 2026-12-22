@@ -1,6 +1,6 @@
 (() => {
   const controls = document.createElement('script');
-  controls.src = new URL('viewer-controls.js?v=u10-labs-1', document.currentScript.src).href;
+  controls.src = new URL('viewer-controls.js?v=bc9-labs-1', document.currentScript.src).href;
   document.head.append(controls);
   document.querySelectorAll('.slide .source-page').forEach(line => line.remove());
   const slides = [...document.querySelectorAll('.slide')];

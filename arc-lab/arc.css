@@ -1,0 +1,341 @@
+#charts {
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+}
+#charts.split {
+  grid-template-rows: 1fr 1fr;
+}
+@media (min-width: 661px) {
+  #charts.split:not(.side) {
+    grid-template-rows: 1.32fr 1fr;
+  }
+}
+#charts.side {
+  grid-template-columns: 1fr 1.08fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+#charts.side section + section {
+  border-top: 0;
+  padding-top: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+#charts.side .legend {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+#charts.side .legend .name {
+  width: 100%;
+}
+#charts.side #bounds,
+#charts.side #total {
+  align-self: flex-end;
+  font-size: 0.95em;
+}
+#charts .legend .name {
+  min-width: 0;
+}
+#charts .legend .name .katex {
+  white-space: nowrap;
+}
+#charts .legend #bounds,
+#charts .legend #total {
+  flex-shrink: 0;
+}
+#charts .legend #bounds {
+  color: var(--teal);
+}
+#charts .legend #total {
+  color: var(--warm);
+}
+#proof.detail #accumulation {
+  cursor: default;
+}
+#plot .under {
+  stroke: #a9b9c2;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 5;
+}
+#plot .lap {
+  stroke: var(--blue);
+  stroke-width: 5;
+}
+#plot .lap2 {
+  stroke: var(--orange);
+  stroke-width: 3.5;
+}
+#plot .curve,
+#accumulation .curve {
+  stroke: var(--blue);
+  stroke-width: 3.1;
+}
+#plot .moving,
+#accumulation .moving {
+  color: var(--orange);
+}
+#plot .vertex {
+  color: var(--orange);
+  stroke-width: 1.2;
+}
+#plot .start {
+  color: var(--teal);
+}
+#plot .direct {
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+#plot .approx {
+  stroke: var(--orange);
+  stroke-width: 2;
+}
+.drawing .selected {
+  stroke: var(--orange);
+  stroke-width: 3.5;
+}
+.drawing .legs {
+  stroke: var(--teal);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+}
+.drawing .triangle {
+  fill: #30aa87;
+  fill-opacity: 0.11;
+}
+.drawing .measure,
+.drawing .ci {
+  fill: var(--teal);
+  font:
+    italic clamp(14px, 1.2vw, 21px) KaTeX_Main,
+    serif;
+}
+.drawing .ci {
+  fill: var(--violet);
+}
+.drawing .rightAngle {
+  stroke: var(--teal);
+  stroke-width: 1.5;
+}
+.drawing .density,
+.drawing .parallel {
+  stroke: var(--violet);
+  stroke-width: 2.6;
+}
+.drawing .middle {
+  color: var(--violet);
+}
+.drawing .guideLine {
+  stroke: var(--orange);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 4;
+}
+#legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 21px;
+  min-height: 34px;
+  flex-wrap: wrap;
+  font-size: clamp(14px, 1.1vw, 19px);
+  color: var(--mute);
+  padding-block: 6px;
+}
+#legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#legend span:before {
+  content: '';
+  height: 3px;
+  width: 20px;
+  background: var(--tone);
+  border-radius: 2px;
+}
+#legend .tone:before {
+  height: 11px;
+  width: 11px;
+  background: #49b89f;
+}
+#slope:before {
+  display: none;
+}
+#marks button {
+  padding-inline: 11px;
+  font:
+    500 clamp(14px, 1.08vw, 18px) 'PingFang SC',
+    sans-serif;
+}
+#marks button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+#settings:has(#polygons[hidden] + #steps:empty) {
+  display: none;
+}
+#steps:empty {
+  display: none;
+}
+#steps {
+  display: flex;
+  gap: 5px;
+}
+#steps button {
+  border: 1px solid var(--line);
+  font-size: 15px;
+  flex: 1;
+  min-height: 32px;
+}
+#numbers strong {
+  color: var(--teal);
+}
+#numbers .entry:last-child strong {
+  color: var(--warm);
+}
+#derive {
+  gap: clamp(7px, 1.35vh, 16px);
+}
+#solution {
+  padding-top: 5px;
+}
+#questions .subrow button {
+  font-size: clamp(13px, 1.05vw, 17px);
+}
+#caption {
+  font-size: clamp(16px, 1.25vw, 22px);
+}
+#scene .scenehead {
+  margin-bottom: 6px;
+}
+#controls .slider label {
+  width: 4.2em;
+}
+#controls .slider output {
+  width: 4.8em;
+}
+@media (min-width: 901px) and (max-width: 1160px) {
+  #scene #title {
+    font-size: 18px;
+  }
+  #scene .tools #modes button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #scene .tools button[data-icon] {
+    width: 30px;
+  }
+  #marks button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  #legend {
+    font-size: 13px;
+    gap: 6px 12px;
+  }
+}
+@media (max-width: 660px) {
+  #scene .title h1 {
+    font-size: clamp(15px, 4.35vw, 19px);
+  }
+  #scene .title #num {
+    font-size: 12px;
+  }
+  #legend {
+    gap: 4px 9px;
+    min-height: 25px;
+    font-size: 12px;
+  }
+  #legend span {
+    gap: 3px;
+  }
+  #legend span:before {
+    width: 13px;
+  }
+  #marks button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #slope {
+    font-size: 14px;
+  }
+  #charts.side {
+    gap: 7px;
+  }
+  #charts.side section + section {
+    padding-left: 7px;
+  }
+  #chapters button {
+    gap: 4px;
+  }
+}
+@media (max-width: 420px) {
+  #chapters button:not([aria-pressed='true']) span {
+    display: none;
+  }
+  #marks button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  #slope {
+    font-size: 13px;
+  }
+  #legend {
+    font-size: 11px;
+  }
+  #scene .tools #modes button {
+    padding-inline: 6px;
+  }
+  .modebar {
+    gap: 3px;
+  }
+  .legend {
+    gap: 4px;
+  }
+  .legend #bounds,
+  .legend #total {
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  #chapters button span {
+    display: none;
+  }
+  #marks button {
+    padding-inline: 3px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body.focus #stage {
+    min-height: 0;
+  }
+  body.focus #scene .scenehead {
+    margin-bottom: 2px;
+  }
+  body.focus #legend {
+    display: none;
+  }
+  body.focus .modebar {
+    display: flex;
+  }
+  body.focus #marks button {
+    height: 22px;
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  body.focus #controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  body.focus .slider {
+    flex: 1;
+  }
+  body.focus #slope {
+    font-size: 13px;
+  }
+  body.focus #charts.side .legend {
+    gap: 0;
+  }
+}
