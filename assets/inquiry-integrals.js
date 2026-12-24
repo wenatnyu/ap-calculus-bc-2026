@@ -1,4 +1,4 @@
-// Questions 21–34. The same discussion can be opened from multiple packets.
+// Questions 21–35. The same discussion can be opened from multiple packets.
 window.ftcInquiries.push(
   {
     id: 21,
@@ -334,7 +334,31 @@ window.ftcInquiries.push(
         math: String.raw`I=e^x(x^2-2x+2)+C`
       }
     ],
-    note: String.raw`画完第 \(n\) 条斜线就停时，在箭头终点所在行，把左右两项相乘再积分，符号为 \((-1)^n\)。右列本身的正负号也要保留，例如 \(\sin x\) 的一个原函数是 \(-\cos x\)。`
+    note: String.raw`画完第 \(n\) 条斜线就停时，在箭头终点所在行，把左右两项相乘再积分，符号为 \((-1)^n\)。若余项已经好积，就可以提前停表，见追问 35。右列本身的正负号也要保留，例如 \(\sin x\) 的一个原函数是 \(-\cos x\)。`
+  },
+  {
+    id: 35,
+    title: String.raw`第 12 题 \(\int_1^e x^4\ln x\,dx\) 为什么只需分部一次？`,
+    short: '第 12 题 · 对数乘四次幂怎么积？',
+    brief: String.raw`6.11 Test Prep 第 12 题中，取 \(u=\ln x\)、\(dv=x^4\,dx\)。对数求导产生的 \(1/x\) 刚好能约掉一个 \(x\)，余下的积分直接用幂法则（power rule）即可。`,
+    steps: [
+      {
+        title: '让对数求导，让幂函数积分',
+        text: String.raw`若让 \(x^4\) 求导，就得先求 \(\ln x\) 的原函数。反过来，\(\ln x\) 求导一次就消去了对数，\(x^4\) 也容易积分。`,
+        math: String.raw`\begin{aligned}u&=\ln x,&dv&=x^4\,dx\\du&=\frac{dx}{x},&v&=\frac{x^5}{5}\end{aligned}`
+      },
+      {
+        title: '做一次分部就停表',
+        text: String.raw`记原积分为 \(I\)。斜线给出 \(uv\)。箭头终点那一行给出 \(v\,du=\tfrac{x^5}{5}\cdot\tfrac{dx}{x}=\tfrac{x^4}{5}\,dx\)。保留减号，直接积分。`,
+        math: String.raw`\begin{aligned}I&=\left[\frac{x^5\ln x}{5}\right]_1^e-\int_1^e\frac{x^4}{5}\,dx\\&=\left[\frac{x^5\ln x}{5}-\frac{x^5}{25}\right]_1^e\end{aligned}`
+      },
+      {
+        title: '减去下限值，负号变正号',
+        text: String.raw`记原函数为 \(F\)。上限处 \(\ln e=1\)。下限处 \(\ln 1=0\)，只消去第一项，仍剩 \(-1/25\)。选 B。`,
+        math: String.raw`\begin{aligned}I&=F(e)-F(1)\\&=\frac{4e^5}{25}-\left(-\frac1{25}\right)=\frac{4e^5+1}{25}\end{aligned}`
+      }
+    ],
+    note: String.raw`<a href="../resources/unit-6/6.11/packet.pdf#page=4" target="_blank" rel="noopener">6.11 · Test Prep 第 12 题（PDF 第 4 页）↗</a> 的上限是 \(e\)。同一份讲义的 Practice 第 5 题上限是 \(e^2\)。两题可以用同一个原函数，但上限要分别代入。`
   }
 );
 
@@ -689,5 +713,30 @@ window.ftcInquiries.push(
       }
     }
     return ['橙色斜线给出第一项。虚线上的两项相乘，留在积分号里。','第二条斜线取负号。虚线上的乘积还要积分，取正号。','三条斜线依次取正、负、正。最后一行的乘积为零。'][step-1];
+  });
+
+  window.inquiryArt[35] = diagram(({svg,path,label},step) => {
+    if (step===3) {
+      label(87,25,'上限');
+      label(281,25,'下限','ftc-mobile-label');
+      mathBox(svg,9,40,155,'F(e)=\\tfrac{4e^5}{25}');
+      mathBox(svg,204,40,155,'F(1)=-\\tfrac1{25}',true);
+      label(184,69,'−','',24);
+      path('M87 89L165 120m-8 2 8 -2 -4 -7M281 89L203 120m8 2 -8 -2 4 -7','ftc-bound');
+      mathBox(svg,76,129,216,'\\tfrac{4e^5}{25}+\\tfrac1{25}');
+      return '下限值为负，减去它就变成加法。';
+    }
+    label(90,20,'求导');
+    label(278,20,'积分');
+    mathBox(svg,15,30,150,'\\ln x');
+    mathBox(svg,203,30,150,'x^4');
+    mathBox(svg,15,119,150,'1/x',step===2);
+    mathBox(svg,203,119,150,'x^5/5',step===2);
+    path('M90 79v35m-5 -7 5 7 5 -7M278 79v35m-5 -7 5 7 5 -7','ftc-bound');
+    if (step===2) {
+      path('M169 62l30 57m-7 -4 7 4 1 -8','ftc-bound ftc-mobile-edge');
+      path('M169 141H199','ftc-helper');
+    }
+    return step===1?'对数求导后只剩一个倒数。':'斜线取乘积，虚线上的两个因子相乘后再积分。';
   });
 })();

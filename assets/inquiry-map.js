@@ -37,7 +37,8 @@
          'long/11.4#1', 'standard/8.7#2', 'standard/8.12#4'],
     32: ['standard/6.11#1', 'standard/6.11#2'],
     33: ['standard/6.11#2'],
-    34: ['standard/6.11#3']
+    34: ['standard/6.11#3'],
+    35: ['standard/6.11#2', 'standard/6.11#3']
   };
   const categories = [
     [1, '计算器与图像'], [3, '连续性、导数与中值定理'], [9, '梯形近似与原函数'],
