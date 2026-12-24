@@ -1,4 +1,4 @@
-// Questions 21–31. The same discussion can be opened from multiple packets.
+// Questions 21–34. The same discussion can be opened from multiple packets.
 window.ftcInquiries.push(
   {
     id: 21,
@@ -263,6 +263,78 @@ window.ftcInquiries.push(
       }
     ],
     note: String.raw`遇到形状不规则的隧道，可以每隔几米实测一次截面积。用相邻两处面积的平均值乘以间距，再把各段相加，就是梯形法（trapezoidal rule）估算的开挖量。`
+  },
+  {
+    id: 32,
+    title: '什么时候该用分部积分？怎样和换元法区分？',
+    short: '换元还是分部积分？',
+    brief: String.raw`先找内层函数及其导数，能一起换掉就试换元法（substitution）。否则，若一个因子求导后变简单，另一个容易积分，就试分部积分（integration by parts）。`,
+    steps: [
+      {
+        title: '先看角度里有没有平方',
+        text: String.raw`在 \(\int x\sin(x^2)\,dx\) 中，内层 \(x^2\) 的导数正好是外面因子 \(x\) 的两倍。取 \(u=x^2\)，就能把所有 \(x\) 一次换掉。`,
+        math: String.raw`\int x\sin(x^2)\,dx=\tfrac12\int\sin u\,du`
+      },
+      {
+        title: '再看讲义第 1 题',
+        text: String.raw`换成 \(\int x\sin x\,dx\)，角度里的 \(x\) 求导只得 \(1\)。这次让前面的 \(x\) 求导，令 \(\sin x\) 积分。`,
+        math: String.raw`\begin{aligned}u&=x,&dv&=\sin x\,dx\\ du&=dx,&v&=-\cos x\end{aligned}`
+      },
+      {
+        title: '检查剩下的积分',
+        text: String.raw`设 \(I=\int x\sin x\,dx\)。由乘积法则（product rule）得到 \(\int u\,dv=uv-\int v\,du\)。代入后，余下的积分中不再有因子 \(x\)。`,
+        math: String.raw`\begin{aligned}I&=-x\cos x+\int\cos x\,dx\\&=-x\cos x+\sin x+C\end{aligned}`
+      }
+    ],
+    note: String.raw`看到乘积时，先看两个因子之间的关系。若分部积分后更复杂，试着交换两者的角色。怎样选 \(u\)，见追问 33。`
+  },
+  {
+    id: 33,
+    title: String.raw`分部积分的中文口诀是什么？怎样选 \(u\) 和 \(dv\)？`,
+    short: '“反对幂三指”怎么用？',
+    brief: String.raw`“反对幂三指”依次是反三角、对数、幂、三角、指数。通常先试让排在前面的因子作 \(u\)，其余部分连同 \(dx\) 作 \(dv\)。英文口诀 ILATE 与这个顺序对应，LIATE 把前两类对调。`,
+    steps: [
+      {
+        title: '口诀给出试选顺序',
+        text: String.raw`I 代表反三角函数（inverse trigonometric），L 代表对数函数（logarithmic），A 代表代数函数（algebraic），包括常见的幂。T 和 E 分别代表三角函数和指数函数。`,
+        math: String.raw`\underbrace{\arctan x}_{\mathrm I}\quad\underbrace{\ln x}_{\mathrm L}\quad\underbrace{x^2}_{\mathrm A}\quad\underbrace{\sin x}_{\mathrm T}\quad\underbrace{e^x}_{\mathrm E}`
+      },
+      {
+        title: '把两种选法比一比',
+        text: String.raw`讲义中的 \(x\sin x\)，幂排在三角之前。让 \(x\) 求导，剩下的只含余弦。若反过来，\(x\) 积分升为二次幂，反而更难。`,
+        math: String.raw`\begin{aligned}u=x&\implies v\,du=-\cos x\,dx\\u=\sin x&\implies v\,du=\tfrac{x^2}{2}\cos x\,dx\end{aligned}`
+      },
+      {
+        title: '只有一个因子也能分部',
+        text: String.raw`对 \(x>0\)，把 \(\ln x\) 看成 \(\ln x\cdot1\)。取 \(u=\ln x\)、\(dv=dx\)，得到 \(du=dx/x\)、\(v=x\)。两个 \(x\) 正好约去。`,
+        math: String.raw`\begin{aligned}\int\ln x\,dx&=x\ln x-\int1\,dx\\&=x\ln x-x+C\end{aligned}`
+      }
+    ],
+    note: String.raw`口诀只是经验。先确认 \(dv\) 好积，再看 \(\int v\,du\) 是否更容易。遇到多项式需要反复求导时，可以用追问 34 的表格法。`
+  },
+  {
+    id: 34,
+    title: '分部积分的表格法为什么成立？为什么要正负交替？',
+    short: '表格法的斜线和正负号从哪来？',
+    brief: String.raw`表格法（tabular integration）把多次分部积分写进两列。记住“左导右积，斜乘交替，左零收笔”。每条向右下的斜线都是一次分部积分的 \(uv\) 项，每次留下的积分都多乘了一个负号。`,
+    steps: [
+      {
+        title: '第一条斜线从正号开始',
+        text: String.raw`设 \(I=\int x^2e^x\,dx\)。左列从 \(x^2\) 开始，右列从 \(e^x\) 开始。右列向下走一格才得到 \(v\)，所以第一项是左上乘右下。`,
+        math: String.raw`I=x^2e^x-\int 2xe^x\,dx`
+      },
+      {
+        title: '第二次分部时，括号外还有负号',
+        text: String.raw`把余下的积分再分部。外面的减号使第二条斜线带负号，同时把新余项变成正号。若在这里停笔，必须保留这个积分。`,
+        math: String.raw`\begin{aligned}I&=x^2e^x-\Bigl(2xe^x-\int2e^x\,dx\Bigr)\\&=x^2e^x-2xe^x+\int2e^x\,dx\end{aligned}`
+      },
+      {
+        title: '左列求导到零，余项消失',
+        text: String.raw`最后一条斜线给出 \(+2e^x\)，剩下 \(-\int0\cdot e^x\,dx\)，常数并入 \(C\)。讲义第 2 题的 \(x^4\sin x\) 同理，共有五条斜线。`,
+        math: String.raw`I=e^x(x^2-2x+2)+C`
+      }
+    ],
+    note: String.raw`画完第 \(n\) 条斜线就停时，在箭头终点所在行，把左右两项相乘再积分，符号为 \((-1)^n\)。右列本身的正负号也要保留，例如 \(\sin x\) 的一个原函数是 \(-\cos x\)。`
   }
 );
 
@@ -556,5 +628,66 @@ window.ftcInquiries.push(
       label(center,99-r,(width*width/8)+'π m²','',16);
     });
     return '宽度每增加 2 米，半圆的面积分别增加 3.5π 和 4.5π 平方米。';
+  });
+
+  window.inquiryArt[32] = diagram(({svg,path,label},step) => {
+    const swap=step===1;
+    const rows = [
+      ['x^2','x\\,dx','u','\\tfrac12\\,du'],
+      ['u=x','dv=\\sin x\\,dx','du=dx','v=-\\cos x'],
+      ['du=dx','v=-\\cos x','-v\\,du=\\cos x\\,dx']
+    ][step-1];
+    mathBox(svg,8,6,159,rows[0]);
+    mathBox(svg,187,6,173,rows[1],true);
+    if (step===3) {
+      path('M86 55L175 111m-9 0 9 0 -4 -8M273 55L188 111m9 0 -9 0 4 -8','ftc-bound');
+      mathBox(svg,64,118,240,rows[2]);
+    } else {
+      path('M86 55v53m-5 -7 5 7 5 -7M273 55v53m-5 -7 5 7 5 -7','ftc-bound');
+      label(180,88,swap?'换元':'求导　　积分');
+      mathBox(svg,8,116,159,rows[2]);
+      mathBox(svg,187,116,173,rows[3],true);
+    }
+    return ['内层函数与微分一起换。','一个因子求导，另一个因子积分。','两个负号抵消，留下一个简单的余弦积分。'][step-1];
+  });
+
+  window.inquiryArt[33] = diagram(({svg,label,path},step) => {
+    const letters=['I','L','A','T','E'];
+    const terms=['反','对','幂','三','指'];
+    const pick=step===1?-1:step===2?2:1;
+    letters.forEach((letter,i) => {
+      const x=42+71*i, warm=i===pick;
+      svg.append(element('rect',{x:x-28,y:6,width:56,height:68,rx:8,fill:warm?'#ffe8cd':'#d8eaff'}));
+      label(x,33,terms[i],warm?'ftc-mobile-label':'',22);
+      label(x,63,letter,warm?'ftc-mobile-label':'',20);
+    });
+    if (step===1) {
+      path('M20 97H348m-7 -5 7 5 -7 5','ftc-bound');
+      label(184,139,'优先尝试左侧因子作 u');
+    } else {
+      mathBox(svg,15,102,150,step===2?'u=x':'u=\\ln x',true);
+      mathBox(svg,179,102,172,step===2?'dv=\\sin x\\,dx':'dv=1\\,dx');
+    }
+    return ['LIATE 的前两项是对数、反三角。','幂在三角之前，先试对 x 求导。','补上因子 1，就有了可以积分的部分。'][step-1];
+  });
+
+  window.inquiryArt[34] = diagram(({path,label},step) => {
+    label(60,21,'符号');
+    label(139,21,'求导');
+    label(298,21,'积分');
+    path('M23 30H345');
+    const left=['x²','2x','2','0'];
+    for (let i=0;i<=step;i++) {
+      const y=54+36*i, active=i===step-1, warm=i%2?'ftc-mobile-label':'';
+      label(60,y,i%2?'−':'+',warm,22);
+      label(139,y,left[i],'ftc-var',22);
+      label(298,y,'eˣ','ftc-var',22);
+      if (i<step) {
+        path('M165 '+(y-6)+'l105 33m-9 2 9 -2 -6 -7',active?'ftc-bound ftc-mobile-edge':'ftc-bound');
+      } else {
+        path('M165 '+(y-6)+'H270','ftc-helper');
+      }
+    }
+    return ['橙色斜线给出第一项。虚线上的两项相乘，留在积分号里。','第二条斜线取负号。虚线上的乘积还要积分，取正号。','三条斜线依次取正、负、正。最后一行的乘积为零。'][step-1];
   });
 })();
