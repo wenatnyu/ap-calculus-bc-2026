@@ -215,7 +215,7 @@
     if (!graphic.querySelector('[data-adjusted]')) {
       graphic.replaceChildren();
       art(graphic, step);
-      const slider = graphic.querySelector('input[type="range"]');
+      const slider = graphic.querySelector('input[type="range"]:not([data-step-only])');
       slider?.addEventListener('input', () => { slider.dataset.adjusted = 'true'; });
     }
     modal.querySelectorAll('[data-step]').forEach(btn => btn.setAttribute('aria-current', String(+btn.dataset.step === step)));

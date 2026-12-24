@@ -1,4 +1,4 @@
-// Questions 21–36. The same discussion can be opened from multiple packets.
+// Questions 21–38. The same discussion can be opened from multiple packets.
 window.ftcInquiries.push(
   {
     id: 21,
@@ -46,7 +46,7 @@ window.ftcInquiries.push(
         math: String.raw`\int_0^\infty\frac{\sin x}{x}\,dx=\frac\pi2`
       }
     ],
-    note: String.raw`在 \(0\) 处把 \(\sin x/x\) 连续补为 \(1\)。远处每段长为 \(\pi\) 的波瓣面积绝对值递减至零，符号交替。但第 \(k\) 段 \([(k-1)\pi,k\pi]\) 的绝对面积至少为 \(2/(k\pi)\)，故它只条件收敛（conditional convergence）。两例特殊积分的精确值属于拓展。`
+    note: String.raw`在 \(0\) 处把 \(\sin x/x\) 连续补为 \(1\)。远处每段长为 \(\pi\) 的波瓣面积绝对值递减至零，符号交替。但第 \(k\) 段 \([(k-1)\pi,k\pi]\) 的绝对面积至少为 \(2/(k\pi)\)，故它只条件收敛（conditional convergence）。更多收敛的例子见追问 38。`
   },
   {
     id: 23,
@@ -382,7 +382,55 @@ window.ftcInquiries.push(
         math: String.raw`\begin{aligned}S(a,b)&=\int_{-1}^{-a}\frac{dx}{x}+\int_b^1\frac{dx}{x}\\&=\ln a-\ln b=\ln\frac ab\end{aligned}`
       }
     ],
-    note: String.raw`取 \(a=b\) 得 \(0\)，取 \(a=2b\) 得 \(\ln 2\)，取 \(b=2a\) 得 \(-\ln 2\)。三种截法都能无限靠近零点。\(+\infty\) 与 \(-\infty\) 只说明变化的方向，无法保证两块面积一样大。对称截断给出主值 \(0\)，原反常积分仍然发散。`
+    note: String.raw`取 \(a=b\) 得 \(0\)，取 \(a=2b\) 得 \(\ln 2\)，取 \(b=2a\) 得 \(-\ln 2\)。三种截法都能无限靠近零点。\(+\infty\) 与 \(-\infty\) 只说明变化的方向，无法保证两块面积一样大。为什么要求两边分别收敛？见追问 37。`
+  },
+  {
+    id: 37,
+    title: '区间已经对称了，为什么还要两边分别收敛？',
+    short: '能直接取柯西主值吗？',
+    brief: String.raw`可以求柯西主值（Cauchy principal value）。第 5 题的主值是 \(0\)。区间 \([-1,1]\) 规定了外端点，主值还要求在 \(0\) 两边挖去等长的一段。普通反常积分要求两边各自靠近 \(0\) 时，总和都趋向同一个有限值。`,
+    steps: [
+      {
+        title: '对称截断只检验一种取法',
+        text: String.raw`左右两边可以分别停在 \(-a\) 和 \(b\)。求主值时，令 \(a=b=\varepsilon\)，再让 \(\varepsilon\to0^+\)。对奇函数 \(1/x\)，每次对称截断后的两块有向面积都恰好抵消。`,
+        math: String.raw`\operatorname{PV}\!\int_{-1}^{1}\frac{dx}{x}=0`
+      },
+      {
+        title: '固定左边，只多算右边一小段',
+        text: String.raw`假如两次截断的总和都已很接近同一个数，它们的差就必须很小。左边相同，差只来自右边。对 \(1/x\)，从 \(\varepsilon\) 再靠近到 \(\varepsilon/10\)，无论多靠近零点，每次都多出同样的面积。`,
+        math: String.raw`\int_{\varepsilon/10}^{\varepsilon}\frac{dx}{x}=\ln 10`
+      },
+      {
+        title: '换一个也有竖直渐近线的奇函数',
+        text: String.raw`取 \(f(x)=1/\sqrt[3]{x}\)。右边从 \(0\) 到 \(\varepsilon\) 的全部面积只有 \(\tfrac32\varepsilon^{2/3}\)，会趋于零。左边也一样可以控制误差。两边分别收敛，普通反常积分就等于零。`,
+        math: String.raw`\int_{-1}^{1}\frac{dx}{\sqrt[3]{x}}=-\frac32+\frac32=0`
+      }
+    ],
+    note: String.raw`这就是柯西收敛准则（Cauchy criterion）的思路。只改右边的截断点，右边任意两个足够靠近 \(0\) 的截断值之差都必须足够小，所以右侧收敛。只改左边也一样。反过来，两侧各自收敛，总和自然与截法无关。追问 36 可以切换三种截法，追问 38 给出更多收敛的例子。`
+  },
+  {
+    id: 38,
+    title: '六个经典反常积分为什么收敛？',
+    short: '六个收敛的反常积分',
+    brief: String.raw`先看积分在哪儿遇到困难。端点无界时，检查剩下的面积能否趋于零。区间无限长时，函数可能衰减得很快，也可能靠振荡收敛。下面从 \(\ln x\) 和反正弦的导函数讲到伽马、高斯、狄利克雷和菲涅耳积分。`,
+    steps: [
+      {
+        title: '端点处无界，面积仍然有限',
+        text: String.raw`第一题分部积分，利用 \(x\ln x\to0\)（\(x\to0^+\)）。第二题在 \(0\) 处分开，原函数 \(\arcsin x\) 在两端的极限分别为 \(-\pi/2\) 和 \(\pi/2\)。`,
+        math: String.raw`\begin{aligned}\int_0^1\ln x\,dx&=-1\\[3pt]\int_{-1}^1\frac{dx}{\sqrt{1-x^2}}&=\pi\end{aligned}`
+      },
+      {
+        title: '区间无限长，尾部衰减得快',
+        text: String.raw`伽马积分（Gamma integral）取非负整数 \(n\)，反复分部积分得到阶乘。高斯积分（Gaussian integral）在 \(|x|\ge1\) 时可用 \(e^{-|x|}\) 比较来证明收敛，精确值还需另算。`,
+        math: String.raw`\begin{aligned}\int_0^\infty x^n e^{-x}\,dx&=n!\\[3pt]\int_{-\infty}^\infty e^{-x^2}\,dx&=\sqrt\pi\end{aligned}`
+      },
+      {
+        title: '振荡时，比较每一瓣的面积',
+        text: String.raw`狄利克雷积分（Dirichlet integral）的波瓣越来越矮。菲涅耳积分（Fresnel integral）的波瓣一样高，却越来越窄。令 \(u=x^2\)，第二题变成对 \(\cos u/(2\sqrt u)\) 积分，就能看见衰减。`,
+        math: String.raw`\begin{aligned}\int_0^\infty\frac{\sin x}{x}\,dx&=\frac\pi2\\[3pt]\int_0^\infty\cos(x^2)\,dx&=\sqrt{\frac\pi8}\end{aligned}`
+      }
+    ],
+    note: String.raw`前四个绝对收敛。最后两个条件收敛（conditional convergence），取绝对值后发散。让上限 \(R\) 任意趋于无穷，积分都趋于同一个数，无须指定对称截法。参看追问 22 和追问 37。振荡积分的精确值可查 NIST 的<a href="https://dlmf.nist.gov/6.2#E10" target="_blank" rel="noopener">正弦积分</a>与<a href="https://dlmf.nist.gov/7.2#iii" target="_blank" rel="noopener">菲涅耳积分</a>。`
   }
 );
 
@@ -832,4 +880,102 @@ window.ftcInquiries.push(
     select(1);
     return figure;
   };
+
+  window.inquiryArt[37] = (step = 3) => {
+    if (step === 1) return window.inquiryArt[36](1);
+    if (step === 2) return diagram(({graph, path, label}) => {
+      const {X,Y,axes,area,curve} = graph(0,1.12,0,11);
+      const f = x => 1/x;
+      area(f,.1,1,'ftc-change');
+      axes();
+      curve(f,1/11,1.12);
+      for (const x of [.1,1]) path('M'+X(x)+' '+Y(0)+'V'+Y(f(x)),'ftc-bound');
+      label(X(.1),164,'0.1');
+      label(X(1),164,'1');
+      label(144,34,'y = 1/x','ftc-var',20);
+      path('M'+X(.2)+' '+Y(3.5)+'L178 71H201','ftc-bound ftc-mobile-edge');
+      label(258,77,'ln 10 ≈ 2.303','ftc-mobile-label',18);
+      return '把宽度缩到十分之一，高度变成十倍，面积不变。';
+    })();
+
+    // Compare the two integrals on the same shrinking interval, on a linear scale.
+    const superscript = n => String(n).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]);
+    const render = diagram(({path,label}, k) => {
+      const a = 1.5 * (1 - 10**(-2/3)) * 10**(-2*k/3);
+      const exp = Math.floor(Math.log10(a));
+      const amount = a >= .001 ? a.toFixed(4)
+        : (a/10**exp).toFixed(2)+' × 10⁻'+superscript(-exp);
+      const bar = (y,w,cls) => path('M26 '+y+'h'+w+'v20H26Z',cls);
+      const interval = '[10⁻'+superscript(k+1)+', '+(k ? '10⁻'+superscript(k) : '1')+']';
+      label(184,24,interval,'',22);
+      label(52,58,'1/x','ftc-mobile-label',21);
+      label(268,58,'ln 10 ≈ 2.303','ftc-mobile-label',18);
+      bar(68,316,'ftc-change');
+      label(55,122,'1/∛x','ftc-var',21);
+      label(268,122,'≈ '+amount,'',18);
+      bar(132,316*a/Math.LN10,'ftc-area');
+      return '拖动滑块，比较同一小段上两条曲线下的面积。';
+    });
+    const figure = render(1);
+    const control = document.createElement('label');
+    control.className = 'ftc-drag';
+    const input = document.createElement('input');
+    Object.assign(input,{type:'range',min:'0',max:'100',step:'1',value:'1'});
+    input.dataset.stepOnly = 'true';
+    input.setAttribute('aria-label','右端点为十的负几次方');
+    function update() {
+      const next = render(Number(input.value));
+      const svg = next.querySelector('svg');
+      const values = Array.from(svg.querySelectorAll('text'), t => t.textContent).join(' ');
+      svg.setAttribute('aria-label',values);
+      input.setAttribute('aria-valuetext',values);
+      figure.querySelector('svg').replaceWith(svg);
+    }
+    input.addEventListener('input',update);
+    control.append(input);
+    figure.append(control);
+    update();
+    return figure;
+  };
+
+  window.inquiryArt[38] = diagram(({graph, label},step) => {
+    if (step === 1) {
+      const {X,axes,curve,area} = graph(-1.1,1.1,0,4.5);
+      const f = x => 1/Math.sqrt(1-x*x);
+      const edge = Math.sqrt(1-1/4.5**2);
+      area(f,-edge,0);
+      area(f,0,edge,'ftc-change');
+      axes();
+      curve(f,-edge,edge);
+      for (const s of [-1,1]) {
+        label(X(s),164,s<0?'−1':'1');
+        label(X(s*.52),80,'π/2',s<0?'':'ftc-mobile-label',22);
+      }
+      return '反正弦的导函数在两端无界，每半边面积都是 π/2。';
+    }
+    if (step === 2) {
+      const {X,axes,curve,area} = graph(-3,3,0,1.12);
+      const f = x => Math.exp(-x*x);
+      area(f,-3,-1,'ftc-change');
+      area(f,-1,1);
+      area(f,1,3,'ftc-change');
+      axes();
+      curve(f);
+      label(83,38,'y = e⁻ˣ²','ftc-var',20);
+      label(X(-1),164,'−1');
+      label(X(1),164,'1');
+      return '高斯曲线的尾部越往外衰减得越快。';
+    }
+    const end = Math.sqrt(10.5*Math.PI);
+    const {axes,curve,area} = graph(0,end,-1.14,1.14);
+    const f = x => Math.cos(x*x);
+    for (let k=0; k<=10; k++) {
+      const a = k ? Math.sqrt((k-.5)*Math.PI) : 0;
+      area(f,a,Math.sqrt((k+.5)*Math.PI),k%2?'ftc-change':'ftc-area');
+    }
+    axes();
+    curve(f);
+    label(94,161,'y = cos(x²)','ftc-var',18);
+    return '菲涅耳积分的振幅始终是 1，每一瓣却越来越窄。';
+  });
 })();
