@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 132 272" width="132" height="272" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="brassRim">
+    <stop stop-color="#594535"/><stop offset=".1" stop-color="#b8854b"/><stop offset=".21" stop-color="#32292b"/><stop offset=".29" stop-color="#73503b"/><stop offset=".44" stop-color="#c69956"/><stop offset=".48" stop-color="#fada8c"/><stop offset=".57" stop-color="#977042"/><stop offset=".73" stop-color="#41352c"/><stop offset=".82" stop-color="#8d6641"/><stop offset=".96" stop-color="#d2a763"/><stop offset="1" stop-color="#573832"/>
+  </linearGradient>
+  <linearGradient id="brassOxide" x2=".13" y2="1">
+    <stop stop-color="#765037"/><stop offset=".27" stop-color="#324248"/><stop offset=".59" stop-color="#132125"/><stop offset=".84" stop-color="#44342a"/><stop offset="1" stop-color="#151720"/>
+  </linearGradient>
+  <linearGradient id="brassFrame" x2=".08" y2="1">
+    <stop stop-color="#150f12"/><stop offset=".45" stop-color="#422c23"/><stop offset=".57" stop-color="#603622"/><stop offset="1" stop-color="#120f14"/>
+  </linearGradient>
+  <radialGradient id="brassWindow" cx=".5" cy=".56" r=".65">
+    <stop stop-color="#fff9b1"/><stop offset=".25" stop-color="#ffda72"/><stop offset=".53" stop-color="#ff982b"/><stop offset=".76" stop-color="#ca5418"/><stop offset="1" stop-color="#642316"/>
+  </radialGradient>
+  <linearGradient id="brassPane" x1=".5" y1="0" x2=".5" y2="1">
+    <stop stop-color="#592120"/><stop offset=".24" stop-color="#b14d21"/><stop offset=".54" stop-color="#ffb53f"/><stop offset=".79" stop-color="#cf5c18"/><stop offset="1" stop-color="#602520"/>
+  </linearGradient>
+  <linearGradient id="brassFire" x1="0" y1="0" x2=".1" y2="1">
+    <stop stop-color="#fff8b3"/><stop offset=".61" stop-color="#fffde5"/><stop offset="1" stop-color="#fff4a4"/>
+  </linearGradient>
+  <g id="brassChain">
+    <rect x="61.8" y="-3" width="8.4" height="16.7" rx="4.2" stroke="#0a1219" stroke-width="5"/>
+    <rect x="61.8" y="-3" width="8.4" height="16.7" rx="4.2" stroke="url(#brassRim)" stroke-width="2.6"/>
+    <path d="M60.8 7V2q0-4 3-5M71 4v6" stroke="#d3ad75" stroke-width=".9"/>
+    <path d="M66 10v13" stroke="#0f171a" stroke-width="5"/>
+    <path d="M65.4 10v13" stroke="#a58254" stroke-width="2.3"/>
+    <path d="m64.5 12 .1 5" stroke="#ffe1a0" stroke-width=".8"/>
+  </g>
+  <g id="brassHalf">
+    <path d="M61 75 Q55 94 23 105 Q40 103 54 102 Z" fill="#0d1720" stroke="#946840"/>
+    <path d="M61 76Q53 93 25 104M58 80Q43 100 20 99" stroke="#d8b57f" stroke-width="1"/>
+    <path d="M37 101q20-8 24-26l-4 10-13 13zM50 99l11-17-5 14z" fill="#c08944" opacity=".7"/>
+    <path d="M21 109Q8 103 14 94Q20 89 24 96C26 101 19 103 18 98Q17 96 20 96" stroke="#211d20" stroke-width="5"/>
+    <path d="M21 109Q8 103 14 94Q20 89 24 96C26 101 19 103 18 98Q17 96 20 96" stroke="#b08b54" stroke-width="1.75"/>
+    <path d="M13 100q-2-9 7-7m-7-1L10 80l7 9-1 3" stroke="#dec089" fill="#423734"/>
+    <path d="M46 101L55 91 53 101M32 103l9-5-2 4" fill="#f7ae55"/>
+    <path d="M24 112l15-2 1 10-19 1z" fill="#130f16" stroke="#674b36"/>
+    <path d="M26 118v-4l1.5-2 1.5 2v4zm7-.5v-4l1.5-2 1.5 2v4z" fill="#f9ae4b"/>
+    <path d="M44 118v-6l2-2 2 2v6zm8 0v-7l2-3 2 3v7z" fill="#f5a746" stroke="#4d3020" stroke-width=".7"/>
+    <path d="M13 122l4-13 6 14-2 10-7 1z" fill="url(#brassOxide)" stroke="#b17f48"/>
+    <path d="m15.7 122 2-8 2 8z" fill="#ffdf93"/>
+    <path d="M20 131L39 133 44 215 26 212Z" stroke="#e8ac62" stroke-width="1.2" fill="url(#brassPane)"/>
+    <path d="M23 151l2 39 1-41 9-9-6-1z" fill="#ffe191" opacity=".44"/>
+    <path d="M29 149l1 13m-3 34 .5 8M32 138l4 .6 1 16" stroke="#ffe195" opacity=".65"/>
+    <path d="M16 126l6 2 6 82-5 2-5-14z" fill="url(#brassFrame)" stroke="#906945" stroke-width="1.25"/>
+    <path d="m20 130 6 78M22 129l6 78" stroke="#f6b561" stroke-width=".9"/>
+    <path d="M18 145Q4 151 8 182Q9 194 21 198M10 155q-5 19 4 28l5 4" stroke="#11161b" stroke-width="5"/>
+    <path d="M18 145Q4 151 8 182Q9 194 21 198M10 155q-5 19 4 28l5 4" stroke="#aa804e" stroke-width="1.4"/>
+    <path d="M8 165q1-14 8-16M13 191l4 4m1-30q-7 1-6 8t7 7" stroke="#f7d292" stroke-width=".85"/>
+    <path d="M38 129L45 130 48 216 41 218Z" fill="url(#brassFrame)" stroke="#eaca83" stroke-width="1.25"/>
+    <path d="M42 134l3 76" stroke="#cc8f44" stroke-width="1.5"/>
+    <path d="M42 140l-4 11 4 10 4-10zm1 46-4 11 5 10 4-10z" fill="#452c20" stroke="#e9b264"/>
+    <path d="M19 149q-1-13 10-14 9 0 12 15m3 9q5-15 14-21l8-6v-6l-49-1z" fill="#201b1c" stroke="#c18b46" stroke-width="1.6"/>
+    <path d="M19 143q2-6 6-7l-5-2zm17-8q3 2 4 5v-5zm10 1 10-1-10 12z" fill="#de8e34"/>
+    <path d="M47 155q2-13 21-21m-6 2q-9 9-10 19" stroke="#ffe99b" stroke-width="1.4"/>
+    <path d="M46 194q5 13 17 17l3 9-43-5v-17q7 23 20 5z" fill="#1c1719" stroke="#a87c45" stroke-width="1.5"/>
+    <path d="M18 215q-8 4-3 11 6 7 12-1M17 225q2 4 5 1" stroke="#b08a52" stroke-width="1.5"/>
+    <path d="M26 224q3 16 25 12l9 9-7-10-9-2-9-6z" stroke="#775338" fill="#131d23"/>
+    <path d="M30 227q7 12 23 7M31 231l-1 7 6-4M45 238l3 5 1-7" stroke="#e9c082"/>
+  </g>
+</defs>
+<use xlink:href="#brassChain" y="0"/>
+<use xlink:href="#brassChain" y="19"/>
+<circle cx="66" cy="49" r="9" stroke="#131b21" stroke-width="7"/>
+<circle cx="66" cy="49" r="9" stroke="url(#brassRim)" stroke-width="4.3"/>
+<path d="M57 45q2-6 8-6m8 4q3 5 1 9" stroke="#ecc891"/>
+<path d="M66 35v8" stroke="#876644" stroke-width="3.4"/>
+<path d="M66 35v8" stroke="#ffd995" stroke-width="1"/>
+<path d="M58 74l2-9 6-13 6 13 2 9-4 7h-8z" fill="url(#brassRim)" stroke="#e8c38d"/>
+<path d="M66 56l-3 12 3 6 3-6z" fill="#231d20"/>
+<path d="M22 104Q51 98 60 74l12 0q9 24 38 30l9 22-53 10-53-10Z" stroke="#a8895b" stroke-width="1.6" fill="url(#brassOxide)"/>
+<path d="M25 217l12 16 21 9 8 9 8-9 21-9 12-16z" fill="url(#brassOxide)" stroke="#b48650" stroke-width="1.7"/>
+<path d="M37 127h58v90H37z" fill="url(#brassWindow)"/>
+<path d="M50 189l3-29-1 31zM81 147l-1 30 3-24z" fill="#fdf3b5" opacity=".65"/>
+<path d="M58 187q-11-9 0-24 1 5 4 6 6-8-1-21 11 7 12 20l4-5q8 19-6 25z" fill="#fff38b" opacity=".62"/>
+<path d="M65 189c-10-2-13-12-7-23q0 8 5 8c-2-9 8-11-1-26 12 8 10 19 9 25l5-6c4 12-1 20-8 22Z" fill="url(#brassFire)"/>
+<path d="M66 189q-7-4-1-11l2-5q7 13-1 16" fill="#fff"/>
+<path d="M64 186l2 6" stroke="#894b23" stroke-width="2.2"/>
+<path d="M55 192q12-4 22 0l-4 6-2 3 8 6 6 2v8H47v-8l6-2 8-6-3-3z" fill="url(#brassFrame)" stroke="#b67b31"/>
+<path d="M55 193h22m-18 5h14m-19 9h24m-29 4h34" stroke="url(#brassRim)" stroke-width="2.2"/>
+<use xlink:href="#brassHalf"/>
+<use xlink:href="#brassHalf" transform="translate(132 0) scale(-1 1)"/>
+<path d="M60 78q-2 15-12 23h36Q74 93 72 78z" fill="url(#brassOxide)" stroke="#cea863"/>
+<path d="M56 98l5-11-1 11zm20 0-5-11 1 11zm-10-16-3 12 3 5 3-5z" fill="#ffca66"/>
+<path d="M55 74h22l-3 5H58zm-36 31 21-4 26-2 26 2 21 4-3 5-19-3-25-1-25 1-19 3Z" fill="url(#brassRim)" stroke="#b78946"/>
+<path d="M22 105l23-3 21-1 21 1 23 3" stroke="#f7db95" stroke-width="1.1"/>
+<path d="M11 124l30-4 25-1 25 1 30 4 3 5-30 5-28-2-28 2-30-5z" fill="url(#brassOxide)" stroke="#eac178" stroke-width="1.8"/>
+<path d="M9 128l30 1 27-4 27 4 30-1" stroke="url(#brassRim)" stroke-width="3"/>
+<path d="M66 102l4 13 10 9-9 4-5 14-5-14-9-4 10-9Z" fill="url(#brassOxide)" stroke="#eac37b" stroke-width="1.3"/>
+<path d="m66 111 1.7 10 7 3-7 2-1.7 9-1.7-9-7-2 7-3z" fill="#ffd680"/>
+<path d="M17 210l23 3 26-2 26 2 23-3 1 9-23 6-27 3-27-3-23-6z" fill="url(#brassOxide)" stroke="#cb9b57" stroke-width="1.6"/>
+<path d="M16 213l25 3 25-2 25 2 25-3m-94 7 19 3 25 3 25-3 19-3" stroke="url(#brassRim)" stroke-width="2.7"/>
+<path d="M21 216l20 3 25-1 25 1 20-3" stroke="#edc281" stroke-width="1.8" stroke-dasharray="1 3.1"/>
+<path d="M41 224q20 5 22 16M53 227l8 7m30-10q-20 5-22 16m10-13-8 7" stroke="#aa8957" stroke-width="1.4"/>
+<path d="M56 238h20l-3 7-7 4-7-4zM66 244l6 12-6 13-6-13z" fill="url(#brassRim)" stroke="#ddae65" stroke-width="1.5"/>
+<path d="M66 251l-2 5 2 7 2-7Z" fill="#202b31"/>
+</svg>
