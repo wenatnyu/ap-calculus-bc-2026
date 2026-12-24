@@ -362,7 +362,7 @@ window.ftcInquiries.push(
   },
   {
     id: 36,
-    title: '为什么正无穷和负无穷不能抵消？',
+    title: '正负无穷为什么不能抵消？',
     short: '奇函数的反常积分一定是零吗？',
     brief: String.raw`第 5 题中，\(1/x\) 的图像关于原点对称。左右等距截断时，有向面积之和确实为零，得到的是柯西主值（Cauchy principal value）。普通反常积分要求两侧分别收敛，这道题发散。`,
     steps: [
@@ -378,7 +378,7 @@ window.ftcInquiries.push(
       },
       {
         title: '两边分别取极限',
-        text: String.raw`设左右截断点为 \(-a\) 和 \(b\)。当 \(a,b\to0^+\) 时，左边的 \(\ln a\to-\infty\)，右边的 \(-\ln b\to+\infty\)。两侧都没有有限极限，原积分发散。`,
+        text: String.raw`让 \(a,b\) 各自趋于 \(0^+\)。左段 \(\ln a\to-\infty\)，右段 \(-\ln b\to+\infty\)。两侧都发散，原积分发散。`,
         math: String.raw`\begin{aligned}S(a,b)&=\int_{-1}^{-a}\frac{dx}{x}+\int_b^1\frac{dx}{x}\\&=\ln a-\ln b=\ln\frac ab\end{aligned}`
       }
     ],
@@ -805,7 +805,7 @@ window.ftcInquiries.push(
     const controls = document.createElement('div');
     controls.setAttribute('role','group');
     controls.setAttribute('aria-label','比较两侧的截断距离');
-    controls.style.cssText='display:flex;gap:5px;margin-top:8px';
+    controls.style.cssText='display:flex;gap:5px;margin-top:5px';
     const caption = figure.querySelector('figcaption');
     caption.setAttribute('aria-live','polite');
     function select(ratio) {
