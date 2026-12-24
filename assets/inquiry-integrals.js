@@ -1,4 +1,4 @@
-// Questions 21–35. The same discussion can be opened from multiple packets.
+// Questions 21–36. The same discussion can be opened from multiple packets.
 window.ftcInquiries.push(
   {
     id: 21,
@@ -359,6 +359,30 @@ window.ftcInquiries.push(
       }
     ],
     note: String.raw`<a href="../resources/unit-6/6.11/packet.pdf#page=4" target="_blank" rel="noopener">6.11 · Test Prep 第 12 题（PDF 第 4 页）↗</a> 的上限是 \(e\)。同一份讲义的 Practice 第 5 题上限是 \(e^2\)。两题可以用同一个原函数，但上限要分别代入。`
+  },
+  {
+    id: 36,
+    title: '为什么正无穷和负无穷不能抵消？',
+    short: '奇函数的反常积分一定是零吗？',
+    brief: String.raw`第 5 题中，\(1/x\) 的图像关于原点对称。左右等距截断时，有向面积之和确实为零，得到的是柯西主值（Cauchy principal value）。普通反常积分要求两侧分别收敛，这道题发散。`,
+    steps: [
+      {
+        title: '先看能抵消的部分',
+        text: String.raw`取 \(0<\varepsilon<1/2\)，在零点左右各留出距离 \(\varepsilon\)。因为 \(1/x\) 是奇函数（odd function），右侧每一小条正面积，左侧都有大小相等的负面积与它配对。`,
+        math: String.raw`\int_{-1}^{-\varepsilon}\frac{dx}{x}+\int_\varepsilon^1\frac{dx}{x}=0`
+      },
+      {
+        title: '右边再往零点靠近一点',
+        text: String.raw`左边停在 \(-2\varepsilon\)，右边从 \(\varepsilon\) 开始。抵消后，右侧多出一条窄带。把 \(\varepsilon\) 减半，窄带的宽度减半，对应的高度翻倍，面积保持不变。`,
+        math: String.raw`\int_\varepsilon^{2\varepsilon}\frac{dx}{x}=\ln\frac{2\varepsilon}{\varepsilon}=\ln 2`
+      },
+      {
+        title: '两边分别取极限',
+        text: String.raw`设左右截断点为 \(-a\) 和 \(b\)。当 \(a,b\to0^+\) 时，左边的 \(\ln a\to-\infty\)，右边的 \(-\ln b\to+\infty\)。两侧都没有有限极限，原积分发散。`,
+        math: String.raw`\begin{aligned}S(a,b)&=\int_{-1}^{-a}\frac{dx}{x}+\int_b^1\frac{dx}{x}\\&=\ln a-\ln b=\ln\frac ab\end{aligned}`
+      }
+    ],
+    note: String.raw`取 \(a=b\) 得 \(0\)，取 \(a=2b\) 得 \(\ln 2\)，取 \(b=2a\) 得 \(-\ln 2\)。三种截法都能无限靠近零点。\(+\infty\) 与 \(-\infty\) 只说明变化的方向，无法保证两块面积一样大。对称截断给出主值 \(0\)，原反常积分仍然发散。`
   }
 );
 
@@ -739,4 +763,73 @@ window.ftcInquiries.push(
     }
     return step===1?'对数求导后只剩一个倒数。':'斜线取乘积，虚线上的两个因子相乘后再积分。';
   });
+
+  window.inquiryArt[36] = (step = 3) => {
+    const render = diagram(({graph, label, path, dot}, ratio) => {
+      const {X, Y, curve, area, axes} = graph(-1, 1, -6.6, 6.6);
+      const f = x => 1 / x;
+      const e = 0.17, a = ratio > 0 ? 2*e : e, b = ratio < 0 ? 2*e : e;
+      const cut = Math.max(a, b);
+      area(f, -1, -cut);
+      area(f, cut, 1);
+      if (a < cut) area(f, -cut, -a, 'ftc-change');
+      if (b < cut) area(f, b, cut, 'ftc-change');
+      axes();
+      curve(f, -1, -1/6.6);
+      curve(f, 1/6.6, 1);
+      [-1, -a, b, 1].forEach(x => {
+        path('M'+X(x)+' '+Y(0)+'V'+Y(f(x)), 'ftc-bound');
+      });
+      if (ratio) {
+        const x = ratio*cut;
+        path('M'+X(x)+' '+Y(0)+'V'+Y(f(x)), 'ftc-helper');
+      }
+      label(X(-1),Y(0)-10,'−1');
+      label(X(1),Y(0)+21,'1');
+      label(X(-a),Y(0)-10,step===3?'−a':ratio?'−2ε':'−ε','ftc-var');
+      label(X(b),Y(0)+21,step===3?'b':'ε','ftc-var');
+      label(68,28,'y = 1/x','ftc-var',20);
+      const sum = ratio === 0 ? '0' : ratio > 0 ? 'ln 2' : '−ln 2';
+      label(284,143,'S = '+sum,ratio?'ftc-mobile-label':'',21);
+      if (ratio) {
+        const sign = Math.sign(ratio);
+        const u = sign*1.42*e;
+        path('M'+X(u)+' '+Y(f(u)/2)+'l'+(46*sign)+' '+(-36*sign)+'h'+(18*sign),'ftc-bound ftc-mobile-edge');
+        label(183+sign*126,sign>0?24:147,sign>0?'+ln 2':'−ln 2','ftc-mobile-label',18);
+      }
+      return ratio === 0 ? '两块蓝色区域的有向面积正好抵消。'
+        : ratio > 0 ? '右侧多出橙色区域，贡献为正。' : '左侧多出橙色区域，贡献为负。';
+    });
+    const figure = render(step===1 ? 0 : 1);
+    if (step!==3) return figure;
+    const controls = document.createElement('div');
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','比较两侧的截断距离');
+    controls.style.cssText='display:flex;gap:5px;margin-top:8px';
+    const caption = figure.querySelector('figcaption');
+    caption.setAttribute('aria-live','polite');
+    function select(ratio) {
+      const next = render(ratio);
+      figure.querySelector('svg').replaceWith(next.querySelector('svg'));
+      caption.textContent = next.querySelector('figcaption').textContent;
+      for (const button of controls.children) {
+        const chosen = Number(button.value)===ratio;
+        button.setAttribute('aria-pressed',String(chosen));
+        button.style.backgroundColor = chosen ? '#1d5ac2' : 'white';
+        button.style.color = chosen ? 'white' : '#113e69';
+      }
+    }
+    ['b = 2a','a = b','a = 2b'].forEach((text,i) => {
+      const button = document.createElement('button');
+      button.type='button';
+      button.value=String(i-1);
+      button.textContent=text;
+      button.style.cssText='flex:1;padding:4px;white-space:nowrap;font:italic 17px Georgia,serif;border:1px solid #b6d2eb';
+      button.onclick=()=>select(i-1);
+      controls.append(button);
+    });
+    figure.append(controls);
+    select(1);
+    return figure;
+  };
 })();

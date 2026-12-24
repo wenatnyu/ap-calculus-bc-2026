@@ -38,15 +38,21 @@
     32: ['standard/6.11#1', 'standard/6.11#2'],
     33: ['standard/6.11#2'],
     34: ['standard/6.11#3'],
-    35: ['standard/6.11#2', 'standard/6.11#3']
+    35: ['standard/6.11#2', 'standard/6.11#3'],
+    36: ['standard/6.13#9']
   };
   const categories = [
     [1, '计算器与图像'], [3, '连续性、导数与中值定理'], [9, '梯形近似与原函数'],
     [12, '微积分基本定理与累积函数'], [21, '积分中值定理与反常积分'],
     [23, '斜率场与微分方程'], [27, '换元与三角积分'], [31, '截面与体积'], [32, '分部积分']
   ];
+  // Later questions can belong to an existing topic without changing their permanent IDs.
+  const topicStart = {36: 21};
   const sections = categories.map(([first, label], i) => ({
-    label, ids: Object.keys(locations).map(Number).filter(n => n >= first && n < (categories[i+1]?.[0] || Infinity))
+    label, ids: Object.keys(locations).map(Number).filter(n => {
+      const topic = topicStart[n] ?? n;
+      return topic >= first && topic < (categories[i+1]?.[0] || Infinity);
+    })
   }));
   const lessons = {};
   const targets = {};
